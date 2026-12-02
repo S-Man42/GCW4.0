@@ -3,6 +3,8 @@ Hinweis: KI-unterstützter Entwurf, nicht reviewt
 Status: Entwurf (Neubau nach Review R4) · Datum: 2026-12-02 · Betrifft: T1, T3, T4, T5, U1, U2, U3, U5, Q1, P2
 Verbindlich: [`spec/05-ui.md`](../../spec/05-ui.md) (UI-001 bis UI-026), [`spec/03-zustand.md`](../../spec/03-zustand.md) (STATE-001 bis STATE-038), [`spec/06-fehler.md`](../../spec/06-fehler.md) (ERR-001 bis ERR-021), [ADR-0006](../../adr/ADR-0006-ui-rahmen-komponenten.md), [ADR-0038](../../adr/ADR-0038-tabs-vorschau.md)
 
+> **Quellcode des Prototyps:** [github.com/S-Man42/GCW4.0](https://github.com/S-Man42/GCW4.0) (Flutter-App, Kern und Server mit Tests). Den UI-Prototyp zum Durchklicken gibt es unter [s-man42.de/gcwizard/ui/prototyp](https://s-man42.de/gcwizard/ui/prototyp/gcw-paper-prototype.html).
+
 Dieses Kapitel führt dich durch jeden Bildschirm der Flutter-App des Prototyps. Zu jedem Bild steht, was du
 siehst, welches Konzept der Architektur dahintersteckt und in welchem Kapitel es erklärt wird. Du musst
 dafür nichts installieren; wenn du die App selbst startest ([Kapitel 00](00-einstieg.md#5-den-prototyp-starten)), kannst du jeden Schritt

@@ -39,7 +39,7 @@ Widersprüche. Darum hat jedes Dokument eine klare Rolle und eine klare Rangfolg
 | **UI-Spezifikation** | Was sieht und bedient die Nutzerin? Screens, Bausteine, Navigation | detaillierter Katalog | [`ui/doc/spec/`](../../../ui/doc/spec/README.md) |
 | **UI-Handbuch** | Dasselbe, erklärt für Einsteiger | ausführlich | [`ui/00-start.html`](ui/00-start.html) (eingebettet) |
 | **Papier-Prototyp (HTML)** | Wie fühlt sich die Oberfläche an? | klickbar, nur Ansicht | [`ui/prototyp/`](https://s-man42.de/gcwizard/ui/prototyp/gcw-paper-prototype.html) |
-| **Lauffähiger Prototyp (Flutter)** | Wie sieht die **Architektur** als Code aus? | echter Code und Tests | [`prototype/`](../../prototype/README.md) |
+| **Lauffähiger Prototyp (Flutter)** | Wie sieht die **Architektur** als Code aus? | echter Code und Tests | [`prototype/`](../../prototype/README.md), Repository: [GitHub S-Man42/GCW4.0](https://github.com/S-Man42/GCW4.0) |
 
 ### 2.1 Wer hat das letzte Wort?
 
