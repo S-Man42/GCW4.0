@@ -284,6 +284,9 @@ Farben, Abstände, Radien und Schriftstufen sind Tokens im Theme ([U6](../../anf
 | Tabs, Menü, Einstellungen, Capabilities | [Kapitel 08](08-ui-tabs-menue.md) | [05 §7 bis §8](../../../ui/doc/spec/05-app-rahmen.md) | [STATE-032, 033, 035](../../spec/03-zustand.md), [NAV-008 bis 011](../../spec/04-navigation.md) |
 | Farben, Abstände, Schrift, Schriftstufen | [Kapitel 09](09-ui-design.md) | [Kapitel 02](../../../ui/doc/spec/02-theme-schrift-sprache.md) | [UI-011 bis 016](../../spec/05-ui.md), [UIX-THM](../../spec/ui/20-theme.md) |
 | Renderer, Theme und Fensterklassen im Code | [Kapitel 55](55-ui.md) | [Kapitel 03, 04](../../../ui/doc/spec/04-ui-kit.md) | [UIX-KIT](../../spec/ui/21-ui-kit.md), [UIX-THM](../../spec/ui/20-theme.md) |
-| Katalog der Bausteine, UI-Tests | Kapitel 57 (nicht in dieser Ausgabe verlinkt) | [Kapitel 04](../../../ui/doc/spec/04-ui-kit.md) | [`spec/ui/24-tests.md`](../../spec/ui/24-tests.md) |
+| Zwischenablage und eigenes Kontextmenü | [Kapitel 31](31-zwischenablage.md) | [06 §ST-131 bis 137](../../../ui/doc/spec/06-zustand.md) | [STATE-039](../../spec/03-zustand.md), [UI-027](../../spec/05-ui.md) |
+| Katalog der Bausteine | [Kapitel 56](56-objektkatalog.md) | [Kapitel 04](../../../ui/doc/spec/04-ui-kit.md) | [UIX-KIT](../../spec/ui/21-ui-kit.md) |
+| wer was regelt: UI-Handbuch oder Architektur | [Kapitel 57](57-ui-und-architektur.md) | – | [DELTA](../../spec/13-ui-delta.md) |
+| UI-Tests | [Kapitel 60](60-tests.md) | – | [`spec/ui/24-tests.md`](../../spec/ui/24-tests.md) |
 
 Zum Weiterlesen im UI-Handbuch: [Konzepte](ui/10-konzepte.html), [Konzepte Rahmen](ui/11-konzepte-rahmen.html) und [Bildschirme](ui/50-bildschirme.html). Wo sich Architektur und UI-Spezifikation abgestimmt haben, steht in [`ui-abgleich.md`](../../ui-abgleich.md).

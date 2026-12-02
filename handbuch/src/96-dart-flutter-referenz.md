@@ -596,7 +596,7 @@ Stream<JobEvent> resultEvents(FutureOr<Result<ToolOutput>> result) async* {
 }
 ```
 
-Der `switch` hat keinen `default`, und trotzdem ist er vollständig, weil `Result` `sealed` ist und nur `Ok` und `Err` kennt. Dasselbe Muster liest in `buildField` ([`field_renderer.dart`](../../prototype/packages/gcw_app/lib/src/fields/field_renderer.dart)) die Grenzen einer Ganzzahl: `IntegerFieldKind(:final min, :final max) => _textField(…)`.
+Der `switch` hat keinen `default`, und trotzdem ist er vollständig, weil `Result` `sealed` ist und nur `Ok` und `Err` kennt. Dasselbe Muster liest in `buildField` ([`field_renderer.dart`](../../prototype/packages/gcw_app/lib/src/fields/field_renderer.dart)) die Grenzen einer Ganzzahl: `IntegerFieldKind(:final min, :final max) => _textInput(…)`.
 
 ### Oder-Muster
 

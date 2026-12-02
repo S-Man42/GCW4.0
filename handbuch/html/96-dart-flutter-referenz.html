@@ -342,7 +342,7 @@
 <span class="w">      </span><span class="kd">yield</span><span class="w"> </span><span class="n">JobFailed</span><span class="p">(</span><span class="n">error</span><span class="p">);</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span></code></pre></div></details>
-<p>Der <code>switch</code> hat keinen <code>default</code>, und trotzdem ist er vollständig, weil <code>Result</code> <code>sealed</code> ist und nur <code>Ok</code> und <code>Err</code> kennt. Dasselbe Muster liest in <code>buildField</code> (<a href="../../prototype/packages/gcw_app/lib/src/fields/field_renderer.dart"><code>field_renderer.dart</code></a>) die Grenzen einer Ganzzahl: <code>IntegerFieldKind(:final min, :final max) =&gt; _textField(…)</code>.</p>
+<p>Der <code>switch</code> hat keinen <code>default</code>, und trotzdem ist er vollständig, weil <code>Result</code> <code>sealed</code> ist und nur <code>Ok</code> und <code>Err</code> kennt. Dasselbe Muster liest in <code>buildField</code> (<a href="../../prototype/packages/gcw_app/lib/src/fields/field_renderer.dart"><code>field_renderer.dart</code></a>) die Grenzen einer Ganzzahl: <code>IntegerFieldKind(:final min, :final max) =&gt; _textInput(…)</code>.</p>
 <h3 id="oder-muster">Oder-Muster</h3>
 <p>Mit <code>||</code> fasst man mehrere Muster zu einem Fall zusammen: <code>case TextFieldKind() || CoordinateFieldKind():</code> in <a href="../../prototype/packages/gcw_core/lib/src/fields.dart"><code>fields.dart</code></a> prüft beide Feldarten gleich (beide sind Text). Der Server nutzt <code>case JobProgress() || JobPartial(): break;</code> für „dieser Fall kann hier nicht vorkommen“.</p>
 <h3 id="guard-when">Guard <code>when</code></h3>

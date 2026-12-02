@@ -1,7 +1,7 @@
 # 57 · UI-Handbuch und Architektur: wer regelt was
 Hinweis: KI-unterstützter Entwurf, nicht reviewt
 Status: Entwurf (Neubau nach Review R4) · Datum: 2026-12-02 · Betrifft: U1, U2, U3, U5, U6, U7, T1, T2, T5, Q1, Q2, P2
-Verbindlich: [`spec/13-ui-delta.md`](../../spec/13-ui-delta.md) (DELTA-001–033), [`spec/ui/README.md`](../../spec/ui/README.md), [ADR-0042](../../adr/ADR-0042-feldmodell-tool-arten.md), [`ui-abgleich.md`](../../ui-abgleich.md)
+Verbindlich: [`spec/13-ui-delta.md`](../../spec/13-ui-delta.md) (DELTA-001–037), [`spec/ui/README.md`](../../spec/ui/README.md), [ADR-0042](../../adr/ADR-0042-feldmodell-tool-arten.md), [`ui-abgleich.md`](../../ui-abgleich.md)
 
 Die UI-Spezifikation und das UI-Handbuch beschreiben, wie GC Wizard 4.0 aussieht, sich anfühlt und (in Entwürfen) technisch gebaut werden könnte. Die Architektur-Spezifikation dieses Handbuchs legt fest, wie es **wirklich** gebaut wird, damit alle Anforderungen von T1 bis P5 erfüllt sind. Beide Dokumente überschneiden sich stark, und an einigen Stellen sagen sie Verschiedenes. Dieses Kapitel beantwortet für jedes Thema des UI-Handbuchs drei Fragen: Was übernimmt die Architektur unverändert? Was präzisiert sie? Und was löst sie anders, und warum? Du lernst außerdem, die 33 Einträge der Delta-Liste (`DELTA-001` bis `DELTA-033`) zu lesen, und was zu tun ist, wenn du einen Widerspruch entdeckst. Die zwei wichtigsten Abweichungen, `DELTA-025` (Reaktivität) und `DELTA-032` (Feldarten), bekommen jeweils einen eigenen Abschnitt mit Code.
 

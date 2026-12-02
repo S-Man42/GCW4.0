@@ -130,7 +130,9 @@ def rewrite_links_in_html(fragment: str, prefix: str, source: Path) -> str:
 
 
 def table_html(lines: list[str], source: Path) -> str:
-    rows = [[c.strip() for c in ln.strip().strip("|").split("|")] for ln in lines]
+    # `\|` ist ein maskierter senkrechter Strich (GFM): nicht als Zellgrenze werten.
+    rows = [[c.strip().replace("\x00", "|") for c in ln.strip().strip("|").replace("\\|", "\x00").split("|")]
+            for ln in lines]
     rows = [r for r in rows if not all(re.match(r"^:?-{2,}:?$", c) for c in r)]
     out = ['<div class="table-wrap"><table>', "<thead><tr>"]
     out += [f"<th>{inline(c)}</th>" for c in rows[0]]

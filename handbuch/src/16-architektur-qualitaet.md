@@ -1,7 +1,7 @@
 # 16 · Architekturanalyse: Clean Architecture und SOLID am Prototyp
 Hinweis: KI-unterstützter Entwurf, nicht reviewt
 Status: Entwurf (Neubau nach Review R4) · Datum: 2026-12-02 · Betrifft: alle (AGENTS 5.8), T1, T2, T4, P2, Q3, Q4
-Verbindlich: [`spec/18-architekturqualitaet.md`](../../spec/18-architekturqualitaet.md) (ARCH-001 bis ARCH-016), [`spec/01-architektur.md`](../../spec/01-architektur.md) (ARC-001 bis ARC-029), [ADR-0002](../../adr/ADR-0002-schichten-pakete.md), [ADR-0003](../../adr/ADR-0003-tool-modell.md), [ADR-0021](../../adr/ADR-0021-kern-infrastruktur.md), [ADR-0028](../../adr/ADR-0028-metadaten-runner.md), [ADR-0040](../../adr/ADR-0040-generierte-dateien.md), [ADR-0042](../../adr/ADR-0042-feldmodell-tool-arten.md)
+Verbindlich: [`spec/18-architekturqualitaet.md`](../../spec/18-architekturqualitaet.md) (ARCH-001 bis ARCH-016), [`spec/01-architektur.md`](../../spec/01-architektur.md) (ARC-001 bis ARC-031), [ADR-0002](../../adr/ADR-0002-schichten-pakete.md), [ADR-0003](../../adr/ADR-0003-tool-modell.md), [ADR-0021](../../adr/ADR-0021-kern-infrastruktur.md), [ADR-0028](../../adr/ADR-0028-metadaten-runner.md), [ADR-0040](../../adr/ADR-0040-generierte-dateien.md), [ADR-0042](../../adr/ADR-0042-feldmodell-tool-arten.md)
 
 Dieses Kapitel prüft die Architektur gegen ihre eigenen Leitplanken: **Clean Architecture** und die fünf
 **SOLID**-Prinzipien. Es sagt nicht nur, dass der Prototyp sie einhält, sondern zeigt für jedes Prinzip,

@@ -1,7 +1,7 @@
 # 30 · Zustand: Eingaben, Tabs, Verlauf, Favoriten, Persistenz
 Hinweis: KI-unterstützter Entwurf, nicht reviewt
 Status: Entwurf (Neubau nach Review R4) · Datum: 2026-12-02 · Betrifft: U2, U3, U4, P3
-Verbindlich: [`spec/03-zustand.md`](../../spec/03-zustand.md) (STATE-001 bis STATE-038), [ADR-0004](../../adr/ADR-0004-identitaet-zustand-persistenz.md), [ADR-0038](../../adr/ADR-0038-tabs-vorschau.md), [ADR-0037](../../adr/ADR-0037-secrets-tokens.md), [ADR-0041](../../adr/ADR-0041-review-r3-korrekturen.md), [ADR-0042](../../adr/ADR-0042-feldmodell-tool-arten.md)
+Verbindlich: [`spec/03-zustand.md`](../../spec/03-zustand.md) (STATE-001 bis STATE-039), [ADR-0004](../../adr/ADR-0004-identitaet-zustand-persistenz.md), [ADR-0038](../../adr/ADR-0038-tabs-vorschau.md), [ADR-0037](../../adr/ADR-0037-secrets-tokens.md), [ADR-0041](../../adr/ADR-0041-review-r3-korrekturen.md), [ADR-0042](../../adr/ADR-0042-feldmodell-tool-arten.md)
 
 Dieses Kapitel erklärt, wo die Eingaben einer Nutzerin leben, wie sie gespeichert werden und warum sie nach einem
 Neustart wieder da sind. Du lernst die vier Arten von Zustand kennen (Eingaben, Tabs, Verlauf, Favoriten), den

@@ -1,7 +1,7 @@
 # 02 · Der Prototyp von innen: Dateien, Datenfluss, Start
 Hinweis: KI-unterstützter Entwurf, nicht reviewt
 Status: Entwurf (Neubau nach Review R4) · Datum: 2026-12-02 · Betrifft: T1, T2, T5, U1, U2, P2, P4, Q1, Q2
-Verbindlich: [`spec/01-architektur.md`](../../spec/01-architektur.md) (ARC-001 bis ARC-029), [`spec/02-tool.md`](../../spec/02-tool.md) (TOOL-001 bis TOOL-044), [ADR-0002](../../adr/ADR-0002-schichten-pakete.md), [ADR-0003](../../adr/ADR-0003-tool-modell.md), [ADR-0042](../../adr/ADR-0042-feldmodell-tool-arten.md)
+Verbindlich: [`spec/01-architektur.md`](../../spec/01-architektur.md) (ARC-001 bis ARC-031), [`spec/02-tool.md`](../../spec/02-tool.md) (TOOL-001 bis TOOL-044), [ADR-0002](../../adr/ADR-0002-schichten-pakete.md), [ADR-0003](../../adr/ADR-0003-tool-modell.md), [ADR-0042](../../adr/ADR-0042-feldmodell-tool-arten.md)
 
 > **Quellcode des Prototyps:** [github.com/S-Man42/GCW4.0](https://github.com/S-Man42/GCW4.0) (Flutter-App, Kern und Server mit Tests). Den UI-Prototyp zum Durchklicken gibt es unter [s-man42.de/gcwizard/ui/prototyp](https://s-man42.de/gcwizard/ui/prototyp/gcw-paper-prototype.html).
 

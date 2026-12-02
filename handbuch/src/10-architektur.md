@@ -1,7 +1,7 @@
 # 10 · Architektur: Pakete, Schichten, Abhängigkeitsregel
 Hinweis: KI-unterstützter Entwurf, nicht reviewt
 Status: Entwurf (Neubau nach Review R4) · Datum: 2026-12-02 · Betrifft: P2, Q3, Q4, T1, T2, U1
-Verbindlich: [`spec/01-architektur.md`](../../spec/01-architektur.md) (ARC-001 bis ARC-029), [`spec/18-architekturqualitaet.md`](../../spec/18-architekturqualitaet.md) (ARCH-001 bis ARCH-016), [ADR-0002](../../adr/ADR-0002-schichten-pakete.md), [ADR-0021](../../adr/ADR-0021-kern-infrastruktur.md), [ADR-0042](../../adr/ADR-0042-feldmodell-tool-arten.md)
+Verbindlich: [`spec/01-architektur.md`](../../spec/01-architektur.md) (ARC-001 bis ARC-031), [`spec/18-architekturqualitaet.md`](../../spec/18-architekturqualitaet.md) (ARCH-001 bis ARCH-016), [ADR-0002](../../adr/ADR-0002-schichten-pakete.md), [ADR-0021](../../adr/ADR-0021-kern-infrastruktur.md), [ADR-0042](../../adr/ADR-0042-feldmodell-tool-arten.md)
 
 Dieses Kapitel erklärt, aus welchen Paketen GC Wizard 4.0 besteht, welches Paket welche Aufgabe hat und
 warum ein Paket das andere nie importieren darf. Danach kannst du erklären, was die Abhängigkeitsregel ist
@@ -514,6 +514,6 @@ Bei Widerspruch gilt die Spezifikation. Die folgende Liste hilft, den Prototyp r
 | [ARC-023](../../spec/01-architektur.md): `strict-casts`, `strict-inference`, `strict-raw-types` | `analysis_options.yaml` setzt `strict-casts` und `strict-raw-types`, nicht `strict-inference` | Beim Übernehmen ergänzen oder die Regel anpassen |
 | [ARCH-011](../../spec/18-architekturqualitaet.md): Schnittstellen typisch höchstens fünf Methoden | `KeyValueStore` hat sechs (`readString`, `writeString`, `readStringList`, `writeStringList`, `remove`, `keys`) | „Typisch“ lässt eine Ausnahme zu. Die Schnittstelle ist trotzdem einheitlich (Lesen und Schreiben je Typ). Aufteilen würde zwei Adapter statt einem bedeuten |
 | [ADR-0021](../../adr/ADR-0021-kern-infrastruktur.md): `AssetSource` mit `load` (Bytes) und `loadString` | Der Prototyp-Port hat nur `loadString` | Bytes (Bilder, ZIP) kommen mit der ersten Symboltabelle mit Bildern, wie bei `SecretStore` nach Bedarf |
-| [ARC-010](../../spec/01-architektur.md): erzeugte Dateien in `packages/gcw_core/lib/*.g.dart` (Tabelle in TOOL-031), im Zielbild zusätzlich ein markierter Asset-Block in `pubspec.yaml`; nie von Hand ändern, nicht eingecheckt | erfüllt: der Prototyp legt sie als `lib/*.g.dart` direkt neben `gcw_core.dart` ab ([ADR-0040](../../adr/ADR-0040-generierte-dateien.md)); der Asset-Block steht (von `tool/gen.dart` geschrieben) in `packages/gcw_core/pubspec.yaml` |
+| [ARC-010](../../spec/01-architektur.md): erzeugte Dateien in `packages/gcw_core/lib/*.g.dart` (Tabelle in TOOL-031), dazu ein markierter Asset-Block in `pubspec.yaml`; nie von Hand ändern; `*.g.dart` nicht eingecheckt, der Asset-Block schon | der Prototyp legt sie als `lib/*.g.dart` direkt neben `gcw_core.dart` ab ([ADR-0040](../../adr/ADR-0040-generierte-dateien.md)); der Asset-Block steht (von `tool/gen.dart` geschrieben) in `packages/gcw_core/pubspec.yaml` | erfüllt |
 
 Weiter mit [Kapitel 12](12-tool-modell.md): Wie ein Tool aussieht, das in diese Architektur passt.
