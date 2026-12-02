@@ -1,0 +1,176 @@
+# 03 · Alle Konzepte auf einen Blick
+Hinweis: KI-unterstützter Entwurf, nicht reviewt
+Status: Entwurf (Neubau nach Review R4) · Datum: 2026-12-02 · Betrifft: alle (HB-10)
+Verbindlich: [`spec/README.md`](../../spec/README.md) (Landkarte aller Regel-IDs), [ADR-0035](../../adr/ADR-0035-handbuch-technik.md), [Anforderungen](../../anforderungen.md)
+
+Dieses Kapitel ist die **zentrale Konzepttabelle** des Handbuchs. Sie beantwortet drei Fragen, die sich
+beim Lesen immer wieder stellen: „Wie heißt das Konzept, das ich suche?“, „Wo wird es erklärt?“ und
+„Wo steht die verbindliche Regel, wo der Code, wo das Zielbild der Oberfläche?“. Nach dem Lesen kannst
+du für jedes Thema des Neubaus in unter einer Minute alle sieben Fundstellen öffnen: Handbuchkapitel,
+Spezifikation, UI-Quelle, Prototyp-Datei und Anforderung.
+
+## 1. So benutzt du die Tabelle
+
+Jede Zeile beschreibt **ein** Konzept. Die Zeilen sind nach Bereichen gruppiert, die den Bereichen der
+Spezifikation entsprechen: Architektur, Tool-Modell und Erweiterung, Zustand und Navigation, Qualität,
+Plattform und Betrieb, und drei Bereiche für die Oberfläche (Rahmen, Tool-Seite, Design). Wer ein
+Stichwort sucht, nutzt die Suche des Browsers (Strg+F) auf dieser Seite; wer ein Thema lernen will,
+liest die Bereiche von oben nach unten.
+
+Die sieben Spalten haben feste Bedeutungen:
+
+| Spalte | Was dort steht | Wie du sie nutzt |
+|---|---|---|
+| Konzept | Name, wie er im Handbuch und in der Spezifikation vorkommt | Zum Suchen und Wiederfinden |
+| Worum es geht | Ein bis zwei Sätze ohne Vorwissen | Entscheiden, ob das Konzept das richtige ist |
+| Handbuch | Das Kapitel, das es erklärt (mit Diagramm, Code und Anleitung) | Hier lernst du das Konzept |
+| Spezifikation | Regel-IDs mit Link auf die Datei in `refactoring/arc/spec/` | Hier steht, was **gilt**. Bei Widerspruch gewinnt die Spezifikation ([HB-04](../anforderungen-handbuch.md)) |
+| UI-Quelle | Link auf die UI-Spezifikation oder das UI-Handbuch in `refactoring/ui/doc/` | Hier steht, was Nutzer **sehen**. Für alles Sichtbare ist diese Quelle führend |
+| Prototyp | Eine Datei oder ein Ordner im lauffähigen Prototyp | Hier siehst du das Konzept als echten Code |
+| Anforderung | ID aus [`anforderungen.md`](../../anforderungen.md) (T1 … P6) | Rückverfolgung: Welche Forderung der Maintainer wird hier erfüllt? |
+
+Ein Strich (–) bedeutet: Für dieses Konzept gibt es in dieser Spalte nichts. Bei der Spalte „Prototyp“
+heißt das: Das Konzept ist Zielbild, der Prototyp zeigt es nicht. Das steht dann auch im Fachkapitel
+unter „Was der Prototyp nicht zeigt“.
+
+> Die Regel-IDs in der Spalte „Spezifikation“ sind **Auswahlen**, keine vollständigen Listen. Die
+> vollständige Landkarte mit ID-Bereichen je Datei steht in [`spec/README.md`](../../spec/README.md).
+> Die UI-Quellen tragen Präfixe wie `UIX-APP` (Teil B der Spezifikation, [`spec/ui/22-rahmen.md`](../../spec/ui/22-rahmen.md)).
+
+## 2. Architektur
+
+| Konzept | Worum es geht | Handbuch | Spezifikation | UI-Quelle | Prototyp | Anforderung |
+|---|---|---|---|---|---|---|
+| Pakete und Schichten | Drei Pakete: `gcw_core` (reines Dart, Regeln), `gcw_app` (Flutter), `gcw_server` (nur `dart:io`). Abhängigkeiten zeigen nur nach innen. | [10](10-architektur.md), [16](16-architektur-qualitaet.md) | [ARC-001–029](../../spec/01-architektur.md), [ARCH-001–016](../../spec/18-architekturqualitaet.md) | [UI-Spec 01](../../../ui/doc/spec/01-architektur.md) | [`pubspec.yaml`](../../prototype/pubspec.yaml) | [P2](../../anforderungen.md), [Q3](../../anforderungen.md) |
+| Flutterfreier Kern | Der Kern importiert weder `flutter` noch `dart:ui`. Darum läuft er unverändert im Server und in schnellen Dart-Tests. | [10](10-architektur.md) | [ARC-001–029](../../spec/01-architektur.md) | – | [`gcw_core.dart`](../../prototype/packages/gcw_core/lib/gcw_core.dart) | [P2](../../anforderungen.md), [Q3](../../anforderungen.md) |
+| Composition Root | Genau eine Stelle baut alle Dienste und reicht sie weiter. Widgets erzeugen keine Stores. | [10](10-architektur.md) | [ARC-007, ARC-012](../../spec/01-architektur.md) | – | [`services.dart`](../../prototype/packages/gcw_app/lib/src/services.dart) | [Q4](../../anforderungen.md) |
+| Ports und Adapter | Der Kern beschreibt Schnittstellen (Speicher, Assets), App und Server liefern die Umsetzung. | [10](10-architektur.md) | [ARC-001–029](../../spec/01-architektur.md) | – | [`key_value_store.dart`](../../prototype/packages/gcw_core/lib/src/key_value_store.dart) | [Q4](../../anforderungen.md) |
+| Clean Architecture und SOLID | Bewertung des Prototyps gegen die Leitplanken: Wo wird die Regel eingehalten, wo bewusst gelockert. | [16](16-architektur-qualitaet.md) | [ARCH-001–016](../../spec/18-architekturqualitaet.md) | – | [`architecture_test.dart`](../../prototype/packages/gcw_core/test/architecture_test.dart) | [Q3](../../anforderungen.md), [Q4](../../anforderungen.md) |
+| Rebuild statt Evolution | Warum der Bestand nicht schrittweise, sondern neu gebaut wird, und wie Altcode umzieht. | [85](85-migration.md) | [ARC-001–029](../../spec/01-architektur.md) | – | – | [Z1](../../anforderungen.md), [P5](../../anforderungen.md) |
+
+## 3. Tool-Modell und Erweiterung
+
+| Konzept | Worum es geht | Handbuch | Spezifikation | UI-Quelle | Prototyp | Anforderung |
+|---|---|---|---|---|---|---|
+| Ein Ordner pro Tool | Logik, Definition, Texte, Suchbegriffe und Beiträge liegen in einem Ordner. Ein neues Tool ändert keine zentrale Datei. | [12](12-tool-modell.md), [20](20-neues-tool.md) | [TOOL-001–044](../../spec/02-tool.md) | [UI-Spec 09](../../../ui/doc/spec/09-tools.md), [UI-Handbuch: Tools bauen](ui/60-tools-bauen.html) | [`rotation_rot13/`](../../prototype/packages/gcw_core/lib/tools/crypto/rotation_rot13/run.dart) | [T1](../../anforderungen.md) |
+| Generator | Ein Dart-Skript liest die Ordner und schreibt die Listen, die App und Server brauchen. Er läuft im Setup und in der Pipeline, nicht von Hand. | [15](15-generator.md) | [TOOL-001–044](../../spec/02-tool.md), [CI-001–024](../../spec/14-build-pipeline.md) | – | [`gen.dart`](../../prototype/packages/gcw_core/tool/gen.dart) | [T1](../../anforderungen.md), [T2](../../anforderungen.md) |
+| Tool-Definition | Reine Daten: ID, Titel-Schlüssel, Kategorie, Körper, Suchbegriffe, Gruppen, Reihenfolge. Keine Logik, keine Widgets. | [12](12-tool-modell.md) | [TOOL-043, TOOL-044](../../spec/02-tool.md) | [UI-Handbuch: Tool-Modell](ui/12-tool-modell.html) | [`tool.dart`](../../prototype/packages/gcw_core/lib/src/tool.dart) | [T1](../../anforderungen.md), [U1](../../anforderungen.md) |
+| Tool-Arten (Calc, Codec, Job) | Ein `sealed`-Typ unterscheidet Rechnen, Verschlüsseln mit zwei Richtungen und lang laufende Aufträge. Der Compiler prüft jede Art. | [12](12-tool-modell.md) | [TOOL-001–044](../../spec/02-tool.md) | [UI-Spec 09](../../../ui/doc/spec/09-tools.md) | [`tool.dart`](../../prototype/packages/gcw_core/lib/src/tool.dart) | [T5](../../anforderungen.md) |
+| Feldmodell | `FieldSpec` beschreibt Eingaben. Eine zentrale Prüfung macht aus Texten geprüfte, typisierte Werte oder genau einen Fehler. | [13](13-feldmodell.md) | [TOOL-041, TOOL-042](../../spec/02-tool.md), [UI-023](../../spec/05-ui.md) | [UI-Handbuch: Objektkatalog](ui/40-objektkatalog.html) | [`fields.dart`](../../prototype/packages/gcw_core/lib/src/fields.dart) | [U2](../../anforderungen.md), [U7](../../anforderungen.md) |
+| Familien und Zahlenfolgen | Mitglieder einer Familie sind Daten plus Funktion. Aus einer Definition entstehen „n-te Zahl“ und „Vorkommen suchen“. | [21](21-familien.md) | [EXT-001–041](../../spec/17-erweiterungen.md), [EXT-037](../../spec/17-erweiterungen.md) | [UI-Spec 09b](../../../ui/doc/spec/09b-familien-und-gruppen.md) | [`sequence_family.dart`](../../prototype/packages/gcw_core/lib/src/sequence_family.dart) | [T4](../../anforderungen.md) |
+| Koordinatenformate | Ein neues Format ist eine Datei im Beitragsordner: Teilfelder, Lesen, Schreiben. Die Eingabe passt sich an. | [23](23-coord-multitool.md), [80](80-spezial.md) | [EXT-001–041](../../spec/17-erweiterungen.md), [COMP-001–021](../../spec/11-spezialkomponenten.md) | [UI-Handbuch: Fachwidgets](ui/48-katalog-fachwidgets.html) | [`coordinate_formats.dart`](../../prototype/packages/gcw_core/lib/tools/coords/coordinate_format/contrib/coordinate_formats.dart) | [T4](../../anforderungen.md), [U7](../../anforderungen.md) |
+| Multitool | Ein Decoder ist ein Eintrag in einer Liste; der Multitool-Ordner kennt die Decoder nicht einzeln. | [23](23-coord-multitool.md) | [EXT-001–041](../../spec/17-erweiterungen.md) | – | [`multitool.dart`](../../prototype/packages/gcw_core/lib/src/multitool.dart) | [T4](../../anforderungen.md) |
+| Einheiten | Eine Einheitenkategorie mit Faktor und Offset. Der Umrechner zeigt sie automatisch. | [24](24-daten-erweiterungen.md) | [EXT-001–041](../../spec/17-erweiterungen.md) | – | [`units.dart`](../../prototype/packages/gcw_core/lib/src/units.dart) | [T4](../../anforderungen.md) |
+| Konstanten | Eine physikalische oder mathematische Konstante als Datenbeitrag mit Wert und Einheit. | [24](24-daten-erweiterungen.md) | [EXT-001–041](../../spec/17-erweiterungen.md) | – | [`constants.dart`](../../prototype/packages/gcw_core/lib/src/constants.dart) | [T4](../../anforderungen.md) |
+| Alphabete | Ein Alphabet mit Buchstabenwerten als Datenbeitrag; mehrere Tools nutzen dieselbe Liste. | [24](24-daten-erweiterungen.md) | [EXT-001–041](../../spec/17-erweiterungen.md) | – | [`alphabets.dart`](../../prototype/packages/gcw_core/lib/src/alphabets.dart) | [T4](../../anforderungen.md) |
+| Erweiterungspunkte | Die vier Beitragsarten und ein Entscheidungsbaum: Was ist Erweiterung, was ein neues Tool? | [58](58-erweiterungen.md) | [EXT-001–041](../../spec/17-erweiterungen.md) | – | [`format_registry.g.dart`](../../prototype/packages/gcw_core/lib/format_registry.g.dart) | [T2](../../anforderungen.md), [T4](../../anforderungen.md) |
+| Symboltabellen und Assets | Bilder und Tabellen liegen beim Tool und werden über einen Asset-Port gelesen. Kein `pubspec`-Eintrag je Tabelle im Zielbild. | [22](22-symboltabellen.md) | [TOOL-001–044](../../spec/02-tool.md) | [UI-Handbuch: Medien](ui/47-katalog-medien.html) | [`assets.dart`](../../prototype/packages/gcw_core/lib/src/assets.dart) | [T6](../../anforderungen.md) |
+| Gruppen und Reihenfolge | Gruppen und ihre Reihenfolge stehen als Zahl in der Definition. Die Sortierung ist deterministisch (erst `order`, dann ID). | [06](06-ui-start-listen.md), [15](15-generator.md) | [TOOL-001–044](../../spec/02-tool.md) | [UI-Spec 09b](../../../ui/doc/spec/09b-familien-und-gruppen.md) | [`groups.dart`](../../prototype/packages/gcw_core/lib/src/groups.dart) | [T3](../../anforderungen.md) |
+| Spezialkomponenten | Koordinateneingabe, Karte, Tabelle, Zeichen-Basis, Formelrechner: Daten im Kern, Zeichnen in der Oberfläche. | [80](80-spezial.md) | [COMP-001–021](../../spec/11-spezialkomponenten.md) | [UI-Handbuch: Fachwidgets](ui/48-katalog-fachwidgets.html) | [`coordinate_field.dart`](../../prototype/packages/gcw_app/lib/src/fields/coordinate_field.dart) | [U7](../../anforderungen.md) |
+
+## 4. Zustand und Navigation
+
+| Konzept | Worum es geht | Handbuch | Spezifikation | UI-Quelle | Prototyp | Anforderung |
+|---|---|---|---|---|---|---|
+| IDs und Persistenz | Jedes Tool und jedes Feld hat eine stabile ID. Werte liegen unter versionierten Schlüsseln hinter dem Port `KeyValueStore`. | [30](30-zustand.md) | [STATE-001–035](../../spec/03-zustand.md) | [UI-Spec 06](../../../ui/doc/spec/06-zustand.md) | [`prefs_key_value_store.dart`](../../prototype/packages/gcw_app/lib/src/prefs_key_value_store.dart) | [U2](../../anforderungen.md), [U4](../../anforderungen.md) |
+| Tabs | Mehrere Tools sind parallel offen. Jeder Tab hat eine ID und einen eigenen Eingabestand, der einen Neustart übersteht. | [08](08-ui-tabs-menue.md), [30](30-zustand.md) | [STATE-033](../../spec/03-zustand.md), [NAV-001–019](../../spec/04-navigation.md) | [UI-Spec 05](../../../ui/doc/spec/05-app-rahmen.md) | [`tabs_controller.dart`](../../prototype/packages/gcw_app/lib/src/tabs_controller.dart) | [U3](../../anforderungen.md) |
+| Verlauf | Beim Verlassen eines Tools wird ein Eintrag gespeichert und lässt sich später wiederherstellen. | [07](07-ui-tool-seite.md), [30](30-zustand.md) | [STATE-010, STATE-015](../../spec/03-zustand.md) | [UI-Spec 06](../../../ui/doc/spec/06-zustand.md) | [`history.dart`](../../prototype/packages/gcw_app/lib/src/history.dart) | [U2](../../anforderungen.md), [U3](../../anforderungen.md) |
+| Favoriten | Ein Stern am Tool merkt es sich. Die Liste liegt unter einem versionierten Schlüssel. | [06](06-ui-start-listen.md), [30](30-zustand.md) | [STATE-034](../../spec/03-zustand.md) | [UI-Spec 05](../../../ui/doc/spec/05-app-rahmen.md) | [`favorites.dart`](../../prototype/packages/gcw_app/lib/src/favorites.dart) | [U2](../../anforderungen.md) |
+| Geheime Werte (SecretStore) | Schlüssel und Tokens liegen nicht im normalen Speicher, sondern hinter dem Port `SecretStore` (Android-Keystore, iOS-Keychain). Im Prototyp speichert die Einstellungsseite einen „Demo-Token“ darüber. | [30](30-zustand.md), [75](75-abhaengigkeiten.md) | [STATE-024–028](../../spec/03-zustand.md) | – | [`secret_store.dart`](../../prototype/packages/gcw_app/lib/src/secret_store.dart) | [U2](../../anforderungen.md), [Q4](../../anforderungen.md) |
+| Zwischenablage und Kontextmenü | App-eigene Zwischenablage mit den letzten Einträgen; jedes Textfeld bietet sie per Rechtsklick oder Langdruck an („Zwischenablage…“), Kopieren füllt sie automatisch. | [31](31-zwischenablage.md) | [STATE-039](../../spec/03-zustand.md), [UI-027](../../spec/05-ui.md) | [ST-131–137](../../../ui/doc/spec/06-zustand.md), [GcwTextInput](ui/41-katalog-eingabe.html#gcwtextinput) | [`clipboard.dart`](../../prototype/packages/gcw_core/lib/src/clipboard.dart), [`gcw_text_input.dart`](../../prototype/packages/gcw_app/lib/src/ui_kit/gcw_text_input.dart) | [U4](../../anforderungen.md), [U1](../../anforderungen.md) |
+| Deeplinks | Ein Link `/tool/<id>/<member>?feld=wert` öffnet das Tool mit vorbefüllten Feldern. | [35](35-navigation.md) | [NAV-001–019](../../spec/04-navigation.md) | [UI-Spec 08](../../../ui/doc/spec/08-web-und-plattform.md) | [`deeplink.dart`](../../prototype/packages/gcw_app/lib/src/deeplink.dart) | [P3](../../anforderungen.md) |
+| Web-Lazy-Loading | Jedes Tool ist ein `deferred`-Import und wird erst beim Öffnen geladen. | [15](15-generator.md), [35](35-navigation.md) | [NAV-001–019](../../spec/04-navigation.md), [TOOL-001–044](../../spec/02-tool.md) | [UI-Spec 08](../../../ui/doc/spec/08-web-und-plattform.md) | [`tool_summaries.g.dart`](../../prototype/packages/gcw_core/lib/tool_summaries.g.dart) | [P4](../../anforderungen.md) |
+
+## 5. Qualität
+
+| Konzept | Worum es geht | Handbuch | Spezifikation | UI-Quelle | Prototyp | Anforderung |
+|---|---|---|---|---|---|---|
+| Fehlerkonzept | Logik liefert `Result` mit `Ok` oder `Err`. Die Oberfläche entscheidet über die Darstellung. Ein globaler Fang verhindert rote und graue Bildschirme. | [40](40-fehler.md) | [ERR-001–021](../../spec/06-fehler.md) | [UI-Spec 07](../../../ui/doc/spec/07-fehler.md) | [`result.dart`](../../prototype/packages/gcw_core/lib/src/result.dart) | [Q1](../../anforderungen.md) |
+| Jobs | Lang laufende Tools liefern einen `Stream` von Ereignissen: Fortschritt, Teilergebnis, Ende, Fehler. Abbruch gehört dem Rahmen. | [45](45-jobs.md) | [JOB-001–026](../../spec/15-jobs.md) | – | [`job.dart`](../../prototype/packages/gcw_core/lib/src/job.dart) | [Q1](../../anforderungen.md), [P4](../../anforderungen.md) |
+| i18n | Texte liegen in `.arb`-Dateien beim Tool. Schlüssel sind statisch auffindbar; der Generator baut Kataloge je Sprache. | [50](50-i18n.md) | [L10N-001–026](../../spec/07-i18n.md) | [UI-Spec 02](../../../ui/doc/spec/02-theme-schrift-sprache.md) | [`l10n.dart`](../../prototype/packages/gcw_app/lib/src/l10n.dart) | [U5](../../anforderungen.md), [U8](../../anforderungen.md) |
+| Suche | Die Suche nutzt Titel und Suchbegriffe aus den Definitionen, ohne zentrale Suchstring-Datei. | [06](06-ui-start-listen.md), [50](50-i18n.md) | [L10N-001–026](../../spec/07-i18n.md) | [UI-Spec 05](../../../ui/doc/spec/05-app-rahmen.md) | [`home_page.dart`](../../prototype/packages/gcw_app/lib/src/home_page.dart) | [U5](../../anforderungen.md) |
+| Logiktests | Ein Hilfsaufruf führt ein Tool wie der Server aus; `runOk` und `runErr` prüfen Ergebnis oder genau einen Fehler. | [60](60-tests.md) | [TEST-001–030](../../spec/08-tests.md) | [UI-Handbuch: Testen](ui/70-testen.html) | [`run_tool.dart`](../../prototype/packages/gcw_core/test/support/run_tool.dart) | [Q3](../../anforderungen.md), [Q5](../../anforderungen.md) |
+| UI-Tests | `pumpTool` öffnet eine Tool-Seite ohne Gerät. Ein generischer Test läuft über alle Tools. | [60](60-tests.md) | [TEST-001–030](../../spec/08-tests.md), [UIX-TST-001–014](../../spec/ui/24-tests.md) | [UI-Spec 10](../../../ui/doc/spec/10-tests.md), [UI-Handbuch: Testen](ui/70-testen.html) | [`pump.dart`](../../prototype/packages/gcw_app/test/support/pump.dart) | [Q2](../../anforderungen.md) |
+| Architekturtests | Tests lesen die Importe und melden eine verletzte Abhängigkeitsregel. | [60](60-tests.md), [10](10-architektur.md) | [TEST-001–030](../../spec/08-tests.md), [ARC-001–029](../../spec/01-architektur.md) | – | [`architecture_test.dart`](../../prototype/packages/gcw_core/test/architecture_test.dart) | [Q3](../../anforderungen.md) |
+| Abhängigkeiten und Wrapper | Fremde Bibliotheken stehen hinter eigenen Schnittstellen. Der Prototyp nutzt nur wenige Pakete. | [75](75-abhaengigkeiten.md) | [DEP-001–018](../../spec/10-abhaengigkeiten.md) | – | [`pubspec.yaml`](../../prototype/packages/gcw_app/pubspec.yaml) | [Q4](../../anforderungen.md) |
+| Migration | Klassifikation der Bestandstools, Ablauf je Tool, Definition of Done. | [85](85-migration.md) | [ARC-001–029](../../spec/01-architektur.md) | – | – | [P5](../../anforderungen.md) |
+| Arbeiten mit AI-Agents | Regeln, wie Agents am Neubau arbeiten und wie man ihr Ergebnis prüft. | [88](88-ai.md) | [AI-001–011](../../spec/16-ai.md) | [UI-Handbuch: Mit AI arbeiten](ui/80-mit-ai-arbeiten.html) | – | [Q4](../../anforderungen.md) |
+
+## 6. Plattform und Betrieb
+
+| Konzept | Worum es geht | Handbuch | Spezifikation | UI-Quelle | Prototyp | Anforderung |
+|---|---|---|---|---|---|---|
+| Server und REST | Derselbe Kern beantwortet HTTP-Anfragen: Eingabe als JSON, Ausgabe als JSON, Fehler als HTTP-Status mit Code. | [65](65-server.md) | [BUILD-001–027](../../spec/09-build-server.md) | – | [`server.dart`](../../prototype/packages/gcw_server/lib/server.dart) | [P2](../../anforderungen.md) |
+| Build-Varianten | Normal, Gold und Nightly unterscheiden sich in Konfiguration (App-ID, Name), nicht im Code. | [70](70-varianten.md) | [BUILD-001–027](../../spec/09-build-server.md) | [UI-Spec 08](../../../ui/doc/spec/08-web-und-plattform.md) | [`flavor.dart`](../../prototype/packages/gcw_app/lib/src/flavor.dart) | [P1](../../anforderungen.md) |
+| Build-Pipeline und Setup | Ein Skript richtet einen frischen Checkout ein; die Pipeline führt Generator, Format, Analyse und Tests aus. | [90](90-build-pipeline.md) | [CI-001–024](../../spec/14-build-pipeline.md) | – | [`setup.ps1`](../../prototype/tool/setup.ps1) | [P6](../../anforderungen.md) |
+
+## 7. UI/UX-Rahmen
+
+| Konzept | Worum es geht | Handbuch | Spezifikation | UI-Quelle | Prototyp | Anforderung |
+|---|---|---|---|---|---|---|
+| Eine UI für alle Bildschirmgrößen | Drei Fensterklassen (compact, medium, expanded). Der Rahmen wählt untere Leiste oder Seitenleiste; die Tool-Seite wird ab 600 dp zweispaltig. | [05](05-ui-ueberblick.md), [55](55-ui.md) | [UI-001–026](../../spec/05-ui.md), [UIX-APP-001–022](../../spec/ui/22-rahmen.md) | [UI-Spec 05](../../../ui/doc/spec/05-app-rahmen.md), [UI-Handbuch: Rahmen](ui/11-konzepte-rahmen.html) | [`tab_host.dart`](../../prototype/packages/gcw_app/lib/tab_host.dart) | [U1](../../anforderungen.md) |
+| Willkommen und Profile | Beim ersten Start fragt die App nach dem Vorwissen. Das Profil („Neu hier“ oder „Erfahren“) ändert Startseite und Listen, nicht die Tools. | [06](06-ui-start-listen.md) | [UIX-SCR-001–012](../../spec/ui/23-bildschirme.md) | [UI-Handbuch: Bildschirme](ui/50-bildschirme.html) | – (Zielbild) | [U1](../../anforderungen.md) |
+| Startseite | Einstieg mit Suche und Toolliste; im Zielbild mit Favoriten und Kategorien. | [06](06-ui-start-listen.md) | [UIX-SCR-001–012](../../spec/ui/23-bildschirme.md) | [UI-Handbuch: Bildschirme](ui/50-bildschirme.html) | [`home_page.dart`](../../prototype/packages/gcw_app/lib/src/home_page.dart) | [U1](../../anforderungen.md), [U5](../../anforderungen.md) |
+| Werkzeuglisten | Tools-Wurzel mit Gruppen, „Alle“, „Zuletzt“, „Häufig“ und Favoriten. | [06](06-ui-start-listen.md) | [UIX-SCR-001–012](../../spec/ui/23-bildschirme.md) | [UI-Spec 09b](../../../ui/doc/spec/09b-familien-und-gruppen.md), [UI-Handbuch: Listen](ui/46-katalog-listen.html) | [`destination_pages.dart`](../../prototype/packages/gcw_app/lib/src/destination_pages.dart) | [T3](../../anforderungen.md), [U1](../../anforderungen.md) |
+| Menü | Weitere Ziele (Verlauf, Einstellungen, Sprache, Theme) hinter einem Menü. | [08](08-ui-tabs-menue.md) | [UIX-APP-001–022](../../spec/ui/22-rahmen.md) | [UI-Spec 05](../../../ui/doc/spec/05-app-rahmen.md) | [`tab_host.dart`](../../prototype/packages/gcw_app/lib/tab_host.dart) | [U1](../../anforderungen.md) |
+| Einstellungen | Sprache, Theme, Schriftstufe, Standard-Koordinatenformat, Verlauf löschen. Änderungen wirken sofort. | [08](08-ui-tabs-menue.md) | [STATE-035](../../spec/03-zustand.md), [UIX-SCR-001–012](../../spec/ui/23-bildschirme.md) | [UI-Spec 05](../../../ui/doc/spec/05-app-rahmen.md) | [`settings_page.dart`](../../prototype/packages/gcw_app/lib/src/settings_page.dart) | [U8](../../anforderungen.md) |
+| Capabilities | Eine Plattform meldet, was sie kann (Kamera, Dateisystem, Teilen, Audio, Standort). Fehlende Fähigkeiten laufen über diesen einen Mechanismus, nicht über Plattformweichen im Tool. | [08](08-ui-tabs-menue.md) | [UIX-APP-001–022](../../spec/ui/22-rahmen.md) | [UI-Spec 08](../../../ui/doc/spec/08-web-und-plattform.md) | – (Zielbild) | [U1](../../anforderungen.md) |
+
+## 8. UI/UX-Tool-Seite
+
+| Konzept | Worum es geht | Handbuch | Spezifikation | UI-Quelle | Prototyp | Anforderung |
+|---|---|---|---|---|---|---|
+| Tool-Seite | Kopf, Eingabe, Ergebnis. Aufbau und Verantwortung sind im Rahmen festgelegt, nicht im Tool. | [07](07-ui-tool-seite.md), [55](55-ui.md) | [UI-001–026](../../spec/05-ui.md) | [UI-Handbuch: Bildschirme](ui/50-bildschirme.html) | [`tool_page.dart`](../../prototype/packages/gcw_app/lib/src/tool_page.dart) | [U1](../../anforderungen.md), [T5](../../anforderungen.md) |
+| Eingabefelder (Renderer) | Ein `switch` über die Feldart wählt das Widget. Neue Feldart: der Compiler zeigt alle Stellen. | [07](07-ui-tool-seite.md), [55](55-ui.md) | [UI-023](../../spec/05-ui.md), [UIX-KIT-001–015](../../spec/ui/21-ui-kit.md) | [UI-Handbuch: Eingabe](ui/41-katalog-eingabe.html) | [`field_renderer.dart`](../../prototype/packages/gcw_app/lib/src/fields/field_renderer.dart) | [U1](../../anforderungen.md), [U7](../../anforderungen.md) |
+| Aktionsleiste | Aktionen der Tool-Seite (Favorit, Info, Teilen, Mehr) in fester Reihenfolge. | [07](07-ui-tool-seite.md) | [UIX-SCR-001–012](../../spec/ui/23-bildschirme.md) | [UI-Handbuch: Aktionen](ui/45-katalog-aktionen.html) | – (Prototyp zeigt nur Zurück und „In neuen Tab kopieren“) | [U1](../../anforderungen.md) |
+| Zwischenablage | Eigene Liste der App, die das System-Einfügen ergänzt und im Web ohne Browser-Berechtigung funktioniert. | [07](07-ui-tool-seite.md) | [UIX-SCR-001–012](../../spec/ui/23-bildschirme.md) | [UI-Handbuch: Bildschirme](ui/50-bildschirme.html) | – (Zielbild) | [U3](../../anforderungen.md) |
+| Teilen per Link und QR | Ein Link mit Tool und Eingaben, optional als QR-Code. | [07](07-ui-tool-seite.md), [35](35-navigation.md) | [NAV-001–019](../../spec/04-navigation.md) | [UI-Spec 08](../../../ui/doc/spec/08-web-und-plattform.md) | [`deeplink.dart`](../../prototype/packages/gcw_app/lib/src/deeplink.dart) (nur Lesen) | [P3](../../anforderungen.md) |
+| Fehler an Feld und Ergebnis | Der Kern meldet das fehlerhafte Feld; die Seite markiert genau dieses Feld und zeigt den Text im Ergebnis. | [07](07-ui-tool-seite.md), [40](40-fehler.md) | [UI-025, UI-026](../../spec/05-ui.md), [ERR-001–021](../../spec/06-fehler.md) | [UI-Spec 07](../../../ui/doc/spec/07-fehler.md) | [`result_view.dart`](../../prototype/packages/gcw_app/lib/src/result_view.dart) | [Q1](../../anforderungen.md) |
+| Objektkatalog | Die Bausteine der Oberfläche (Eingabe, Ausgabe, Listen, Rahmen) mit ihren Namen, Zweck und Prototyp-Entsprechung auf einen Blick. | [56](56-objektkatalog.md) | [UIX-KIT](../../spec/ui/21-ui-kit.md) | [UI-Handbuch: Objektkatalog](ui/40-objektkatalog.html) | – | [U1](../../anforderungen.md) |
+
+## 9. UI/UX-Design
+
+| Konzept | Worum es geht | Handbuch | Spezifikation | UI-Quelle | Prototyp | Anforderung |
+|---|---|---|---|---|---|---|
+| Theme und Design-Tokens | Farben, Abstände und Radien kommen aus benannten Werten. Ein Theme wird getauscht, ohne einen Tool-Ordner zu ändern. | [09](09-ui-design.md) | [UIX-THM-001–012](../../spec/ui/20-theme.md) | [UI-Spec 02](../../../ui/doc/spec/02-theme-schrift-sprache.md), [UI-Handbuch: Design](ui/20-design.html) | [`theme.dart`](../../prototype/packages/gcw_app/lib/src/theme.dart) | [U6](../../anforderungen.md) |
+| Typografie und Schriftstufen | Drei Schriftstufen multiplizieren sich mit der Systemskala. | [09](09-ui-design.md) | [UIX-THM-001–012](../../spec/ui/20-theme.md) | [UI-Spec 02](../../../ui/doc/spec/02-theme-schrift-sprache.md) | [`app_scope.dart`](../../prototype/packages/gcw_app/lib/src/app_scope.dart) | [U6](../../anforderungen.md), [U8](../../anforderungen.md) |
+| Objektkatalog und UI-Kit | Katalog aller Bausteine mit Entstehungsplan: Material-Baustein, Wrapper oder Eigenbau. | [55](55-ui.md), [57](57-ui-und-architektur.md) | [UIX-KIT-001–015](../../spec/ui/21-ui-kit.md), [DELTA-001–033](../../spec/13-ui-delta.md) | [UI-Spec 04](../../../ui/doc/spec/04-ui-kit.md), [UI-Handbuch: Objektkatalog](ui/40-objektkatalog.html) | [`field_renderer.dart`](../../prototype/packages/gcw_app/lib/src/fields/field_renderer.dart) | [U1](../../anforderungen.md) |
+| UI-Handbuch und Architektur | Wer bei Widerspruch zwischen UI-Quelle und Architektur das letzte Wort hat und welche Abweichungen es gibt. | [05](05-ui-ueberblick.md), [57](57-ui-und-architektur.md) | [DELTA-001–033](../../spec/13-ui-delta.md) | [UI-Handbuch: Konzepte](ui/10-konzepte.html) | – | [U1](../../anforderungen.md) |
+
+## 10. Wie die Bereiche zusammenhängen
+
+Das Diagramm zeigt keine Klassen, sondern Abhängigkeiten zwischen den Bereichen dieser Tabelle. Der Kern
+mit dem Tool-Modell steht in der Mitte. Der Generator macht aus den Tool-Ordnern die Listen, die App und
+Server lesen. Alles, was der Nutzer sieht, hängt am Rahmen; Zustand und Navigation hängen am Rahmen,
+nicht an einem einzelnen Tool.
+
+```mermaid
+%% caption: Bereiche der Konzepttabelle und ihre Abhängigkeiten (Pfeil = nutzt)
+flowchart TB
+  tools["Tool-Ordner"] --> gen["Generator"]
+  gen --> core["Kern: Tool-Modell, Felder, Result"]
+  ext["Erweiterungspunkte"] --> core
+  core --> app["App: Rahmen und Tool-Seite"]
+  core --> srv["Server und REST"]
+  app --> state["Zustand und Navigation"]
+  app --> design["Design: Theme und Tokens"]
+  state --> store["Speicher-Port"]
+  core --> err["Fehlerkonzept und Jobs"]
+  err --> app
+  texts["i18n und Suche"] --> app
+  tests["Tests"] -.-> core
+  tests -.-> app
+  var["Varianten und Pipeline"] -.-> app
+  var -.-> srv
+```
+
+Wer ein neues Tool baut, arbeitet nur im Knoten „Tool-Ordner“ und liest die Zeilen aus Abschnitt 3.
+Wer die Oberfläche anpasst, bleibt in „App“ und „Design“ (Abschnitte 7 bis 9). Die gestrichelten Pfeile
+bedeuten: Tests und Varianten ändern das Verhalten nicht, sie prüfen oder konfigurieren es.
+
+## 11. Weiterlesen
+
+- Rollen und Lesepfade: [Kapitel 00](00-einstieg.md).
+- Jeden Bildschirm mit Screenshot: [Kapitel 01](01-rundgang.md).
+- Dateien des Prototyps: [Kapitel 02](02-prototyp.md).
+- Alle Begriffe: [Glossar](95-glossar.md) und [Dart- und Flutter-Referenz](96-dart-flutter-referenz.md).

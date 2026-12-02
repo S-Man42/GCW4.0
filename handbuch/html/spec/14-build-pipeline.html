@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14-build-pipeline – GC Wizard 4.0</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="../assets/handbuch.css">
+<link rel="stylesheet" href="../assets/extra.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="../index.html">GC Wizard 4.0 – Handbuch</a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <p class="nav-title">Handbuch</p>
+    <ul class="pages"><li class="nav-group">Einstieg</li><li><a href="../00-einstieg.html">Einstieg: Wie dieses Handbuch funktioniert</a></li><li><a href="../03-konzepte.html">Alle Konzepte auf einen Blick</a></li><li><a href="../01-rundgang.html">Rundgang durch den Prototyp</a></li><li><a href="../02-prototyp.html">Der Prototyp von innen: Dateien, Datenfluss, Start</a></li><li class="nav-group">UI/UX: was man sieht</li><li><a href="../05-ui-ueberblick.html">UI/UX im Überblick: Quellen, Rahmen, Fensterklassen</a></li><li><a href="../09-ui-design.html">Design: Tokens, Farben, Typografie, Schriftstufen</a></li><li><a href="../06-ui-start-listen.html">Willkommen, Startseite, Suche, Werkzeuglisten, Favoriten</a></li><li><a href="../07-ui-tool-seite.html">Die Tool-Seite: Eingabe, Ergebnis, Aktionsleiste, Verlauf</a></li><li><a href="../31-zwischenablage.html">Zwischenablage und Kontextmenü</a></li><li><a href="../08-ui-tabs-menue.html">Tabs, Menü, Einstellungen, Capabilities</a></li><li class="nav-group">UI-Technik: wie es gebaut ist</li><li><a href="../57-ui-und-architektur.html">UI-Handbuch und Architektur: wer regelt was</a></li><li><a href="../55-ui.html">UI-Technik: Objektkatalog, Renderer, Bausteine</a></li><li><a href="../56-objektkatalog.html">Objektkatalog: alle Bausteine und ihre Abbildung</a></li><li><a href="../80-spezial.html">Spezialkomponenten</a></li><li class="nav-group">Architektur-Grundlagen</li><li><a href="../10-architektur.html">Architektur: Pakete, Schichten, Abhängigkeitsregel</a></li><li><a href="../12-tool-modell.html">Das Tool-Modell: Definition, Tool-Arten, Eintrag</a></li><li><a href="../13-feldmodell.html">Das Feldmodell: FieldSpec, Feldarten, zentrale Prüfung</a></li><li><a href="../15-generator.html">Der Generator: aus Ordnern wird die Registrierung</a></li><li><a href="../58-erweiterungen.html">Erweiterungspunkte im Überblick</a></li><li class="nav-group">Querschnittskonzepte</li><li><a href="../30-zustand.html">Zustand: Eingaben, Tabs, Verlauf, Favoriten, Persistenz</a></li><li><a href="../35-navigation.html">Navigation, Deeplinks und Web-Auslieferung</a></li><li><a href="../40-fehler.html">Fehler: melden, zeigen, abfangen</a></li><li><a href="../45-jobs.html">Lang laufende Tools (Jobs)</a></li><li><a href="../50-i18n.html">Texte, Übersetzungen und Suche</a></li><li class="nav-group">HowTos</li><li><a href="../20-neues-tool.html">HowTo: ein neues Tool bauen</a></li><li><a href="../21-familien.html">HowTo: Familien und Zahlenfolgen</a></li><li><a href="../22-symboltabellen.html">HowTo: Symboltabellen und Assets</a></li><li><a href="../23-coord-multitool.html">HowTo: Koordinatenformat und Multitool-Decoder</a></li><li><a href="../24-daten-erweiterungen.html">HowTo: Einheiten, Konstanten, Alphabete</a></li><li class="nav-group">Qualität, Auslieferung, Betrieb</li><li><a href="../60-tests.html">Tests: Logik, UI, Architektur</a></li><li><a href="../65-server.html">Server: derselbe Kern als REST-API</a></li><li><a href="../70-varianten.html">Build-Varianten: Normal, Gold, Nightly</a></li><li><a href="../90-build-pipeline.html">Build-Pipeline und Setup</a></li><li><a href="../75-abhaengigkeiten.html">Abhängigkeiten und Wrapper</a></li><li class="nav-group">Bewertung und Weiterarbeit</li><li><a href="../16-architektur-qualitaet.html">Architekturanalyse: Clean Architecture und SOLID</a></li><li><a href="../85-migration.html">Migration: vom Bestand zum Neubau</a></li><li><a href="../88-ai.html">Arbeiten mit AI-Agents</a></li><li class="nav-group">Referenz</li><li><a href="../95-glossar.html">Glossar</a></li><li><a href="../96-dart-flutter-referenz.html">Dart- und Flutter-Referenz für Einsteiger</a></li></ul>
+    <p class="nav-title">Quellen</p>
+    <ul class="pages">
+      <li><a href="../spec/README.html">Spezifikation</a></li>
+      <li><a href="../adr/README.html">ADR-Überblick</a></li>
+      <li><a href="../adr/index.html">Alle ADRs</a></li>
+      <li><a href="../zielbild.html">Zielbild</a></li>
+      <li><a href="../anforderungen.html">Anforderungen</a></li>
+      <li><a href="../ui-abgleich.html">UI-Abgleich</a></li>
+      <li><a href="../spikes/index.html">Spikes</a></li>
+      <li><a href="../prototype/HOWTO.html">Prototyp-HOWTO</a></li>
+      <li><a href="../ui/00-start.html">UI-/UX-Handbuch</a></li>
+    </ul>
+  </nav>
+  <main id="inhalt" class="content">
+<h1 id="14-build-pipeline">14 · Build-Pipeline</h1>
+<p>Status: Entwurf (Runde 4.3) · Datum: 2026-12-01 · Betrifft: T2, Q2, Q4, P1, P2, P4, P6</p>
+<h2 id="1-pflicht-und-trigger">1. Pflicht und Trigger</h2>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Regel</th><th>Bezug</th><th>Prüfweg</th></tr></thead><tbody><tr><td>CI-001</td><td>Es MUSS eine versionierte Pipeline für Pull Requests, den Default-Branch und Tags geben.</td><td>T2, ADR-0023</td><td>Review, Pipeline-Lauf</td></tr><tr><td>CI-002</td><td>Pull Requests MÜSSEN mindestens die Stages Generate, Verify und Test ausführen.</td><td>Q2</td><td>Pipeline-Lauf</td></tr><tr><td>CI-003</td><td>Der Default-Branch MUSS zusätzlich Web, Server und Android bauen; ein Nachtlauf SOLL die volle Matrix fahren.</td><td>P2/P4</td><td>Pipeline-Lauf</td></tr><tr><td>CI-004</td><td>Ein Tag KANN die Release-Artefakte erzeugen; der Store-Upload bleibt manuell.</td><td>P1</td><td>Release-Lauf</td></tr><tr><td>CI-005</td><td>Ein roter Pflicht-Job MUSS den Merge blockieren.</td><td>Q2</td><td>Repository-Regel</td></tr></tbody></table></div>
+<h2 id="2-stages">2. Stages</h2>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Regel</th><th>Bezug</th><th>Prüfweg</th></tr></thead><tbody><tr><td>CI-006</td><td>Generierte Dateien DÜRFEN NICHT eingecheckt werden (ADR-0040); der Generator MUSS vor Analyse und Tests laufen (<code>dart run tool/gen.dart</code>).</td><td>T2, ADR-0021</td><td>Pipeline-Lauf</td></tr><tr><td>CI-007</td><td>Format und Analyse MÜSSEN laufen: <code>dart format --set-exit-if-changed</code>, <code>dart analyze</code> (Core/Server), <code>flutter analyze</code> (App).</td><td>Q3</td><td>Pipeline-Lauf</td></tr><tr><td>CI-008</td><td>Tests MÜSSEN laufen: <code>dart test</code> (Core/Server), <code>flutter test</code> (App, Standardmatrix).</td><td>Q2</td><td>Pipeline-Lauf</td></tr><tr><td>CI-009</td><td>Der Web-Build MUSS als JS erzeugt werden (Code-Splitting); ein Wasm-Build KANN zusätzlich entstehen, ohne Code-Splitting.</td><td>P4, BUILD-016, S-3</td><td>Pipeline-Lauf</td></tr><tr><td>CI-010</td><td>Der Server MUSS mit einem <strong>eigenständigen Dart-SDK</strong> als Binary gebaut werden (S-1b).</td><td>P2</td><td>Pipeline-Lauf</td></tr><tr><td>CI-011</td><td>Android MUSS auf dem Default-Branch und für Tags gebaut werden; die drei Flavors MÜSSEN auflösbar sein.</td><td>P1</td><td>Pipeline-Lauf</td></tr><tr><td>CI-012</td><td>iOS MUSS manuell gebaut werden, solange kein macOS-Runner verfügbar ist; der Verzicht wird dokumentiert.</td><td>P1</td><td>Release/Review</td></tr><tr><td>CI-013</td><td>Die volle Testmatrix (2 Größen × Textskala 1.0/3.0) läuft nur auf dem Default-Branch/Tag, nicht in jedem PR.</td><td>Q2</td><td>Pipeline-Konfiguration</td></tr></tbody></table></div>
+<h2 id="3-artefakte-cache-secrets">3. Artefakte, Cache, Secrets</h2>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Regel</th><th>Bezug</th><th>Prüfweg</th></tr></thead><tbody><tr><td>CI-014</td><td>Artefakte MÜSSEN sein: Web-Bundle, Server-Binary, Android-AAB/APK, Bundle-Report, Server-Katalog, OpenAPI.</td><td>P1/P2/P4</td><td>Release-Lauf</td></tr><tr><td>CI-015</td><td>Pub- und Flutter-Caches MÜSSEN genutzt werden; die Laufzeitziele sind PR ≤ 15 min, Main ≤ 30 min.</td><td>Q4</td><td>Pipeline-Lauf</td></tr><tr><td>CI-016</td><td>Signierschlüssel und Tokens MÜSSEN ausschließlich auf geschützten Refs verfügbar sein; PRs erhalten keine Secrets.</td><td>Q1</td><td>Repository-Regel</td></tr><tr><td>CI-017</td><td>Aus einem Pull Request darf kein Deployment und kein Store-Upload erfolgen.</td><td>P1</td><td>Pipeline-Konfiguration</td></tr><tr><td>CI-018</td><td>Die Pipeline-Konfiguration MUSS im Repository liegen und reviewt werden.</td><td>Q4</td><td>Review</td></tr></tbody></table></div>
+<h2 id="4-prototyp">4. Prototyp</h2>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Regel</th><th>Bezug</th><th>Prüfweg</th></tr></thead><tbody><tr><td>CI-019</td><td>Das Prototyp MUSS dieselben Stages (Generate, Verify, Test, Web, Server, Android) in einer eigenen Pipeline bauen.</td><td>Runde 6</td><td>Mini-CI-Lauf</td></tr><tr><td>CI-020</td><td>Das Prototyp MUSS den Server mit eigenständigem Dart-SDK bauen und das Binary ausführen.</td><td>P2</td><td>Mini-CI-Lauf</td></tr><tr><td>CI-021</td><td>Das Prototyp MUSS den Web-Build als Artefakt behalten und den Bundle-Report zeigen.</td><td>P4</td><td>Mini-CI-Lauf</td></tr><tr><td>CI-022</td><td>Jeder Lauf MUSS mit <code>dart pub get --enforce-lockfile</code> auflösen.</td><td>Q4, ADR-0027</td><td>Pipeline-Lauf</td></tr><tr><td>CI-023</td><td>PRs MÜSSEN <code>flutter test --exclude-tags golden,slow</code> fahren; die volle Matrix läuft auf Main/Nacht.</td><td>Q2</td><td>Pipeline-Lauf</td></tr><tr><td>CI-024</td><td>Die Pipeline MUSS zwei Images nutzen: reines Dart (Core/Server) und Flutter (App/Web).</td><td>P2</td><td>Pipeline-Lauf</td></tr></tbody></table></div>
+<h2 id="5-fehlerfaelle">5. Fehlerfälle</h2>
+<div class="table-wrap"><table><thead><tr><th>Fall</th><th>Erwartung</th></tr></thead><tbody><tr><td>Generatorlauf fehlt/fehlschlägt</td><td>Lauf rot, Meldung mit Ursache; kein Auto-Commit</td></tr><tr><td>Flaky Widget-Test</td><td>Issue, Reparatur; kein stilles Überspringen</td></tr><tr><td>iOS-Runner fehlt</td><td>dokumentierter Verzicht, Android/Web/Server bleiben Pflicht</td></tr><tr><td>Secret fehlt</td><td>Release rot, PR bleibt grün</td></tr><tr><td>Cache defekt</td><td>Lauf ohne Cache, kein Abbruch</td></tr></tbody></table></div>
+
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="../assets/handbuch.js"></script>
+<script src="../assets/extra.js"></script>
+</body>
+</html>

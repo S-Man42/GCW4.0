@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mit AI arbeiten · GC Wizard Handbuch</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="assets/handbuch.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="index.html">GC Wizard Handbuch</a>
+  <a class="proto" href="https://s-man42.de/gcwizard/ui/prototyp/gcw-paper-prototype.html" target="_blank" rel="noopener">Prototyp (führend) <span aria-hidden="true">↗</span></a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <ul class="pages"><li><a href="index.html">GC Wizard: Handbuch zur Flutter-Neuentwicklung</a></li><li><a href="10-konzepte.html">Konzepte: Aufbau, Lebenszyklus, Teilen</a></li><li><a href="11-konzepte-rahmen.html">Konzepte: Rahmen und Betrieb</a></li><li><a href="12-tool-modell.html">Das Tool-Modell im Detail</a></li><li><a href="20-design.html">Design: Farben, Formen, Schrift</a></li><li><a href="30-flutter-grundlagen.html">Flutter-Grundlagen für dieses Projekt</a></li><li><a href="40-objektkatalog.html">Objektkatalog</a></li><li><a href="41-katalog-eingabe.html">Katalog: Eingabe</a></li><li><a href="42-katalog-ausgabe.html">Katalog: Ausgabe</a></li><li><a href="43-katalog-struktur.html">Katalog: Struktur</a></li><li><a href="44-katalog-dialoge.html">Katalog: Dialoge, Sheets, Meldungen</a></li><li><a href="45-katalog-aktionen.html">Katalog: Aktionen</a></li><li><a href="46-katalog-listen.html">Katalog: Listen und Navigation</a></li><li><a href="47-katalog-medien.html">Katalog: Medien</a></li><li><a href="48-katalog-fachwidgets.html">Katalog: Fachwidgets</a></li><li><a href="49-katalog-abloese.html">Katalog: Ablöse der Altklassen</a></li><li><a href="50-bildschirme.html">Bildschirme</a></li><li><a href="60-tools-bauen.html">Tools bauen</a></li><li><a href="61-ausnahmen-liste.html">Ausnahme-Tools: vollständige Liste</a></li><li><a href="70-testen.html">Testen</a></li><li class="current"><a href="80-mit-ai-arbeiten.html" aria-current="page">Mit AI arbeiten</a><ul class="subtoc" aria-label="Auf dieser Seite"><li class="l2"><a href="#1-was-die-ai-immer-bekommt">1. Was die AI immer bekommt</a></li><li class="l2"><a href="#2-wie-eine-gute-aufgabe-aussieht">2. Wie eine gute Aufgabe aussieht</a></li><li class="l3"><a href="#21-eine-gute-und-eine-schlechte-aufgabe">2.1 Eine gute und eine schlechte Aufgabe</a></li><li class="l2"><a href="#3-vorlagen">3. Vorlagen</a></li><li class="l2"><a href="#4-ergebnisse-prufen">4. Ergebnisse prüfen</a></li><li class="l3"><a href="#41-checkliste-zur-prufung-des-ai-ergebnisses">4.1 Checkliste zur Prüfung des AI-Ergebnisses</a></li><li class="l2"><a href="#5-spezifikation-pflegen-lassen">5. Spezifikation pflegen lassen</a></li></ul></li><li><a href="90-referenz.html">Kurzreferenz</a></li></ul><p class="nav-title">Spezifikation</p><ul class="pages"><li><a href="spec-readme.html">Anforderungen (alle Kapitel) →</a></li><li><a href="spec-ai-entscheidungen.html">Entscheidungen →</a></li></ul>
+  </nav>
+  <main id="inhalt" class="content">
+    <div class="page-tools" role="group" aria-label="Codebeispiele"><button type="button" id="code-open">Code aufklappen</button><button type="button" id="code-close">Code einklappen</button></div>
+    <h1 id="mit-ai-arbeiten">Mit AI arbeiten</h1>
+<p>Die Spezifikation ist so geschrieben, dass eine AI danach programmieren kann. Gute Ergebnisse hängen davon ab, dass die AI die richtigen Dokumente bekommt, eine klar begrenzte Aufgabe hat und an prüfbaren Kennungen gemessen wird. Diese Seite zeigt, wie man das macht.</p>
+<blockquote class="note note-warn">
+<p><strong>Achtung:</strong> Der Prototyp ist auch für die AI führend: https://s-man42.de/gcwizard/ui/prototyp/gcw-paper-prototype.html. Gib ihr den Link oder die Datei <code>ui/prototyp/gcw-paper-prototype.html</code> mit, sobald es um Aussehen oder Verhalten geht.</p>
+</blockquote>
+<h2 id="1-was-die-ai-immer-bekommt">1. Was die AI immer bekommt</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Datei</th>
+<th>Warum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="spec" href="spec-readme.html"><code>ui/doc/spec/README.md</code></a></td>
+<td>Überblick, Kapitelkarte, Umsetzungsreihenfolge, Konventionen</td>
+</tr>
+<tr>
+<td><a class="spec" href="spec-ai-entscheidungen.html"><code>ui/doc/spec/ai/ENTSCHEIDUNGEN.md</code></a></td>
+<td>alle verbindlichen Entscheidungen auf einer Seite; gewinnt gegen jedes Kapitel</td>
+</tr>
+<tr>
+<td><a class="spec" href="spec-ai-arbeitsregeln.html"><code>ui/doc/spec/ai/ARBEITSREGELN.md</code></a></td>
+<td>was die AI darf und nicht darf (Sprache, Bausteine, Plattformregeln, Tests, Verbote)</td>
+</tr>
+<tr>
+<td><code>AGENTS.md</code> (Repository-Wurzel)</td>
+<td>allgemeine Regeln für Agenten im Projekt</td>
+</tr>
+</tbody>
+</table></div>
+<p>Je nach Aufgabe kommt das <strong>eine</strong> betroffene Kapitel dazu, selten zwei. Ganze Ordner oder alle Kapitel auf einmal verschlechtern das Ergebnis, weil die AI dann Wichtiges übersieht.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Aufgabe</th>
+<th>Zusätzlich mitgeben</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baustein im <code>ui_kit</code> bauen</td>
+<td><a class="spec" href="spec-04-ui-kit.html"><code>04-ui-kit.md</code></a> (Abschnitt des Bausteins), <a class="spec" href="spec-02-theme-schrift-sprache.html"><code>02-theme-schrift-sprache.md</code></a></td>
+</tr>
+<tr>
+<td>Bildschirm oder Seite bauen</td>
+<td><a class="spec" href="spec-05-app-rahmen.html"><code>05-app-rahmen.md</code></a>, Prototyp</td>
+</tr>
+<tr>
+<td>Framework-Teil (Feld, Modell, Host, Router)</td>
+<td><a class="spec" href="spec-03-framework.html"><code>03-framework.md</code></a></td>
+</tr>
+<tr>
+<td>Speicher, Verlauf, Tabs, Migration</td>
+<td><a class="spec" href="spec-06-zustand.html"><code>06-zustand.md</code></a></td>
+</tr>
+<tr>
+<td>Fehlerbehandlung, Jobs</td>
+<td><a class="spec" href="spec-07-fehler.html"><code>07-fehler.md</code></a></td>
+</tr>
+<tr>
+<td>Web-Build, Links, Adapter</td>
+<td><a class="spec" href="spec-08-web-und-plattform.html"><code>08-web-und-plattform.md</code></a></td>
+</tr>
+<tr>
+<td>Tool migrieren</td>
+<td><a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>, bei Ausnahmen die Zeile aus <a class="spec" href="spec-09a-ausnahmen.html"><code>09a-ausnahmen.md</code></a>, Quellcode des Alt-Tools</td>
+</tr>
+<tr>
+<td>Tests schreiben</td>
+<td><a class="spec" href="spec-10-tests.html"><code>10-tests.md</code></a>, bei Ausnahmen <a class="spec" href="spec-10a-test-rezepte.html"><code>10a-test-rezepte.md</code></a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-wie-eine-gute-aufgabe-aussieht">2. Wie eine gute Aufgabe aussieht</h2>
+<ol>
+<li><strong>Ein Ziel, klar begrenzt:</strong> ein Baustein, ein Tool, eine Familie oder ein Abschnitt eines Kapitels.</li>
+<li><strong>Abnahme über Kennungen:</strong> "Erfüllt <a class="spec req" href="spec-04-ui-kit.html#ui-120">UI-120</a> bis <a class="spec req" href="spec-04-ui-kit.html#ui-134">UI-134</a>; Tests T-UI-3 und <a class="spec req" href="spec-10-tests.html#ui-s1">UI-S1</a> bis <a class="spec req" href="spec-10-tests.html#ui-s5">UI-S5</a> grün."</li>
+<li><strong>Prüfschritte nennen:</strong> <code>dart format</code>, <code>flutter analyze</code>, <code>flutter test</code>, bei Bedarf <code>coverage_check.py</code>.</li>
+<li><strong>Spike-Abhängigkeit klären:</strong> Steht in der Anforderung <code>(Spike S&lt;n&gt;)</code>, sagen, ob der Spike erledigt ist. Sonst den Rückfall aus <a class="spec" href="spec-ai-offen.html"><code>ai/OFFEN.md</code></a> verlangen.</li>
+<li><strong>Grenzen nennen:</strong> welche Dateien geändert werden dürfen; keine Commits, keine Paketänderungen ohne Freigabe.</li>
+</ol>
+<blockquote class="note note-tip">
+<p><strong>Tipp:</strong> Bitte die AI zuerst um einen kurzen Plan (Dateien, Schnittstellen, Tests) und gib ihn frei. Bei mehr als drei Dateien spart das Nacharbeit.</p>
+</blockquote>
+<h3 id="21-eine-gute-und-eine-schlechte-aufgabe">2.1 Eine gute und eine schlechte Aufgabe</h3>
+<p><strong>Schlecht:</strong></p>
+<details class="code"><summary><span class="code-lang">Code (text)</span> <span class="code-sep">·</span> <span class="code-hint">Bau das Caesar-Tool fertig und mach die Oberfläche schön. Wenn du dabei etwas</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-text hl">Bau das Caesar-Tool fertig und mach die Oberfläche schön. Wenn du dabei etwas
+in den Bausteinen verbessern willst, tu das gern. Teste es auch irgendwie.
+</code></pre></div></details>
+<p><strong>Gut:</strong></p>
+<details class="code"><summary><span class="code-lang">Code (text)</span> <span class="code-sep">·</span> <span class="code-hint">Aufgabe: Migriere das Tool &quot;caesar&quot; nach <a class="spec" href="spec-09-tools.html">ui/doc/spec/09-tools.md</a> (Standard-Tool).</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-text hl">Aufgabe: Migriere das Tool &quot;caesar&quot; nach ui/doc/spec/09-tools.md (Standard-Tool).
+Lies zuerst: README.md, ai/ENTSCHEIDUNGEN.md, ai/ARBEITSREGELN.md, 03-framework.md §2 bis §4,
+09-tools.md §4 und §14. Altquelle (nur lesen): lib/tools/crypto_and_encodings/caesar/.
+Felder: input (text), mode (choice: encrypt, decrypt), shift (integer 0..25, Standard 3).
+Alte ID &quot;Caesar_caesar&quot; als Alias.
+Abnahme: logic/caesar.dart ohne Flutter-Import, Unit-Test mit Vektoren ABC+3=DEF und
+Hello, World!+3=Khoor, Zruog!; ToolDefinition mit FormBody; Texte nur in app_en.arb;
+caesar_gui_test.dart mit toolGuiSuite (Änderung, beide Modi, min und max der Verschiebung,
+leere Eingabe); dart run tool/gen_tool_entries.dart; flutter analyze ohne Befund; flutter test grün.
+Erlaubt: lib/tools/cryptography/caesar/**, app_en.arb, test/tools/cryptography/caesar*, tool_entries.g.dart (erzeugt).
+Verboten: core/, ui_kit/, app/, platform/, pubspec.yaml, Commits.
+Vorgehen: erst Plan (Dateien, Felder, Testfälle), nach Freigabe umsetzen, am Ende Ausgabe von analyze und test berichten.
+</code></pre></div></details>
+<p>Warum die zweite Aufgabe funktioniert und die erste nicht:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kriterium</th>
+<th>Schlecht</th>
+<th>Gut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ziel</td>
+<td>"fertig und schön" ist nicht prüfbar</td>
+<td>ein Tool, genau benannt, mit ID und Alias</td>
+</tr>
+<tr>
+<td>Quellen</td>
+<td>keine, die AI rät</td>
+<td>feste Kapitel und die Altquelle</td>
+</tr>
+<tr>
+<td>Umfang</td>
+<td>"in den Bausteinen verbessern" erlaubt Änderungen in <code>ui_kit/</code> (<a class="spec req" href="spec-01-architektur.html#arc-71">ARC-71</a>)</td>
+<td>Ordner erlaubt und verboten ausdrücklich genannt</td>
+</tr>
+<tr>
+<td>Abnahme</td>
+<td>"irgendwie testen"</td>
+<td>Testvektoren, Fälle, Befehle, erwartetes Ergebnis</td>
+</tr>
+<tr>
+<td>Entscheidungen</td>
+<td>die AI darf Regeln selbst auslegen</td>
+<td>Entscheidungen und Arbeitsregeln sind Pflichtlektüre</td>
+</tr>
+<tr>
+<td>Kontrolle</td>
+<td>kein Plan, keine Berichtspflicht</td>
+<td>Plan vor Umsetzung, Ausgabe der Prüfbefehle am Ende</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-vorlagen">3. Vorlagen</h2>
+<details class="code"><summary><span class="code-lang">Code (text)</span> <span class="code-sep">·</span> <span class="code-hint">Aufgabe: Baue den Baustein GcwChoice nach <a class="spec" href="spec-04-ui-kit.html">ui/doc/spec/04-ui-kit.md</a> (Abschnitt GcwChoice).</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-text hl">Aufgabe: Baue den Baustein GcwChoice nach ui/doc/spec/04-ui-kit.md (Abschnitt GcwChoice).
+Lies zuerst: README.md, ai/ENTSCHEIDUNGEN.md, ai/ARBEITSREGELN.md, 02-theme-schrift-sprache.md §1–§3.
+Referenz für Aussehen: Prototyp (Segmente .seg, Auswahlfeld .pick).
+Abnahme: alle UI-Anforderungen des Abschnitts; Standardprüfung UI-S1 bis UI-S5 (360 dp, Schrift Groß, Faktor 3.0, Hell/Dunkel, Tippziel 48 dp); Widget-Tests nach 10-tests.md §10.
+Erlaubt: lib/ui_kit/input/gcw_choice.dart, test/ui_kit/input/. Kein neues Paket.
+Vorgehen: erst Plan, dann Umsetzung, dann flutter analyze und flutter test; Ergebnis mit Testausgabe berichten.
+</code></pre></div></details>
+<details class="code"><summary><span class="code-lang">Code (text)</span> <span class="code-sep">·</span> <span class="code-hint">Aufgabe: Migriere das Tool &quot;atbash&quot; nach <a class="spec" href="spec-09-tools.html">ui/doc/spec/09-tools.md</a>.</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-text hl">Aufgabe: Migriere das Tool &quot;atbash&quot; nach ui/doc/spec/09-tools.md.
+Lies zuerst: README.md, ai/ENTSCHEIDUNGEN.md, ai/ARBEITSREGELN.md, 03-framework.md, 09-tools.md (Standard-Schema, Migrationsschritte).
+Alte Quelle: lib/tools/crypto_and_encodings/atbash/ (nur lesen).
+Abnahme: Logik rein Dart mit Unit-Tests; ToolDefinition mit FormBody; Texte in app_en.arb; GUI-Test mit toolGuiSuite (≥1 Fall, Fehlerfall, Leerfall, 10-tests.md §5); Eintrag erzeugt durch tool/gen_tool_entries.dart; coverage_check.py grün.
+</code></pre></div></details>
+<details class="code"><summary><span class="code-lang">Code (text)</span> <span class="code-sep">·</span> <span class="code-hint">Aufgabe: Migriere das Ausnahme-Tool &quot;&lt;id&gt;&quot;.</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-text hl">Aufgabe: Migriere das Ausnahme-Tool &quot;&lt;id&gt;&quot;.
+Lies zuerst: README.md, ai/ENTSCHEIDUNGEN.md, ai/ARBEITSREGELN.md, die Zeile &quot;&lt;id&gt;&quot; in 09a-ausnahmen.md, das Rezept in 10a-test-rezepte.md, die Bausteine aus 04-ui-kit.md, die die Zeile nennt.
+Lies den Altcode vollständig, bevor du planst. Weicht er von der Zeile in 09a ab: stopp, melde die Abweichung, warte.
+Abnahme: Lösung wie in 09a; Rezepttest; Web-Verhalten wie in 09a angegeben.
+</code></pre></div></details>
+<details class="code"><summary><span class="code-lang">Code (text)</span> <span class="code-sep">·</span> <span class="code-hint">Aufgabe: Schreibe die Konzepttests für Tabs (T-TAB-1 bis <a class="spec req" href="spec-10-tests.html#t-tab-19">T-TAB-19</a>) nach <a class="spec" href="spec-10-tests.html#91-tabs-d16">10-tests.md §9.1</a>.</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-text hl">Aufgabe: Schreibe die Konzepttests für Tabs (T-TAB-1 bis T-TAB-19) nach 10-tests.md §9.1.
+Lies zuerst: README.md, ai/ENTSCHEIDUNGEN.md (D16), 06-zustand.md §9, 05-app-rahmen.md §7, 10-tests.md §4 und §9.1.
+Tests suchen Elemente nur über Schlüssel (tab_card:&lt;tabId&gt;, tab_close:&lt;tabId&gt;, tabs_close_all …), nie über Text.
+</code></pre></div></details>
+<details class="code"><summary><span class="code-lang">Code (text)</span> <span class="code-sep">·</span> <span class="code-hint">Aufgabe: Baue die Seite &quot;Tabs&quot; nach <a class="spec" href="spec-05-app-rahmen.html#7-tabs">ui/doc/spec/05-app-rahmen.md §7</a> (<a class="spec req" href="spec-05-app-rahmen.html#app-148">APP-148</a> bis <a class="spec req" href="spec-05-app-rahmen.html#app-153">APP-153</a>).</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-text hl">Aufgabe: Baue die Seite &quot;Tabs&quot; nach ui/doc/spec/05-app-rahmen.md §7 (APP-148 bis APP-153).
+Lies zuerst: README.md, ai/ENTSCHEIDUNGEN.md (D16), ai/ARBEITSREGELN.md, 05-app-rahmen.md §7 und §8.4,
+06-zustand.md §9, 04-ui-kit.md Abschnitte GcwSessionCard, GcwTileGrid, GcwButton, GcwNotice.
+Referenz für Aussehen: Prototyp, Bilder tabs-handy.png und tabs-leer-handy.png (ui/doc/handbuch/src/img/screens/).
+Baue nur die Seite und ihre Anbindung an TabsController; keine neuen Bausteine, keine Änderung am Controller.
+Abnahme: Karten über GcwSessionCard mit tabId (Schlüssel setzt der Baustein); Knopf mit Schlüssel tabs_close_all;
+Leerzustand &quot;Keine offenen Tools.&quot; mit Knopf &quot;Zu den Tools&quot;; Zähler = TabsController.count.
+Tests: Seitentest test/app/pages/tabs_page_test.dart, Konzepttests T-TAB-8 und T-TAB-19 (nur Schlüssel, nie Text).
+Prüfschritte: dart format, flutter analyze, flutter test test/app/pages/ und test/app/.
+Erlaubt: lib/app/pages/tabs_page.dart, test/app/pages/tabs_page_test.dart. Kein neues Paket.
+Vorgehen: erst Plan, dann Umsetzung; Abweichungen vom Prototyp melden, nicht selbst entscheiden.
+</code></pre></div></details>
+<details class="code"><summary><span class="code-lang">Code (text)</span> <span class="code-sep">·</span> <span class="code-hint">Aufgabe: Erweitere den Generator tool/gen_families.dart um die Prüfung &quot;Parameterwert fehl…</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-text hl">Aufgabe: Erweitere den Generator tool/gen_families.dart um die Prüfung &quot;Parameterwert fehlt&quot;.
+Lies zuerst: README.md, ai/ENTSCHEIDUNGEN.md, ai/ARBEITSREGELN.md, 09-tools.md §5 und §13,
+09b-familien-und-gruppen.md §2, 03-framework.md §7.1 (FW-93 bis FW-98).
+Verhalten: Hat eine Zeile in tools/family_members.csv keinen Parametersatz, bricht der Generator mit
+Exit-Code 1 ab und nennt die new_id. Bereits gültige Zeilen erzeugen dieselbe Ausgabe wie vorher
+(byte-identisch in lib/tools/generated/families.g.dart).
+Abnahme: Lauf mit einer Beispiel-CSV ohne Parametersatz (erwartet Exit 1 und die ID in der Meldung)
+und mit der echten CSV (erwartet unveränderte Ausgabe, git diff auf families.g.dart leer); dart analyze für tool/ ohne Befund.
+Erlaubt: tool/gen_families.dart und Beispiel-CSV unter tool/fixtures/. Nicht: erzeugte *.g.dart von Hand ändern,
+die echten CSV-Dateien ändern, andere Generatoren.
+Vorgehen: erst Plan, dann Umsetzung; zeige die Befehlsausgabe beider Läufe.
+</code></pre></div></details>
+<details class="code"><summary><span class="code-lang">Code (text)</span> <span class="code-sep">·</span> <span class="code-hint">Aufgabe: Pflege die Spezifikation: Ergänze in <a class="spec" href="spec-03-framework.html#9-toolhost">03-framework.md §9</a> die Regel zu &lt;Thema&gt;.</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-text hl">Aufgabe: Pflege die Spezifikation: Ergänze in 03-framework.md §9 die Regel zu &lt;Thema&gt;.
+Lies zuerst: README.md, ai/ENTSCHEIDUNGEN.md, ai/ARBEITSREGELN.md §4, ai/KAPITELVORLAGE.md, 03-framework.md §9.
+Format: Anforderung mit Kennung (nächste freie FW-Nummer), knapp, ohne Historie; Optionen und Sonderfälle ausdrücklich;
+Abnahme am Ende des Kapitels ergänzen.
+Folgearbeit: Ist eine Entscheidung betroffen, zuerst ai/ENTSCHEIDUNGEN.md ändern (neue Kennung), dann alle Kapitel.
+Unsichere Annahmen gehören nach ai/OFFEN.md, im Kapitel steht nur der Verweis.
+Prüfschritte: python ui\doc\spec\tools\spec_check.py und python ui\doc\spec\tools\coverage_check.py, beide Exit 0.
+Erlaubt: ui/doc/spec/03-framework.md, ui/doc/spec/ai/*. Danach melden, welche Handbuch-Seiten nachzuziehen sind
+(Seiten ändern erst nach Freigabe).
+</code></pre></div></details>
+<h2 id="4-ergebnisse-prufen">4. Ergebnisse prüfen</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Prüfung</th>
+<th>Woran man es sieht</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Regeln eingehalten</td>
+<td><code>flutter analyze</code> ohne Befund; Architekturtests grün (keine Plattformabfrage außerhalb <code>lib/platform/</code>, kein <code>style:</code> ohne <code>// GCW-STYLE</code>)</td>
+</tr>
+<tr>
+<td>Verhalten</td>
+<td>Tests der genannten Kennungen laufen; Überlaufprüfung bei 360 dp × Faktor 3.0 grün</td>
+</tr>
+<tr>
+<td>Aussehen</td>
+<td>Vergleich mit dem Prototyp in Hell und Dunkel</td>
+</tr>
+<tr>
+<td>Bestand</td>
+<td><code>python ui\doc\spec\tools\coverage_check.py</code> meldet Exit 0</td>
+</tr>
+<tr>
+<td>Spezifikation</td>
+<td>Erfindet die AI neue Namen oder Regeln, gehört das erst nach <a class="spec" href="spec-ai-entscheidungen.html"><code>ai/ENTSCHEIDUNGEN.md</code></a> oder ins Kapitel; sonst zurückweisen</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="41-checkliste-zur-prufung-des-ai-ergebnisses">4.1 Checkliste zur Prüfung des AI-Ergebnisses</h3>
+<p>Diese Liste geht der Reviewer Punkt für Punkt durch, bevor er ein Ergebnis annimmt. Nicht bestandene Punkte gehen mit Nummer zurück an die AI.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Frage</th>
+<th>So prüfst du es</th>
+<th>Nachlesen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Hat die AI nur erlaubte Dateien geändert?</td>
+<td><code>git status</code> und <code>git diff --stat</code>; nichts in <code>core/</code>, <code>ui_kit/</code>, <code>app/</code>, <code>platform/</code>, <code>pubspec.yaml</code> bei einem Tool-Auftrag</td>
+<td><a href="60-tools-bauen.html#2-schritt-fur-schritt">Tools bauen</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Laufen Format, Analyse und Tests?</td>
+<td><code>dart format --output=none --set-exit-if-changed lib test -l 120</code>, <code>flutter analyze</code>, <code>flutter test</code> selbst ausführen, nicht nur den Bericht lesen</td>
+<td><a href="70-testen.html#2-befehle">Befehle</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Stehen Tests für die genannten Kennungen da?</td>
+<td>Testnamen beginnen mit der Kennung (<code>T-TAB-8 …</code>); Mindestfälle der Suite vorhanden</td>
+<td><a href="70-testen.html#4-testfalle-deklarieren">Testfälle deklarieren</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Stammen die Erwartungswerte aus einer Referenz?</td>
+<td>Werte im Test mit dem Logiktest und der Referenz vergleichen, nicht mit der App-Ausgabe</td>
+<td><a href="70-testen.html#101-falsch-und-richtig">Falsch und richtig</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Hat die Logik keinen Flutter-Import und keine UI-Texte?</td>
+<td><code>grep -r "package:flutter" lib/tools/&lt;kategorie&gt;/&lt;tool&gt;/logic/</code> liefert nichts</td>
+<td><a href="60-tools-bauen.html#21-durchgehendes-beispiel-caesar-chiffre">Tools bauen</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Nutzt die View nur Bausteine aus dem Katalog?</td>
+<td>keine <a class="term" href="30-flutter-grundlagen.html#textfield-texteingabe" title="Erklärung: TextField"><code>TextField</code></a>, <code>DropdownButton</code>, <a class="term" href="30-flutter-grundlagen.html#showdialog-dialog" title="Erklärung: showDialog"><code>showDialog</code></a>, <a class="term" href="30-flutter-grundlagen.html#snackbar-kurze-meldung" title="Erklärung: SnackBar"><code>SnackBar</code></a>, <code>Navigator.push</code>; keine festen Maße; kein <code>style:</code> ohne <code>// GCW-STYLE:</code></td>
+<td><a href="40-objektkatalog.html">Objektkatalog</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Sind Feld-IDs stabil und Aliase gesetzt?</td>
+<td>Feld-IDs gegen die Altquelle und <code>tools/id_map.csv</code> halten; <code>aliases</code> enthalten die alte ID</td>
+<td><a href="12-tool-modell.html#toolfield">ToolField</a>, <a href="12-tool-modell.html#tooldefinition">ToolDefinition</a></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Sind Texte nur in <code>app_en.arb</code> neu?</td>
+<td><code>git diff</code> zeigt keine Änderung an <code>app_de.arb</code> &amp; Co.; Schlüssel heißen <code>tool&lt;Id&gt;…</code></td>
+<td><a href="11-konzepte-rahmen.html#11-sprachen-und-texte">Sprachen und Texte</a></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Ist die erzeugte Datei unverändert von Hand?</td>
+<td><code>tool_entries.g.dart</code> und andere <code>*.g.dart</code> nur durch den Generator geändert (Generator erneut laufen lassen, Diff leer)</td>
+<td><a href="60-tools-bauen.html#2-schritt-fur-schritt">Tools bauen</a></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Sieht es aus wie der Prototyp?</td>
+<td>Bild neben den Prototyp legen, Hell und Dunkel, 360 dp und breit</td>
+<td><a href="50-bildschirme.html">Bildschirme</a></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Hat die AI Regeln oder Namen erfunden?</td>
+<td>Neue Begriffe, Parameter, Entscheidungen gegen <code>ENTSCHEIDUNGEN.md</code> und das Kapitel prüfen; sonst zurückweisen</td>
+<td><a href="12-tool-modell.html">Das Tool-Modell</a></td>
+</tr>
+<tr>
+<td>12</td>
+<td>Hat die AI bei Ausnahmen die Altquelle gelesen?</td>
+<td>Bericht nennt die gelesene Quelle und Abweichungen von der Zeile in <a class="spec" href="spec-09a-ausnahmen.html"><code>09a-ausnahmen.md</code></a></td>
+<td><a href="60-tools-bauen.html#8-ausnahme-tools">Ausnahme-Tools</a></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Ist das Ergebnis klein genug?</td>
+<td>Diff lässt sich in einer Sitzung lesen; Umbauten außerhalb der Aufgabe sind zurückgenommen</td>
+<td><a href="#21-eine-gute-und-eine-schlechte-aufgabe">Eine gute Aufgabe</a></td>
+</tr>
+<tr>
+<td>14</td>
+<td>Wurde das Handbuch nachgezogen, wenn sich Konzepte oder Bausteine ändern?</td>
+<td>Seiten und Bilder neu gebaut, <code>build_handbook.py</code> meldet 0 kaputte Links</td>
+<td><a href="#5-spezifikation-pflegen-lassen">Spezifikation pflegen</a></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="note note-warn">
+<p><strong>Achtung:</strong> Die AI darf Entscheidungen aus <a class="spec" href="spec-ai-entscheidungen.html"><code>ai/ENTSCHEIDUNGEN.md</code></a> nicht eigenmächtig ändern. Schlägt sie eine Änderung vor, entscheidet der Maintainer; danach werden Entscheidungsliste, Kapitel und dieses Handbuch angepasst.</p>
+</blockquote>
+<h2 id="5-spezifikation-pflegen-lassen">5. Spezifikation pflegen lassen</h2>
+<p>Die AI kann auch die Spezifikation fortschreiben. Dann gilt <a class="spec" href="spec-ai-kapitelvorlage.html"><code>ai/KAPITELVORLAGE.md</code></a>: Anforderungen mit Kennung, knapp, ohne Historie, Optionen und Sonderfälle ausdrücklich, Abnahme am Ende. Nach jeder Änderung laufen <code>spec_check.py</code> und <code>coverage_check.py</code>. Ändern sich Konzepte, Bausteine, Farben oder Formen, wird auch das Handbuch nachgezogen (Bilder: <code>render_widget_images.py</code>, <code>render_screen_images.py</code>; Seiten: <code>build_handbook.py</code>).</p>
+    <nav class="pager" aria-label="Seitenfolge"><a class="prev" href="70-testen.html" rel="prev"><small>Zurück</small><span>Testen</span></a><a class="next" href="90-referenz.html" rel="next"><small>Weiter</small><span>Kurzreferenz</span></a></nav>
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="assets/handbuch.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADR-0007-fehlerkonzept – GC Wizard 4.0</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="../assets/handbuch.css">
+<link rel="stylesheet" href="../assets/extra.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="../index.html">GC Wizard 4.0 – Handbuch</a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <p class="nav-title">Handbuch</p>
+    <ul class="pages"><li class="nav-group">Einstieg</li><li><a href="../00-einstieg.html">Einstieg: Wie dieses Handbuch funktioniert</a></li><li><a href="../03-konzepte.html">Alle Konzepte auf einen Blick</a></li><li><a href="../01-rundgang.html">Rundgang durch den Prototyp</a></li><li><a href="../02-prototyp.html">Der Prototyp von innen: Dateien, Datenfluss, Start</a></li><li class="nav-group">UI/UX: was man sieht</li><li><a href="../05-ui-ueberblick.html">UI/UX im Überblick: Quellen, Rahmen, Fensterklassen</a></li><li><a href="../09-ui-design.html">Design: Tokens, Farben, Typografie, Schriftstufen</a></li><li><a href="../06-ui-start-listen.html">Willkommen, Startseite, Suche, Werkzeuglisten, Favoriten</a></li><li><a href="../07-ui-tool-seite.html">Die Tool-Seite: Eingabe, Ergebnis, Aktionsleiste, Verlauf</a></li><li><a href="../31-zwischenablage.html">Zwischenablage und Kontextmenü</a></li><li><a href="../08-ui-tabs-menue.html">Tabs, Menü, Einstellungen, Capabilities</a></li><li class="nav-group">UI-Technik: wie es gebaut ist</li><li><a href="../57-ui-und-architektur.html">UI-Handbuch und Architektur: wer regelt was</a></li><li><a href="../55-ui.html">UI-Technik: Objektkatalog, Renderer, Bausteine</a></li><li><a href="../56-objektkatalog.html">Objektkatalog: alle Bausteine und ihre Abbildung</a></li><li><a href="../80-spezial.html">Spezialkomponenten</a></li><li class="nav-group">Architektur-Grundlagen</li><li><a href="../10-architektur.html">Architektur: Pakete, Schichten, Abhängigkeitsregel</a></li><li><a href="../12-tool-modell.html">Das Tool-Modell: Definition, Tool-Arten, Eintrag</a></li><li><a href="../13-feldmodell.html">Das Feldmodell: FieldSpec, Feldarten, zentrale Prüfung</a></li><li><a href="../15-generator.html">Der Generator: aus Ordnern wird die Registrierung</a></li><li><a href="../58-erweiterungen.html">Erweiterungspunkte im Überblick</a></li><li class="nav-group">Querschnittskonzepte</li><li><a href="../30-zustand.html">Zustand: Eingaben, Tabs, Verlauf, Favoriten, Persistenz</a></li><li><a href="../35-navigation.html">Navigation, Deeplinks und Web-Auslieferung</a></li><li><a href="../40-fehler.html">Fehler: melden, zeigen, abfangen</a></li><li><a href="../45-jobs.html">Lang laufende Tools (Jobs)</a></li><li><a href="../50-i18n.html">Texte, Übersetzungen und Suche</a></li><li class="nav-group">HowTos</li><li><a href="../20-neues-tool.html">HowTo: ein neues Tool bauen</a></li><li><a href="../21-familien.html">HowTo: Familien und Zahlenfolgen</a></li><li><a href="../22-symboltabellen.html">HowTo: Symboltabellen und Assets</a></li><li><a href="../23-coord-multitool.html">HowTo: Koordinatenformat und Multitool-Decoder</a></li><li><a href="../24-daten-erweiterungen.html">HowTo: Einheiten, Konstanten, Alphabete</a></li><li class="nav-group">Qualität, Auslieferung, Betrieb</li><li><a href="../60-tests.html">Tests: Logik, UI, Architektur</a></li><li><a href="../65-server.html">Server: derselbe Kern als REST-API</a></li><li><a href="../70-varianten.html">Build-Varianten: Normal, Gold, Nightly</a></li><li><a href="../90-build-pipeline.html">Build-Pipeline und Setup</a></li><li><a href="../75-abhaengigkeiten.html">Abhängigkeiten und Wrapper</a></li><li class="nav-group">Bewertung und Weiterarbeit</li><li><a href="../16-architektur-qualitaet.html">Architekturanalyse: Clean Architecture und SOLID</a></li><li><a href="../85-migration.html">Migration: vom Bestand zum Neubau</a></li><li><a href="../88-ai.html">Arbeiten mit AI-Agents</a></li><li class="nav-group">Referenz</li><li><a href="../95-glossar.html">Glossar</a></li><li><a href="../96-dart-flutter-referenz.html">Dart- und Flutter-Referenz für Einsteiger</a></li></ul>
+    <p class="nav-title">Quellen</p>
+    <ul class="pages">
+      <li><a href="../spec/README.html">Spezifikation</a></li>
+      <li><a href="../adr/README.html">ADR-Überblick</a></li>
+      <li><a href="../adr/index.html">Alle ADRs</a></li>
+      <li><a href="../zielbild.html">Zielbild</a></li>
+      <li><a href="../anforderungen.html">Anforderungen</a></li>
+      <li><a href="../ui-abgleich.html">UI-Abgleich</a></li>
+      <li><a href="../spikes/index.html">Spikes</a></li>
+      <li><a href="../prototype/HOWTO.html">Prototyp-HOWTO</a></li>
+      <li><a href="../ui/00-start.html">UI-/UX-Handbuch</a></li>
+    </ul>
+  </nav>
+  <main id="inhalt" class="content">
+<h1 id="adr-0007-fehlerkonzept">ADR-0007: Fehlerkonzept</h1>
+<p>Hinweis: KI-unterstützter Entwurf, nicht reviewt</p>
+<p>Status: Vorschlag   Klasse: C   Datum: 2026-12-01 Betrifft: Q1, P2</p>
+<h2 id="entscheidung">Entscheidung</h2>
+<p><strong>Erwartete Fehler</strong> werden als <code>Result&lt;T&gt;</code> (<code>Ok</code>/<code>Err</code>) mit <strong><code>sealed AppException</code></strong> zurückgegeben; Logik schluckt keine Fehler und liefert keine stillen Defaults. <strong>Programmierfehler</strong> werfen (<code>StateError</code>/<code>ArgumentError</code>) und werden global gefangen.</p>
+<ul><li><code>AppException</code>-Varianten: <code>Validation</code> (Feld, Grund), <code>Unsupported</code> (Fähigkeit/Server), <code>Io</code> (Datei/Netz), <code>Timeout</code>, <code>Internal</code>. Jede trägt einen stabilen <code>code</code> (i18n-Schlüssel) und optionale <code>fields</code>.</li><li><strong>UI entscheidet</strong> über die Darstellung: Inline-Hinweis am Feld, <code>GcwNotice</code>, Dialog oder <code>GcwErrorView</code>; der Rahmen bietet eine <code>ErrorBoundary</code> je Tool-Seite.</li><li><strong>Global:</strong> <code>ErrorCenter</code> installiert <code>FlutterError.onError</code>, <code>PlatformDispatcher.onError</code> und <code>ErrorWidget.builder</code> (kein roter Bildschirm). Ein Bericht ist <strong>Opt-in</strong>, wird vor dem Senden angezeigt und redigiert (keine Eingabewerte, keine sensiblen Felder).</li><li><strong>Server:</strong> <code>Result.Err</code> → 400/422/404/409/429/504/500 mit <code>application/problem+json</code> (ADR-0010).</li><li><strong>Logging:</strong> <code>AppLog</code> statt <code>print</code>; kein leeres <code>catch</code>, kein <code>// ignore</code> ohne Grund.</li></ul>
+<h2 id="kontext">Kontext</h2>
+<p>Der Bestand hat 209 <code>try</code>, 174 <code>catch</code>, <strong>52 leere</strong> <code>catch</code>; <code>i18n</code> liefert bei fehlendem Schlüssel <code>''</code>; Fehler werden ad hoc als Snackbar/Dialog gezeigt; <code>ErrorWidget.builder</code> ist nicht gesetzt, ein Widget-Fehler führt zum roten Bildschirm. Q1 verlangt typisierte Fehler, UI-Entscheidung und einen globalen Fang mit optionalem Bericht.</p>
+<h2 id="optionen">Optionen</h2>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Deckt IDs ab</th><th>Wartbarkeit</th><th>Abhängigkeiten</th><th>Migration</th><th>Web/Performance</th></tr></thead><tbody><tr><td>1. Status quo (null/'' + Ad-hoc-Meldungen)</td><td>Q1 nein</td><td>Fehler unsichtbar</td><td>keine</td><td>keine</td><td>unverändert</td></tr><tr><td>2. <strong><code>Result</code>/<code>AppException</code> + Boundary/Center + Opt-in-Bericht</strong></td><td>Q1, P2</td><td>explizit, testbar</td><td>keine</td><td>Tools anpassen</td><td>minimal</td></tr><tr><td>3. Nur globale Exception-Handler</td><td>Q1 teilweise</td><td>UI kann nicht unterscheiden</td><td>keine</td><td>gering</td><td>minimal</td></tr></tbody></table></div>
+<h2 id="begruendung">Begründung</h2>
+<p>Option 3 fängt Abstürze, erlaubt aber keine fachliche Reaktion („Eingabe fehlt" vs. „nicht unterstützt"). Option 1 ist der heutige Zustand. Option 2 trennt erwartete von unerwarteten Fehlern, macht Fehlerpfade testbar und lässt sich auf HTTP abbilden. <code>sealed</code> erzwingt vollständige Behandlung im <code>switch</code>.</p>
+<h2 id="konsequenzen-und-risiken">Konsequenzen und Risiken</h2>
+<ul><li><strong>Tool-Logik wird angefasst</strong>: Rückgaben von <code>null</code>/<code>''</code> werden zu <code>Err</code>; das ist ein mechanischer, aber breiter Umbau (familienweise).</li><li><strong>Fehlertexte</strong> werden i18n-Schlüssel (ADR-0008); fehlende Schlüssel sind Build-Fehler, nicht <code>''</code>.</li><li><strong>Bericht</strong> darf keine sensiblen Felder enthalten (ADR-0004); die Redaktion wird getestet.</li><li><strong>Kein Overhead für triviale Funktionen</strong>: Eine reine Berechnung darf weiter einen Wert liefern; <code>Result</code> gilt an Tool-Grenzen und bei erwartbaren Fehlern (Division durch Null, ungültige Eingabe).</li></ul>
+<h2 id="umkehrbarkeit-ueberpruefen-wenn">Umkehrbarkeit / Überprüfen, wenn</h2>
+<p>Hoch: <code>Result</code>/<code>AppException</code> sind interne Typen; die UI-Darstellung ist austauschbar. Überprüfen, wenn der Umbau je Familie mehr als einen Tag kostet oder wenn <code>Result</code> in der Logik dominiert, wo ein einfacher Wert reicht.</p>
+<h2 id="annahmen">Annahmen</h2>
+<p>Q1 (Anforderung), D12 (Test-Harnisch: erwartete Fehler über <code>h.errors.take&lt;T&gt;()</code>). Keine neuen Annahmen.</p>
+
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="../assets/handbuch.js"></script>
+<script src="../assets/extra.js"></script>
+</body>
+</html>

@@ -1,0 +1,1104 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fehlerbehandlung · GC Wizard Handbuch</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="assets/handbuch.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="index.html">GC Wizard Handbuch</a>
+  <a class="proto" href="https://s-man42.de/gcwizard/ui/prototyp/gcw-paper-prototype.html" target="_blank" rel="noopener">Prototyp (führend) <span aria-hidden="true">↗</span></a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <p class="nav-switch"><a href="index.html">← Handbuch</a></p><p class="nav-title">Spezifikation (Anforderungen)</p><ul class="pages"><li><a href="spec-readme.html">GC Wizard – Spezifikation der Neuentwicklung</a></li><li><a href="spec-01-architektur.html">Architektur</a></li><li><a href="spec-02-theme-schrift-sprache.html">Theme, Schrift, Sprache</a></li><li><a href="spec-03-framework.html">Framework: der Vertrag für Tools</a></li><li><a href="spec-04-ui-kit.html">UI-Kit (lib/uikit/)</a></li><li><a href="spec-04a-ui-kit-abloese.html">04a · UI-Kit: Ablöse der Altklassen</a></li><li><a href="spec-05-app-rahmen.html">App-Rahmen</a></li><li><a href="spec-06-zustand.html">Zustand, Verlauf und Speicher</a></li><li class="current"><a href="spec-07-fehler.html" aria-current="page">Fehlerbehandlung</a><ul class="subtoc" aria-label="Auf dieser Seite"><li class="l2"><a href="#1-grundsatze">1. Grundsätze</a></li><li class="l2"><a href="#2-appexception-taxonomie">2. AppException-Taxonomie</a></li><li class="l2"><a href="#3-resultt-und-runcatching">3. Result und runCatching</a></li><li class="l2"><a href="#4-errormessage-textregel">4. errorMessage (Textregel)</a></li><li class="l2"><a href="#5-darstellungsregeln">5. Darstellungsregeln</a></li><li class="l2"><a href="#6-globale-hooks">6. Globale Hooks</a></li><li class="l2"><a href="#7-errorboundary">7. ErrorBoundary</a></li><li class="l2"><a href="#8-errorcenter">8. ErrorCenter</a></li><li class="l2"><a href="#9-applog">9. AppLog</a></li><li class="l2"><a href="#10-diagnose-ohne-nutzerdaten">10. Diagnose ohne Nutzerdaten</a></li><li class="l2"><a href="#11-jobs">11. Jobs</a></li><li class="l2"><a href="#12-toolerrorstate">12. ToolErrorState</a></li><li class="l2"><a href="#13-regeln-fur-code">13. Regeln für Code</a></li><li class="l2"><a href="#14-migration-alter-muster">14. Migration alter Muster</a></li><li class="l2"><a href="#15-ladefehler-lazy-loading">15. Ladefehler (Lazy-Loading)</a></li><li class="l2"><a href="#16-abnahme">16. Abnahme</a></li></ul></li><li><a href="spec-08-web-und-plattform.html">Web und Plattform</a></li><li><a href="spec-09-tools.html">Tools</a></li><li><a href="spec-09a-ausnahmen.html">09a · Ausnahme-Tools</a></li><li><a href="spec-09b-familien-und-gruppen.html">09b · Familien und Auswahlgruppen</a></li><li><a href="spec-10-tests.html">Tests</a></li><li><a href="spec-10a-test-rezepte.html">10a · Testrezepte für Ausnahme-Tools</a></li><li><a href="spec-ai-entscheidungen.html">ai/ Entscheidungen (verbindlich)</a></li><li><a href="spec-ai-offen.html">ai/ Offene Punkte und Spike</a></li><li><a href="spec-ai-arbeitsregeln.html">ai/ Arbeitsregeln für AI-Agenten</a></li><li><a href="spec-ai-kapitelvorlage.html">ai/ Vorlage für Kapitel der Spezifikation</a></li><li><a href="spec-ai-daten-und-skripte.html">ai/ Daten und Skripte</a></li></ul>
+  </nav>
+  <main id="inhalt" class="content">
+    <div class="page-tools" role="group" aria-label="Codebeispiele"><button type="button" id="code-open">Code aufklappen</button><button type="button" id="code-close">Code einklappen</button></div>
+    <h1 id="07-fehlerbehandlung">Fehlerbehandlung</h1>
+<p>Zweck: Legt fest, wie die App erwartete Fehler typisiert, zurückgibt, anzeigt und protokolliert, wie unerwartete Fehler (Bugs) aufgefangen werden und wie schwere Berechnungen mit Abbruch und Zeitlimit laufen.
+Gilt für: <code>lib/core/error/</code>, <code>lib/core/job/</code>, <code>logic/</code> (nur die flutterfreien Dateien), alle Tool-Modelle und Views, <code>ToolHost</code>, <code>ToolLoader</code>.
+Hängt ab von: <a class="spec" href="spec-01-architektur.html"><code>01-architektur.md</code></a> (Importregeln), <a class="spec" href="spec-03-framework.html"><code>03-framework.md</code></a> (<code>ToolModel</code>, <code>ToolHost</code>, <code>Capability</code>), <a class="spec" href="spec-04-ui-kit.html"><code>04-ui-kit.md</code></a> (<code>GcwErrorView</code>, <code>GcwResultArea</code>, <code>GcwJobArea</code>, <code>showGcwSnack</code>), <a class="spec" href="spec-05-app-rahmen.html"><code>05-app-rahmen.md</code></a> (<code>ErrorSnackHost</code>, Notfallseite), <a class="spec" href="spec-06-zustand.html"><code>06-zustand.md</code></a> (Speicherprobleme), <a class="spec" href="spec-08-web-und-plattform.html"><code>08-web-und-plattform.md</code></a> (Web-Läufer), <a class="spec" href="spec-10-tests.html"><code>10-tests.md</code></a>.</p>
+<h2 id="1-grundsatze">1. Grundsätze</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ERR-1</td>
+<td>Erwartete Fehler (ungültige Eingabe, kaputte Datei, fehlende Fähigkeit, Netzausfall, Grenze überschritten, Abbruch) sind <code>AppException</code>-Untertypen. In <code>logic/</code> werden sie als <code>Result&lt;T&gt;</code> zurückgegeben oder von tiefen Hilfsfunktionen geworfen und vom ersten Aufrufer mit Feld- oder Tool-Wissen per <code>runCatching</code> in <code>Err</code> gewandelt.</td>
+</tr>
+<tr>
+<td>ERR-2</td>
+<td>Bugs (<code>RangeError</code>, <code>StateError</code>, Typfehler) werden nie in <code>Err</code> verpackt. Sie steigen auf, bis <code>guard</code>, <code>ErrorBoundary</code> oder ein globaler Hook sie fängt, werden protokolliert und als "Unerwarteter Fehler" gezeigt (<code>InternalException</code>).</td>
+</tr>
+<tr>
+<td>ERR-3</td>
+<td>Jeder <code>catch</code> wandelt in <code>Err</code>/<code>AppException</code>, meldet an <code>ErrorCenter</code> oder wirft weiter. Ausnahme nur mit dem Kommentar <code>// IGNORE: &lt;Grund&gt;</code> (ERR-93).</td>
+</tr>
+<tr>
+<td>ERR-4</td>
+<td>Jede Fehlerklasse hat genau eine Anzeigeart (Abschnitt 5). Tools wählen sie nicht.</td>
+</tr>
+<tr>
+<td>ERR-5</td>
+<td>Derselbe Fehler wird nie zweimal angezeigt.</td>
+</tr>
+<tr>
+<td>ERR-6</td>
+<td>Diagnosen, Logs und Meldungen enthalten nie Eingaben, Feldwerte, Dateinamen, Koordinaten, URLs mit Parametern oder <code>toString()</code> fremder Exceptions (Abschnitt 10).</td>
+</tr>
+<tr>
+<td>ERR-7</td>
+<td><code>logic/</code> enthält keine UI-Texte, keine <code>BuildContext</code>-Nutzung und keine Freitext-Exceptions (<code>Exception('…')</code>). <code>null</code> ist kein stiller Fehler.</td>
+</tr>
+<tr>
+<td>ERR-8</td>
+<td>Das Modell kennt keinen <code>BuildContext</code>. Ergebnisse sind keine Felder: Ein synchrones Tool liefert <code>Result&lt;T&gt; get result</code> als Getter, Feldfehler sind daraus abgeleitet, es gibt keinen zweiten Zustand.</td>
+</tr>
+<tr>
+<td>ERR-9</td>
+<td>Fehlerpfade sind ohne Plattform-Mocks testbar (Abschnitt 16). Keine <code>dart:io</code>-Fehlertypen im Tool-Code; Adapter in <code>platform/</code> wandeln sie in <code>AppException</code>.</td>
+</tr>
+<tr id="err-10">
+<td>ERR-10</td>
+<td>Es gibt keinen Crash-Reporter eines Drittanbieters. Der <code>ErrorReporter</code> ist standardmäßig ein No-op.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Schichten:</p>
+<details class="code" open><summary><span class="code-lang">Code</span> <span class="code-sep">·</span> <span class="code-hint">logic/ (reines Dart)   gibt Result&lt;T&gt; zurück / wirft AppException        Bugs steigen auf</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="hl">logic/ (reines Dart)   gibt Result&lt;T&gt; zurück / wirft AppException        Bugs steigen auf
+Model (ToolModel [+ ToolErrorState])   leitet Fehler als Zustand ab (Getter) bzw. fängt in guard()
+View (GcwResultArea, errorText am Feld, GcwErrorView, showGcwSnack)
+ErrorBoundary(scope)   Build-Fehler im Teilbaum → Fallback → Vollfläche + &quot;Erneut versuchen&quot;
+ErrorCenter (Ring 50)  ← FlutterError.onError · PlatformDispatcher.onError · guard · StorageProblem
+AppLog (Ring 500) · ErrorReporter (Standard: no-op)
+</code></pre></div></details>
+<h2 id="2-appexception-taxonomie">2. <code>AppException</code>-Taxonomie</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="err-11">
+<td>ERR-11</td>
+<td><code>AppException</code> ist eine <code>sealed class</code> ohne Flutter-Import (<code>core/error/app_exception.dart</code>) und von <code>logic/</code> importierbar. Jeder Untertyp trägt nur Metadaten, nie Nutzerfreitext.</td>
+</tr>
+<tr id="err-12">
+<td>ERR-12</td>
+<td>Jeder Untertyp hat <code>code</code> (stabiles <code>snake_case</code>, geht in Diagnosen; nicht der Typname, weil <code>runtimeType</code> im Web-Release minifiziert sein kann), <code>messageKey</code> (ARB-Schlüssel = gen-l10n-Getter, <code>lowerCamelCase</code>), <code>userAction</code> und <code>severity</code>.</td>
+</tr>
+<tr id="err-13">
+<td>ERR-13</td>
+<td><code>toString()</code> liefert <code>AppException(&lt;code&gt;)</code> und nie Nutzerdaten. <code>diagnostics</code> enthält <code>code</code>, <code>messageKey</code> und untertypspezifische, eingabefreie Felder.</td>
+</tr>
+<tr id="err-14">
+<td>ERR-14</td>
+<td><code>InvalidInputException.position</code> ist der Index des fehlerhaften Zeichens, nie das Zeichen selbst. <code>fieldId</code> ist die statische Feld-ID.</td>
+</tr>
+<tr id="err-15">
+<td>ERR-15</td>
+<td><code>InvalidInputException.isSilent</code> ist <code>true</code> bei <code>problem == empty</code>; ein leeres Feld ist neutral und zeigt keinen Fehler.</td>
+</tr>
+<tr id="err-16">
+<td>ERR-16</td>
+<td><code>InternalException.fromObject(cause, stack)</code> behält nur <code>cause.runtimeType</code> und den Stack, nie den Text der Ursache. Es ist der einzige Untertyp mit <code>UserAction.report</code>.</td>
+</tr>
+<tr id="err-17">
+<td>ERR-17</td>
+<td><code>CancelledException</code> wird nie angezeigt.</td>
+</tr>
+<tr id="err-18">
+<td>ERR-18</td>
+<td>Tool-spezifische Texte (z. B. ein Schlüsselfehler) laufen über <code>InvalidInputException</code> mit <code>InputProblem.inconsistent</code> und einem Text-Override im View, nicht über neue Untertypen.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Untertyp</th>
+<th>Felder</th>
+<th><code>code</code></th>
+<th><code>messageKey</code></th>
+<th><code>userAction</code></th>
+<th><code>severity</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>InvalidInputException</code></td>
+<td><code>fieldId?</code>, <code>problem: InputProblem</code>, <code>min?</code>, <code>max?</code>, <code>position?</code></td>
+<td><code>invalid_input</code></td>
+<td><code>errorInput&lt;Problem&gt;</code>, z. B. <code>errorInputEmpty</code>, <code>errorInputTooShort</code>, <code>errorInputTooLong</code>, <code>errorInputOutOfRange(min,max)</code>, <code>errorInputNotANumber</code>, <code>errorInputUnsupportedCharacter</code>, <code>errorInputInvalidFormat</code>, <code>errorInputInconsistent</code></td>
+<td><code>dismiss</code></td>
+<td><code>info</code></td>
+</tr>
+<tr>
+<td><code>UnsupportedOperationException</code></td>
+<td><code>operation</code> (statische ID)</td>
+<td><code>unsupported_operation</code></td>
+<td><code>errorUnsupportedOperation</code></td>
+<td><code>dismiss</code></td>
+<td><code>warning</code></td>
+</tr>
+<tr>
+<td><code>CapabilityMissingException</code></td>
+<td><code>capability: Capability</code></td>
+<td><code>capability_missing</code></td>
+<td><code>errorCapability&lt;Name&gt;</code>, z. B. <code>errorCapabilityCamera</code>, <code>errorCapabilityFileSystem</code></td>
+<td><code>dismiss</code></td>
+<td><code>warning</code></td>
+</tr>
+<tr>
+<td><code>AppIoException</code></td>
+<td><code>kind: IoKind</code>, <code>retryable</code></td>
+<td><code>io_file</code>, <code>io_network</code>, <code>io_timeout</code>, <code>io_permission</code></td>
+<td><code>errorIo&lt;Kind&gt;</code>, z. B. <code>errorIoNetwork</code>, <code>errorIoPermission</code></td>
+<td><code>retry</code> wenn <code>retryable</code>, sonst <code>dismiss</code></td>
+<td><code>warning</code></td>
+</tr>
+<tr>
+<td><code>CancelledException</code></td>
+<td>–</td>
+<td><code>cancelled</code></td>
+<td>– (nie angezeigt)</td>
+<td><code>none</code></td>
+<td><code>info</code></td>
+</tr>
+<tr>
+<td><code>DataFormatException</code></td>
+<td><code>kind: DataKind</code></td>
+<td><code>data_corruptFile</code>, <code>data_unknownFormat</code>, <code>data_invalidEncoding</code>, <code>data_truncated</code></td>
+<td><code>errorData&lt;Kind&gt;</code></td>
+<td><code>dismiss</code></td>
+<td><code>warning</code></td>
+</tr>
+<tr>
+<td><code>LimitExceededException</code></td>
+<td><code>limit: LimitKind</code>, <code>max?</code></td>
+<td><code>limit_inputSize</code>, <code>limit_resultSize</code>, <code>limit_iterations</code>, <code>limit_time</code>, <code>limit_memory</code></td>
+<td><code>errorLimit&lt;Kind&gt;</code>, z. B. <code>errorLimitInputSize(max)</code>, <code>errorLimitTime</code></td>
+<td><code>dismiss</code></td>
+<td><code>warning</code></td>
+</tr>
+<tr>
+<td><code>InternalException</code></td>
+<td><code>causeType</code>, <code>stack?</code></td>
+<td><code>internal</code></td>
+<td><code>errorInternal</code></td>
+<td><code>report</code></td>
+<td><code>error</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="err-19">
+<td>ERR-19</td>
+<td><code>UserAction.retry</code> zeigt in <code>GcwErrorView</code> "Erneut versuchen", nur wenn <code>onRetry</code> übergeben ist. <code>dismiss</code> verlangt keine Aktion. <code>report</code> zeigt "Fehlerdetails kopieren" und "Fehler melden". <code>none</code> zeigt nichts.</td>
+</tr>
+<tr id="err-20">
+<td>ERR-20</td>
+<td><code>ErrorSeverity</code> hat die Stufen <code>info</code>, <code>warning</code>, <code>error</code>, <code>fatal</code>. <code>fatal</code> löst in der <code>ErrorBoundary</code> die Eskalation auf die Vollfläche aus (ERR-48).</td>
+</tr>
+<tr id="err-21">
+<td>ERR-21</td>
+<td>Speicherprobleme werden in dieser Zuordnung an <code>ErrorCenter</code> gemeldet: <code>StorageProblem.corrupt</code> → <code>DataFormatException(corruptFile)</code>, <code>tooLarge</code> → <code>LimitExceededException(resultSize)</code>, <code>writeFailed</code> → <code>AppIoException(file)</code>, <code>quota</code> → <code>LimitExceededException(memory)</code>, <code>futureSchema</code> → <code>DataFormatException(unknownFormat)</code>; Scope <code>storage</code>, ohne Inhalt.</td>
+</tr>
+</tbody>
+</table></div>
+<details class="code" open><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">lib/core/error/app_exception.dart — Entwurf, kein Flutter-Import</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// lib/core/error/app_exception.dart — Entwurf, kein Flutter-Import</span>
+<span class="n">enum</span><span class="w"> </span><span class="n">UserAction</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">none</span><span class="p">,</span><span class="w"> </span><span class="n">dismiss</span><span class="p">,</span><span class="w"> </span><span class="n">retry</span><span class="p">,</span><span class="w"> </span><span class="n">report</span><span class="w"> </span><span class="p">}</span>
+<span class="n">enum</span><span class="w"> </span><span class="n">ErrorSeverity</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">info</span><span class="p">,</span><span class="w"> </span><span class="n">warning</span><span class="p">,</span><span class="w"> </span><span class="n">error</span><span class="p">,</span><span class="w"> </span><span class="n">fatal</span><span class="w"> </span><span class="p">}</span>
+<span class="n">enum</span><span class="w"> </span><span class="n">InputProblem</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">empty</span><span class="p">,</span><span class="w"> </span><span class="n">tooShort</span><span class="p">,</span><span class="w"> </span><span class="n">tooLong</span><span class="p">,</span><span class="w"> </span><span class="n">outOfRange</span><span class="p">,</span><span class="w"> </span><span class="n">notANumber</span><span class="p">,</span><span class="w"> </span><span class="n">unsupportedCharacter</span><span class="p">,</span><span class="w"> </span><span class="n">invalidFormat</span><span class="p">,</span><span class="w"> </span><span class="n">inconsistent</span><span class="w"> </span><span class="p">}</span>
+<span class="n">enum</span><span class="w"> </span><span class="n">IoKind</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">file</span><span class="p">,</span><span class="w"> </span><span class="n">network</span><span class="p">,</span><span class="w"> </span><span class="n">timeout</span><span class="p">,</span><span class="w"> </span><span class="n">permission</span><span class="w"> </span><span class="p">}</span>
+<span class="n">enum</span><span class="w"> </span><span class="n">DataKind</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">corruptFile</span><span class="p">,</span><span class="w"> </span><span class="n">unknownFormat</span><span class="p">,</span><span class="w"> </span><span class="n">invalidEncoding</span><span class="p">,</span><span class="w"> </span><span class="n">truncated</span><span class="w"> </span><span class="p">}</span>
+<span class="n">enum</span><span class="w"> </span><span class="n">LimitKind</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">inputSize</span><span class="p">,</span><span class="w"> </span><span class="n">resultSize</span><span class="p">,</span><span class="w"> </span><span class="n">iterations</span><span class="p">,</span><span class="w"> </span><span class="n">time</span><span class="p">,</span><span class="w"> </span><span class="n">memory</span><span class="w"> </span><span class="p">}</span>
+
+<span class="n">sealed</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">AppException</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">Exception</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">AppException</span><span class="p">();</span>
+<span class="w">  </span><span class="kt">String</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">code</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">String</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">messageKey</span><span class="p">;</span>
+<span class="w">  </span><span class="n">UserAction</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">userAction</span><span class="p">;</span>
+<span class="w">  </span><span class="n">ErrorSeverity</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">severity</span><span class="p">;</span>
+<span class="w">  </span><span class="n">Map</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">Object</span><span class="o">?&gt;</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">diagnostics</span><span class="p">;</span><span class="w">      </span><span class="c1">// input-free</span>
+<span class="p">}</span>
+<span class="kd">final</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">InvalidInputException</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">AppException</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">InvalidInputException</span><span class="p">({</span><span class="k">this</span><span class="p">.</span><span class="n">fieldId</span><span class="p">,</span><span class="w"> </span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">problem</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">min</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">max</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">position</span><span class="p">});</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="kt">String</span><span class="o">?</span><span class="w"> </span><span class="n">fieldId</span><span class="p">;</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">InputProblem</span><span class="w"> </span><span class="n">problem</span><span class="p">;</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">num</span><span class="o">?</span><span class="w"> </span><span class="n">min</span><span class="p">,</span><span class="w"> </span><span class="n">max</span><span class="p">;</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">int</span><span class="o">?</span><span class="w"> </span><span class="n">position</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">isSilent</span><span class="p">;</span><span class="w">                         </span><span class="c1">// problem == InputProblem.empty</span>
+<span class="p">}</span>
+<span class="kd">final</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">UnsupportedOperationException</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">AppException</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">UnsupportedOperationException</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="n">operation</span><span class="p">);</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">operation</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="kd">final</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">CapabilityMissingException</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">AppException</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">CapabilityMissingException</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="n">capability</span><span class="p">);</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">Capability</span><span class="w"> </span><span class="n">capability</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="kd">final</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">AppIoException</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">AppException</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">AppIoException</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="n">kind</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="k">this</span><span class="p">.</span><span class="n">retryable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">});</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">IoKind</span><span class="w"> </span><span class="n">kind</span><span class="p">;</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">retryable</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="kd">final</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">CancelledException</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">AppException</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">CancelledException</span><span class="p">();</span><span class="w"> </span><span class="p">}</span>
+<span class="kd">final</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">DataFormatException</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">AppException</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">DataFormatException</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="n">kind</span><span class="p">);</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">DataKind</span><span class="w"> </span><span class="n">kind</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="kd">final</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">LimitExceededException</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">AppException</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">LimitExceededException</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="n">limit</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="k">this</span><span class="p">.</span><span class="n">max</span><span class="p">});</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">LimitKind</span><span class="w"> </span><span class="n">limit</span><span class="p">;</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">num</span><span class="o">?</span><span class="w"> </span><span class="n">max</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="kd">final</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">InternalException</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">AppException</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">InternalException</span><span class="p">({</span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">causeType</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">stack</span><span class="p">});</span>
+<span class="w">  </span><span class="kd">factory</span><span class="w"> </span><span class="n">InternalException</span><span class="p">.</span><span class="n">fromObject</span><span class="p">(</span><span class="kt">Object</span><span class="w"> </span><span class="n">cause</span><span class="p">,</span><span class="w"> </span><span class="n">StackTrace</span><span class="o">?</span><span class="w"> </span><span class="n">stack</span><span class="p">);</span><span class="w">   </span><span class="c1">// text of cause is dropped</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">causeType</span><span class="p">;</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">StackTrace</span><span class="o">?</span><span class="w"> </span><span class="n">stack</span><span class="p">;</span>
+<span class="p">}</span></code></pre></div></details>
+<h2 id="3-resultt-und-runcatching">3. <code>Result&lt;T&gt;</code> und <code>runCatching</code></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="err-22">
+<td>ERR-22</td>
+<td><code>Result&lt;T&gt;</code> ist <code>sealed</code> mit <code>Ok&lt;T&gt;(value)</code> und <code>Err&lt;T&gt;(error)</code> (<code>core/error/result.dart</code>, kein Flutter-Import).</td>
+</tr>
+<tr id="err-23">
+<td>ERR-23</td>
+<td><code>Result.when(ok:, err:)</code> wertet beide Fälle aus; <code>errorOrNull</code> liefert die Ausnahme oder <code>null</code>; <code>valueOrThrow</code> wirft bei <code>Err</code> die <code>AppException</code>.</td>
+</tr>
+<tr id="err-24">
+<td>ERR-24</td>
+<td><code>runCatching(body)</code> wandelt eine geworfene <code>AppException</code> in <code>Err</code> und lässt jede andere Ausnahme aufsteigen (ERR-2).</td>
+</tr>
+<tr id="err-25">
+<td>ERR-25</td>
+<td><code>ToolErrorState.guard</code> (Abschnitt 12) ist die asynchrone Entsprechung für Aktionen im Modell.</td>
+</tr>
+</tbody>
+</table></div>
+<details class="code" open><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">lib/core/error/result.dart — Entwurf, kein Flutter-Import</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// lib/core/error/result.dart — Entwurf, kein Flutter-Import</span>
+<span class="n">sealed</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Result</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">Result</span><span class="p">();</span>
+<span class="w">  </span><span class="n">R</span><span class="w"> </span><span class="n">when</span><span class="o">&lt;</span><span class="n">R</span><span class="o">&gt;</span><span class="p">({</span><span class="kd">required</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="kt">Function</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="kd">required</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="kt">Function</span><span class="p">(</span><span class="n">AppException</span><span class="w"> </span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="n">err</span><span class="p">});</span>
+<span class="w">  </span><span class="n">AppException</span><span class="o">?</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">errorOrNull</span><span class="p">;</span>
+<span class="w">  </span><span class="n">T</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">valueOrThrow</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="kd">final</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Ok</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Result</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Ok</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="n">value</span><span class="p">);</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">value</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="kd">final</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Err</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Result</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Err</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="n">error</span><span class="p">);</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">AppException</span><span class="w"> </span><span class="n">error</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="n">Result</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">runCatching</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="kt">Function</span><span class="p">()</span><span class="w"> </span><span class="n">body</span><span class="p">);</span><span class="w">   </span><span class="c1">// AppException -&gt; Err, everything else propagates</span></code></pre></div></details>
+<h2 id="4-errormessage-textregel">4. <code>errorMessage</code> (Textregel)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="err-26">
+<td>ERR-26</td>
+<td>Der Text einer Fehlermeldung kommt aus <strong>einer</strong> Funktion <code>String errorMessage(AppLocalizations l, AppException e)</code> (<code>core/error/error_texts.dart</code>) mit einem exhaustiven <code>switch</code> über den <code>sealed</code>-Typ und je Untertyp einem <code>switch</code> über das Enum. Kein dynamischer Lookup per String-Schlüssel.</td>
+</tr>
+<tr id="err-27">
+<td>ERR-27</td>
+<td>Kein Aufrufer verwendet <code>e.toString()</code> oder <code>e.message</code> als Anzeigetext.</td>
+</tr>
+<tr id="err-28">
+<td>ERR-28</td>
+<td><code>errorMessage</code> liefert für <code>CancelledException</code> den leeren String und für alle anderen Untertypen einen nicht leeren Text.</td>
+</tr>
+<tr id="err-29">
+<td>ERR-29</td>
+<td>Neue Fehlerschlüssel stehen nur in <code>app_en.arb</code> (R4); jeder <code>messageKey</code> existiert dort. Platzhalter (<code>min</code>, <code>max</code>) sind typisiert.</td>
+</tr>
+<tr id="err-30">
+<td>ERR-30</td>
+<td>Gemeinsame Schlüssel: <code>errorRetry</code>, <code>errorReset</code>, <code>errorCopyDetails</code>, <code>errorReport</code>, <code>errorDetails</code>, <code>errorUnexpectedSnack</code>, <code>commonCancel</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-darstellungsregeln">5. Darstellungsregeln</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Fall</th>
+<th>Anzeige</th>
+<th>Baustein</th>
+</tr>
+</thead>
+<tbody>
+<tr id="err-31">
+<td>ERR-31</td>
+<td><code>InvalidInputException</code> mit <code>fieldId</code></td>
+<td>Text <strong>unter dem Feld</strong>, Symbol zusätzlich zur Farbe</td>
+<td><code>errorText:</code> des Eingabe-Widgets, <code>Result.fieldError(context, fieldId)</code></td>
+</tr>
+<tr id="err-32">
+<td>ERR-32</td>
+<td><code>InvalidInputException</code> mit <code>problem == empty</code></td>
+<td>nichts (neutral), Platzhalter im Ergebnis</td>
+<td><code>GcwResultArea(placeholder:)</code></td>
+</tr>
+<tr id="err-33">
+<td>ERR-33</td>
+<td>Berechnung scheitert (<code>LimitExceeded</code>, <code>DataFormat</code>, <code>UnsupportedOperation</code>, Eingabefehler ohne Feldbezug)</td>
+<td>Fehlerkarte im <strong>Ergebnisbereich</strong>; Eingabe bleibt bedienbar</td>
+<td><code>GcwErrorView(compact: true)</code></td>
+</tr>
+<tr id="err-34">
+<td>ERR-34</td>
+<td>Nebenaktion scheitert (Kopieren, Teilen, Export; flüchtig)</td>
+<td>Snackbar 4 s, ggf. "Erneut"</td>
+<td><code>showGcwErrorSnack</code></td>
+</tr>
+<tr id="err-35">
+<td>ERR-35</td>
+<td>Entscheidung nötig (Berechtigung mit Einstellungs-Link, Überschreiben)</td>
+<td>Dialog, nie für bloße Information</td>
+<td><code>showGcwConfirm</code></td>
+</tr>
+<tr id="err-36">
+<td>ERR-36</td>
+<td>Tool kann nicht starten (<code>CapabilityMissing</code> beim Öffnen, Build-Fehler, unbekannte Route, Ladefehler Abschnitt 15)</td>
+<td>Vollfläche</td>
+<td><code>GcwErrorView</code></td>
+</tr>
+<tr id="err-37">
+<td>ERR-37</td>
+<td><code>CancelledException</code></td>
+<td>keine Anzeige</td>
+<td>–</td>
+</tr>
+<tr id="err-38">
+<td>ERR-38</td>
+<td>Globaler, nicht zuordenbarer Fehler (async, Layout, Paint)</td>
+<td>Snackbar "Unerwarteter Fehler" mit "Details" (Sheet mit <code>GcwErrorView</code>); höchstens eine je 10 s</td>
+<td><code>ErrorSnackHost</code></td>
+</tr>
+<tr id="err-39">
+<td>ERR-39</td>
+<td>Fähigkeit <code>requires</code> fehlt</td>
+<td>Hinweis statt Inhalt, im Rahmen (<a class="spec dec" href="spec-ai-entscheidungen.html#a4">A4</a>)</td>
+<td><code>GcwNotice</code> (<a class="spec" href="spec-04-ui-kit.html#4-ausgabe-output"><code>04-ui-kit.md §4</a></code>)</td>
+</tr>
+<tr id="err-40">
+<td>ERR-40</td>
+<td>Speicher-Safe-Mode</td>
+<td>dauerhafter, nicht wegklickbarer Hinweis (<a class="spec" href="spec-06-zustand.html#12-startsequenz-und-safe-mode"><code>06-zustand.md</code> §12</a>)</td>
+<td><code>GcwNotice(kind: warning)</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="err-41">
+<td>ERR-41</td>
+<td>Fehleranzeigen setzen <code>Semantics(liveRegion: true)</code>; Knöpfe sind mindestens 48 dp hoch; Text bricht um statt abzuschneiden, bis Textskala 3.0 ohne Überlauf.</td>
+</tr>
+<tr id="err-42">
+<td>ERR-42</td>
+<td>Nach einem <code>await</code> wird nur angezeigt, wenn <code>context.mounted</code>.</td>
+</tr>
+<tr id="err-43">
+<td>ERR-43</td>
+<td><code>showGcwSnack</code> zeigt eine Snackbar zur Zeit (ersetzt die vorige), Länge höchstens 300 Zeichen. <code>showGcwErrorSnack(context, error, {onRetry})</code> tut nichts bei <code>CancelledException</code>.</td>
+</tr>
+<tr id="err-44">
+<td>ERR-44</td>
+<td><code>GcwErrorView</code> zeigt Symbol (nicht nur Farbe), Meldung aus <code>errorMessage</code> und einklappbar "Technische Details" (Debug: Exception-Text; Release: nur Diagnose nach Abschnitt 10).</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-globale-hooks">6. Globale Hooks</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="err-45">
+<td>ERR-45</td>
+<td><code>installErrorHooks(ErrorCenter)</code> läuft im Start als Schritt 2, vor jedem Code, der scheitern kann (<a class="spec" href="spec-06-zustand.html#12-startsequenz-und-safe-mode"><code>06-zustand.md</code> §12</a>). Es setzt <code>FlutterError.onError</code> (Debug: zusätzlich <code>FlutterError.presentError</code>; Release still), <code>PlatformDispatcher.instance.onError</code> (meldet, liefert <code>true</code>) und <code>ErrorWidget.builder = GcwErrorFallback</code>.</td>
+</tr>
+<tr id="err-46">
+<td>ERR-46</td>
+<td>Der <code>ErrorCenter</code> wird injiziert (<code>ErrorCenterScope</code>), nicht als Singleton gehalten. <code>AppLog.instance</code> ist als Komfort erlaubt; Tests erzeugen eigene Instanzen.</td>
+</tr>
+<tr id="err-47">
+<td>ERR-47</td>
+<td><code>runZonedGuarded</code> wird im Produktionscode nicht verwendet; als Testhilfe ist es erlaubt.</td>
+</tr>
+</tbody>
+</table></div>
+<details class="code" open><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">lib/core/error/install_error_hooks.dart — Entwurf</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// lib/core/error/install_error_hooks.dart — Entwurf</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">installErrorHooks</span><span class="p">(</span><span class="n">ErrorCenter</span><span class="w"> </span><span class="n">center</span><span class="p">);</span></code></pre></div></details>
+<h2 id="7-errorboundary">7. <code>ErrorBoundary</code></h2>
+<p>Was ein <code>ErrorBoundary</code> fängt:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fehlerort</th>
+<th>Gefangen?</th>
+<th>Verhalten</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>eigener <code>builder</code>-Callback der Boundary</td>
+<td>ja, per <code>try/catch</code></td>
+<td><code>report</code>, Vollflächen-Karte</td>
+</tr>
+<tr>
+<td><code>build()</code>/<code>initState</code> eines Nachfahren</td>
+<td>nein (Framework)</td>
+<td><code>FlutterError.onError</code>, dann ersetzt <code>ErrorWidget.builder</code> nur dieses Widget; <code>GcwErrorFallback</code> findet seine Boundary über den Baum (<code>ErrorBoundary.maybeOf</code>) und meldet per Post-Frame-Callback <code>childFailed</code>; die Boundary ersetzt den <strong>ganzen</strong> Teilbaum durch <code>GcwErrorView</code></td>
+</tr>
+<tr>
+<td><code>layout</code>/<code>paint</code> eines RenderObjects</td>
+<td>nein</td>
+<td>nur <code>FlutterError.onError</code>, Scope <code>global</code>, Snackbar (ERR-38)</td>
+</tr>
+<tr>
+<td>synchrone Handler (<code>onPressed</code>)</td>
+<td>nein</td>
+<td>Handler rufen Modellmethoden mit <code>guard</code></td>
+</tr>
+<tr>
+<td><code>await</code>, nicht erwartete Futures</td>
+<td>nein</td>
+<td><code>guard</code>, sonst <code>PlatformDispatcher.onError</code> (Scope <code>global</code>)</td>
+</tr>
+<tr>
+<td>Fehler oberhalb von <code>MaterialApp</code> oder im Fallback</td>
+<td>nein</td>
+<td>Fallback ohne Theme/L10n lauffähig (ERR-52); Notfallseite im Start</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="err-48">
+<td>ERR-48</td>
+<td><code>ErrorBoundary({scope, child | builder, onReset, escalate = true})</code>: <code>scope</code> ist <code>tool:&lt;id&gt;</code>, <code>app</code> oder <code>page:&lt;name&gt;</code>; genau eines von <code>child</code> und <code>builder</code> ist gesetzt. <code>ToolHost</code> setzt <code>scope: 'tool:&lt;id&gt;'</code> und <code>onReset: model.reset</code>.</td>
+</tr>
+<tr id="err-49">
+<td>ERR-49</td>
+<td><strong>Eskalation</strong> (<code>escalate: true</code>): Nach dem ersten Build-Fehler im Teilbaum zeigt die Boundary die Vollfläche (<code>GcwErrorView</code>); ein halb gezeichnetes Tool bleibt nie stehen. Mit <code>escalate: false</code> bleibt nur der Fallback-Kasten am Fehlerort.</td>
+</tr>
+<tr id="err-50">
+<td>ERR-50</td>
+<td><strong>Retry:</strong> "Erneut versuchen" erhöht eine Generation und ersetzt den Schlüssel (<code>ValueKey(_generation)</code>) um den Teilbaum; alle <code>State</code>-Objekte darunter werden neu erzeugt. Das <code>ToolModel</code> liegt im <code>ToolHost</code> außerhalb der Boundary und bleibt erhalten. Retry geschieht nur durch den Nutzer, nie automatisch.</td>
+</tr>
+<tr id="err-51">
+<td>ERR-51</td>
+<td><strong>Reset:</strong> Ist <code>onReset</code> gesetzt, bietet die Karte "Eingaben zurücksetzen". <code>_reset</code> ruft <code>onReset</code> und danach Retry. Liegt die Ursache im Modell, hilft Retry allein nicht; dafür gibt es den Reset.</td>
+</tr>
+<tr id="err-52">
+<td>ERR-52</td>
+<td><strong>Fallback:</strong> <code>GcwErrorFallback</code> ist ein kleines normales Widget (Rahmen in <code>colorScheme.error</code>, Mindesthöhe 48 dp, höchstens 480 dp breit, <code>Semantics(liveRegion: true)</code>), nutzt nur <code>Theme.of</code> (Standardwerte ohne <code>MaterialApp</code>) und prüft die Lokalisierung defensiv (ohne Lokalisierung fester englischer Text "Unexpected error"). Es greift auf keine Modelle zu und macht keine Netz- oder Plattformaufrufe.</td>
+</tr>
+<tr id="err-53">
+<td>ERR-53</td>
+<td>Ein Marker (<code>_InFallback</code>) verhindert Rekursion: Steht er schon im Baum, gibt der Fallback nur ein schlichtes <code>ErrorWidget</code> zurück.</td>
+</tr>
+<tr id="err-54">
+<td>ERR-54</td>
+<td>Beim <code>childFailed</code> ruft die Boundary <code>ErrorCenter.attribute(exception, scope)</code>, damit der als <code>global</code> erfasste Eintrag den Scope erhält. Der Scope entsteht aus der Position im Baum, nicht aus einer Registry.</td>
+</tr>
+<tr id="err-55">
+<td>ERR-55</td>
+<td>Baut ein fehlerhaftes Widget jeden Frame neu, meldet <code>onError</code> jedes Mal; <code>ErrorCenter</code> dedupliziert (ERR-57), nach der Eskalation endet die Schleife.</td>
+</tr>
+<tr id="err-56">
+<td>ERR-56</td>
+<td>Der Fallback wird mit Widget-Tests in <code>Column</code>, <code>Row</code>, <code>ListView</code>, <code>Stack</code>, 0×0 und Textskala 3.0 geprüft.</td>
+</tr>
+</tbody>
+</table></div>
+<details class="code" open><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">lib/core/error/error_boundary.dart — Entwurf</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// lib/core/error/error_boundary.dart — Entwurf</span>
+<span class="kd">abstract</span><span class="w"> </span><span class="n">interface</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">ErrorBoundaryHandle</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">String</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">scope</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">childFailed</span><span class="p">(</span><span class="n">FlutterErrorDetails</span><span class="w"> </span><span class="n">details</span><span class="p">);</span><span class="w">      </span><span class="c1">// called by the fallback, post frame</span>
+<span class="p">}</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">ErrorBoundary</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">StatefulWidget</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">ErrorBoundary</span><span class="p">({</span><span class="k">super</span><span class="p">.</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">scope</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">child</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">builder</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">onReset</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">escalate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">});</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">scope</span><span class="p">;</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">Widget</span><span class="o">?</span><span class="w"> </span><span class="n">child</span><span class="p">;</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">WidgetBuilder</span><span class="o">?</span><span class="w"> </span><span class="n">builder</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">VoidCallback</span><span class="o">?</span><span class="w"> </span><span class="n">onReset</span><span class="p">;</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">escalate</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">static</span><span class="w"> </span><span class="n">ErrorBoundaryHandle</span><span class="o">?</span><span class="w"> </span><span class="n">maybeOf</span><span class="p">(</span><span class="n">BuildContext</span><span class="w"> </span><span class="n">c</span><span class="p">);</span>
+<span class="p">}</span></code></pre></div></details>
+<h2 id="8-errorcenter">8. <code>ErrorCenter</code></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="err-57">
+<td>ERR-57</td>
+<td><code>ErrorCenter</code> ist ein <code>ChangeNotifier</code> mit Ringpuffer (Kapazität 50) von <code>ErrorRecord(error, stack, scope, firstSeen, lastSeen, count, handled)</code>.</td>
+</tr>
+<tr id="err-58">
+<td>ERR-58</td>
+<td><strong>Dedupe:</strong> Zwei Meldungen mit gleichem <code>dedupeKey</code> (<code>scope|code|erste Stackzeile</code>) innerhalb von 5 s erhöhen <code>count</code> und <code>lastSeen</code> des vorhandenen Eintrags, statt einen neuen anzulegen.</td>
+</tr>
+<tr id="err-59">
+<td>ERR-59</td>
+<td><code>report(error, stack, {scope = 'global', handled = false})</code> wandelt Nicht-<code>AppException</code>-Objekte in <code>InternalException</code>, schreibt einen Logeintrag (<code>error:&lt;code&gt;</code>) und ruft bei <code>severity &gt;= error</code> und <code>!handled</code> den <code>ErrorReporter</code>.</td>
+</tr>
+<tr id="err-60">
+<td>ERR-60</td>
+<td><code>handled == true</code> bedeutet, dass eine View den Fehler schon zeigt (<code>guard</code>); er erzeugt keine zweite Anzeige.</td>
+</tr>
+<tr id="err-61">
+<td>ERR-61</td>
+<td><code>reportFlutter(FlutterErrorDetails)</code> meldet nicht <code>silent</code>e Fehler.</td>
+</tr>
+<tr id="err-62">
+<td>ERR-62</td>
+<td><code>attribute(exception, scope)</code> ordnet den Eintrag, der aus genau diesem Objekt (Identität) entstand, nachträglich dem Scope zu.</td>
+</tr>
+<tr id="err-63">
+<td>ERR-63</td>
+<td><code>scoped(scope)</code> liefert einen Broadcast-Strom der Einträge dieses Scopes; <code>recent</code> liefert die Liste.</td>
+</tr>
+<tr id="err-64">
+<td>ERR-64</td>
+<td><code>ErrorCenter</code> benachrichtigt nie synchron während einer Build-Phase: außerhalb der Phase <code>idle</code> per Post-Frame-Callback.</td>
+</tr>
+<tr id="err-65">
+<td>ERR-65</td>
+<td>Ring-Größe 50, Dedupe-Fenster 5 s und Log-Ring 500 sind Standardwerte des Konstruktors und im Test änderbar.</td>
+</tr>
+</tbody>
+</table></div>
+<details class="code" open><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">lib/core/error/error_center.dart — Entwurf</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// lib/core/error/error_center.dart — Entwurf</span>
+<span class="kd">final</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">ErrorRecord</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">AppException</span><span class="w"> </span><span class="n">error</span><span class="p">;</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">StackTrace</span><span class="o">?</span><span class="w"> </span><span class="n">stack</span><span class="p">;</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">scope</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">DateTime</span><span class="w"> </span><span class="n">firstSeen</span><span class="p">;</span><span class="w"> </span><span class="n">DateTime</span><span class="w"> </span><span class="n">lastSeen</span><span class="p">;</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="p">;</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">handled</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">String</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">dedupeKey</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">ErrorCenter</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">ChangeNotifier</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">ErrorCenter</span><span class="p">({</span><span class="kd">required</span><span class="w"> </span><span class="n">AppLog</span><span class="w"> </span><span class="n">log</span><span class="p">,</span><span class="w"> </span><span class="n">ErrorReporter</span><span class="w"> </span><span class="n">reporter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">NoopErrorReporter</span><span class="p">(),</span>
+<span class="w">      </span><span class="kt">int</span><span class="w"> </span><span class="n">capacity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">50</span><span class="p">,</span><span class="w"> </span><span class="n">Duration</span><span class="w"> </span><span class="n">dedupeWindow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Duration</span><span class="p">(</span><span class="nl">seconds:</span><span class="w"> </span><span class="m">5</span><span class="p">)});</span>
+<span class="w">  </span><span class="n">List</span><span class="o">&lt;</span><span class="n">ErrorRecord</span><span class="o">&gt;</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">recent</span><span class="p">;</span>
+<span class="w">  </span><span class="n">Stream</span><span class="o">&lt;</span><span class="n">ErrorRecord</span><span class="o">&gt;</span><span class="w"> </span><span class="n">scoped</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">scope</span><span class="p">);</span>
+<span class="w">  </span><span class="n">ErrorRecord</span><span class="w"> </span><span class="n">report</span><span class="p">(</span><span class="kt">Object</span><span class="w"> </span><span class="n">error</span><span class="p">,</span><span class="w"> </span><span class="n">StackTrace</span><span class="o">?</span><span class="w"> </span><span class="n">stack</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="kt">String</span><span class="w"> </span><span class="n">scope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'global'</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">handled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">});</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">reportFlutter</span><span class="p">(</span><span class="n">FlutterErrorDetails</span><span class="w"> </span><span class="n">d</span><span class="p">);</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">attribute</span><span class="p">(</span><span class="kt">Object</span><span class="w"> </span><span class="n">exception</span><span class="p">,</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">scope</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="kd">abstract</span><span class="w"> </span><span class="n">interface</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">ErrorReporter</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">report</span><span class="p">(</span><span class="n">ErrorRecord</span><span class="w"> </span><span class="n">record</span><span class="p">);</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// must not throw</span>
+<span class="kd">final</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">NoopErrorReporter</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">ErrorReporter</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">NoopErrorReporter</span><span class="p">();</span><span class="w"> </span><span class="p">}</span></code></pre></div></details>
+<h2 id="9-applog">9. <code>AppLog</code></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="err-66">
+<td>ERR-66</td>
+<td><code>AppLog</code> hält einen Ringpuffer (Kapazität 500) von <code>LogEntry(level, tag, message, time, scope?)</code> mit <code>LogLevel { debug, info, warning, error }</code> und Methoden <code>d</code>, <code>i</code>, <code>w</code>, <code>e</code>.</td>
+</tr>
+<tr id="err-67">
+<td>ERR-67</td>
+<td>Nachrichten sind feste Texte plus Codes, nie Nutzerdaten. <code>logic/</code> loggt nicht (es gibt <code>Result</code> zurück).</td>
+</tr>
+<tr id="err-68">
+<td>ERR-68</td>
+<td>Debug: Ring plus <code>debugPrint</code>. Release (App und Web): nur Ring, keine Ausgabe, keine Datei.</td>
+</tr>
+<tr id="err-69">
+<td>ERR-69</td>
+<td>Es wird nichts über das Netz gesendet. Eine spätere <code>ErrorReporter</code>-Implementierung sendet nur nach ausdrücklicher Zustimmung an einen Endpunkt des Projekts und nur den Inhalt des <code>DiagnosticsReport</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-diagnose-ohne-nutzerdaten">10. Diagnose ohne Nutzerdaten</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="err-70">
+<td>ERR-70</td>
+<td><code>DiagnosticsReport.build(record, app:)</code> erzeugt einen Text mit App-Version und Build, Plattform (<code>android</code>, <code>ios</code>, <code>web-js</code>, <code>web-wasm</code>), Locale, den <code>diagnostics</code> der Ausnahme, <code>scope</code> (statische Tool-ID), <code>count</code> und einem Stack von höchstens 12 Zeilen mit entfernten lokalen Pfaden vor <code>package:</code>.</td>
+</tr>
+<tr id="err-71">
+<td>ERR-71</td>
+<td><strong>Nicht enthalten:</strong> Eingaben, Feldwerte, Dateinamen und -inhalte, Koordinaten, URLs mit Parametern, <code>exception.toString()</code> fremder Typen, Gerätename, IDs, genaue Zeitstempel. Erlaubt sind <code>position</code> und <code>fieldId</code>.</td>
+</tr>
+<tr id="err-72">
+<td>ERR-72</td>
+<td>Der Text ist vor dem Kopieren unter "Technische Details" sichtbar.</td>
+</tr>
+<tr id="err-73">
+<td>ERR-73</td>
+<td>"Fehlerdetails kopieren" nutzt <code>Clipboard.setData</code>; scheitert es (Web-Berechtigung), erscheint ein auswählbares Textfeld.</td>
+</tr>
+<tr id="err-74">
+<td>ERR-74</td>
+<td>"Fehler melden" öffnet <code>AppLinks.issueNew</code> extern (<code>url_launcher</code>). Die Diagnose steht nie in der URL, sondern wird vorher in die Zwischenablage kopiert ("Bitte im Ticket einfügen"). Liefert <code>launchUrl</code> <code>false</code>, zeigt eine Snackbar die URL zum Kopieren.</td>
+</tr>
+<tr id="err-75">
+<td>ERR-75</td>
+<td><code>AppLinks.issueNew</code> ist ein Platzhalter für den Tracker des Projekts und wird vom Maintainer festgelegt.</td>
+</tr>
+<tr id="err-76">
+<td>ERR-76</td>
+<td>Im Web-Release lesbare Stacks setzen <code>--source-maps</code> voraus (<a class="spec" href="spec-08-web-und-plattform.html#32-build-befehle"><code>08-web-und-plattform.md §3.2</a></code>).</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="11-jobs">11. Jobs</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="err-77">
+<td>ERR-77</td>
+<td>Arbeit, die bei zulässiger Maximaleingabe länger als eine Bildzeit (16 ms) dauern kann, läuft über <code>ToolJobController</code>; kürzere Arbeit bleibt ein synchroner Getter. Die Maximaleingabe ist begrenzt (<code>LimitExceededException</code>).</td>
+</tr>
+<tr id="err-78">
+<td>ERR-78</td>
+<td><code>JobSink</code> (<code>core/job/job_sink.dart</code>, kein Flutter-Import) bietet <code>progress(double)</code>, <code>count(int)</code> und <code>Future&lt;void&gt; checkpoint()</code>. <code>NoopJobSink</code> dient Tests und synchronen Aufrufern.</td>
+</tr>
+<tr id="err-79">
+<td>ERR-79</td>
+<td>Schleifen in <code>logic/</code> rufen <code>await sink.checkpoint()</code> mindestens alle 1 024 Iterationen. Im Web ist das der einzige Weg, die UI atmen zu lassen.</td>
+</tr>
+<tr id="err-80">
+<td>ERR-80</td>
+<td><code>JobTask&lt;I, O&gt; = FutureOr&lt;O&gt; Function(I input, JobSink sink)</code> ist eine Top-Level- oder <code>static</code>-Funktion. Sie fängt weder Modell noch <code>BuildContext</code> noch <code>ChangeNotifier</code> ein; <code>I</code> und <code>O</code> sind einfache, sendbare Daten.</td>
+</tr>
+<tr id="err-81">
+<td>ERR-81</td>
+<td><code>JobState&lt;O&gt;</code> ist <code>sealed</code>: <code>JobIdle</code>, <code>JobRunning({fraction?, count?})</code>, <code>JobDone(value)</code>, <code>JobFailed(error)</code>.</td>
+</tr>
+<tr id="err-82">
+<td>ERR-82</td>
+<td><code>ToolJobController&lt;I, O&gt;</code> lebt im <code>ToolModel</code>. <code>run(input)</code> bricht einen laufenden Lauf ab; nur der neueste Lauf wirkt (veraltete Ergebnisse werden verworfen). <code>retry()</code> wiederholt die letzte Eingabe, <code>cancel()</code> bricht ab, <code>dispose()</code> bricht ab. Der Standard für das Zeitlimit ist 30 s und pro Tool überschreibbar; Überschreitung ergibt <code>LimitExceededException(time)</code>.</td>
+</tr>
+<tr id="err-83">
+<td>ERR-83</td>
+<td>Abbruch ist kein Fehler: <code>Err(CancelledException)</code> ergibt <code>JobIdle</code>. Eine <code>InternalException</code> aus dem Lauf geht mit <code>handled: true</code> an den <code>ErrorCenter</code>.</td>
+</tr>
+<tr id="err-84">
+<td>ERR-84</td>
+<td><strong>App (Isolate):</strong> Der Läufer nutzt <code>Isolate.spawn</code> mit Port, <code>errorsAreFatal: true</code>, <code>onError</code> und <code>onExit</code>. <code>cancel</code>, Zeitlimit und Ergebnis beenden den Isolate hart. <code>AppException</code> wird als Zustand gesendet (nur einfache Felder), jede andere Ausnahme als <code>InternalException</code>. <code>compute()</code> und <code>Isolate.run</code> werden nicht verwendet (kein Fortschritt, kein Abbruch).</td>
+</tr>
+<tr id="err-85">
+<td>ERR-85</td>
+<td><strong>Web (kooperativ, Spike <a class="spec dec" href="spec-ai-offen.html#s15">S15</a>):</strong> Der Läufer enthält kein <code>dart:isolate</code> und läuft auf der Event-Loop in Arbeitsscheiben von etwa 8 ms. <code>checkpoint()</code> wirft bei Abbruch <code>CancelledException</code>, bei Zeitüberschreitung <code>LimitExceededException(time)</code> und gibt sonst nach verbrauchter Scheibe per <code>Future.delayed(Duration.zero)</code> die Event-Loop frei. Vor dem ersten Lauf wird einmal gewartet, damit der Zustand "läuft" gezeichnet wird. Die App-Läufer-Datei und die Web-Läufer-Datei haben dieselbe Signatur <code>startJob</code>; die Auswahl erfolgt per bedingtem Import (<code>dart.library.js_interop</code>).</td>
+</tr>
+<tr id="err-86">
+<td>ERR-86</td>
+<td>Eine Funktion ohne <code>checkpoint()</code> friert im Web die UI ein, ist nicht abbrechbar und hat kein Zeitlimit. Sie gilt als Review-Befund; ein Test mit zählendem <code>JobSink</code> prüft die Aufrufe.</td>
+</tr>
+<tr id="err-87">
+<td>ERR-87</td>
+<td>Jobs laufen inline im Ergebnisbereich (<code>GcwJobArea</code>), nicht als modaler Dialog. Eine Eingabeänderung startet neu. Jede Job-Anzeige hat "Abbrechen". Ein Tab-Wechsel bricht den Job ab (<a class="spec" href="spec-06-zustand.html#92-semantik"><code>06-zustand.md §9.2</a></code> <a class="spec req" href="spec-06-zustand.html#st-117">ST-117</a>).</td>
+</tr>
+<tr id="err-123">
+<td>ERR-123</td>
+<td><strong>Austauschbarer Starter für Tests:</strong> <code>ToolJobController.debugJobStarter</code> (<code>@visibleForTesting static JobStarter?</code>) ersetzt <code>startJob</code>. <code>null</code> (Standard) startet den Läufer nach ERR-84/ERR-85. Der Test-Harnisch setzt den Starter auf den <code>ManualJobRunner</code> (<a class="spec" href="spec-10-tests.html#47-fakes-der-adapter"><code>10-tests.md §4.7</a></code>), der Ergebnis, Fortschritt, Abbruch und Zeitlimit auf Kommando liefert, und setzt ihn nach jedem Test zurück. Produktivcode setzt <code>debugJobStarter</code> nie.</td>
+</tr>
+<tr id="err-88">
+<td>ERR-88</td>
+<td><code>GcwJobArea</code> zeigt: <code>JobIdle</code> → Platzhalter; <code>JobRunning</code> → <code>LinearProgressIndicator(value: fraction)</code>, Zähler und "Abbrechen"; <code>JobFailed</code> → <code>GcwErrorView(compact, onRetry: controller.retry)</code>; <code>JobDone</code> → Inhalt.</td>
+</tr>
+</tbody>
+</table></div>
+<details class="code" open><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">lib/core/job/job_sink.dart — Entwurf, kein Flutter-Import</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// lib/core/job/job_sink.dart — Entwurf, kein Flutter-Import</span>
+<span class="kd">abstract</span><span class="w"> </span><span class="n">interface</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">JobSink</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">progress</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">fraction</span><span class="p">);</span><span class="w">                </span><span class="c1">// 0..1</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">count</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">);</span><span class="w">                             </span><span class="c1">// progress without known total</span>
+<span class="w">  </span><span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">checkpoint</span><span class="p">();</span><span class="w">                     </span><span class="c1">// web: yields, throws on cancel/timeout; app: cheap no-op</span>
+<span class="p">}</span>
+<span class="kd">typedef</span><span class="w"> </span><span class="n">JobTask</span><span class="o">&lt;</span><span class="n">I</span><span class="p">,</span><span class="w"> </span><span class="n">O</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FutureOr</span><span class="o">&lt;</span><span class="n">O</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">Function</span><span class="p">(</span><span class="n">I</span><span class="w"> </span><span class="n">input</span><span class="p">,</span><span class="w"> </span><span class="n">JobSink</span><span class="w"> </span><span class="n">sink</span><span class="p">);</span>
+
+<span class="c1">// lib/core/job/tool_job_controller.dart — Entwurf</span>
+<span class="n">sealed</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">JobState</span><span class="o">&lt;</span><span class="n">O</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">JobState</span><span class="p">();</span><span class="w"> </span><span class="p">}</span>
+<span class="kd">final</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">JobIdle</span><span class="o">&lt;</span><span class="n">O</span><span class="o">&gt;</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">JobState</span><span class="o">&lt;</span><span class="n">O</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">JobIdle</span><span class="p">();</span><span class="w"> </span><span class="p">}</span>
+<span class="kd">final</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">JobRunning</span><span class="o">&lt;</span><span class="n">O</span><span class="o">&gt;</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">JobState</span><span class="o">&lt;</span><span class="n">O</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">JobRunning</span><span class="p">({</span><span class="k">this</span><span class="p">.</span><span class="n">fraction</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">count</span><span class="p">});</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">double</span><span class="o">?</span><span class="w"> </span><span class="n">fraction</span><span class="p">;</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">int</span><span class="o">?</span><span class="w"> </span><span class="n">count</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="kd">final</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">JobDone</span><span class="o">&lt;</span><span class="n">O</span><span class="o">&gt;</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">JobState</span><span class="o">&lt;</span><span class="n">O</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">JobDone</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="n">value</span><span class="p">);</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">O</span><span class="w"> </span><span class="n">value</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="kd">final</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">JobFailed</span><span class="o">&lt;</span><span class="n">O</span><span class="o">&gt;</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">JobState</span><span class="o">&lt;</span><span class="n">O</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">JobFailed</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="n">error</span><span class="p">);</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">AppException</span><span class="w"> </span><span class="n">error</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">ToolJobController</span><span class="o">&lt;</span><span class="n">I</span><span class="p">,</span><span class="w"> </span><span class="n">O</span><span class="o">&gt;</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">ChangeNotifier</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nd">@visibleForTesting</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="n">JobStarter</span><span class="o">?</span><span class="w"> </span><span class="n">debugJobStarter</span><span class="p">;</span><span class="w">   </span><span class="c1">// null: startJob of the platform runner (ERR-123)</span>
+<span class="w">  </span><span class="n">ToolJobController</span><span class="p">(</span><span class="n">JobTask</span><span class="o">&lt;</span><span class="n">I</span><span class="p">,</span><span class="w"> </span><span class="n">O</span><span class="o">&gt;</span><span class="w"> </span><span class="n">task</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="n">Duration</span><span class="o">?</span><span class="w"> </span><span class="n">timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Duration</span><span class="p">(</span><span class="nl">seconds:</span><span class="w"> </span><span class="m">30</span><span class="p">),</span><span class="w"> </span><span class="n">ErrorCenter</span><span class="o">?</span><span class="w"> </span><span class="n">center</span><span class="p">,</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">scope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'global'</span><span class="p">});</span>
+<span class="w">  </span><span class="n">JobState</span><span class="o">&lt;</span><span class="n">O</span><span class="o">&gt;</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">state</span><span class="p">;</span>
+<span class="w">  </span><span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">run</span><span class="p">(</span><span class="n">I</span><span class="w"> </span><span class="n">input</span><span class="p">);</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">retry</span><span class="p">();</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">cancel</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="c1">// core/job/job_runner_io.dart | job_runner_web.dart (conditional import), same signature:</span>
+<span class="c1">// startJob&lt;I, O&gt;(task, input, {timeout, onProgress}) -&gt; RunningJob&lt;O&gt;{ Future&lt;Result&lt;O&gt;&gt; result; void cancel(); }</span>
+<span class="kd">typedef</span><span class="w"> </span><span class="n">JobStarter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RunningJob</span><span class="o">&lt;</span><span class="n">O</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">Function</span><span class="o">&lt;</span><span class="n">I</span><span class="p">,</span><span class="w"> </span><span class="n">O</span><span class="o">&gt;</span><span class="p">(</span><span class="n">JobTask</span><span class="o">&lt;</span><span class="n">I</span><span class="p">,</span><span class="w"> </span><span class="n">O</span><span class="o">&gt;</span><span class="w"> </span><span class="n">task</span><span class="p">,</span><span class="w"> </span><span class="n">I</span><span class="w"> </span><span class="n">input</span><span class="p">,</span>
+<span class="w">    </span><span class="p">{</span><span class="n">Duration</span><span class="o">?</span><span class="w"> </span><span class="n">timeout</span><span class="p">,</span><span class="w"> </span><span class="kd">required</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="kt">Function</span><span class="p">(</span><span class="kt">double</span><span class="o">?</span><span class="w"> </span><span class="n">fraction</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">?</span><span class="w"> </span><span class="n">count</span><span class="p">)</span><span class="w"> </span><span class="n">onProgress</span><span class="p">});</span></code></pre></div></details>
+<h2 id="12-toolerrorstate">12. <code>ToolErrorState</code></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="err-89">
+<td>ERR-89</td>
+<td><code>ToolErrorState</code> ist ein Mixin <code>on ChangeNotifier</code> (<code>core/tool/tool_error_state.dart</code>); <code>ToolModel</code> bleibt unverändert. Aktions- und Job-Tools nutzen es.</td>
+</tr>
+<tr id="err-90">
+<td>ERR-90</td>
+<td><code>attachErrors(ErrorCenter, scope)</code> wird vom <code>ToolHost</code> in <code>initState</code> aufgerufen (<code>scope: 'tool:&lt;id&gt;'</code>).</td>
+</tr>
+<tr id="err-91">
+<td>ERR-91</td>
+<td><code>guard(action)</code> setzt <code>error = null</code>, führt die Aktion aus und benachrichtigt danach immer. <code>CancelledException</code> ist still (<code>// IGNORE: the user cancelled, not an error</code>). Jede andere Ausnahme wird zu <code>error</code>: eine <code>AppException</code> unverändert, alles andere als <code>InternalException</code>; sie wird mit <code>handled: true</code> an den <code>ErrorCenter</code> gemeldet.</td>
+</tr>
+<tr id="err-92">
+<td>ERR-92</td>
+<td>Event-Handler in Views rufen Modellmethoden mit <code>guard</code>; sie fangen nicht selbst.</td>
+</tr>
+</tbody>
+</table></div>
+<details class="code" open><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">lib/core/tool/tool_error_state.dart — Entwurf</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// lib/core/tool/tool_error_state.dart — Entwurf</span>
+<span class="kd">mixin</span><span class="w"> </span><span class="nc">ToolErrorState</span><span class="w"> </span><span class="kd">on</span><span class="w"> </span><span class="n">ChangeNotifier</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">AppException</span><span class="o">?</span><span class="w"> </span><span class="n">error</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">attachErrors</span><span class="p">(</span><span class="n">ErrorCenter</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">scope</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">guard</span><span class="p">(</span><span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">Function</span><span class="p">()</span><span class="w"> </span><span class="n">action</span><span class="p">);</span>
+<span class="p">}</span></code></pre></div></details>
+<h2 id="13-regeln-fur-code">13. Regeln für Code</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="err-93">
+<td>ERR-93</td>
+<td>Kein leerer <code>catch</code>. Ausnahme: ein <code>catch</code> mit dem Kommentar <code>// IGNORE: &lt;Grund&gt;</code> in der ersten Zeile des Blocks und höchstens einem <code>AppLog.d</code>-Aufruf.</td>
+</tr>
+<tr id="err-94">
+<td>ERR-94</td>
+<td>Kein <code>catch (_) { return null; }</code>; der Aufrufer bekommt <code>Result&lt;T&gt;</code> mit passendem Untertyp.</td>
+</tr>
+<tr id="err-95">
+<td>ERR-95</td>
+<td>Kein <code>print(</code>. Ausgabe nur über <code>AppLog</code> (<code>d</code>, <code>i</code>, <code>w</code>, <code>e</code>).</td>
+</tr>
+<tr id="err-96">
+<td>ERR-96</td>
+<td>Kein <code>throw Exception('…')</code> und kein Werfen von Strings. Erwartete Fehler sind <code>AppException</code>, Bugs <code>StateError</code>/<code>ArgumentError</code>/<code>RangeError</code>.</td>
+</tr>
+<tr id="err-97">
+<td>ERR-97</td>
+<td>Kein Kontrollfluss über Exceptions (z. B. <code>catch (e) { return false; }</code> als Validierung); stattdessen <code>bool</code> oder <code>Result</code>.</td>
+</tr>
+<tr id="err-98">
+<td>ERR-98</td>
+<td>Keine Fehler als i18n-Schlüssel in Datenobjekten (<code>Uint8ListText('…_exception_…')</code>); stattdessen <code>Err(AppIoException(…))</code>.</td>
+</tr>
+<tr id="err-99">
+<td>ERR-99</td>
+<td><code>logic/</code> darf <code>core/error/app_exception.dart</code>, <code>core/error/result.dart</code> und <code>core/job/job_sink.dart</code> importieren (<a class="spec dec" href="spec-ai-entscheidungen.html#d9">D9</a>); sonst nichts aus <code>core/error</code> und <code>core/job</code>.</td>
+</tr>
+<tr id="err-100">
+<td>ERR-100</td>
+<td>Lints <code>avoid_print</code>, <code>empty_catches</code>, <code>only_throw_errors</code> und <code>use_build_context_synchronously</code> sind aktiv (<a class="spec" href="spec-01-architektur.html#71-analyse"><code>01-architektur.md §7.1</a></code>).</td>
+</tr>
+<tr id="err-101">
+<td>ERR-101</td>
+<td>Alter Fehlerpfad-Code (Tabelle in Abschnitt 14) kommt im neuen Code nicht vor; ein Prüfskript zählt <code>catch (…) {}</code>, <code>print(</code>, <code>showSnackBar(</code>, <code>GCWAsyncExecuter</code>, <code>showGCWAlertDialog</code> im neuen Code und verlangt null Treffer.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="14-migration-alter-muster">14. Migration alter Muster</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Altes Muster</th>
+<th>Neu</th>
+<th>Hinweis</th>
+</tr>
+</thead>
+<tbody>
+<tr id="err-102">
+<td>ERR-102</td>
+<td><code>showSnackBar(i18n(context, 'x_error'), context)</code> nach Validierung</td>
+<td><code>Err(InvalidInputException(…))</code> → Feldfehler bzw. Ergebnisbereich</td>
+<td>Snackbar nur für flüchtige Nebenaktionen</td>
+</tr>
+<tr id="err-103">
+<td>ERR-103</td>
+<td><code>showSnackBar(i18n(context, 'common_clipboard_copied'), context)</code> (Erfolg)</td>
+<td><code>showGcwSnack(context, l10n.commonClipboardCopied)</code></td>
+<td>Erfolgsmeldung bleibt Snackbar</td>
+</tr>
+<tr id="err-104">
+<td>ERR-104</td>
+<td><code>showGCWAlertDialog(…)</code> für Hinweise und Fehler</td>
+<td><code>GcwErrorView</code> oder Snackbar</td>
+<td>Dialog nur bei Entscheidung</td>
+</tr>
+<tr id="err-105">
+<td>ERR-105</td>
+<td><code>showGCWAlertDialog</code>/<code>showDeleteAlertDialog</code> als Bestätigung</td>
+<td><code>showGcwConfirm</code></td>
+<td>kein Fehlerpfad</td>
+</tr>
+<tr id="err-106">
+<td>ERR-106</td>
+<td><code>try { … } catch (e) {}</code></td>
+<td><code>runCatching</code> + <code>Err</code>, oder <code>// IGNORE: …</code> + <code>AppLog.d</code>, oder entfernen</td>
+<td></td>
+</tr>
+<tr id="err-107">
+<td>ERR-107</td>
+<td><code>catch (_) { return null; }</code></td>
+<td><code>Result&lt;T&gt;</code> mit passendem Untertyp</td>
+<td></td>
+</tr>
+<tr id="err-108">
+<td>ERR-108</td>
+<td><code>Uint8ListText('common_loadfile_exception_nofile', …)</code> + <code>i18n(context, data.text)</code></td>
+<td><code>Result&lt;Uint8List&gt;</code> mit <code>Err(AppIoException(IoKind.file))</code></td>
+<td>dynamischer Lookup entfällt</td>
+</tr>
+<tr id="err-109">
+<td>ERR-109</td>
+<td>Tool-<code>ErrorCode</code> + <code>addPostFrameCallback</code> + Snackbar</td>
+<td><code>Result&lt;T&gt;</code> aus der Logik, <code>GcwResultArea</code></td>
+<td>kein Callback im Build</td>
+</tr>
+<tr id="err-110">
+<td>ERR-110</td>
+<td><code>print(…)</code></td>
+<td><code>AppLog.d/i/w/e</code></td>
+<td></td>
+</tr>
+<tr id="err-111">
+<td>ERR-111</td>
+<td><code>GCWAsyncExecuter</code> (Overlay, <code>Isolate.spawn</code>, <code>kIsWeb</code>-Zweig)</td>
+<td><code>ToolJobController</code> + <code>GcwJobArea</code></td>
+<td>Web-Zweig nur noch im Läufer</td>
+</tr>
+<tr id="err-112">
+<td>ERR-112</td>
+<td><code>onEvent</code> für Zwischenergebnisse eines Jobs</td>
+<td><code>JobSink.count/progress</code>; Zwischenergebnisse über einen Ereigniskanal, falls ein Tool sie braucht (<a class="spec" href="spec-09-tools.html#4-standard-schema"><code>09-tools.md §4</a></code>)</td>
+<td></td>
+</tr>
+<tr id="err-113">
+<td>ERR-113</td>
+<td><code>throw Exception('ZIP file not created')</code></td>
+<td><code>throw AppIoException(IoKind.file)</code> oder <code>Err</code></td>
+<td>kein Freitext</td>
+</tr>
+<tr id="err-114">
+<td>ERR-114</td>
+<td><code>catch (e) { return false; }</code> als Validierung (z. B. Datum)</td>
+<td><code>bool</code>/<code>Result</code> ohne Exception als Kontrollfluss</td>
+<td></td>
+</tr>
+<tr id="err-115">
+<td>ERR-115</td>
+<td>keine globalen Handler</td>
+<td><code>installErrorHooks</code> im Start</td>
+<td></td>
+</tr>
+<tr id="err-116">
+<td>ERR-116</td>
+<td>leere <code>catch</code> bei i18n-Lookups (<code>registry.dart</code>)</td>
+<td>entfällt (typisierte <code>ToolTexts</code>)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="15-ladefehler-lazy-loading">15. Ladefehler (Lazy-Loading)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="err-117">
+<td>ERR-117</td>
+<td>Scheitert das Nachladen eines Tool-Moduls (<code>deferred as</code>, D11) im <code>ToolLoader</code>, meldet der Loader <code>AppIoException(IoKind.network, retryable: true)</code>; eine Zeitüberschreitung beim Laden <code>AppIoException(IoKind.timeout, retryable: true)</code>.</td>
+</tr>
+<tr id="err-118">
+<td>ERR-118</td>
+<td>Die Tool-Seite zeigt den Ladefehler als Vollfläche (<code>GcwErrorView</code>) mit "Erneut versuchen" (<code>userAction == retry</code>). Der Rahmen (Seitenleiste, Navigation) bleibt bedienbar (<a class="spec dec" href="spec-ai-entscheidungen.html#a7">A7</a>).</td>
+</tr>
+<tr id="err-119">
+<td>ERR-119</td>
+<td>"Erneut versuchen" ruft <code>ToolLoader.load</code> erneut für dasselbe Tool auf und zeigt bis zum Ergebnis den Ladezustand. Ob ein fehlgeschlagenes <code>loadLibrary()</code> erneut versucht werden kann, ist ungeprüft (Spike <a class="spec dec" href="spec-ai-offen.html#s8">S8</a>).</td>
+</tr>
+<tr id="err-120">
+<td>ERR-120</td>
+<td>Ein Ladefehler erzeugt höchstens einen <code>ErrorCenter</code>-Eintrag je Versuch (Scope <code>tool:&lt;id&gt;</code>, <code>handled: true</code>); er löst keine Snackbar aus (ERR-5).</td>
+</tr>
+<tr id="err-121">
+<td>ERR-121</td>
+<td>Eine unbekannte Tool-Route und <code>CapabilityMissing</code> beim Öffnen sind ebenfalls Vollflächenfehler (ERR-36), ohne Retry.</td>
+</tr>
+<tr id="err-122">
+<td>ERR-122</td>
+<td>Auf Android ohne Play-Feature-Module sind Importe normal (Spike <a class="spec dec" href="spec-ai-offen.html#s9">S9</a>); Ladefehler treten dort nicht auf, der Pfad bleibt für das Web verbindlich.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="16-abnahme">16. Abnahme</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Test-ID</th>
+<th>Prüfung</th>
+<th>Anforderungen</th>
+</tr>
+</thead>
+<tbody>
+<tr id="t-err-01">
+<td>T-ERR-01</td>
+<td>Taxonomie: je Untertyp <code>code</code>, <code>messageKey</code>, <code>userAction</code>, <code>severity</code> gleich der Tabelle; <code>toString()</code> und <code>diagnostics</code> enthalten keine Eingabe (Test setzt einen auffälligen Marker in ein Feld)</td>
+<td>ERR-11 bis ERR-16</td>
+</tr>
+<tr id="t-err-02">
+<td>T-ERR-02</td>
+<td>Jeder <code>messageKey</code> existiert in <code>app_en.arb</code>; <code>errorMessage</code> liefert nicht leeren Text (außer <code>CancelledException</code>) für jeden Untertyp und jedes Enum</td>
+<td>ERR-26 bis ERR-29</td>
+</tr>
+<tr id="t-err-03">
+<td>T-ERR-03</td>
+<td><code>Result</code>/<code>runCatching</code>: <code>AppException</code> → <code>Err</code>, <code>StateError</code> steigt auf; <code>valueOrThrow</code> wirft die <code>AppException</code></td>
+<td>ERR-22 bis ERR-24</td>
+</tr>
+<tr id="t-err-04">
+<td>T-ERR-04</td>
+<td>Logik-Fehlerpfade je Tool: je <code>Err</code>/<code>throw</code> ein Fall, geprüft nach Typ, <code>fieldId</code>, <code>problem</code>/<code>limit</code> (kein Textvergleich)</td>
+<td>ERR-1, ERR-14</td>
+</tr>
+<tr id="t-err-05">
+<td>T-ERR-05</td>
+<td>GUI: ungültige Eingabe → Text unter dem Feld, keine zweite Meldung im Ergebnisbereich; leere Eingabe → kein Fehler, Platzhalter sichtbar</td>
+<td>ERR-31, ERR-32, ERR-5</td>
+</tr>
+<tr id="t-err-06">
+<td>T-ERR-06</td>
+<td>GUI: Berechnung scheitert → kompakte <code>GcwErrorView</code> im Ergebnisbereich, Eingabe bedienbar; Nebenaktion → Snackbar; <code>CancelledException</code> → keine Anzeige</td>
+<td>ERR-33, ERR-34, ERR-37</td>
+</tr>
+<tr id="t-err-07">
+<td>T-ERR-07</td>
+<td><code>ErrorBoundary</code>: Build-Fehler wird gefangen, Eskalation auf Vollfläche, Retry baut neu auf und das Modell überlebt, Reset, eigener <code>builder</code>, Fallback in <code>Column</code>/<code>Row</code>/<code>ListView</code>/<code>Stack</code>/0×0/Textskala 3.0, Rekursionsschutz</td>
+<td>ERR-48 bis ERR-56</td>
+</tr>
+<tr id="t-err-08">
+<td>T-ERR-08</td>
+<td><code>ErrorCenter</code>: Ring (Überlauf), Dedupe im Fenster und außerhalb, <code>attribute</code> (Scope nachträglich), <code>scoped</code>-Strom, kein synchrones Benachrichtigen in der Build-Phase</td>
+<td>ERR-57 bis ERR-65</td>
+</tr>
+<tr id="t-err-09">
+<td>T-ERR-09</td>
+<td>Hooks: Verdrahtung von <code>FlutterError.onError</code>, <code>PlatformDispatcher.onError</code>, <code>ErrorWidget.builder</code> (Original wird im Test gesichert und per <code>addTearDown</code> zurückgesetzt)</td>
+<td>ERR-45, ERR-46</td>
+</tr>
+<tr id="t-err-10">
+<td>T-ERR-10</td>
+<td><code>DiagnosticsReport</code> enthält keine Eingabe, höchstens 12 Stackzeilen, keine lokalen Pfade; "Fehler melden" kopiert vor dem Öffnen</td>
+<td>ERR-70 bis ERR-74</td>
+</tr>
+<tr id="t-err-11">
+<td>T-ERR-11</td>
+<td><code>ToolJobController</code>: neuester Lauf gewinnt, Abbruch → <code>JobIdle</code>, Zeitlimit → <code>LimitKind.time</code>, Fehler → <code>JobFailed</code>, <code>InternalException</code> → <code>ErrorCenter</code> mit <code>handled</code>; Läufer-Tests zentral in <code>test/core/job/</code></td>
+<td>ERR-82, ERR-83</td>
+</tr>
+<tr id="t-err-12">
+<td>T-ERR-12</td>
+<td>Web-Läufer: <code>checkpoint</code> gibt nach der Scheibe frei, wirft bei Abbruch und Zeitlimit; zählender <code>JobSink</code> weist <code>checkpoint</code>-Aufrufe in Schleifen nach (Spike <a class="spec dec" href="spec-ai-offen.html#s15">S15</a>)</td>
+<td>ERR-79, ERR-85, ERR-86</td>
+</tr>
+<tr id="t-err-13">
+<td>T-ERR-13</td>
+<td>App-Läufer: Isolate wird bei Abbruch und Zeitlimit beendet; <code>AppException</code> und Fehler des Isolates kommen korrekt an</td>
+<td>ERR-84</td>
+</tr>
+<tr id="t-err-14">
+<td>T-ERR-14</td>
+<td><code>ToolErrorState.guard</code>: <code>AppException</code> → <code>error</code>, Bug → <code>InternalException</code>, Abbruch still, Benachrichtigung immer</td>
+<td>ERR-89 bis ERR-91</td>
+</tr>
+<tr id="t-err-15">
+<td>T-ERR-15</td>
+<td>Ladefehler: simulierter Fehler im <code>ToolLoader</code> → Vollfläche mit "Erneut versuchen", Rahmen bleibt, Retry lädt erneut; <code>retryable == true</code></td>
+<td>ERR-117 bis ERR-120</td>
+</tr>
+<tr id="t-err-16">
+<td>T-ERR-16</td>
+<td>Speicherprobleme: <code>StorageProblem</code> je Art → erwarteter Untertyp, Scope <code>storage</code>, kein Inhalt</td>
+<td>ERR-21</td>
+</tr>
+<tr id="t-err-17">
+<td>T-ERR-17</td>
+<td>Prüfskript (Architektur): null Treffer für leere <code>catch</code> ohne <code>// IGNORE:</code>, <code>print(</code>, <code>showSnackBar(</code>, <code>GCWAsyncExecuter</code>, <code>showGCWAlertDialog</code>, <code>throw Exception(</code>; <code>logic/</code> importiert nur die erlaubten <code>core/error</code>- und <code>core/job</code>-Dateien</td>
+<td>ERR-93 bis ERR-101</td>
+</tr>
+<tr id="t-err-18">
+<td>T-ERR-18</td>
+<td>Tool-Harnisch: <code>pumpTool</code> prüft am Ende, dass kein unerwarteter Fehler übrig ist (Sammler leer), in Hell/Dunkel, Textskala 1.0 und 3.0, Breite 360 dp; erwartete Fehler nur über <code>h.errors.take&lt;T&gt;()</code> (<a class="spec dec" href="spec-ai-entscheidungen.html#d12">D12</a>)</td>
+<td>ERR-2, ERR-9</td>
+</tr>
+</tbody>
+</table></div>
+    <nav class="pager" aria-label="Seitenfolge"><a class="prev" href="spec-06-zustand.html" rel="prev"><small>Zurück</small><span>Zustand, Verlauf und Speicher</span></a><a class="next" href="spec-08-web-und-plattform.html" rel="next"><small>Weiter</small><span>Web und Plattform</span></a></nav>
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="assets/handbuch.js"></script>
+</body>
+</html>

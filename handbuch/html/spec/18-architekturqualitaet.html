@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18-architekturqualitaet – GC Wizard 4.0</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="../assets/handbuch.css">
+<link rel="stylesheet" href="../assets/extra.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="../index.html">GC Wizard 4.0 – Handbuch</a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <p class="nav-title">Handbuch</p>
+    <ul class="pages"><li class="nav-group">Einstieg</li><li><a href="../00-einstieg.html">Einstieg: Wie dieses Handbuch funktioniert</a></li><li><a href="../03-konzepte.html">Alle Konzepte auf einen Blick</a></li><li><a href="../01-rundgang.html">Rundgang durch den Prototyp</a></li><li><a href="../02-prototyp.html">Der Prototyp von innen: Dateien, Datenfluss, Start</a></li><li class="nav-group">UI/UX: was man sieht</li><li><a href="../05-ui-ueberblick.html">UI/UX im Überblick: Quellen, Rahmen, Fensterklassen</a></li><li><a href="../09-ui-design.html">Design: Tokens, Farben, Typografie, Schriftstufen</a></li><li><a href="../06-ui-start-listen.html">Willkommen, Startseite, Suche, Werkzeuglisten, Favoriten</a></li><li><a href="../07-ui-tool-seite.html">Die Tool-Seite: Eingabe, Ergebnis, Aktionsleiste, Verlauf</a></li><li><a href="../31-zwischenablage.html">Zwischenablage und Kontextmenü</a></li><li><a href="../08-ui-tabs-menue.html">Tabs, Menü, Einstellungen, Capabilities</a></li><li class="nav-group">UI-Technik: wie es gebaut ist</li><li><a href="../57-ui-und-architektur.html">UI-Handbuch und Architektur: wer regelt was</a></li><li><a href="../55-ui.html">UI-Technik: Objektkatalog, Renderer, Bausteine</a></li><li><a href="../56-objektkatalog.html">Objektkatalog: alle Bausteine und ihre Abbildung</a></li><li><a href="../80-spezial.html">Spezialkomponenten</a></li><li class="nav-group">Architektur-Grundlagen</li><li><a href="../10-architektur.html">Architektur: Pakete, Schichten, Abhängigkeitsregel</a></li><li><a href="../12-tool-modell.html">Das Tool-Modell: Definition, Tool-Arten, Eintrag</a></li><li><a href="../13-feldmodell.html">Das Feldmodell: FieldSpec, Feldarten, zentrale Prüfung</a></li><li><a href="../15-generator.html">Der Generator: aus Ordnern wird die Registrierung</a></li><li><a href="../58-erweiterungen.html">Erweiterungspunkte im Überblick</a></li><li class="nav-group">Querschnittskonzepte</li><li><a href="../30-zustand.html">Zustand: Eingaben, Tabs, Verlauf, Favoriten, Persistenz</a></li><li><a href="../35-navigation.html">Navigation, Deeplinks und Web-Auslieferung</a></li><li><a href="../40-fehler.html">Fehler: melden, zeigen, abfangen</a></li><li><a href="../45-jobs.html">Lang laufende Tools (Jobs)</a></li><li><a href="../50-i18n.html">Texte, Übersetzungen und Suche</a></li><li class="nav-group">HowTos</li><li><a href="../20-neues-tool.html">HowTo: ein neues Tool bauen</a></li><li><a href="../21-familien.html">HowTo: Familien und Zahlenfolgen</a></li><li><a href="../22-symboltabellen.html">HowTo: Symboltabellen und Assets</a></li><li><a href="../23-coord-multitool.html">HowTo: Koordinatenformat und Multitool-Decoder</a></li><li><a href="../24-daten-erweiterungen.html">HowTo: Einheiten, Konstanten, Alphabete</a></li><li class="nav-group">Qualität, Auslieferung, Betrieb</li><li><a href="../60-tests.html">Tests: Logik, UI, Architektur</a></li><li><a href="../65-server.html">Server: derselbe Kern als REST-API</a></li><li><a href="../70-varianten.html">Build-Varianten: Normal, Gold, Nightly</a></li><li><a href="../90-build-pipeline.html">Build-Pipeline und Setup</a></li><li><a href="../75-abhaengigkeiten.html">Abhängigkeiten und Wrapper</a></li><li class="nav-group">Bewertung und Weiterarbeit</li><li><a href="../16-architektur-qualitaet.html">Architekturanalyse: Clean Architecture und SOLID</a></li><li><a href="../85-migration.html">Migration: vom Bestand zum Neubau</a></li><li><a href="../88-ai.html">Arbeiten mit AI-Agents</a></li><li class="nav-group">Referenz</li><li><a href="../95-glossar.html">Glossar</a></li><li><a href="../96-dart-flutter-referenz.html">Dart- und Flutter-Referenz für Einsteiger</a></li></ul>
+    <p class="nav-title">Quellen</p>
+    <ul class="pages">
+      <li><a href="../spec/README.html">Spezifikation</a></li>
+      <li><a href="../adr/README.html">ADR-Überblick</a></li>
+      <li><a href="../adr/index.html">Alle ADRs</a></li>
+      <li><a href="../zielbild.html">Zielbild</a></li>
+      <li><a href="../anforderungen.html">Anforderungen</a></li>
+      <li><a href="../ui-abgleich.html">UI-Abgleich</a></li>
+      <li><a href="../spikes/index.html">Spikes</a></li>
+      <li><a href="../prototype/HOWTO.html">Prototyp-HOWTO</a></li>
+      <li><a href="../ui/00-start.html">UI-/UX-Handbuch</a></li>
+    </ul>
+  </nav>
+  <main id="inhalt" class="content">
+<h1 id="18-architekturqualitaet-clean-architecture-solid">18 · Architekturqualität (Clean Architecture, SOLID)</h1>
+<p>Status: Entwurf (Runde 6.4) · Datum: 2026-12-01 · Betrifft: alle (Leitplanken 5.8)</p>
+<p>Diese Regeln machen die Qualitätsziele prüfbar. Erklärt werden sie im Handbuchkapitel <code>16-architektur-qualitaet.md</code>; hier stehen nur die Pflichten.</p>
+<h2 id="1-schichten-und-abhaengigkeiten">1. Schichten und Abhängigkeiten</h2>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Regel</th><th>Rückverweis</th><th>Prüfweg</th></tr></thead><tbody><tr><td>ARCH-001</td><td>Abhängigkeiten MÜSSEN nur nach innen zeigen: <code>gcw_app</code>/<code>gcw_server</code> → <code>gcw_core</code>; der Kern kennt weder App noch Server.</td><td>ARC-001, ADR-0002</td><td><code>architecture_test.dart</code></td></tr><tr><td>ARCH-002</td><td>Der Kern DARF NICHT <code>package:flutter</code>, <code>dart:ui</code>, <code>material_ui</code> oder App-/Server-Pakete importieren.</td><td>P2, Q3</td><td><code>architecture_test.dart</code></td></tr><tr><td>ARCH-003</td><td>Der Server DARF NICHT von der App oder Flutter abhängen.</td><td>P2</td><td><code>architecture_test.dart</code></td></tr><tr><td>ARCH-004</td><td>Ein neues Tool MUSS ohne Änderung an App, Server oder zentralen Listen nutzbar sein (Generator).</td><td>T1, T2</td><td><code>generated_test.dart</code></td></tr></tbody></table></div>
+<h2 id="2-ports-und-adapter">2. Ports und Adapter</h2>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Regel</th><th>Rückverweis</th><th>Prüfweg</th></tr></thead><tbody><tr><td>ARCH-005</td><td>Jede I/O-Fähigkeit (Assets, Speicher, Secrets, Dateien, Standort, Audio, Karte) MUSS im Kern als <strong>schmale Schnittstelle</strong> (Port) definiert sein.</td><td>5.8, Q4</td><td>Review</td></tr><tr><td>ARCH-006</td><td>Die Umsetzung (Adapter) liegt in <code>gcw_app</code>/<code>gcw_server</code>; der Kern importiert keine Plattform-API.</td><td>Q4, P2</td><td><code>imports_test.dart</code></td></tr><tr><td>ARCH-007</td><td>Die Verdrahtung MUSS in <strong>einer Composition Root</strong> (<code>main.dart</code>/Server-Start) erfolgen; Widgets erzeugen keine Stores/Clients.</td><td>5.8</td><td>Review, <code>services_test.dart</code></td></tr></tbody></table></div>
+<h2 id="3-solid">3. SOLID</h2>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Regel</th><th>Rückverweis</th><th>Prüfweg</th></tr></thead><tbody><tr><td>ARCH-008</td><td><strong>SRP:</strong> Jede Datei hat eine Verantwortung; eine Tool-Seite MUSS nur zusammensetzen, nicht Feldarten, Job und Verlauf selbst implementieren.</td><td>5.8</td><td>Review</td></tr><tr><td>ARCH-009</td><td><strong>OCP:</strong> Neue Tools, Formate, Folgen, Decoder und Symboltabellen MÜSSEN per Eintrag entstehen, nicht per Änderung zentraler Fallunterscheidungen.</td><td>T1, T4, ADR-0036</td><td><code>forbidden_api_test.dart</code></td></tr><tr><td>ARCH-010</td><td><strong>LSP:</strong> Jede Implementierung eines Ports MUSS den Vertrag einhalten (gleiche Fehler, gleiche Semantik); Abweichungen sind Vertragsfehler.</td><td>5.8</td><td>Contract-Tests</td></tr><tr><td>ARCH-011</td><td><strong>ISP:</strong> Schnittstellen bleiben klein (typisch ≤ 5 Methoden); Sammel-Interfaces sind unzulässig.</td><td>5.8</td><td>Review</td></tr><tr><td>ARCH-012</td><td><strong>DIP:</strong> Fachliche Logik und Widgets hängen von Abstraktionen ab, nicht von konkreten Stores, Plugins oder Uhren.</td><td>5.8</td><td>Review, <code>services_test.dart</code></td></tr></tbody></table></div>
+<h2 id="4-nachvollziehbarkeit">4. Nachvollziehbarkeit</h2>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Regel</th><th>Rückverweis</th><th>Prüfweg</th></tr></thead><tbody><tr><td>ARCH-013</td><td>Uhr, Zufall und ID-Erzeugung MÜSSEN injizierbar sein; <code>DateTime.now()</code>/<code>Random()</code> in Widgets oder Fachlogik sind unzulässig.</td><td>Testbarkeit</td><td>Review, <code>services_test.dart</code></td></tr><tr><td>ARCH-014</td><td>Jede neue Variante eines zentralen Typs (<code>ToolOutput</code>, <code>ToolBody</code>) MUSS die Checkliste CHK-040 durchlaufen.</td><td>Q3</td><td>Review</td></tr><tr><td>ARCH-015</td><td>Ein <code>switch</code> über <code>sealed</code> Typen MUSS ohne <code>default</code>/<code>_</code> auskommen.</td><td>Z2</td><td><code>dart analyze</code></td></tr><tr><td>ARCH-016</td><td>Für jedes Architekturkonzept (Schichten, Ports, SOLID, Erweiterungspunkte, Jobs) MUSS das Handbuch ein Beispiel <strong>und</strong> ein Diagramm enthalten.</td><td>AGENTS 7.4</td><td>Review</td></tr></tbody></table></div>
+<h2 id="5-aenderungsimpact">5. Änderungsimpact</h2>
+<div class="table-wrap"><table><thead><tr><th>Änderung</th><th>erwarteter Impact</th></tr></thead><tbody><tr><td>Theme/Sprache/Schriftgröße</td><td>nur App-Rahmen/Tokens</td></tr><tr><td>neues Tool</td><td>nur Tool-Ordner + generierte Dateien</td></tr><tr><td>neues Koordinatenformat / neue Folge / neuer Decoder</td><td>ein Eintrag</td></tr><tr><td>neue <code>ToolOutput</code>-Variante</td><td>Kern, UI, Server-JSON, Tests, Handbuch (bewusst breit)</td></tr><tr><td>neue <code>ToolBody</code>-Variante</td><td>Kern, UI-Renderer, Tests (bewusst breit)</td></tr><tr><td>neuer Server-Endpunkt</td><td>Server + Spec + Tests</td></tr></tbody></table></div>
+<p>Ein Impact außerhalb dieser Spalten ist im PR zu begründen (Architektur-Review).</p>
+
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="../assets/handbuch.js"></script>
+<script src="../assets/extra.js"></script>
+</body>
+</html>

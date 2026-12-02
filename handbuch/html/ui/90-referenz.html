@@ -1,0 +1,1214 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurzreferenz · GC Wizard Handbuch</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="assets/handbuch.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="index.html">GC Wizard Handbuch</a>
+  <a class="proto" href="https://s-man42.de/gcwizard/ui/prototyp/gcw-paper-prototype.html" target="_blank" rel="noopener">Prototyp (führend) <span aria-hidden="true">↗</span></a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <ul class="pages"><li><a href="index.html">GC Wizard: Handbuch zur Flutter-Neuentwicklung</a></li><li><a href="10-konzepte.html">Konzepte: Aufbau, Lebenszyklus, Teilen</a></li><li><a href="11-konzepte-rahmen.html">Konzepte: Rahmen und Betrieb</a></li><li><a href="12-tool-modell.html">Das Tool-Modell im Detail</a></li><li><a href="20-design.html">Design: Farben, Formen, Schrift</a></li><li><a href="30-flutter-grundlagen.html">Flutter-Grundlagen für dieses Projekt</a></li><li><a href="40-objektkatalog.html">Objektkatalog</a></li><li><a href="41-katalog-eingabe.html">Katalog: Eingabe</a></li><li><a href="42-katalog-ausgabe.html">Katalog: Ausgabe</a></li><li><a href="43-katalog-struktur.html">Katalog: Struktur</a></li><li><a href="44-katalog-dialoge.html">Katalog: Dialoge, Sheets, Meldungen</a></li><li><a href="45-katalog-aktionen.html">Katalog: Aktionen</a></li><li><a href="46-katalog-listen.html">Katalog: Listen und Navigation</a></li><li><a href="47-katalog-medien.html">Katalog: Medien</a></li><li><a href="48-katalog-fachwidgets.html">Katalog: Fachwidgets</a></li><li><a href="49-katalog-abloese.html">Katalog: Ablöse der Altklassen</a></li><li><a href="50-bildschirme.html">Bildschirme</a></li><li><a href="60-tools-bauen.html">Tools bauen</a></li><li><a href="61-ausnahmen-liste.html">Ausnahme-Tools: vollständige Liste</a></li><li><a href="70-testen.html">Testen</a></li><li><a href="80-mit-ai-arbeiten.html">Mit AI arbeiten</a></li><li class="current"><a href="90-referenz.html" aria-current="page">Kurzreferenz</a><ul class="subtoc" aria-label="Auf dieser Seite"><li class="l2"><a href="#1-prototyp">1. Prototyp</a></li><li class="l2"><a href="#2-kapitel-der-spezifikation">2. Kapitel der Spezifikation</a></li><li class="l2"><a href="#3-bestand">3. Bestand</a></li><li class="l2"><a href="#4-ordner-der-neuen-app">4. Ordner der neuen App</a></li><li class="l2"><a href="#5-befehle">5. Befehle</a></li><li class="l2"><a href="#6-wichtige-regeln-auf-einen-blick">6. Wichtige Regeln auf einen Blick</a></li><li class="l2"><a href="#7-index-der-begriffe">7. Index der Begriffe</a></li><li class="l3"><a href="#71-framework-begriffe-seite-12">7.1 Framework-Begriffe (Seite 12)</a></li><li class="l3"><a href="#72-bausteine-des-ui_kit-seiten-41-bis-48">7.2 Bausteine des ui_kit (Seiten 41 bis 48)</a></li><li class="l3"><a href="#73-konzepte-seiten-10-und-11">7.3 Konzepte (Seiten 10 und 11)</a></li><li class="l3"><a href="#74-bildschirme-seite-50">7.4 Bildschirme (Seite 50)</a></li><li class="l3"><a href="#75-anleitungen">7.5 Anleitungen</a></li></ul></li></ul><p class="nav-title">Spezifikation</p><ul class="pages"><li><a href="spec-readme.html">Anforderungen (alle Kapitel) →</a></li><li><a href="spec-ai-entscheidungen.html">Entscheidungen →</a></li></ul>
+  </nav>
+  <main id="inhalt" class="content">
+    
+    <h1 id="kurzreferenz">Kurzreferenz</h1>
+<h2 id="1-prototyp">1. Prototyp</h2>
+<p>Führend für Design, Farben, Formen und Verhalten: <strong>https://s-man42.de/gcwizard/ui/prototyp/gcw-paper-prototype.html</strong></p>
+<h2 id="2-kapitel-der-spezifikation">2. Kapitel der Spezifikation</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Datei</th>
+<th>Kürzel</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td><a class="spec" href="spec-01-architektur.html"><code>01-architektur.md</code></a></td>
+<td>ARC</td>
+<td>Plattform, Pakete, Ordner, Schichten, Importregeln, Startsequenz, Befehle</td>
+</tr>
+<tr>
+<td>02</td>
+<td><a class="spec" href="spec-02-theme-schrift-sprache.html"><code>02-theme-schrift-sprache.md</code></a></td>
+<td>THM</td>
+<td>Farben, Tokens, Formen, Typografie, Schriften, Internationalisierung</td>
+</tr>
+<tr>
+<td>03</td>
+<td><a class="spec" href="spec-03-framework.html"><code>03-framework.md</code></a></td>
+<td>FW</td>
+<td>Felder, Modell, Definition, Eintrag, Registry, Host, Loader, Link, Router, Fähigkeiten</td>
+</tr>
+<tr>
+<td>04</td>
+<td><a class="spec" href="spec-04-ui-kit.html"><code>04-ui-kit.md</code></a>, <a class="spec" href="spec-04a-ui-kit-abloese.html"><code>04a-ui-kit-abloese.md</code></a></td>
+<td>UI</td>
+<td>61 Bausteine, Fachwidgets, Ablöse der Altklassen</td>
+</tr>
+<tr>
+<td>05</td>
+<td><a class="spec" href="spec-05-app-rahmen.html"><code>05-app-rahmen.md</code></a></td>
+<td>APP</td>
+<td>Navigation, Seitenleiste, Willkommen, Startseite, Listen, Tool-Seite, Tabs, Menüs</td>
+</tr>
+<tr>
+<td>06</td>
+<td><a class="spec" href="spec-06-zustand.html"><code>06-zustand.md</code></a></td>
+<td>ST</td>
+<td>Speicher, Repositories, Verlauf, Tabs, Zwischenablage, Migration, Sichern/Laden</td>
+</tr>
+<tr>
+<td>07</td>
+<td><a class="spec" href="spec-07-fehler.html"><code>07-fehler.md</code></a></td>
+<td>ERR</td>
+<td>Fehlertypen, Result, Anzeige, ErrorBoundary, ErrorCenter, Jobs</td>
+</tr>
+<tr>
+<td>08</td>
+<td><a class="spec" href="spec-08-web-und-plattform.html"><code>08-web-und-plattform.md</code></a></td>
+<td>WEB</td>
+<td>Teilen-Link, App Links, Web-Build, Lazy-Loading, Adapter</td>
+</tr>
+<tr>
+<td>09</td>
+<td><a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>, <a class="spec" href="spec-09a-ausnahmen.html"><code>09a-ausnahmen.md</code></a>, <a class="spec" href="spec-09b-familien-und-gruppen.html"><code>09b-familien-und-gruppen.md</code></a></td>
+<td>TL</td>
+<td>Bestand, Gruppen, Familien, Symboltabellen, Generatoren, Ausnahme-Tools</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a class="spec" href="spec-10-tests.html"><code>10-tests.md</code></a>, <a class="spec" href="spec-10a-test-rezepte.html"><code>10a-test-rezepte.md</code></a></td>
+<td>TST</td>
+<td>Harnisch, Schema, Konzepttests, Rezepte, Testkatalog</td>
+</tr>
+<tr>
+<td>–</td>
+<td><a class="spec" href="spec-ai-entscheidungen.html"><code>ai/ENTSCHEIDUNGEN.md</code></a></td>
+<td>D, A</td>
+<td>verbindliche Entscheidungen</td>
+</tr>
+<tr>
+<td>–</td>
+<td><a class="spec" href="spec-ai-offen.html"><code>ai/OFFEN.md</code></a></td>
+<td>S, W</td>
+<td>Spike-Annahmen mit Rückfall, offene Arbeiten</td>
+</tr>
+</tbody>
+</table></div>
+<p>Kennungen: Anforderung <code>&lt;Kürzel&gt;-&lt;n&gt;</code> (z. B. <code><a class="spec req" href="spec-03-framework.html#fw-112">FW-112</a></code>), Test <code>T-&lt;Kürzel&gt;-&lt;n&gt;</code>, Entscheidung <code>D&lt;n&gt;</code>/<code>A&lt;n&gt;</code>, Spike <code>S&lt;n&gt;</code>.</p>
+<h2 id="3-bestand">3. Bestand</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Größe</th>
+<th>Wert</th>
+<th>Quelle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Registry-Einträge der Altapp</td>
+<td>1182</td>
+<td><code>tools/id_map.csv</code></td>
+</tr>
+<tr>
+<td>neue Symboltabellen</td>
+<td>2 (<code>symboltables_birkenbihl</code>, <code>symboltables_ita1_1929</code>)</td>
+<td><code>tools/id_map.csv</code>, Klasse <code>NEW</code></td>
+</tr>
+<tr>
+<td>Altroute</td>
+<td>1 (<code>clipboard_editor</code>)</td>
+<td><code>tools/id_map.csv</code>, Klasse <code>ROUTE</code></td>
+</tr>
+<tr>
+<td>Katalog-Tools (<a class="term" href="12-tool-modell.html#toolregistry" title="Erklärung: ToolRegistry"><code>ToolRegistry.tools</code></a>)</td>
+<td>1057</td>
+<td><a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a></td>
+</tr>
+<tr>
+<td>Auswahlgruppen</td>
+<td>118 (110 Gruppen + 8 Kategorien)</td>
+<td><a class="spec" href="spec-09b-familien-und-gruppen.html"><code>09b-familien-und-gruppen.md</code></a></td>
+</tr>
+<tr>
+<td>Familien</td>
+<td>25 mit 375 Mitgliedern</td>
+<td><a class="spec" href="spec-09b-familien-und-gruppen.html"><code>09b-familien-und-gruppen.md</code></a></td>
+</tr>
+<tr>
+<td>Symboltabellen</td>
+<td>374 (+ <code>zamoniannumbers</code> als Symboltabellen-Art)</td>
+<td><a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a></td>
+</tr>
+<tr>
+<td>Ausnahme-Zeilen</td>
+<td>94</td>
+<td><a class="spec" href="spec-09a-ausnahmen.html"><code>09a-ausnahmen.md</code></a></td>
+</tr>
+<tr>
+<td>Bausteine im <code>ui_kit</code></td>
+<td>61 (55 Widgets, 5 Funktionen, 1 Hilfsklasse)</td>
+<td><a class="spec" href="spec-04-ui-kit.html"><code>04-ui-kit.md</code></a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-ordner-der-neuen-app">4. Ordner der neuen App</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ordner</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lib/app/</code></td>
+<td>Bootstrap, App, Router, Rahmen, Seiten, Dienste</td>
+</tr>
+<tr>
+<td><code>lib/core/</code></td>
+<td>reines Framework: Tool-Vertrag, Fehler, Jobs, Speicher, Theme, Lokalisierung, Zwischenablage-Dienst</td>
+</tr>
+<tr>
+<td><code>lib/ui_kit/</code></td>
+<td>Bausteine <code>Gcw…</code>, Ablage <code>lib/ui_kit/&lt;kategorie&gt;/gcw_&lt;name&gt;.dart</code>, Barrel <code>ui_kit.dart</code></td>
+</tr>
+<tr>
+<td><code>lib/platform/</code></td>
+<td>Adapter für Datei, Zwischenablage, Audio, Standort, Teilen, URL, Karte, Info; einzige Stelle für Plattformabfragen</td>
+</tr>
+<tr>
+<td><code>lib/tools/&lt;kategorie&gt;/&lt;tool&gt;/</code></td>
+<td><code>logic/</code> (reines Dart), Modell, <code>definition.dart</code>, View</td>
+</tr>
+<tr>
+<td><code>lib/tools/generated/</code></td>
+<td>erzeugte Einträge, Gruppen, Familien, Symboltabellen (<code>*.g.dart</code>)</td>
+</tr>
+<tr>
+<td><code>tool/</code></td>
+<td>Generatoren (Dart)</td>
+</tr>
+<tr>
+<td><code>test/</code></td>
+<td>Tests nach <a class="spec" href="spec-10-tests.html"><code>10-tests.md</code></a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-befehle">5. Befehle</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Zweck</th>
+<th>Befehl</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Formatieren</td>
+<td><code>dart format lib test -l 120</code></td>
+</tr>
+<tr>
+<td>Analyse</td>
+<td><code>flutter analyze</code></td>
+</tr>
+<tr>
+<td>Tests (VM)</td>
+<td><code>flutter test</code></td>
+</tr>
+<tr>
+<td>Tests (Browser)</td>
+<td><code>flutter test --platform chrome</code></td>
+</tr>
+<tr>
+<td>Web-Build</td>
+<td><code>flutter build web --wasm</code></td>
+</tr>
+<tr>
+<td>Abdeckung des Bestands</td>
+<td><code>python ui\doc\spec\tools\coverage_check.py</code></td>
+</tr>
+<tr>
+<td>Prüfung der Spezifikation</td>
+<td><code>python ui\doc\spec\tools\spec_check.py</code></td>
+</tr>
+<tr>
+<td>Handbuch bauen</td>
+<td><code>python ui\doc\spec\tools\build_handbook.py</code></td>
+</tr>
+<tr>
+<td>Bilder neu erzeugen</td>
+<td><code>python ui\doc\spec\tools\render_images.py</code> (alle Bilder hell und dunkel)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-wichtige-regeln-auf-einen-blick">6. Wichtige Regeln auf einen Blick</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Kurz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eine UI</td>
+<td>eine View je Tool; der Rahmen entscheidet nach Fensterbreite, nie nach Plattform</td>
+</tr>
+<tr>
+<td>Bausteine</td>
+<td>Tool-Views nutzen nur <code>ui_kit</code> und <code>core</code>; Label über dem Feld; Tippziel 48 dp</td>
+</tr>
+<tr>
+<td>Darstellung</td>
+<td><code>style: auto</code>; Abweichung nur mit <code>// GCW-STYLE: &lt;Grund&gt;</code></td>
+</tr>
+<tr>
+<td>Farben</td>
+<td>nur aus Theme und Tokens; feste Werte nur für Daten mit <code>// GCW-DATA-COLOR</code></td>
+</tr>
+<tr>
+<td>Plattform</td>
+<td><code>kIsWeb</code>, <code>dart:io</code>, <code>dart:html</code> nur in <code>lib/platform/</code></td>
+</tr>
+<tr>
+<td>Logik</td>
+<td><code>logic/</code> ohne Flutter; erwartete Fehler als <a class="term" href="11-konzepte-rahmen.html#result-fehler-als-wert" title="Erklärung: Result"><code>Result</code></a>/<a class="term" href="11-konzepte-rahmen.html#appexception-erwartete-fehler-als-typ" title="Erklärung: AppException"><code>AppException</code></a>, keine leeren <code>catch</code></td>
+</tr>
+<tr>
+<td>Texte</td>
+<td>nur über ARB; neue Schlüssel nur in <code>app_en.arb</code></td>
+</tr>
+<tr>
+<td>Tabs</td>
+<td>nur auf Wunsch; Tippen öffnet ein leeres Tool ohne Tab</td>
+</tr>
+<tr>
+<td>Links</td>
+<td><code>https://gcwizard.net/tool/&lt;id&gt;?&lt;feld&gt;=&lt;wert&gt;</code>; öffnet Web oder App</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>jedes Tool und jeder Baustein; Überlauf bei 360 dp × Faktor 3.0</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="7-index-der-begriffe">7. Index der Begriffe</h2>
+<p>Alle Begriffe des Handbuchs an einer Stelle, mit Link zur Erklärung. Namen im Code stehen unverändert, die Beschreibung ist eine Zeile. Die Begriffe stehen auch als automatische Links im Text: Ein <code>Bezeichner</code> in Code-Schreibweise verweist beim ersten Auftreten je Abschnitt auf seine Erklärung.</p>
+<h3 id="71-framework-begriffe-seite-12">7.1 Framework-Begriffe (Seite 12)</h3>
+<p>Die Klassen und Typen, aus denen ein Tool besteht. Ausführlich erklärt in <a href="12-tool-modell.html">Das Tool-Modell</a>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Begriff</th>
+<th>Kurz erklärt</th>
+<th>Erklärung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="term" href="12-tool-modell.html#toolfield" title="Erklärung: ToolField"><code>ToolField</code></a></td>
+<td>ein Eingabewert mit Gedächtnis (<a class="term" href="30-flutter-grundlagen.html#valuenotifier-ein-wert-der-sich-beobachten-lasst" title="Erklärung: ValueNotifier"><code>ValueNotifier</code></a>), gespeichert, teilbar, testbar</td>
+<td><a href="12-tool-modell.html#toolfield">12-tool-modell.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="12-tool-modell.html#fieldkind" title="Erklärung: FieldKind"><code>FieldKind</code></a></td>
+<td>die neun Feldarten (<code>text</code>, <code>integer</code>, <code>decimal</code>, <code>flag</code>, <code>choice</code>, <code>pick</code>, <code>dateTime</code>, <code>stringList</code>, <code>keyValues</code>)</td>
+<td><a href="12-tool-modell.html#fieldkind">12-tool-modell.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="12-tool-modell.html#fieldmeta" title="Erklärung: FieldMeta"><code>FieldMeta</code></a></td>
+<td>Metadaten eines Feldes: Art, Grenzen, <code>shareable</code>, <code>sensitive</code></td>
+<td><a href="12-tool-modell.html#fieldmeta">12-tool-modell.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="12-tool-modell.html#choicefield" title="Erklärung: ChoiceField"><code>ChoiceField</code></a></td>
+<td>Auswahl aus einem Enum, gespeichert wird der Name</td>
+<td><a href="12-tool-modell.html#choicefield">12-tool-modell.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="12-tool-modell.html#pickfield" title="Erklärung: PickField"><code>PickField</code></a></td>
+<td>Auswahl aus einer Schlüsselliste mit <code>legacyNames</code></td>
+<td><a href="12-tool-modell.html#pickfield">12-tool-modell.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="12-tool-modell.html#toolmodel" title="Erklärung: ToolModel"><code>ToolModel</code></a></td>
+<td>Felder und abgeleitete Ergebnisse eines Tools</td>
+<td><a href="12-tool-modell.html#toolmodel">12-tool-modell.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="12-tool-modell.html#toolassetslot" title="Erklärung: ToolAssetSlot"><code>ToolAssetSlot</code></a></td>
+<td>Binärdaten (Bild, Datei) nur im Arbeitsspeicher</td>
+<td><a href="12-tool-modell.html#toolassetslot">12-tool-modell.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="12-tool-modell.html#tooldefinition" title="Erklärung: ToolDefinition"><code>ToolDefinition</code></a></td>
+<td>die vollständige Beschreibung eines Tools: ID, Kategorie, Texte, Modell, Körper</td>
+<td><a href="12-tool-modell.html#tooldefinition">12-tool-modell.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="12-tool-modell.html#tooltexts" title="Erklärung: ToolTexts"><code>ToolTexts</code></a></td>
+<td>Titel, Beschreibung, Beispiel, Suchbegriffe</td>
+<td><a href="12-tool-modell.html#tooltexts">12-tool-modell.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="12-tool-modell.html#toolplacement" title="Erklärung: ToolPlacement"><code>ToolPlacement</code></a></td>
+<td>wo ein Tool erreichbar ist: <code>catalog</code>, <code>appMenu</code>, <code>linkOnly</code></td>
+<td><a href="12-tool-modell.html#toolplacement">12-tool-modell.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="12-tool-modell.html#toolentry" title="Erklärung: ToolEntry"><code>ToolEntry</code></a></td>
+<td>der leichte Teil eines Tools, der sofort geladen wird; lädt das Modul nach</td>
+<td><a href="12-tool-modell.html#toolentry">12-tool-modell.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="12-tool-modell.html#formbody" title="Erklärung: FormBody"><code>FormBody</code></a></td>
+<td>Körper des Standardformulars mit den Slots <code>input</code>, <code>options</code>, <code>output</code></td>
+<td><a href="12-tool-modell.html#formbody">12-tool-modell.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="12-tool-modell.html#custombody" title="Erklärung: CustomBody"><code>CustomBody</code></a></td>
+<td>Körper für Ausnahmen: das Tool besitzt die ganze Fläche, <code>reason</code> ist Pflicht</td>
+<td><a href="12-tool-modell.html#custombody">12-tool-modell.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="12-tool-modell.html#toolpage" title="Erklärung: ToolPage"><code>ToolPage</code></a></td>
+<td>Layout aus dem <code>FormBody</code>: eine Spalte oder zwei, angeheftete Ergebniszeile</td>
+<td><a href="12-tool-modell.html#toolpage">12-tool-modell.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="12-tool-modell.html#windowclass" title="Erklärung: WindowClass"><code>WindowClass</code></a></td>
+<td>Fensterklasse <code>compact</code>, <code>medium</code>, <code>expanded</code> nach Breite</td>
+<td><a href="12-tool-modell.html#windowclass">12-tool-modell.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="12-tool-modell.html#toolregistry" title="Erklärung: ToolRegistry"><code>ToolRegistry</code></a></td>
+<td>das unveränderliche Verzeichnis aller Tools</td>
+<td><a href="12-tool-modell.html#toolregistry">12-tool-modell.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="12-tool-modell.html#toolloader" title="Erklärung: ToolLoader"><code>ToolLoader</code></a></td>
+<td>zeigt sofort den Rahmen und lädt das Tool-Modul</td>
+<td><a href="12-tool-modell.html#toolloader">12-tool-modell.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="12-tool-modell.html#toolhost" title="Erklärung: ToolHost"><code>ToolHost</code></a></td>
+<td>Wirt des Modells: Start, Wiederherstellen, Speichern, Verlauf, Fehlergrenze</td>
+<td><a href="12-tool-modell.html#toolhost">12-tool-modell.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="12-tool-modell.html#toollink" title="Erklärung: ToolLink"><code>ToolLink</code></a></td>
+<td>erzeugt und liest Adressen <code>/tool/&lt;id&gt;?&lt;feld&gt;=&lt;wert&gt;</code></td>
+<td><a href="12-tool-modell.html#toollink">12-tool-modell.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="12-tool-modell.html#toolfamily" title="Erklärung: ToolFamily"><code>ToolFamily</code></a></td>
+<td>viele Tools mit einer View und einem Modell, Mitglieder sind Daten</td>
+<td><a href="12-tool-modell.html#toolfamily">12-tool-modell.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="12-tool-modell.html#selectiongroup" title="Erklärung: SelectionGroup"><code>SelectionGroup</code></a></td>
+<td>eine Liste von Tools (alte Auswahlseite), reine Daten</td>
+<td><a href="12-tool-modell.html#selectiongroup">12-tool-modell.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="12-tool-modell.html#symboltabledefinition" title="Erklärung: SymbolTableDefinition"><code>SymbolTableDefinition</code></a></td>
+<td>eine Geheimschrift als Daten, alle teilen eine View</td>
+<td><a href="12-tool-modell.html#symboltabledefinition">12-tool-modell.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="12-tool-modell.html#capability" title="Erklärung: Capability"><code>Capability</code></a></td>
+<td>was die Plattform kann (<code>camera</code>, <code>fileSystem</code>, <code>share</code> …), <code>requires</code> und <code>optional</code></td>
+<td><a href="12-tool-modell.html#capability">12-tool-modell.md</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="72-bausteine-des-ui_kit-seiten-41-bis-48">7.2 Bausteine des <code>ui_kit</code> (Seiten 41 bis 48)</h3>
+<p>Alle 61 Bausteine, geordnet nach Katalogseite. Der Link führt zum Eintrag mit Bild, Parametern und Regeln. Gemeinsame Regeln aller Bausteine stehen auf <a href="40-objektkatalog.html">Objektkatalog</a>.</p>
+<p><strong>Seite 41: Eingabe</strong> (<a href="41-katalog-eingabe.html">41-katalog-eingabe.md</a>)</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Baustein</th>
+<th>Zweck</th>
+<th>Eintrag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="term" href="41-katalog-eingabe.html#gcwtextinput" title="Erklärung: GcwTextInput"><code>GcwTextInput</code></a></td>
+<td>Ein- oder mehrzeiliges Textfeld mit Einfügen, Löschen und Tastaturvorgabe je Eingabeart.</td>
+<td><a href="41-katalog-eingabe.html#gcwtextinput">41-katalog-eingabe.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="41-katalog-eingabe.html#gcwcodeeditor" title="Erklärung: GcwCodeEditor"><code>GcwCodeEditor</code></a></td>
+<td>Code-Eingabe mit Zeilennummern und Farbhervorhebung für LUA und BASIC.</td>
+<td><a href="41-katalog-eingabe.html#gcwcodeeditor">41-katalog-eingabe.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="41-katalog-eingabe.html#gcwlisteditor" title="Erklärung: GcwListEditor"><code>GcwListEditor</code></a></td>
+<td>Bearbeitbare Liste mit Zeile „Hinzufügen“ für Texte oder Schlüssel/Wert-Paare.</td>
+<td><a href="41-katalog-eingabe.html#gcwlisteditor">41-katalog-eingabe.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="41-katalog-eingabe.html#gcwnumberinput" title="Erklärung: GcwNumberInput"><code>GcwNumberInput</code></a></td>
+<td>Eine Zahl, ganz oder dezimal, als Stepper, Zahlenfeld oder Schieber.</td>
+<td><a href="41-katalog-eingabe.html#gcwnumberinput">41-katalog-eingabe.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="41-katalog-eingabe.html#gcwpager" title="Erklärung: GcwPager"><code>GcwPager</code></a></td>
+<td>Blättern in Seiten 1 bis n (Spiele, Bildfolgen).</td>
+<td><a href="41-katalog-eingabe.html#gcwpager">41-katalog-eingabe.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="41-katalog-eingabe.html#gcwchoice" title="Erklärung: GcwChoice"><code>GcwChoice</code></a></td>
+<td>Auswahl aus 2 bis n Optionen; die Konfiguration bestimmt die Darstellung.</td>
+<td><a href="41-katalog-eingabe.html#gcwchoice">41-katalog-eingabe.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="41-katalog-eingabe.html#gcwalphabetchoice" title="Erklärung: GcwAlphabetChoice"><code>GcwAlphabetChoice</code></a></td>
+<td>Auswahl eines Alphabets (Standard, Sprache oder eigenes Alphabet).</td>
+<td><a href="41-katalog-eingabe.html#gcwalphabetchoice">41-katalog-eingabe.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="41-katalog-eingabe.html#gcwswitch" title="Erklärung: GcwSwitch"><code>GcwSwitch</code></a></td>
+<td>An/Aus-Zeile für einen <code>bool</code>.</td>
+<td><a href="41-katalog-eingabe.html#gcwswitch">41-katalog-eingabe.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="41-katalog-eingabe.html#gcwchoicecard" title="Erklärung: GcwChoiceCard"><code>GcwChoiceCard</code></a></td>
+<td>Große Auswahlkarte für eine Einzelwahl mit Erklärtext (Willkommensseite „Neu hier“ / „Erfahren“).</td>
+<td><a href="41-katalog-eingabe.html#gcwchoicecard">41-katalog-eingabe.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="41-katalog-eingabe.html#gcwdatetimeinput" title="Erklärung: GcwDateTimeInput"><code>GcwDateTimeInput</code></a></td>
+<td>Datum, Uhrzeit und Dauer in einem Widget.</td>
+<td><a href="41-katalog-eingabe.html#gcwdatetimeinput">41-katalog-eingabe.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="41-katalog-eingabe.html#gcwcolorinput" title="Erklärung: GcwColorInput"><code>GcwColorInput</code></a></td>
+<td>Farbe wählen oder eingeben.</td>
+<td><a href="41-katalog-eingabe.html#gcwcolorinput">41-katalog-eingabe.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="41-katalog-eingabe.html#gcwfileinput" title="Erklärung: GcwFileInput"><code>GcwFileInput</code></a></td>
+<td>Datei laden aus Datei, URL, Galerie oder Kamera.</td>
+<td><a href="41-katalog-eingabe.html#gcwfileinput">41-katalog-eingabe.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="41-katalog-eingabe.html#gcwunitinput" title="Erklärung: GcwUnitInput"><code>GcwUnitInput</code></a></td>
+<td>Zahl mit Einheit (Länge, Fläche …), optional mit Präfix.</td>
+<td><a href="41-katalog-eingabe.html#gcwunitinput">41-katalog-eingabe.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="41-katalog-eingabe.html#gcwcoordinateinput" title="Erklärung: GcwCoordinateInput"><code>GcwCoordinateInput</code></a></td>
+<td>Koordinateneingabe in einem wählbaren Format.</td>
+<td><a href="41-katalog-eingabe.html#gcwcoordinateinput">41-katalog-eingabe.md</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Seite 42: Ausgabe</strong> (<a href="42-katalog-ausgabe.html">42-katalog-ausgabe.md</a>)</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Baustein</th>
+<th>Zweck</th>
+<th>Eintrag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="term" href="42-katalog-ausgabe.html#gcwresult" title="Erklärung: GcwResult"><code>GcwResult</code></a></td>
+<td>Der eine Ergebnisblock jedes Tools: Karte mit Titel, Inhalt, Kopierknopf und Aktionsmenü.</td>
+<td><a href="42-katalog-ausgabe.html#gcwresult">42-katalog-ausgabe.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="42-katalog-ausgabe.html#gcwtable" title="Erklärung: GcwTable"><code>GcwTable</code></a></td>
+<td>Tabellen und Wertelisten mit Kopfzeile, Sortierung, Filter, Zähler und Kopierspalten.</td>
+<td><a href="42-katalog-ausgabe.html#gcwtable">42-katalog-ausgabe.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="42-katalog-ausgabe.html#gcwtext" title="Erklärung: GcwText"><code>GcwText</code></a></td>
+<td>Text in festen Rollen statt eigener Stile.</td>
+<td><a href="42-katalog-ausgabe.html#gcwtext">42-katalog-ausgabe.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="42-katalog-ausgabe.html#gcwnotice" title="Erklärung: GcwNotice"><code>GcwNotice</code></a></td>
+<td>Hinweis-, Warn-, Fehler-, Erfolgs- und Tippbox.</td>
+<td><a href="42-katalog-ausgabe.html#gcwnotice">42-katalog-ausgabe.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="42-katalog-ausgabe.html#gcwimageview" title="Erklärung: GcwImageView"><code>GcwImageView</code></a></td>
+<td>Ein oder mehrere Bilder mit Werkzeugleiste.</td>
+<td><a href="42-katalog-ausgabe.html#gcwimageview">42-katalog-ausgabe.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="42-katalog-ausgabe.html#gcwfilelist" title="Erklärung: GcwFileList"><code>GcwFileList</code></a></td>
+<td>Dateiliste als Ausgabe, z.</td>
+<td><a href="42-katalog-ausgabe.html#gcwfilelist">42-katalog-ausgabe.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="42-katalog-ausgabe.html#gcwaudioplayer" title="Erklärung: GcwAudioPlayer"><code>GcwAudioPlayer</code></a></td>
+<td>Audio abspielen.</td>
+<td><a href="42-katalog-ausgabe.html#gcwaudioplayer">42-katalog-ausgabe.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="42-katalog-ausgabe.html#gcwexportpanel" title="Erklärung: GcwExportPanel"><code>GcwExportPanel</code></a></td>
+<td>Text als Text oder QR-Code speichern, kopieren, teilen.</td>
+<td><a href="42-katalog-ausgabe.html#gcwexportpanel">42-katalog-ausgabe.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="42-katalog-ausgabe.html#gcwtask" title="Erklärung: GcwTask"><code>GcwTask</code></a></td>
+<td>View-gebundene, rechenintensive Aufgabe mit Fortschritt und Abbruch, z.</td>
+<td><a href="42-katalog-ausgabe.html#gcwtask">42-katalog-ausgabe.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="42-katalog-ausgabe.html#gcwcoordinateoutput" title="Erklärung: GcwCoordinateOutput"><code>GcwCoordinateOutput</code></a></td>
+<td>Koordinate in den eingestellten Formaten ausgeben (Hülle; die Formate stehen in <a class="spec" href="spec-09-tools.html#122-koordinatenformate-w1"><code>09-tools.md §12.2</a></code>).</td>
+<td><a href="42-katalog-ausgabe.html#gcwcoordinateoutput">42-katalog-ausgabe.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="42-katalog-ausgabe.html#gcwerrorview" title="Erklärung: GcwErrorView"><code>GcwErrorView</code></a></td>
+<td>Zeigt eine <a class="term" href="11-konzepte-rahmen.html#appexception-erwartete-fehler-als-typ" title="Erklärung: AppException"><code>AppException</code></a> verständlich mit passenden Aktionen.</td>
+<td><a href="42-katalog-ausgabe.html#gcwerrorview">42-katalog-ausgabe.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="42-katalog-ausgabe.html#gcwresultarea" title="Erklärung: GcwResultArea"><code>GcwResultArea</code></a></td>
+<td>Der Standard-Ausgabeblock jeder synchronen Berechnung.</td>
+<td><a href="42-katalog-ausgabe.html#gcwresultarea">42-katalog-ausgabe.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="42-katalog-ausgabe.html#gcwjobarea" title="Erklärung: GcwJobArea"><code>GcwJobArea</code></a></td>
+<td>Ausgabeblock für Läufe mit Zustand im Modell (<a class="term" href="11-konzepte-rahmen.html#tooljobcontroller-lange-rechnungen" title="Erklärung: ToolJobController"><code>ToolJobController</code></a>), etwa lange Suchen.</td>
+<td><a href="42-katalog-ausgabe.html#gcwjobarea">42-katalog-ausgabe.md</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Seite 43: Struktur</strong> (<a href="43-katalog-struktur.html">43-katalog-struktur.md</a>)</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Baustein</th>
+<th>Zweck</th>
+<th>Eintrag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="term" href="43-katalog-struktur.html#gcwsection" title="Erklärung: GcwSection"><code>GcwSection</code></a></td>
+<td>Abschnittsüberschrift mit Linie, optional mit Aktion rechts; auch als reine Trennlinie.</td>
+<td><a href="43-katalog-struktur.html#gcwsection">43-katalog-struktur.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="43-katalog-struktur.html#gcwsettings" title="Erklärung: GcwSettings"><code>GcwSettings</code></a></td>
+<td>Einklappbare Optionsgruppe mit Kurzfassung für den Slot <code>options</code> eines Tools.</td>
+<td><a href="43-katalog-struktur.html#gcwsettings">43-katalog-struktur.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="43-katalog-struktur.html#gcwcard" title="Erklärung: GcwCard"><code>GcwCard</code></a></td>
+<td>Karte als Inhaltsfläche und Auswahlfläche.</td>
+<td><a href="43-katalog-struktur.html#gcwcard">43-katalog-struktur.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="43-katalog-struktur.html#gcwstack" title="Erklärung: GcwStack"><code>GcwStack</code></a></td>
+<td>Senkrechte Abstandsfolge von Kindern.</td>
+<td><a href="43-katalog-struktur.html#gcwstack">43-katalog-struktur.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="43-katalog-struktur.html#gcwfieldrow" title="Erklärung: GcwFieldRow"><code>GcwFieldRow</code></a></td>
+<td>Gleich breite Nebeneinanderstellung mit Umbruch.</td>
+<td><a href="43-katalog-struktur.html#gcwfieldrow">43-katalog-struktur.md</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Seite 44: Dialoge, Sheets, Meldungen</strong> (<a href="44-katalog-dialoge.html">44-katalog-dialoge.md</a>)</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Baustein</th>
+<th>Zweck</th>
+<th>Eintrag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="term" href="44-katalog-dialoge.html#showgcwsheet" title="Erklärung: showGcwSheet"><code>showGcwSheet</code></a></td>
+<td>Eine API für Sheets und Dialoge: kompakt unten, breit als Dialog.</td>
+<td><a href="44-katalog-dialoge.html#showgcwsheet">44-katalog-dialoge.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="44-katalog-dialoge.html#showgcwconfirm" title="Erklärung: showGcwConfirm"><code>showGcwConfirm</code></a></td>
+<td>Ja/Nein-Rückfrage, auch für Löschen.</td>
+<td><a href="44-katalog-dialoge.html#showgcwconfirm">44-katalog-dialoge.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="44-katalog-dialoge.html#showgcwmessage" title="Erklärung: showGcwMessage"><code>showGcwMessage</code></a></td>
+<td>Kurze Rückmeldung (Kopiert, Fehler) als Snackbar.</td>
+<td><a href="44-katalog-dialoge.html#showgcwmessage">44-katalog-dialoge.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="44-katalog-dialoge.html#showgcwsnack" title="Erklärung: showGcwSnack"><code>showGcwSnack</code></a></td>
+<td>Kurzform von <code>showGcwMessage(kind: info)</code>.</td>
+<td><a href="44-katalog-dialoge.html#showgcwsnack">44-katalog-dialoge.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="44-katalog-dialoge.html#showgcwerrorsnack" title="Erklärung: showGcwErrorSnack"><code>showGcwErrorSnack</code></a></td>
+<td>Zeigt eine <code>AppException</code> als Snackbar, für Nebenaktionen (Kopieren, Teilen, Export).</td>
+<td><a href="44-katalog-dialoge.html#showgcwerrorsnack">44-katalog-dialoge.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="44-katalog-dialoge.html#gcwmenubutton" title="Erklärung: GcwMenuButton"><code>GcwMenuButton</code></a></td>
+<td>Knopf, der ein Menü öffnet.</td>
+<td><a href="44-katalog-dialoge.html#gcwmenubutton">44-katalog-dialoge.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="44-katalog-dialoge.html#gcwclipboardsheet" title="Erklärung: GcwClipboardSheet"><code>GcwClipboardSheet</code></a></td>
+<td>Sheet „Zwischenablage“ mit den App-Einträgen zum Einfügen.</td>
+<td><a href="44-katalog-dialoge.html#gcwclipboardsheet">44-katalog-dialoge.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="44-katalog-dialoge.html#gcwtoolmenu" title="Erklärung: GcwToolMenu"><code>GcwToolMenu</code></a></td>
+<td>Inhalt des „Mehr“-Menüs im Tool: Favorit, Tabs, Eingaben zurücksetzen, Hilfe, Lizenzen, tool-eigene Einträge.</td>
+<td><a href="44-katalog-dialoge.html#gcwtoolmenu">44-katalog-dialoge.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="44-katalog-dialoge.html#gcwtoolinfosheet" title="Erklärung: GcwToolInfoSheet"><code>GcwToolInfoSheet</code></a></td>
+<td>Info zu einem Werkzeug.</td>
+<td><a href="44-katalog-dialoge.html#gcwtoolinfosheet">44-katalog-dialoge.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="44-katalog-dialoge.html#gcwsharesheet" title="Erklärung: GcwShareSheet"><code>GcwShareSheet</code></a></td>
+<td>Teilen eines Tool-Zustands als Link, QR-Code oder Text.</td>
+<td><a href="44-katalog-dialoge.html#gcwsharesheet">44-katalog-dialoge.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="44-katalog-dialoge.html#gcwhistorysheet" title="Erklärung: GcwHistorySheet"><code>GcwHistorySheet</code></a></td>
+<td>Verlauf eines Tools zum Zurückholen früherer Eingaben; auf dem Handy ein Sheet, im Web ein Seitenpanel.</td>
+<td><a href="44-katalog-dialoge.html#gcwhistorysheet">44-katalog-dialoge.md</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Seite 45: Aktionen</strong> (<a href="45-katalog-aktionen.html">45-katalog-aktionen.md</a>)</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Baustein</th>
+<th>Zweck</th>
+<th>Eintrag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="term" href="45-katalog-aktionen.html#gcwbutton" title="Erklärung: GcwButton"><code>GcwButton</code></a></td>
+<td>Der eine Knopf der App (Pille).</td>
+<td><a href="45-katalog-aktionen.html#gcwbutton">45-katalog-aktionen.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="45-katalog-aktionen.html#gcwiconbutton" title="Erklärung: GcwIconButton"><code>GcwIconButton</code></a></td>
+<td>Symbolknopf mit Pflicht-<code>tooltip</code>.</td>
+<td><a href="45-katalog-aktionen.html#gcwiconbutton">45-katalog-aktionen.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="45-katalog-aktionen.html#gcwpastebutton" title="Erklärung: GcwPasteButton"><code>GcwPasteButton</code></a></td>
+<td>Einfügen-Knopf in Textfeldern: System-Einfügen oder App-Zwischenablage.</td>
+<td><a href="45-katalog-aktionen.html#gcwpastebutton">45-katalog-aktionen.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="45-katalog-aktionen.html#gcwactionbar" title="Erklärung: GcwActionBar"><code>GcwActionBar</code></a></td>
+<td>Aktionsleiste im Tool mit Teilen, Verlauf, Tabs (n) und Mehr.</td>
+<td><a href="45-katalog-aktionen.html#gcwactionbar">45-katalog-aktionen.md</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Seite 46: Listen und Navigation</strong> (<a href="46-katalog-listen.html">46-katalog-listen.md</a>)</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Baustein</th>
+<th>Zweck</th>
+<th>Eintrag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="term" href="46-katalog-listen.html#gcwlistitem" title="Erklärung: GcwListItem"><code>GcwListItem</code></a></td>
+<td>Listenzeile für ein Tool oder einen Eintrag mit Titel, Untertitel, Beispiel, Stern und Fortsetzen-Pille.</td>
+<td><a href="46-katalog-listen.html#gcwlistitem">46-katalog-listen.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="46-katalog-listen.html#gcwgroupedlist" title="Erklärung: GcwGroupedList"><code>GcwGroupedList</code></a></td>
+<td>Liste in Gruppen mit angehefteten Kopfzeilen und Buchstabenleiste.</td>
+<td><a href="46-katalog-listen.html#gcwgroupedlist">46-katalog-listen.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="46-katalog-listen.html#gcwreorderablelist" title="Erklärung: GcwReorderableList"><code>GcwReorderableList</code></a></td>
+<td>Sortierbare Liste.</td>
+<td><a href="46-katalog-listen.html#gcwreorderablelist">46-katalog-listen.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="46-katalog-listen.html#gcwsearchfield" title="Erklärung: GcwSearchField"><code>GcwSearchField</code></a></td>
+<td>Suchfeld mit Löschen-Knopf.</td>
+<td><a href="46-katalog-listen.html#gcwsearchfield">46-katalog-listen.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="46-katalog-listen.html#gcwchipbar" title="Erklärung: GcwChipBar"><code>GcwChipBar</code></a></td>
+<td>Chipleiste für einen Ansichtsfilter.</td>
+<td><a href="46-katalog-listen.html#gcwchipbar">46-katalog-listen.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="46-katalog-listen.html#gcwsessioncard" title="Erklärung: GcwSessionCard"><code>GcwSessionCard</code></a></td>
+<td>Tab-Karte mit Titel, Vorschau der Eingabe und des Ergebnisses.</td>
+<td><a href="46-katalog-listen.html#gcwsessioncard">46-katalog-listen.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="46-katalog-listen.html#gcwlicenselist" title="Erklärung: GcwLicenseList"><code>GcwLicenseList</code></a></td>
+<td>Quellen und Lizenzen eines Tools („Namensnennung“).</td>
+<td><a href="46-katalog-listen.html#gcwlicenselist">46-katalog-listen.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="46-katalog-listen.html#gcwtoollist" title="Erklärung: GcwToolList"><code>GcwToolList</code></a></td>
+<td>Die eine Werkzeugliste.</td>
+<td><a href="46-katalog-listen.html#gcwtoollist">46-katalog-listen.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="46-katalog-listen.html#gcwtile" title="Erklärung: GcwTile"><code>GcwTile</code></a></td>
+<td>Kachel für Kategorien, Absichten und die Kachelansicht der Startseite.</td>
+<td><a href="46-katalog-listen.html#gcwtile">46-katalog-listen.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="46-katalog-listen.html#gcwtilegrid" title="Erklärung: GcwTileGrid"><code>GcwTileGrid</code></a></td>
+<td>Raster für <code>GcwTile</code> und <a class="term" href="46-katalog-listen.html#gcwintentrow" title="Erklärung: GcwIntentRow"><code>GcwIntentRow</code></a>.</td>
+<td><a href="46-katalog-listen.html#gcwtilegrid">46-katalog-listen.md</a></td>
+</tr>
+<tr>
+<td><code>GcwIntentRow</code></td>
+<td>Absichtszeile mit Symbolfläche, Titel, Untertitel und Chevron.</td>
+<td><a href="46-katalog-listen.html#gcwintentrow">46-katalog-listen.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="46-katalog-listen.html#gcwcardrail" title="Erklärung: GcwCardRail"><code>GcwCardRail</code></a></td>
+<td>Waagerechte Reihe kleiner Karten, z.</td>
+<td><a href="46-katalog-listen.html#gcwcardrail">46-katalog-listen.md</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Seite 47: Medien</strong> (<a href="47-katalog-medien.html">47-katalog-medien.md</a>)</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Baustein</th>
+<th>Zweck</th>
+<th>Eintrag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="term" href="47-katalog-medien.html#gcwzoompanel" title="Erklärung: GcwZoomPanel"><code>GcwZoomPanel</code></a></td>
+<td>Zoombare Fläche für Zeichnungen, Bilder und Symboltabellen.</td>
+<td><a href="47-katalog-medien.html#gcwzoompanel">47-katalog-medien.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="47-katalog-medien.html#gcwtouchcanvas" title="Erklärung: GcwTouchCanvas"><code>GcwTouchCanvas</code></a></td>
+<td>Hilfsklasse für Zeichnungen mit antippbaren Formen.</td>
+<td><a href="47-katalog-medien.html#gcwtouchcanvas">47-katalog-medien.md</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Seite 48: Fachwidgets</strong> (<a href="48-katalog-fachwidgets.html">48-katalog-fachwidgets.md</a>)</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Baustein</th>
+<th>Zweck</th>
+<th>Eintrag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="term" href="48-katalog-fachwidgets.html#gcwpainterview" title="Erklärung: GcwPainterView"><code>GcwPainterView</code></a></td>
+<td>Zeichnung mit Zoom und optionalem Export, für alle Tools, die ein Bild aus einem <code>CustomPainter</code> erzeugen (35 Tools).</td>
+<td><a href="48-katalog-fachwidgets.html#gcwpainterview">48-katalog-fachwidgets.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="48-katalog-fachwidgets.html#gcwpixelgrid" title="Erklärung: GcwPixelGrid"><code>GcwPixelGrid</code></a></td>
+<td>Raster als Eingabe (Game of Life, Tupper-Formel, Logik-Raster u.</td>
+<td><a href="48-katalog-fachwidgets.html#gcwpixelgrid">48-katalog-fachwidgets.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="48-katalog-fachwidgets.html#gcwboardeditor" title="Erklärung: GcwBoardEditor"><code>GcwBoardEditor</code></a></td>
+<td>Spielbrett mit Eingabe je Zelle (Sudoku, Wordoku, Tridoku, Zahlenpyramide, Nonogramm).</td>
+<td><a href="48-katalog-fachwidgets.html#gcwboardeditor">48-katalog-fachwidgets.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="48-katalog-fachwidgets.html#gcwkeypad" title="Erklärung: GcwKeyPad"><code>GcwKeyPad</code></a></td>
+<td>Tastenblock aus Pfeilen, Leerzeichen und Rücktaste (Tool <code>wasd</code>).</td>
+<td><a href="48-katalog-fachwidgets.html#gcwkeypad">48-katalog-fachwidgets.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="48-katalog-fachwidgets.html#gcwelementgrid" title="Erklärung: GcwElementGrid"><code>GcwElementGrid</code></a></td>
+<td>Große Kachelfläche mit Scrollen und Zoom (Periodensystem, Elemente im Geocaching).</td>
+<td><a href="48-katalog-fachwidgets.html#gcwelementgrid">48-katalog-fachwidgets.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="48-katalog-fachwidgets.html#formulatext" title="Erklärung: FormulaText"><code>FormulaText</code></a></td>
+<td>Farbige Formel mit Auswahl (Tool <code>formulasolver</code>).</td>
+<td><a href="48-katalog-fachwidgets.html#formulatext">48-katalog-fachwidgets.md</a></td>
+</tr>
+<tr>
+<td><a class="term" href="48-katalog-fachwidgets.html#gcwmapview" title="Erklärung: GcwMapView"><code>GcwMapView</code></a></td>
+<td>Karte, bearbeitbar oder nur lesend (Tool <code>coords_openmap</code>; andere Tools übergeben ein <code>MapRequest</code>).</td>
+<td><a href="48-katalog-fachwidgets.html#gcwmapview">48-katalog-fachwidgets.md</a></td>
+</tr>
+<tr>
+<td>Koordinaten-Hüllen (<code>GcwCoordinateInput</code>, <code>GcwCoordinateOutput</code>)</td>
+<td>Hüllen um Fachwissen; die Formate liefert <code>logic/</code>.</td>
+<td><a href="48-katalog-fachwidgets.html#koordinaten-hullen">48-katalog-fachwidgets.md</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Altnamen (<code>GCWTextField</code>, <code>GCWDefaultOutput</code> …) und ihre Nachfolger stehen auf <a href="49-katalog-abloese.html">Ablöse der Altklassen</a>.</p>
+<h3 id="73-konzepte-seiten-10-und-11">7.3 Konzepte (Seiten 10 und 11)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Konzept</th>
+<th>Seite</th>
+<th>Abschnitt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eine UI für App und Web</td>
+<td>10</td>
+<td><a href="10-konzepte.html#1-eine-ui-fur-app-und-web">1. Eine UI für App und Web</a></td>
+</tr>
+<tr>
+<td>Aufbau eines Tools</td>
+<td>10</td>
+<td><a href="10-konzepte.html#2-aufbau-eines-tools">2. Aufbau eines Tools</a></td>
+</tr>
+<tr>
+<td>Lebenszyklus und Speichern</td>
+<td>10</td>
+<td><a href="10-konzepte.html#3-lebenszyklus-und-speichern">3. Lebenszyklus und Speichern</a></td>
+</tr>
+<tr>
+<td>Tabs nur auf Wunsch</td>
+<td>10</td>
+<td><a href="10-konzepte.html#4-tabs-nur-auf-wunsch">4. Tabs nur auf Wunsch</a></td>
+</tr>
+<tr>
+<td>App-Zwischenablage</td>
+<td>10</td>
+<td><a href="10-konzepte.html#5-app-zwischenablage">5. App-Zwischenablage</a></td>
+</tr>
+<tr>
+<td>Teilen-Link und Deeplinks</td>
+<td>10</td>
+<td><a href="10-konzepte.html#6-teilen-link-und-deeplinks">6. Teilen-Link und Deeplinks</a></td>
+</tr>
+<tr>
+<td>Lazy-Loading</td>
+<td>10</td>
+<td><a href="10-konzepte.html#7-lazy-loading">7. Lazy-Loading</a></td>
+</tr>
+<tr>
+<td>Fehlerbehandlung</td>
+<td>11</td>
+<td><a href="11-konzepte-rahmen.html#8-fehlerbehandlung">8. Fehlerbehandlung</a></td>
+</tr>
+<tr>
+<td>Profile "Neu hier" und "Erfahren" und die Startseite</td>
+<td>11</td>
+<td><a href="11-konzepte-rahmen.html#9-profile-neu-hier-und-erfahren-und-die-startseite">9. Profile "Neu hier" und "Erfahren" und die Startseite</a></td>
+</tr>
+<tr>
+<td>Werkzeuglisten, Suche, Favoriten</td>
+<td>11</td>
+<td><a href="11-konzepte-rahmen.html#10-werkzeuglisten-suche-favoriten">10. Werkzeuglisten, Suche, Favoriten</a></td>
+</tr>
+<tr>
+<td>Sprachen und Texte</td>
+<td>11</td>
+<td><a href="11-konzepte-rahmen.html#11-sprachen-und-texte">11. Sprachen und Texte</a></td>
+</tr>
+<tr>
+<td>Registry, Familien, Gruppen, Symboltabellen</td>
+<td>11</td>
+<td><a href="11-konzepte-rahmen.html#12-registry-familien-gruppen-symboltabellen">12. Registry, Familien, Gruppen, Symboltabellen</a></td>
+</tr>
+<tr>
+<td>Speicherschicht, Repositories und Scopes</td>
+<td>11</td>
+<td><a href="11-konzepte-rahmen.html#13-speicherschicht-repositories-und-scopes">13. Speicherschicht, Repositories und Scopes</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Weitere Begriffe ohne eigene Überschrift und die Stelle, die sie erklärt:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Begriff</th>
+<th>Erklärung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="term" href="11-konzepte-rahmen.html#result-fehler-als-wert" title="Erklärung: Result"><code>Result</code></a>, <code>Ok</code>, <code>Err</code>, <code>AppException</code>, <a class="term" href="11-konzepte-rahmen.html#errorboundary-build-fehler-im-teilbaum-auffangen" title="Erklärung: ErrorBoundary"><code>ErrorBoundary</code></a>, <a class="term" href="11-konzepte-rahmen.html#errorcenter-der-zentrale-fehlersammler" title="Erklärung: ErrorCenter"><code>ErrorCenter</code></a>, <code>ToolJobController</code></td>
+<td><a href="11-konzepte-rahmen.html#8-fehlerbehandlung">Fehlerbehandlung</a></td>
+</tr>
+<tr>
+<td><a class="term" href="10-konzepte.html#tabscontroller-tabs-verwalten" title="Erklärung: TabsController"><code>TabsController</code></a>, <code>TabEntry</code>, "Tab", "Fortsetzen"</td>
+<td><a href="10-konzepte.html#4-tabs-nur-auf-wunsch">Tabs nur auf Wunsch</a></td>
+</tr>
+<tr>
+<td><a class="term" href="10-konzepte.html#clipboardservice-eintrage-verwalten" title="Erklärung: ClipboardService"><code>ClipboardService</code></a>, App-Zwischenablage</td>
+<td><a href="10-konzepte.html#5-app-zwischenablage">App-Zwischenablage</a></td>
+</tr>
+<tr>
+<td>Teilen-Link, Deep Link, <code>_tab</code>, <code>_resume</code></td>
+<td><a href="10-konzepte.html#6-teilen-link-und-deeplinks">Teilen-Link und Deeplinks</a></td>
+</tr>
+<tr>
+<td><code>deferred as</code>, Lazy-Loading</td>
+<td><a href="10-konzepte.html#7-lazy-loading">Lazy-Loading</a></td>
+</tr>
+<tr>
+<td><a class="term" href="11-konzepte-rahmen.html#settingsrepository-einstellungen-und-profil" title="Erklärung: SettingsRepository"><code>SettingsRepository</code></a>, <a class="term" href="10-konzepte.html#historyrepository-verlauf-fruherer-stande" title="Erklärung: HistoryRepository"><code>HistoryRepository</code></a>, <a class="term" href="10-konzepte.html#toolstaterepository-der-letzte-stand-je-tool" title="Erklärung: ToolStateRepository"><code>ToolStateRepository</code></a>, <a class="term" href="11-konzepte-rahmen.html#keyvaluestore-der-speicher" title="Erklärung: KeyValueStore"><code>KeyValueStore</code></a></td>
+<td><a href="11-konzepte-rahmen.html#13-speicherschicht-repositories-und-scopes">Speicherschicht, Repositories und Scopes</a></td>
+</tr>
+<tr>
+<td>Profil "Neu hier" und "Erfahren"</td>
+<td><a href="11-konzepte-rahmen.html#9-profile-neu-hier-und-erfahren-und-die-startseite">Profile und Startseite</a></td>
+</tr>
+<tr>
+<td><code>context.l10n</code>, ARB, <code>app_en.arb</code></td>
+<td><a href="11-konzepte-rahmen.html#11-sprachen-und-texte">Sprachen und Texte</a></td>
+</tr>
+<tr>
+<td><code>style: auto</code>, Tokens, Farben</td>
+<td><a href="20-design.html">Design</a></td>
+</tr>
+<tr>
+<td><a class="term" href="30-flutter-grundlagen.html#changenotifier-horer-benachrichtigen" title="Erklärung: ChangeNotifier"><code>ChangeNotifier</code></a>, <code>ValueNotifier</code>, <code>go_router</code>, <code>testWidgets</code></td>
+<td><a href="30-flutter-grundlagen.html">Flutter-Grundlagen</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="74-bildschirme-seite-50">7.4 Bildschirme (Seite 50)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bildschirm</th>
+<th>Abschnitt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Navigation</td>
+<td><a href="50-bildschirme.html#1-navigation">1. Navigation</a></td>
+</tr>
+<tr>
+<td>Handy: untere Leiste</td>
+<td><a href="50-bildschirme.html#11-handy-untere-leiste">1.1 Handy: untere Leiste</a></td>
+</tr>
+<tr>
+<td>Web: Seitenleiste</td>
+<td><a href="50-bildschirme.html#12-web-seitenleiste">1.2 Web: Seitenleiste</a></td>
+</tr>
+<tr>
+<td>Willkommen</td>
+<td><a href="50-bildschirme.html#2-willkommen">2. Willkommen</a></td>
+</tr>
+<tr>
+<td>Startseite</td>
+<td><a href="50-bildschirme.html#3-startseite">3. Startseite</a></td>
+</tr>
+<tr>
+<td>Profil "Neu hier"</td>
+<td><a href="50-bildschirme.html#31-profil-neu-hier">3.1 Profil "Neu hier"</a></td>
+</tr>
+<tr>
+<td>Profil "Erfahren"</td>
+<td><a href="50-bildschirme.html#32-profil-erfahren">3.2 Profil "Erfahren"</a></td>
+</tr>
+<tr>
+<td>Startseite anpassen</td>
+<td><a href="50-bildschirme.html#33-startseite-anpassen">3.3 Startseite anpassen</a></td>
+</tr>
+<tr>
+<td>Suche</td>
+<td><a href="50-bildschirme.html#4-suche">4. Suche</a></td>
+</tr>
+<tr>
+<td>Leere Suche</td>
+<td><a href="50-bildschirme.html#41-leere-suche">4.1 Leere Suche</a></td>
+</tr>
+<tr>
+<td>Treffer</td>
+<td><a href="50-bildschirme.html#42-treffer">4.2 Treffer</a></td>
+</tr>
+<tr>
+<td>Werkzeuglisten</td>
+<td><a href="50-bildschirme.html#5-werkzeuglisten">5. Werkzeuglisten</a></td>
+</tr>
+<tr>
+<td>Tools-Wurzel</td>
+<td><a href="50-bildschirme.html#51-tools-wurzel">5.1 Tools-Wurzel</a></td>
+</tr>
+<tr>
+<td>Alle Tools, Handy: die Serie</td>
+<td><a href="50-bildschirme.html#52-alle-tools-handy-die-serie">5.2 Alle Tools, Handy: die Serie</a></td>
+</tr>
+<tr>
+<td>Optionen-Sheet (langes Drücken)</td>
+<td><a href="50-bildschirme.html#53-optionen-sheet-langes-drucken">5.3 Optionen-Sheet (langes Drücken)</a></td>
+</tr>
+<tr>
+<td>Alle Tools im Web</td>
+<td><a href="50-bildschirme.html#54-alle-tools-im-web">5.4 Alle Tools im Web</a></td>
+</tr>
+<tr>
+<td>Favoriten</td>
+<td><a href="50-bildschirme.html#55-favoriten">5.5 Favoriten</a></td>
+</tr>
+<tr>
+<td>Symboltabellen</td>
+<td><a href="50-bildschirme.html#56-symboltabellen">5.6 Symboltabellen</a></td>
+</tr>
+<tr>
+<td>Tool-Seite</td>
+<td><a href="50-bildschirme.html#6-tool-seite">6. Tool-Seite</a></td>
+</tr>
+<tr>
+<td>Handy</td>
+<td><a href="50-bildschirme.html#61-handy">6.1 Handy</a></td>
+</tr>
+<tr>
+<td>Tipp-Karte im Profil "Neu hier"</td>
+<td><a href="50-bildschirme.html#62-tipp-karte-im-profil-neu-hier">6.2 Tipp-Karte im Profil "Neu hier"</a></td>
+</tr>
+<tr>
+<td>Web</td>
+<td><a href="50-bildschirme.html#63-web">6.3 Web</a></td>
+</tr>
+<tr>
+<td>Sheets</td>
+<td><a href="50-bildschirme.html#7-sheets">7. Sheets</a></td>
+</tr>
+<tr>
+<td>Info</td>
+<td><a href="50-bildschirme.html#71-info">7.1 Info</a></td>
+</tr>
+<tr>
+<td>Teilen</td>
+<td><a href="50-bildschirme.html#72-teilen">7.2 Teilen</a></td>
+</tr>
+<tr>
+<td>Verlauf</td>
+<td><a href="50-bildschirme.html#73-verlauf">7.3 Verlauf</a></td>
+</tr>
+<tr>
+<td>Mehr</td>
+<td><a href="50-bildschirme.html#74-mehr">7.4 Mehr</a></td>
+</tr>
+<tr>
+<td>Tabs</td>
+<td><a href="50-bildschirme.html#8-tabs">8. Tabs</a></td>
+</tr>
+<tr>
+<td>Tabs-Seite</td>
+<td><a href="50-bildschirme.html#81-tabs-seite">8.1 Tabs-Seite</a></td>
+</tr>
+<tr>
+<td>Leere Tabs-Seite</td>
+<td><a href="50-bildschirme.html#82-leere-tabs-seite">8.2 Leere Tabs-Seite</a></td>
+</tr>
+<tr>
+<td>Menü und Einstellungen</td>
+<td><a href="50-bildschirme.html#9-menu-und-einstellungen">9. Menü und Einstellungen</a></td>
+</tr>
+<tr>
+<td>Hauptmenü</td>
+<td><a href="50-bildschirme.html#91-hauptmenu">9.1 Hauptmenü</a></td>
+</tr>
+<tr>
+<td>Einstellungen</td>
+<td><a href="50-bildschirme.html#92-einstellungen">9.2 Einstellungen</a></td>
+</tr>
+<tr>
+<td>Zwischenablage</td>
+<td><a href="50-bildschirme.html#10-zwischenablage">10. Zwischenablage</a></td>
+</tr>
+<tr>
+<td>Sheet</td>
+<td><a href="50-bildschirme.html#101-sheet">10.1 Sheet</a></td>
+</tr>
+<tr>
+<td>Zwischenablage-Editor</td>
+<td><a href="50-bildschirme.html#102-zwischenablage-editor">10.2 Zwischenablage-Editor</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Bausteine, Abläufe und Code-Skizzen je Bildschirm stehen jeweils im Unterabschnitt "…: Bausteine, Abläufe, Code" am Ende des Bildschirms (1.3, 2.1, 3.4, 4.3, 5.7, 6.4, 7.5, 8.3, 9.3, 10.3).</p>
+<h3 id="75-anleitungen">7.5 Anleitungen</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Aufgabe</th>
+<th>Seite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ein Tool bauen, Schritt für Schritt</td>
+<td><a href="60-tools-bauen.html#2-schritt-fur-schritt">Tools bauen, Abschnitt 2</a></td>
+</tr>
+<tr>
+<td>Familie, Symboltabelle, Ausnahme-Tool</td>
+<td><a href="60-tools-bauen.html#6-familien">Abschnitt 6</a>, <a href="60-tools-bauen.html#7-symboltabellen">7</a>, <a href="60-tools-bauen.html#8-ausnahme-tools">8</a></td>
+</tr>
+<tr>
+<td>Ein Alt-Tool migrieren</td>
+<td><a href="60-tools-bauen.html#9-migration-eines-alt-tools-vorher-und-nachher">Abschnitt 9</a></td>
+</tr>
+<tr>
+<td>Alle 94 Ausnahme-Tools</td>
+<td><a href="61-ausnahmen-liste.html">Ausnahme-Tools: vollständige Liste</a></td>
+</tr>
+<tr>
+<td>Einen Test schreiben</td>
+<td><a href="70-testen.html">Testen</a></td>
+</tr>
+<tr>
+<td>Eine Aufgabe an eine AI geben</td>
+<td><a href="80-mit-ai-arbeiten.html">Mit AI arbeiten</a></td>
+</tr>
+</tbody>
+</table></div>
+    <nav class="pager" aria-label="Seitenfolge"><a class="prev" href="80-mit-ai-arbeiten.html" rel="prev"><small>Zurück</small><span>Mit AI arbeiten</span></a><span></span></nav>
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="assets/handbuch.js"></script>
+</body>
+</html>

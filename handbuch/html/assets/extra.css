@@ -1,0 +1,92 @@
+/* Ergänzungen zum UI-Handbuch-CSS (ADR-0035).
+   Diagramme bekommen einen hellen Grund, damit dunkle Schrift auch im
+   Dunkelmodus lesbar bleibt. Screenshots und Captions bleiben unangetastet. */
+
+figure.diagram {
+  background: #fff;
+  color: #1a1a1a;
+  padding: 12px;
+  border-radius: 10px;
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+
+figure.diagram img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+figure.diagram figcaption {
+  color: #333;
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+
+/* Architekturbilder lassen sich wie Screenshots vergrößern. */
+figure.diagram a.zoom {
+  display: block;
+  cursor: zoom-in;
+}
+
+figure figcaption {
+  margin-top: 6px;
+  font-size: 0.9rem;
+}
+
+/* Codekopf: Trenner zwischen Sprache und Kurzbeschreibung. */
+.code-sep {
+  color: #777;
+}
+
+/* Kopierknopf im Codekopf rechts; das UI-CSS positioniert ihn absolut im Körper. */
+details.code > summary .code-copy {
+  position: static;
+  margin-left: auto;
+}
+
+/* Architekturbilder sind transparent; im Zoom brauchen sie hellen Grund. */
+#lightbox img[src$=".svg"] {
+  background: #fff;
+  border-radius: 6px;
+}
+
+/* Breite Screenshots (Web-Ansicht des Flutter-Prototyps) nehmen die ganze Zeile. */
+.figures figure.wide {
+  flex: 1 1 100%;
+  max-width: 100%;
+}
+/* Telefon-Screenshots: schmal, damit zwei bis drei nebeneinander passen. */
+.figures figure:not(.wide) {
+  max-width: 280px;
+}
+
+/* Diagramme im Text: volle Inhaltsbreite statt der 360 px für Screenshot-Kacheln. */
+figure.diagram {
+  max-width: 100%;
+  flex: 1 1 100%;
+}
+figure.diagram img {
+  width: 100%;
+}
+
+/* Lightbox für Diagramme: fast der ganze Bildschirm, das SVG skaliert mit.
+   Ohne feste Breite schrumpft der Dialog auf die (kleine) Eigenbreite des SVG. */
+#lightbox:has(img[src$=".svg"]) {
+  width: 96vw;
+  max-width: 96vw;
+  height: 92vh;
+  max-height: 92vh;
+}
+#lightbox img[src$=".svg"] {
+  width: 100%;
+  height: calc(92vh - 110px);
+  max-height: none;
+  object-fit: contain;
+}
+/* Screenshots in der Lightbox: so hoch wie möglich. */
+#lightbox img:not([src$=".svg"]) {
+  max-height: 84vh;
+}
+/* Teil-Überschriften in der Seitenleiste (nav.json: group) */
+.pages li.nav-group { margin: 14px 0 4px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--text3); }

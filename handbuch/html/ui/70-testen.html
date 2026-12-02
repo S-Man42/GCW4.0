@@ -1,0 +1,1318 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testen · GC Wizard Handbuch</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="assets/handbuch.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="index.html">GC Wizard Handbuch</a>
+  <a class="proto" href="https://s-man42.de/gcwizard/ui/prototyp/gcw-paper-prototype.html" target="_blank" rel="noopener">Prototyp (führend) <span aria-hidden="true">↗</span></a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <ul class="pages"><li><a href="index.html">GC Wizard: Handbuch zur Flutter-Neuentwicklung</a></li><li><a href="10-konzepte.html">Konzepte: Aufbau, Lebenszyklus, Teilen</a></li><li><a href="11-konzepte-rahmen.html">Konzepte: Rahmen und Betrieb</a></li><li><a href="12-tool-modell.html">Das Tool-Modell im Detail</a></li><li><a href="20-design.html">Design: Farben, Formen, Schrift</a></li><li><a href="30-flutter-grundlagen.html">Flutter-Grundlagen für dieses Projekt</a></li><li><a href="40-objektkatalog.html">Objektkatalog</a></li><li><a href="41-katalog-eingabe.html">Katalog: Eingabe</a></li><li><a href="42-katalog-ausgabe.html">Katalog: Ausgabe</a></li><li><a href="43-katalog-struktur.html">Katalog: Struktur</a></li><li><a href="44-katalog-dialoge.html">Katalog: Dialoge, Sheets, Meldungen</a></li><li><a href="45-katalog-aktionen.html">Katalog: Aktionen</a></li><li><a href="46-katalog-listen.html">Katalog: Listen und Navigation</a></li><li><a href="47-katalog-medien.html">Katalog: Medien</a></li><li><a href="48-katalog-fachwidgets.html">Katalog: Fachwidgets</a></li><li><a href="49-katalog-abloese.html">Katalog: Ablöse der Altklassen</a></li><li><a href="50-bildschirme.html">Bildschirme</a></li><li><a href="60-tools-bauen.html">Tools bauen</a></li><li><a href="61-ausnahmen-liste.html">Ausnahme-Tools: vollständige Liste</a></li><li class="current"><a href="70-testen.html" aria-current="page">Testen</a><ul class="subtoc" aria-label="Auf dieser Seite"><li class="l2"><a href="#1-testarten">1. Testarten</a></li><li class="l2"><a href="#2-befehle">2. Befehle</a></li><li class="l2"><a href="#3-der-harnisch">3. Der Harnisch</a></li><li class="l3"><a href="#31-ein-harnisch-test-zeile-fur-zeile">3.1 Ein Harnisch-Test Zeile für Zeile</a></li><li class="l3"><a href="#32-eingabehelfer-je-feldart-in-einem-test">3.2 Eingabehelfer je Feldart in einem Test</a></li><li class="l3"><a href="#33-erwartungen-und-der-fehlersammler">3.3 Erwartungen und der Fehlersammler</a></li><li class="l3"><a href="#34-die-matrix-im-test">3.4 Die Matrix im Test</a></li><li class="l2"><a href="#4-testfalle-deklarieren">4. Testfälle deklarieren</a></li><li class="l3"><a href="#41-vorlage-einer-vollstandigen-testdatei">4.1 Vorlage einer vollständigen Testdatei</a></li><li class="l2"><a href="#5-zuordnung-tool-art-suite">5. Zuordnung Tool-Art → Suite</a></li><li class="l3"><a href="#51-test-einer-familie">5.1 Test einer Familie</a></li><li class="l2"><a href="#6-die-darstellungsmatrix">6. Die Darstellungsmatrix</a></li><li class="l2"><a href="#7-registry-architektur-und-bausteintests">7. Registry-, Architektur- und Bausteintests</a></li><li class="l2"><a href="#8-konzepttests">8. Konzepttests</a></li><li class="l2"><a href="#9-rezepte-fur-ausnahme-tools">9. Rezepte für Ausnahme-Tools</a></li><li class="l2"><a href="#10-typische-fehler">10. Typische Fehler</a></li><li class="l3"><a href="#101-falsch-und-richtig">10.1 Falsch und richtig</a></li></ul></li><li><a href="80-mit-ai-arbeiten.html">Mit AI arbeiten</a></li><li><a href="90-referenz.html">Kurzreferenz</a></li></ul><p class="nav-title">Spezifikation</p><ul class="pages"><li><a href="spec-readme.html">Anforderungen (alle Kapitel) →</a></li><li><a href="spec-ai-entscheidungen.html">Entscheidungen →</a></li></ul>
+  </nav>
+  <main id="inhalt" class="content">
+    <div class="page-tools" role="group" aria-label="Codebeispiele"><button type="button" id="code-open">Code aufklappen</button><button type="button" id="code-close">Code einklappen</button></div>
+    <h1 id="testen">Testen</h1>
+<p>Jedes Tool, jeder Baustein und jedes übergreifende Verhalten hat Tests. Fast alle Tests laufen ohne Gerät: mit Fake-Speicher, Fake-Adaptern, fester Uhr und einem gemeinsamen <strong>Harnisch</strong> (<code>test/harness/</code>). Diese Seite erklärt die Testarten, den Harnisch, das Deklarieren von Testfällen, die Matrix, die Konzepttests und typische Fehler.</p>
+<p>Zum Nachlesen: Wie ein Tool aufgebaut ist, steht in <a href="60-tools-bauen.html">Tools bauen</a>, die Begriffe <a href="12-tool-modell.html#toolhost">ToolHost</a>, <a href="12-tool-modell.html#toolloader">ToolLoader</a> und <a href="12-tool-modell.html#toollink">ToolLink</a>, die der Harnisch startet, in <a href="12-tool-modell.html">Das Tool-Modell</a>. Die Konzepte hinter den Konzepttests sind <a href="10-konzepte.html#3-lebenszyklus-und-speichern">Lebenszyklus und Speichern</a>, <a href="10-konzepte.html#4-tabs-nur-auf-wunsch">Tabs nur auf Wunsch</a> und <a href="10-konzepte.html#6-teilen-link-und-deeplinks">Teilen-Link und Deeplinks</a>. Flutter-Begriffe wie <code>testWidgets</code> und <code>WidgetTester</code> erklärt <a href="30-flutter-grundlagen.html#9-tests-testwidgets-und-widgettester">Flutter-Grundlagen</a>.</p>
+<p>Spezifikation: <a class="spec" href="spec-10-tests.html"><code>10-tests.md</code></a>, <a class="spec" href="spec-10a-test-rezepte.html"><code>10a-test-rezepte.md</code></a>. Kennungen <code>TST-n</code> (Anforderung) und <code>T-&lt;Kürzel&gt;-n</code> (Testkatalog).</p>
+<h2 id="1-testarten">1. Testarten</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ebene</th>
+<th>Ordner</th>
+<th>Läuft</th>
+<th>Prüft</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L0 Statik</td>
+<td>–</td>
+<td>CI</td>
+<td><code>flutter analyze</code>, <code>dart format</code>, Prüfskripte</td>
+</tr>
+<tr>
+<td>L1 Logik</td>
+<td><code>test/tools/&lt;kategorie&gt;/&lt;tool&gt;/logic/</code></td>
+<td>VM, Chrome</td>
+<td>Algorithmen mit Testvektoren, <a class="term" href="11-konzepte-rahmen.html#result-fehler-als-wert" title="Erklärung: Result"><code>Result</code></a>- und <a class="term" href="11-konzepte-rahmen.html#appexception-erwartete-fehler-als-typ" title="Erklärung: AppException"><code>AppException</code></a>-Pfade</td>
+</tr>
+<tr>
+<td>L2 Modell und Dienste</td>
+<td><code>test/core/</code></td>
+<td>VM, Chrome</td>
+<td><a class="term" href="12-tool-modell.html#toolmodel" title="Erklärung: ToolModel"><code>ToolModel</code></a>, <a class="term" href="12-tool-modell.html#toolfield" title="Erklärung: ToolField"><code>ToolField</code></a>, <a class="term" href="12-tool-modell.html#toollink" title="Erklärung: ToolLink"><code>ToolLink</code></a>, Repositories, Jobs</td>
+</tr>
+<tr>
+<td>L3 Baustein</td>
+<td><code>test/ui_kit/</code></td>
+<td>VM</td>
+<td>je <code>Gcw*</code>-Widget, Standardprüfung <code><a class="spec req" href="spec-10-tests.html#ui-s1">UI-S1</a></code> bis <code><a class="spec req" href="spec-10-tests.html#ui-s5">UI-S5</a></code></td>
+</tr>
+<tr>
+<td>App-Rahmen</td>
+<td><code>test/app/</code></td>
+<td>VM</td>
+<td>Router, Loader, Start, Seitentests <code>test/app/pages/&lt;id&gt;_page_test.dart</code></td>
+</tr>
+<tr>
+<td>L4 Tool-Oberfläche</td>
+<td><code>test/tools/&lt;kategorie&gt;/</code></td>
+<td>VM, Chrome (Stichprobe)</td>
+<td>Suiten (<code>toolGuiSuite</code> …)</td>
+</tr>
+<tr>
+<td>L5 Registry</td>
+<td><code>test/registry/</code></td>
+<td>VM</td>
+<td>IDs, Aliase, Gruppen, Zahlen aus den CSV-Dateien</td>
+</tr>
+<tr>
+<td>Adapter</td>
+<td><code>test/adapters/</code></td>
+<td>VM, Chrome</td>
+<td>Fakes, Drift-Test</td>
+</tr>
+<tr>
+<td>Architektur</td>
+<td><code>test/architecture/</code></td>
+<td>nur VM</td>
+<td>Importregeln, Verbote, Pakete</td>
+</tr>
+<tr>
+<td>Web</td>
+<td><code>test/web/</code></td>
+<td>Chrome</td>
+<td><code>@Tags(['web'])</code></td>
+</tr>
+<tr>
+<td>L6 Golden</td>
+<td><code>test/golden/</code></td>
+<td>nur CI-Plattform</td>
+<td>Kernbausteine, wenige Seiten (höchstens 40 Dateien)</td>
+</tr>
+<tr>
+<td>L7 Integration</td>
+<td><code>integration_test/</code></td>
+<td>Gerät, Chrome</td>
+<td>Start bis Ergebnis, Neustart-Rundlauf, Deep Link, Safe-Mode</td>
+</tr>
+<tr>
+<td>Harnisch</td>
+<td><code>test/harness/</code>, <code>test/harness_selftest/</code></td>
+<td>VM</td>
+<td>der Harnisch selbst</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Grundsätze:</strong></p>
+<ul>
+<li>Ein <strong>Oberflächentest prüft Verdrahtung</strong>, keinen Algorithmus. Testvektoren stehen in der Logik (L1).</li>
+<li>Kein Test nutzt echte Plugins, Netz, Dateidialog, Kamera, Audio, Karte, Isolate oder die Wanduhr.</li>
+<li>Jede Testdatei endet auf <code>_test.dart</code>. Zustand hängt nie von einer anderen Datei ab.</li>
+<li>Jeder Test trägt die Kennung des Testkatalogs am Anfang seines Namens (<code><a class="spec req" href="spec-06-zustand.html#t-st-01">T-ST-01</a> RecordIo: …</code>). Ein Skript gleicht Katalog und Namen ab.</li>
+<li>Zeichnungen aus einem Datenmodell prüft man über das Datenmodell, Bildausgaben über dekodierte Pixel. Ein Golden ersetzt das nie.</li>
+<li>Skripte und Vorlagen liegen in <code>tool/</code>, nie in <code>test/</code>.</li>
+</ul>
+<h2 id="2-befehle">2. Befehle</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Zweck</th>
+<th>Befehl</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>alles (VM)</td>
+<td><code>flutter test</code></td>
+</tr>
+<tr>
+<td>Pull-Request-Stufe</td>
+<td><code>dart format --output=none --set-exit-if-changed lib test -l 120</code>, <code>flutter analyze</code>, dann <code>flutter test --exclude-tags golden,slow</code></td>
+</tr>
+<tr>
+<td>eine Datei</td>
+<td><code>flutter test test/tools/&lt;kategorie&gt;/&lt;id&gt;_gui_test.dart</code></td>
+</tr>
+<tr>
+<td>ein Fall</td>
+<td><code>flutter test &lt;datei&gt; --plain-name "&lt;name&gt; [ui]"</code></td>
+</tr>
+<tr>
+<td>eine Kategorie</td>
+<td><code>flutter test test/tools/&lt;kategorie&gt;/</code></td>
+</tr>
+<tr>
+<td>nur Barrierefreiheit</td>
+<td><code>flutter test --tags gui-a11y</code></td>
+</tr>
+<tr>
+<td>nur Registry</td>
+<td><code>flutter test test/registry</code></td>
+</tr>
+<tr>
+<td>Web</td>
+<td><code>flutter test --platform chrome --tags web --exclude-tags golden</code></td>
+</tr>
+<tr>
+<td>Matrixstufe</td>
+<td><code>flutter test --dart-define=GCW_MATRIX=sample</code> (<code>sample</code> Standard, <code>layout</code>, <code>full</code>)</td>
+</tr>
+<tr>
+<td>echte Schriften</td>
+<td><code>flutter test --dart-define=GCW_TEST_FONTS=real</code> (Standard <code>ahem</code>)</td>
+</tr>
+<tr>
+<td>Abdeckung</td>
+<td><code>flutter test --coverage</code> (Nachtstufe)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="note note-warn">
+<p><strong>Achtung:</strong> In PowerShell stehen die Werte von <code>--dart-define</code> ohne Leerzeichen und ohne Anführungszeichen. Testläufe mit <code>--release</code> sind unzulässig, weil Überlauf nur im Debug-Modus gemeldet wird. Goldens werden nur im CI-Job <code>update-goldens</code> neu erzeugt, nie lokal.</p>
+</blockquote>
+<p>Stufen der CI: <strong>PR</strong> (Format, Analyse, Prüfskripte, Tests ohne Goldens, Matrixstufe <code>sample</code>, Ziel unter 10 Minuten). Ändert ein PR <code>ui_kit/</code>, <code>core/</code>, <code>app/</code> oder den Harnisch, laufen alle Tool-Suiten mit Matrixstufe <code>layout</code>. <strong>Nacht:</strong> Matrixstufe <code>full</code>, echte Schriften, Goldens, Web, Integration, Abdeckung, Bundle-Bericht.</p>
+<h2 id="3-der-harnisch">3. Der Harnisch</h2>
+<p><code>pumpTool</code> startet die <strong>echte App</strong> (<code>GcwApp</code>, Router, <a class="term" href="12-tool-modell.html#toolloader" title="Erklärung: ToolLoader"><code>ToolLoader</code></a>, <code>ToolScaffold</code>, <a class="term" href="12-tool-modell.html#toolhost" title="Erklärung: ToolHost"><code>ToolHost</code></a>, Fehlergrenze, <code>GcwTextScale</code>), nicht einen Nachbau. Das Tool ist ein eager <a class="term" href="12-tool-modell.html#toolentry" title="Erklärung: ToolEntry"><code>ToolEntry</code></a>.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">One call opens a tool. [start] set = like a shared link (<a class="spec dec" href="spec-ai-entscheidungen.html#d12">D12</a>).</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// One call opens a tool. [start] set = like a shared link (D12).</span>
+<span class="kd">final</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">pumpTool</span><span class="p">(</span><span class="n">tester</span><span class="p">,</span><span class="w"> </span><span class="n">rot13Tool</span><span class="p">);</span><span class="w">                              </span><span class="c1">// fresh, no tab</span>
+<span class="kd">final</span><span class="w"> </span><span class="n">h2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">pumpTool</span><span class="p">(</span><span class="n">tester</span><span class="p">,</span><span class="w"> </span><span class="n">rot13Tool</span><span class="p">,</span><span class="w"> </span><span class="nl">start:</span><span class="w"> </span><span class="p">{</span><span class="s1">'input'</span><span class="o">:</span><span class="w"> </span><span class="s1">'abc'</span><span class="p">});</span><span class="w">    </span><span class="c1">// as if opened by a link</span>
+<span class="kd">final</span><span class="w"> </span><span class="n">h3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">pumpTool</span><span class="p">(</span><span class="n">tester</span><span class="p">,</span><span class="w"> </span><span class="n">rot13Tool</span><span class="p">,</span><span class="w"> </span><span class="nl">via:</span><span class="w"> </span><span class="n">StartVia</span><span class="p">.</span><span class="n">resume</span><span class="p">,</span><span class="w"> </span><span class="nl">start:</span><span class="w"> </span><span class="p">{</span><span class="s1">'input'</span><span class="o">:</span><span class="w"> </span><span class="s1">'abc'</span><span class="p">});</span><span class="w">  </span><span class="c1">// "Fortsetzen"</span>
+<span class="kd">final</span><span class="w"> </span><span class="n">h4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">pumpTool</span><span class="p">(</span><span class="n">tester</span><span class="p">,</span><span class="w"> </span><span class="n">rot13Tool</span><span class="p">,</span><span class="w"> </span><span class="nl">via:</span><span class="w"> </span><span class="n">StartVia</span><span class="p">.</span><span class="n">tab</span><span class="p">);</span><span class="w">          </span><span class="c1">// only this creates a tab (D16)</span></code></pre></div></details>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>Aufgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pumpTool</code></td>
+<td>öffnet ein Tool. <code>StartVia.fresh</code>, <code>link</code> (Standard bei gesetztem <code>start</code>), <code>resume</code>, <code>tab</code>.</td>
+</tr>
+<tr>
+<td><code>pumpToolWithModel</code></td>
+<td>wie <code>ToolHost</code>, aber mit vorbereitetem Modell (gibt es genau einmal heraus).</td>
+</tr>
+<tr>
+<td><code>pumpApp</code></td>
+<td>ganze App über Router und <code>ToolLoader</code>; <code>controlledEntry(...)</code> simuliert langsames oder fehlschlagendes Laden.</td>
+</tr>
+<tr>
+<td><code>ToolHandle</code></td>
+<td><code>model</code>, <code>field(id)</code>, <code>errors</code>, <code>services</code>, <code>l10n</code>, <code>snapshot()</code>, <code>location</code>, <code>go(...)</code></td>
+</tr>
+<tr>
+<td><code>settle(tester)</code></td>
+<td>pumpt eine begrenzte Zahl Schritte mit fester Fake-Zeit. <code>pumpAndSettle</code> wird <strong>nicht</strong> benutzt.</td>
+</tr>
+<tr>
+<td><code>flushWrites</code></td>
+<td>wartet 450 ms Entprellung und <code>WriteScheduler.flush</code>.</td>
+</tr>
+<tr>
+<td><code>endTool</code></td>
+<td><strong>letzte Zeile jedes Tests</strong>: prüft Sammler und <code>takeException()</code>, entlädt den Baum (speichert), leert den Schreiber, gibt Modelle frei.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Jeder Test bekommt eine eigene Umgebung: Sprache, Helligkeit, Schriftstufe, Textskala, Gerätezelle, Fähigkeiten, neuer <code>MemoryKeyValueStore</code>, neue <code>FakeClock</code>, neuer <a class="term" href="11-konzepte-rahmen.html#errorcenter-der-zentrale-fehlersammler" title="Erklärung: ErrorCenter"><code>ErrorCenter</code></a>, neue Fakes. Ein "Neustart der App" ist ein zweiter Pump mit derselben Umgebung: nur der Speicher überlebt.</p>
+<p><strong>Eingabehelfer</strong> je Feldart arbeiten über das Widget mit dem Schlüssel <code>field:&lt;id&gt;</code>, nie über das Modell:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Feldart</th>
+<th>Helfer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>text</code></td>
+<td><code>enterText(h, 'input', 'abc')</code></td>
+</tr>
+<tr>
+<td><code>integer</code>, <code>decimal</code></td>
+<td><code>enterNumber(h, 'shift', 5)</code></td>
+</tr>
+<tr>
+<td><code>flag</code></td>
+<td><code>setFlag(h, 'show_sum', true)</code></td>
+</tr>
+<tr>
+<td><code>choice</code></td>
+<td><code>chooseOption(h, 'mode', CaesarMode.decrypt)</code></td>
+</tr>
+<tr>
+<td><code>pick</code></td>
+<td><code>pickEntry(h, 'alphabet', 'reverse')</code></td>
+</tr>
+<tr>
+<td><code>dateTime</code></td>
+<td><code>enterDateTime(h, 'date', DateTime.utc(2024, 5, 1))</code></td>
+</tr>
+<tr>
+<td><code>stringList</code></td>
+<td><code>editList(h, 'items', ['a', 'b'])</code></td>
+</tr>
+<tr>
+<td><code>keyValues</code></td>
+<td><code>editKeyValues(h, 'map', [('a', 'b')])</code></td>
+</tr>
+<tr>
+<td>Koordinate</td>
+<td><code>enterCoordinate(h, 'point', (lat: 48.1, lon: 11.6))</code></td>
+</tr>
+<tr>
+<td>beliebig</td>
+<td><code>enterField(h, id, value)</code> wählt nach <a class="term" href="12-tool-modell.html#fieldkind" title="Erklärung: FieldKind"><code>FieldKind</code></a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Jeder Helfer prüft danach, dass das Feld den Wert angenommen hat. Lehnt es ihn ab (<code>fromJson</code> fällt auf den Standard), scheitert der Helfer, außer der Fall erwartet es (<code>expectRejected: true</code>). Ein unbekannte Feld-ID scheitert mit der Liste der bekannten IDs, ein fehlender <code>field:&lt;id&gt;</code>-Schlüssel mit einem Hinweis auf <a class="spec req" href="spec-04-ui-kit.html#ui-23">UI-23</a>.</p>
+<p><strong>Fehlersammler.</strong> Der Harnisch fängt <code>FlutterError</code>s ab (Überlauf, Build-Fehler). Ein erwarteter Fehler wird <strong>nur</strong> mit <code>h.errors.take&lt;T&gt;()</code> abgeholt. Ein nicht abgeholter Eintrag lässt <code>endTool</code> scheitern.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">A direct widget test next to the suite (for special cases only)</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// A direct widget test next to the suite (for special cases only)</span>
+<span class="n">testWidgets</span><span class="p">(</span><span class="s1">'FW-A12 pinned summary shows values while typing'</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">tester</span><span class="p">)</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">pumpTool</span><span class="p">(</span><span class="n">tester</span><span class="p">,</span><span class="w"> </span><span class="n">alphabetValuesTool</span><span class="p">,</span><span class="w"> </span><span class="nl">cell:</span><span class="w"> </span><span class="n">DeviceCell</span><span class="p">.</span><span class="n">compactKeyboard</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">enterText</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="s1">'input'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Hello'</span><span class="p">);</span>
+<span class="w">  </span><span class="n">expect</span><span class="p">(</span><span class="n">find</span><span class="p">.</span><span class="n">descendant</span><span class="p">(</span><span class="nl">of:</span><span class="w"> </span><span class="n">find</span><span class="p">.</span><span class="n">byType</span><span class="p">(</span><span class="n">PinnedResultBar</span><span class="p">),</span><span class="w"> </span><span class="nl">matching:</span><span class="w"> </span><span class="n">find</span><span class="p">.</span><span class="n">text</span><span class="p">(</span><span class="s1">'8 5 12 12 15 = 52'</span><span class="p">)),</span>
+<span class="w">      </span><span class="n">findsOneWidget</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">endTool</span><span class="p">(</span><span class="n">tester</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="p">);</span>
+<span class="p">});</span></code></pre></div></details>
+<p><strong>Fakes</strong> liegen in <code>test/adapters/</code>: <code>FakeFileAdapter</code> (<code>queuePick</code>, <code>queueFixture</code>, <code>saved</code>, <code>failWith</code>), <code>FakeAudioAdapter</code>, <code>FakeClipboardAdapter</code> (<code>lastText</code>, <code>toRead</code>), <code>FakeShareAdapter</code>, <code>FakeUrlAdapter</code>, <code>FakeLocationAdapter</code>, <code>FakeMapAdapter</code>, <code>ManualJobRunner</code> (Ergebnis, Fortschritt, Abbruch auf Kommando). Erreicht ein Test einen Adapter ohne Fake, scheitert er laut mit <code>UnsupportedError('adapter not faked')</code>. Reines Dart (<code>image</code>, <code>archive</code>, <code>latlong2</code>) wird echt benutzt. Nur manuell prüfbar: Kamerascan, echte Dateidialoge, echte Karte, Screenreader auf Geräten.</p>
+<h3 id="31-ein-harnisch-test-zeile-fur-zeile">3.1 Ein Harnisch-Test Zeile für Zeile</h3>
+<p>Die Suite deckt die meisten Fälle ab. Für Besonderheiten schreibt man einen eigenen <code>testWidgets</code> mit dem Harnisch. Das folgende Beispiel öffnet das Caesar-Tool aus <a href="60-tools-bauen.html#21-durchgehendes-beispiel-caesar-chiffre">Tools bauen</a> wie über einen geteilten Link und gibt dann Werte über die Oberfläche ein.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">test/tools/cryptography/caesar_gui_test.dart (extra test next to the suite)</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// test/tools/cryptography/caesar_gui_test.dart (extra test next to the suite)</span>
+<span class="n">testWidgets</span><span class="p">(</span><span class="s1">'link start fills the fields, typing changes the result'</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">tester</span><span class="p">)</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="c1">// 1) Open the REAL app: router, ToolLoader, ToolScaffold, ToolHost, error boundary.</span>
+<span class="w">  </span><span class="c1">//    `start` set and `via` omitted = the tool opens like a shared link /tool/caesar?input=ABC&amp;shift=3.</span>
+<span class="w">  </span><span class="c1">//    No tab is created (only StartVia.tab does that).</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">pumpTool</span><span class="p">(</span><span class="n">tester</span><span class="p">,</span><span class="w"> </span><span class="n">caesarTool</span><span class="p">,</span><span class="w"> </span><span class="nl">start:</span><span class="w"> </span><span class="p">{</span><span class="s1">'input'</span><span class="o">:</span><span class="w"> </span><span class="s1">'ABC'</span><span class="p">,</span><span class="w"> </span><span class="s1">'shift'</span><span class="o">:</span><span class="w"> </span><span class="m">3</span><span class="p">});</span>
+
+<span class="w">  </span><span class="c1">// 2) The model holds the link values. `h.field(id)` throws with the list of known ids on a typo.</span>
+<span class="w">  </span><span class="n">expect</span><span class="p">(</span><span class="n">h</span><span class="p">.</span><span class="n">field</span><span class="p">(</span><span class="s1">'input'</span><span class="p">).</span><span class="n">value</span><span class="p">,</span><span class="w"> </span><span class="s1">'ABC'</span><span class="p">);</span>
+<span class="w">  </span><span class="n">expect</span><span class="p">(</span><span class="n">h</span><span class="p">.</span><span class="n">field</span><span class="p">(</span><span class="s1">'shift'</span><span class="p">).</span><span class="n">value</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// 3) Input helpers work through the widget with the key field:&lt;id&gt;, never through the model.</span>
+<span class="w">  </span><span class="c1">//    After each call the helper checks that the field really accepted the value.</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">enterText</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="s1">'input'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Hello'</span><span class="p">);</span><span class="w">                   </span><span class="c1">// FieldKind.text</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">enterNumber</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="s1">'shift'</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="p">);</span><span class="w">                       </span><span class="c1">// FieldKind.integer (opens the collapsed settings card itself)</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">chooseOption</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="s1">'mode'</span><span class="p">,</span><span class="w"> </span><span class="n">CaesarMode</span><span class="p">.</span><span class="n">decrypt</span><span class="p">);</span><span class="w">      </span><span class="c1">// FieldKind.choice: segment or picker, whichever the cell shows</span>
+
+<span class="w">  </span><span class="c1">// 4) Read the result only from the slot tool_output, never from the whole tree.</span>
+<span class="w">  </span><span class="n">expect</span><span class="p">(</span><span class="n">readResultTexts</span><span class="p">(</span><span class="n">tester</span><span class="p">),</span><span class="w"> </span><span class="n">contains</span><span class="p">(</span><span class="s1">'Czggj'</span><span class="p">));</span><span class="w">     </span><span class="c1">// 'Hello' shifted back by 5, computed by hand</span>
+
+<span class="w">  </span><span class="c1">// 5) Wait for the 400 ms debounce and the write scheduler, then look at what was saved.</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">flushWrites</span><span class="p">(</span><span class="n">tester</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="p">);</span>
+<span class="w">  </span><span class="n">expect</span><span class="p">(</span><span class="n">h</span><span class="p">.</span><span class="n">snapshot</span><span class="p">()[</span><span class="s1">'input'</span><span class="p">],</span><span class="w"> </span><span class="s1">'Hello'</span><span class="p">);</span><span class="w">                 </span><span class="c1">// snapshot() = {field id: JSON value}</span>
+
+<span class="w">  </span><span class="c1">// 6) ALWAYS the last line: checks collectors, frees all models, flushes writes.</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">endTool</span><span class="p">(</span><span class="n">tester</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="p">);</span>
+<span class="p">});</span></code></pre></div></details>
+<p>Die Startarten im Vergleich:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Aufruf</th>
+<th>Adresse im Test</th>
+<th>Zustand beim Start</th>
+<th>Tab</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pumpTool(tester, tool)</code></td>
+<td><code>/tool/&lt;id&gt;</code></td>
+<td>Standardwerte</td>
+<td>keiner</td>
+</tr>
+<tr>
+<td><code>pumpTool(tester, tool, start: {...})</code></td>
+<td><code>/tool/&lt;id&gt;?&lt;feld&gt;=&lt;wert&gt;</code></td>
+<td>Werte aus <code>start</code> (wie Link)</td>
+<td>keiner</td>
+</tr>
+<tr>
+<td><code>pumpTool(tester, tool, via: StartVia.resume, start: {...})</code></td>
+<td><code>/tool/&lt;id&gt;?_resume=1</code></td>
+<td>gespeicherter Stand <code>last</code> (vorher mit <code>start</code> geschrieben)</td>
+<td>keiner</td>
+</tr>
+<tr>
+<td><code>pumpTool(tester, tool, via: StartVia.tab)</code></td>
+<td><code>/tool/&lt;id&gt;?_tab=&lt;tabId&gt;</code></td>
+<td>Stand des neuen Tabs</td>
+<td><strong>einer</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="32-eingabehelfer-je-feldart-in-einem-test">3.2 Eingabehelfer je Feldart in einem Test</h3>
+<p>Ein Tool mit vielen Feldarten zeigt, welcher Helfer zu welchem Feld gehört. Das Beispiel ist ein erfundenes Tool <code>demo</code> mit je einem Feld pro Art. Die Signaturen sind die des Harnischs:</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">A made-up tool with one field of every kind; ids are the keys of the widgets (field:&lt;id&gt;)</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// A made-up tool with one field of every kind; ids are the keys of the widgets (field:&lt;id&gt;)</span>
+<span class="n">testWidgets</span><span class="p">(</span><span class="s1">'every field kind can be entered through its widget'</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">tester</span><span class="p">)</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">pumpTool</span><span class="p">(</span><span class="n">tester</span><span class="p">,</span><span class="w"> </span><span class="n">demoTool</span><span class="p">);</span>
+
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">enterText</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="s1">'title'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Geocache'</span><span class="p">);</span><span class="w">                                  </span><span class="c1">// text</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">enterNumber</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="s1">'count'</span><span class="p">,</span><span class="w"> </span><span class="m">7</span><span class="p">);</span><span class="w">                                         </span><span class="c1">// integer</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">enterNumber</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="s1">'ratio'</span><span class="p">,</span><span class="w"> </span><span class="m">0.25</span><span class="p">);</span><span class="w">                                      </span><span class="c1">// decimal; in a 'de' cell the helper types "0,25"</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">setFlag</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="s1">'with_sum'</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">);</span><span class="w">                                       </span><span class="c1">// flag</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">chooseOption</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="s1">'mode'</span><span class="p">,</span><span class="w"> </span><span class="n">DemoMode</span><span class="p">.</span><span class="n">strict</span><span class="p">);</span><span class="w">                           </span><span class="c1">// choice (an enum value, not a string)</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">pickEntry</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="s1">'alphabet'</span><span class="p">,</span><span class="w"> </span><span class="s1">'reverse'</span><span class="p">);</span><span class="w">                                </span><span class="c1">// pick: the stored KEY, not the label</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">enterDateTime</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="s1">'date'</span><span class="p">,</span><span class="w"> </span><span class="n">DateTime</span><span class="p">.</span><span class="n">utc</span><span class="p">(</span><span class="m">2024</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">));</span><span class="w">                 </span><span class="c1">// dateTime: calendar between 1900 and 2100</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">editList</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="s1">'items'</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="s1">'a'</span><span class="p">,</span><span class="w"> </span><span class="s1">'b'</span><span class="p">,</span><span class="w"> </span><span class="s1">'c'</span><span class="p">]);</span><span class="w">                              </span><span class="c1">// stringList: adds, edits, deletes until equal</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">editKeyValues</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="s1">'map'</span><span class="p">,</span><span class="w"> </span><span class="p">[(</span><span class="s1">'a'</span><span class="p">,</span><span class="w"> </span><span class="s1">'b'</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="s1">'c'</span><span class="p">,</span><span class="w"> </span><span class="s1">'d'</span><span class="p">)]);</span><span class="w">                  </span><span class="c1">// keyValues: records (key, value)</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">enterCoordinate</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="s1">'point'</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nl">lat:</span><span class="w"> </span><span class="m">48.1</span><span class="p">,</span><span class="w"> </span><span class="nl">lon:</span><span class="w"> </span><span class="m">11.6</span><span class="p">));</span><span class="w">                </span><span class="c1">// GcwCoordinateInput</span>
+
+<span class="w">  </span><span class="c1">// The generic helper picks the right one by FieldKind; useful in loops over a table.</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">enterField</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="s1">'title'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Other'</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// A value the field rejects (fromJson would fall back to the default) must be announced.</span>
+<span class="w">  </span><span class="c1">// Without expectRejected: true the helper fails, so a typo never tests the default silently.</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">enterNumber</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="s1">'count'</span><span class="p">,</span><span class="w"> </span><span class="m">99999</span><span class="p">,</span><span class="w"> </span><span class="nl">expectRejected:</span><span class="w"> </span><span class="kc">true</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// Two helpers for the screen, not for values:</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">openKeyboard</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="s1">'title'</span><span class="p">,</span><span class="w"> </span><span class="nl">height:</span><span class="w"> </span><span class="m">270</span><span class="p">);</span><span class="w">                              </span><span class="c1">// focus + raise the view insets</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">revealField</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="s1">'items'</span><span class="p">);</span><span class="w">                                            </span><span class="c1">// scroll into view, expand collapsed settings</span>
+
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">endTool</span><span class="p">(</span><span class="n">tester</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="p">);</span>
+<span class="p">});</span></code></pre></div></details>
+<blockquote class="note note-warn">
+<p><strong>Achtung:</strong> Scheitert ein Helfer mit dem Hinweis auf <code><a class="spec req" href="spec-04-ui-kit.html#ui-23">UI-23</a></code>, trägt das Widget den Schlüssel <code>field:&lt;id&gt;</code> nicht. Das ist ein Fehler des Bausteins (Auftrag für <code>ui_kit/</code>). Man sucht nie einen Ersatz über den übersetzten Text.</p>
+</blockquote>
+<h3 id="33-erwartungen-und-der-fehlersammler">3.3 Erwartungen und der Fehlersammler</h3>
+<p>Erwartungen in einer Suite sind Daten. Jede prüft einen Teil der Oberfläche:</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">All expectation kinds in one case list (each case would normally be its own test)</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// All expectation kinds in one case list (each case would normally be its own test)</span>
+<span class="kd">final</span><span class="w"> </span><span class="n">cases</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;</span><span class="n">ToolTestCase</span><span class="o">&lt;</span><span class="n">LetterValuesModel</span><span class="o">&gt;&gt;</span><span class="p">[</span>
+<span class="w">  </span><span class="c1">// plain text of the result (language independent: a calculated value)</span>
+<span class="w">  </span><span class="n">ToolTestCase</span><span class="p">(</span><span class="s1">'result text'</span><span class="p">,</span><span class="w"> </span><span class="nl">inputs:</span><span class="w"> </span><span class="p">{</span><span class="s1">'input'</span><span class="o">:</span><span class="w"> </span><span class="s1">'AB'</span><span class="p">},</span><span class="w"> </span><span class="nl">expect:</span><span class="w"> </span><span class="p">[</span><span class="n">ExpectResultText</span><span class="p">(</span><span class="s1">'...'</span><span class="p">)]),</span>
+<span class="w">  </span><span class="c1">// table data: rows and footer, texts normalised, widgets as &lt;widget&gt;</span>
+<span class="w">  </span><span class="n">ToolTestCase</span><span class="p">(</span><span class="s1">'table'</span><span class="p">,</span><span class="w"> </span><span class="nl">inputs:</span><span class="w"> </span><span class="p">{</span><span class="s1">'input'</span><span class="o">:</span><span class="w"> </span><span class="s1">'AB'</span><span class="p">},</span>
+<span class="w">      </span><span class="nl">expect:</span><span class="w"> </span><span class="p">[</span><span class="n">ExpectTable</span><span class="p">([[</span><span class="s1">'A'</span><span class="p">,</span><span class="w"> </span><span class="s1">'1'</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="s1">'B'</span><span class="p">,</span><span class="w"> </span><span class="s1">'2'</span><span class="p">]],</span><span class="w"> </span><span class="nl">footer:</span><span class="w"> </span><span class="p">[[</span><span class="s1">'Σ'</span><span class="p">,</span><span class="w"> </span><span class="s1">'3'</span><span class="p">]])]),</span>
+<span class="w">  </span><span class="c1">// pinned line above the keyboard</span>
+<span class="w">  </span><span class="n">ToolTestCase</span><span class="p">(</span><span class="s1">'summary'</span><span class="p">,</span><span class="w"> </span><span class="nl">inputs:</span><span class="w"> </span><span class="p">{</span><span class="s1">'input'</span><span class="o">:</span><span class="w"> </span><span class="s1">'AB'</span><span class="p">},</span><span class="w"> </span><span class="nl">expect:</span><span class="w"> </span><span class="p">[</span><span class="n">ExpectSummary</span><span class="p">(</span><span class="s1">'1 2 = 3'</span><span class="p">)]),</span>
+<span class="w">  </span><span class="c1">// nothing in tool_output: neither GcwResult nor GcwErrorView</span>
+<span class="w">  </span><span class="n">ToolTestCase</span><span class="p">(</span><span class="s1">'neutral'</span><span class="p">,</span><span class="w"> </span><span class="nl">expect:</span><span class="w"> </span><span class="p">[</span><span class="n">ExpectNoResult</span><span class="p">()]),</span>
+<span class="w">  </span><span class="c1">// error under the field (not in the result area); the text is built with errorMessage(l, error)</span>
+<span class="w">  </span><span class="n">ToolTestCase</span><span class="p">(</span><span class="s1">'field error'</span><span class="p">,</span><span class="w"> </span><span class="nl">inputs:</span><span class="w"> </span><span class="p">{</span><span class="s1">'input'</span><span class="o">:</span><span class="w"> </span><span class="s1">'#'</span><span class="p">},</span>
+<span class="w">      </span><span class="nl">expect:</span><span class="w"> </span><span class="p">[</span><span class="n">ExpectFieldError</span><span class="p">(</span><span class="s1">'input'</span><span class="p">,</span><span class="w"> </span><span class="n">InvalidInputException</span><span class="p">(</span><span class="nl">fieldId:</span><span class="w"> </span><span class="s1">'input'</span><span class="p">,</span><span class="w"> </span><span class="nl">problem:</span><span class="w"> </span><span class="n">InputProblem</span><span class="p">.</span><span class="n">unsupportedCharacter</span><span class="p">))]),</span>
+<span class="w">  </span><span class="c1">// error card in the result area</span>
+<span class="w">  </span><span class="n">ToolTestCase</span><span class="p">(</span><span class="s1">'limit'</span><span class="p">,</span><span class="w"> </span><span class="nl">inputs:</span><span class="w"> </span><span class="p">{</span><span class="s1">'input'</span><span class="o">:</span><span class="w"> </span><span class="s1">'A'</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">10001</span><span class="p">},</span>
+<span class="w">      </span><span class="nl">expect:</span><span class="w"> </span><span class="p">[</span><span class="n">ExpectResultError</span><span class="p">(</span><span class="n">LimitExceededException</span><span class="p">(</span><span class="n">LimitKind</span><span class="p">.</span><span class="n">inputSize</span><span class="p">,</span><span class="w"> </span><span class="nl">max:</span><span class="w"> </span><span class="m">10000</span><span class="p">))]),</span>
+<span class="w">  </span><span class="c1">// the field value after the input (JSON form)</span>
+<span class="w">  </span><span class="n">ToolTestCase</span><span class="p">(</span><span class="s1">'field value'</span><span class="p">,</span><span class="w"> </span><span class="nl">inputs:</span><span class="w"> </span><span class="p">{</span><span class="s1">'alphabet'</span><span class="o">:</span><span class="w"> </span><span class="s1">'reverse'</span><span class="p">},</span><span class="w"> </span><span class="nl">expect:</span><span class="w"> </span><span class="p">[</span><span class="n">ExpectFieldValue</span><span class="p">(</span><span class="s1">'alphabet'</span><span class="p">,</span><span class="w"> </span><span class="s1">'reverse'</span><span class="p">)]),</span>
+<span class="p">];</span></code></pre></div></details>
+<p>Ein erwarteter Fehler des Rahmens (zum Beispiel ein Build-Fehler einer Test-Definition) wird <strong>nur</strong> mit <code>h.errors.take&lt;T&gt;()</code> abgeholt:</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">A tool whose view throws is shown as an error card; the exception is reported once.</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// A tool whose view throws is shown as an error card; the exception is reported once.</span>
+<span class="n">testWidgets</span><span class="p">(</span><span class="s1">'T-ERR a broken view shows the error card and reports one problem'</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">tester</span><span class="p">)</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">pumpTool</span><span class="p">(</span><span class="n">tester</span><span class="p">,</span><span class="w"> </span><span class="n">brokenTool</span><span class="p">);</span><span class="w">               </span><span class="c1">// brokenTool: test definition, its builder throws StateError</span>
+
+<span class="w">  </span><span class="c1">// take&lt;T&gt;() removes and returns the first collected problem whose exception is a T.</span>
+<span class="w">  </span><span class="c1">// Do NOT call tester.takeException(): only the harness does that, and only to assert null.</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">problem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">h</span><span class="p">.</span><span class="n">errors</span><span class="p">.</span><span class="n">take</span><span class="o">&lt;</span><span class="n">StateError</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="w">  </span><span class="n">expect</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span><span class="w"> </span><span class="n">isNotNull</span><span class="p">);</span>
+<span class="w">  </span><span class="n">expect</span><span class="p">(</span><span class="n">problem</span><span class="o">!</span><span class="p">.</span><span class="n">kind</span><span class="p">,</span><span class="w"> </span><span class="n">FrameProblemKind</span><span class="p">.</span><span class="n">build</span><span class="p">);</span><span class="w">              </span><span class="c1">// overflow | build | other</span>
+
+<span class="w">  </span><span class="n">expect</span><span class="p">(</span><span class="n">find</span><span class="p">.</span><span class="n">byType</span><span class="p">(</span><span class="n">GcwErrorView</span><span class="p">),</span><span class="w"> </span><span class="n">findsOneWidget</span><span class="p">);</span><span class="w">          </span><span class="c1">// the boundary replaced the tool by the error card</span>
+
+<span class="w">  </span><span class="c1">// endTool fails if any problem is left over; it was taken above, so it passes.</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">endTool</span><span class="p">(</span><span class="n">tester</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="p">);</span>
+<span class="p">});</span></code></pre></div></details>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><code>FrameProblemKind</code></th>
+<th>Wann</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>overflow</code></td>
+<td>die Meldung enthält <code>overflowed by</code> (zu breit oder zu hoch)</td>
+</tr>
+<tr>
+<td><code>build</code></td>
+<td>Fehler aus der <code>widgets library</code> beim Bauen</td>
+</tr>
+<tr>
+<td><code>other</code></td>
+<td>alles übrige</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="34-die-matrix-im-test">3.4 Die Matrix im Test</h3>
+<p><code>toolGuiSuite</code> baut die Matrix selbst. Ein Tool greift nur ein, wenn die Ausgangslage nicht reicht: Hat das Tool ohne Eingabe nichts Sichtbares (etwa die Farbkorrektur ohne Bild), prüft die Matrix sonst nur den leeren Zustand. Dafür gibt es <code>matrixInput</code> und <code>matrixCheck</code>:</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">void main() =&gt; toolGuiSuite(</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="kt">void</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">toolGuiSuite</span><span class="p">(</span>
+<span class="w">      </span><span class="n">alphabetValuesTool</span><span class="p">,</span>
+<span class="w">      </span><span class="nl">cases:</span><span class="w"> </span><span class="n">cases</span><span class="p">,</span>
+<span class="w">      </span><span class="c1">// Input for the matrix run. Default: the inputs of the first case.</span>
+<span class="w">      </span><span class="c1">// A long text makes the table wide and finds overflow in the worst cell.</span>
+<span class="w">      </span><span class="nl">matrixInput:</span><span class="w"> </span><span class="p">{</span><span class="s1">'input'</span><span class="o">:</span><span class="w"> </span><span class="s1">'The quick brown fox jumps over the lazy dog'</span><span class="p">},</span>
+<span class="w">      </span><span class="c1">// Runs in every cell before the overflow check, e.g. to load a file first.</span>
+<span class="w">      </span><span class="nl">matrixCheck:</span><span class="w"> </span><span class="p">(</span><span class="n">tester</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="p">)</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">await</span><span class="w"> </span><span class="n">enterText</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="s1">'input'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Hello'</span><span class="p">);</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">    </span><span class="p">);</span></code></pre></div></details>
+<p>Die Matrix zählt für jede Zelle dasselbe: kein Überlauf, kein <code>ErrorWidget</code>, keine <a class="term" href="42-katalog-ausgabe.html#gcwerrorview" title="Erklärung: GcwErrorView"><code>GcwErrorView</code></a>. Läuft ein Test lokal in der PR-Stufe und scheitert nachts, liegt es meist an der Stufe <code>full</code> (andere Helligkeit, andere Sprache). Dann den Lauf nachstellen:</p>
+<details class="code"><summary><span class="code-lang">Code (bash)</span> <span class="code-sep">·</span> <span class="code-hint">the same stage as the night run, but only one file</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-bash hl"><span class="c1"># the same stage as the night run, but only one file</span>
+flutter<span class="w"> </span><span class="nb">test</span><span class="w"> </span>test/tools/cryptography/caesar_gui_test.dart<span class="w"> </span>--dart-define<span class="o">=</span><span class="nv">GCW_MATRIX</span><span class="o">=</span>full
+<span class="c1"># real fonts (Noto Sans, Courier Prime) instead of Ahem</span>
+flutter<span class="w"> </span><span class="nb">test</span><span class="w"> </span>test/tools/cryptography/caesar_gui_test.dart<span class="w"> </span>--dart-define<span class="o">=</span><span class="nv">GCW_TEST_FONTS</span><span class="o">=</span>real</code></pre></div></details>
+<h2 id="4-testfalle-deklarieren">4. Testfälle deklarieren</h2>
+<p>Ein Tool-Test ist <strong>Daten</strong>: eine Datei, ein Aufruf <code>toolGuiSuite</code>, eine Liste <code>ToolTestCase</code>.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">test/tools/&lt;kategorie&gt;/&lt;id&gt;_gui_test.dart</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// test/tools/&lt;kategorie&gt;/&lt;id&gt;_gui_test.dart</span>
+<span class="nd">@Tags</span><span class="p">([</span><span class="s1">'gui'</span><span class="p">])</span>
+<span class="k">library</span><span class="p">;</span>
+
+<span class="k">import</span><span class="w"> </span><span class="s1">'package:flutter_test/flutter_test.dart'</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="s1">'package:gc_wizard/tools/cryptography/caesar/definition.dart'</span><span class="p">;</span>
+
+<span class="k">import</span><span class="w"> </span><span class="s1">'../../harness/harness.dart'</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">toolGuiSuite</span><span class="p">(</span><span class="n">caesarTool</span><span class="p">,</span><span class="w"> </span><span class="nl">cases:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="n">ToolTestCase</span><span class="p">(</span><span class="s1">'encrypts with shift three'</span><span class="p">,</span>
+<span class="w">          </span><span class="nl">inputs:</span><span class="w"> </span><span class="p">{</span><span class="s1">'input'</span><span class="o">:</span><span class="w"> </span><span class="s1">'ABC'</span><span class="p">,</span><span class="w"> </span><span class="s1">'mode'</span><span class="o">:</span><span class="w"> </span><span class="n">CaesarMode</span><span class="p">.</span><span class="n">encrypt</span><span class="p">,</span><span class="w"> </span><span class="s1">'shift'</span><span class="o">:</span><span class="w"> </span><span class="m">3</span><span class="p">},</span>
+<span class="w">          </span><span class="nl">expect:</span><span class="w"> </span><span class="p">[</span><span class="n">ExpectResultText</span><span class="p">(</span><span class="s1">'DEF'</span><span class="p">)]),</span>
+<span class="w">      </span><span class="n">ToolTestCase</span><span class="p">(</span><span class="s1">'decrypts with shift three'</span><span class="p">,</span>
+<span class="w">          </span><span class="nl">inputs:</span><span class="w"> </span><span class="p">{</span><span class="s1">'input'</span><span class="o">:</span><span class="w"> </span><span class="s1">'DEF'</span><span class="p">,</span><span class="w"> </span><span class="s1">'mode'</span><span class="o">:</span><span class="w"> </span><span class="n">CaesarMode</span><span class="p">.</span><span class="n">decrypt</span><span class="p">,</span><span class="w"> </span><span class="s1">'shift'</span><span class="o">:</span><span class="w"> </span><span class="m">3</span><span class="p">},</span>
+<span class="w">          </span><span class="nl">expect:</span><span class="w"> </span><span class="p">[</span><span class="n">ExpectResultText</span><span class="p">(</span><span class="s1">'ABC'</span><span class="p">)]),</span>
+<span class="w">      </span><span class="n">ToolTestCase</span><span class="p">(</span><span class="s1">'empty input shows no result'</span><span class="p">,</span><span class="w"> </span><span class="nl">expect:</span><span class="w"> </span><span class="p">[</span><span class="n">ExpectNoResult</span><span class="p">()]),</span>
+<span class="w">      </span><span class="n">ToolTestCase</span><span class="p">(</span><span class="s1">'shift above the maximum is clamped by the field'</span><span class="p">,</span>
+<span class="w">          </span><span class="nl">inputs:</span><span class="w"> </span><span class="p">{</span><span class="s1">'input'</span><span class="o">:</span><span class="w"> </span><span class="s1">'ABC'</span><span class="p">,</span><span class="w"> </span><span class="s1">'shift'</span><span class="o">:</span><span class="w"> </span><span class="m">40</span><span class="p">},</span>
+<span class="w">          </span><span class="nl">variants:</span><span class="w"> </span><span class="n">kUiOnly</span><span class="p">,</span><span class="w">                                 </span><span class="c1">// fromJson would silently use the default</span>
+<span class="w">          </span><span class="nl">expect:</span><span class="w"> </span><span class="p">[</span><span class="n">ExpectFieldValue</span><span class="p">(</span><span class="s1">'shift'</span><span class="p">,</span><span class="w"> </span><span class="m">25</span><span class="p">)]),</span>
+<span class="w">    </span><span class="p">]);</span></code></pre></div></details>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Teil von <code>ToolTestCase</code></th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>englischer Satz im Präsens, ohne "should", je Tool eindeutig</td>
+</tr>
+<tr>
+<td><code>inputs</code></td>
+<td>Feld-ID → Dart-Wert (String, Zahl, Bool, Enum, DateTime, Liste, Map), eingegeben in der Reihenfolge der Map</td>
+</tr>
+<tr>
+<td><code>pre</code></td>
+<td>Stand, der vor dem ersten Frame wiederhergestellt wird</td>
+</tr>
+<tr>
+<td><code>steps</code></td>
+<td>nur für Dinge, die Eingaben nicht leisten: <code>TapText</code>, <code>TapKey</code>, <code>Settle</code>, <code>ModelStep</code></td>
+</tr>
+<tr>
+<td><code>expect</code></td>
+<td>Erwartungen, in dieser Reihenfolge geprüft</td>
+</tr>
+<tr>
+<td><code>capabilities</code></td>
+<td>Fähigkeiten, die der Test annimmt (null = alle)</td>
+</tr>
+<tr>
+<td><code>variants</code></td>
+<td><code>ui</code>, <code>restore</code>, <code>link</code>; Standard alle drei</td>
+</tr>
+<tr>
+<td><code>skipOn</code></td>
+<td><code>TestPlatform.web</code>, zum Beispiel bei Dateifällen</td>
+</tr>
+</tbody>
+</table></div>
+<p>Erwartungen: <code>ExpectResultText</code>, <code>ExpectResultContains</code>, <code>ExpectResultMatches</code>, <code>ExpectTable(rows, footer:)</code>, <code>ExpectSummary</code>, <code>ExpectNoResult</code>, <code>ExpectFieldError</code>, <code>ExpectResultError</code>, <code>ExpectFieldValue</code>, <code>ExpectTextPresent</code>, <code>ExpectTextAbsent</code>, <code>ExpectSemantics</code>, <code>ExpectFinder</code>.</p>
+<p><strong>Die drei Varianten.</strong> <code>ui</code> tippt alle Eingaben über die Widgets. <code>restore</code> und <code>link</code> kodieren sie in den Startzustand (Fortsetzen bzw. Link). Alle drei prüfen dieselben Erwartungen und müssen dieselbe Ausgabe liefern. Ein Fall mit einem Wert, den das Feld ablehnt, hat <code>kUiOnly</code>.</p>
+<p><strong>Mindestanforderungen je Tool</strong> (<a class="spec req" href="spec-10-tests.html#tst-80">TST-80</a> bis <a class="spec req" href="spec-10-tests.html#tst-89">TST-89</a>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Änderung</td>
+<td>mindestens ein Fall ändert ein Feld (sonst gäbe es keinen Verlauf)</td>
+</tr>
+<tr>
+<td>Fehlerpfad</td>
+<td>je <code>Err</code>-Pfad der Logik ein Fall mit <code>ExpectFieldError</code> oder <code>ExpectResultError</code>, nach Typ, <code>fieldId</code>, <code>problem</code> oder <code>limit</code></td>
+</tr>
+<tr>
+<td>neutral</td>
+<td>wenn die Ausgabe neutral sein kann (leere Eingabe): ein Fall <code>ExpectNoResult</code></td>
+</tr>
+<tr>
+<td>Auswahl</td>
+<td>jeder Wert eines <code>choice</code>-Feldes kommt in mindestens einem Fall vor</td>
+</tr>
+<tr>
+<td>Grenzen</td>
+<td><code>integer</code> mit Grenzen: Mitte, <code>min</code>, <code>max</code>, beide Überschreitungen</td>
+</tr>
+<tr>
+<td>Sensibel</td>
+<td>Tool mit <code>sensitive</code>-Feld: ein Fall mit Wert darin</td>
+</tr>
+<tr>
+<td>Summary</td>
+<td>Tool mit <code>resultSummary</code>: ein Fall <code>ExpectSummary</code></td>
+</tr>
+<tr>
+<td>Tabelle</td>
+<td>Tool mit Tabellenausgabe: <code>ExpectTable</code></td>
+</tr>
+<tr>
+<td>Erwartungswerte</td>
+<td>aus Testvektoren der Logik oder einer Referenz, <strong>nie</strong> aus der Ausgabe der App</td>
+</tr>
+<tr>
+<td>Texte</td>
+<td>sprachunabhängige als <code>String</code>, übersetzte als <code>Lx</code> (<code>(l) =&gt; l.something</code>), nie als Literal</td>
+</tr>
+<tr>
+<td>Web-API-Tool</td>
+<td>ein Fall mit den alten Parameternamen (<code>input</code>, <code>key</code>, <code>mode</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Was <code>toolGuiSuite</code> je Tool erzeugt:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Prüft</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>contract</code></td>
+<td>Modellvertrag (IDs, Standardwerte, Rundlauf JSON und Wire, <code>describe</code> ist JSON-fähig)</td>
+</tr>
+<tr>
+<td><code>&lt;fall&gt; [ui]</code></td>
+<td>Eingaben über Widgets, Schritte, Erwartungen; danach kein Frame-Fehler und keine <code>InternalException</code></td>
+</tr>
+<tr>
+<td><code>&lt;fall&gt; [restore+link]</code></td>
+<td>gleicher Zustand und gleiche Ausgabe über Start und Link</td>
+</tr>
+<tr>
+<td><code>matrix</code></td>
+<td>Zellen der Matrixstufe, kein Überlauf, kein <code>ErrorWidget</code></td>
+</tr>
+<tr>
+<td><code>a11y</code></td>
+<td>Tippziele, Beschriftung, Tooltips, Feldlabels, hell und dunkel</td>
+</tr>
+<tr>
+<td><code>keyboard</code></td>
+<td><code>PinnedResultBar</code> über der Tastatur, fokussiertes Feld sichtbar</td>
+</tr>
+<tr>
+<td><code>history round trip</code></td>
+<td>Verlassen schreibt <code>last</code> und genau einen Verlaufseintrag; Fortsetzen stellt wieder her; ohne Änderung nichts</td>
+</tr>
+<tr>
+<td><code>link round trip (model)</code></td>
+<td><code>encode</code> → <code>apply</code> liefert gleiche teilbare Felder, sensible fehlen</td>
+</tr>
+<tr>
+<td><code>capability</code></td>
+<td>bei <code>requires</code> ohne Fähigkeit: Erklärung statt Inhalt</td>
+</tr>
+<tr>
+<td><code>dispose</code></td>
+<td>Host gibt Modell und Felder frei</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="note note-tip">
+<p><strong>Tipp:</strong> Die Datei eines Tools enthält nur den Suite-Aufruf und höchstens ein paar zusätzliche <code>testWidgets</code> für Besonderheiten. Eigene Matrix-, Überlauf-, Tastatur- oder Verlaufstests schreibt man nicht, die Suite deckt sie ab.</p>
+</blockquote>
+<p>Eine Testdatei wird so hergeleitet: ein Fall je <a class="term" href="12-tool-modell.html#fieldkind" title="Erklärung: FieldKind"><code>FieldKind</code></a>, den die Oberfläche anbietet; ein Fall mit geändertem Feld; ein Fall je <code>Err</code>-Pfad; ein neutraler Fall; je Wert eines <code>choice</code>-Feldes mindestens ein Fall.</p>
+<h3 id="41-vorlage-einer-vollstandigen-testdatei">4.1 Vorlage einer vollständigen Testdatei</h3>
+<p>Die Vorlage liegt in <code>tool/templates/tool_gui_test.dart.tmpl</code> (nie in <code>test/</code>). Das Beispiel unten ist die ausgefüllte Datei für das Caesar-Tool und zeigt jede Mindestanforderung der Tabelle oben an einer Stelle. Platzhalter der Vorlage: <code>&lt;kategorie&gt;</code>, <code>&lt;id&gt;</code>, <code>&lt;tool_dir&gt;</code>.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">test/tools/cryptography/caesar_gui_test.dart</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// test/tools/cryptography/caesar_gui_test.dart</span>
+<span class="c1">// Rules: one file per tool, named &lt;id&gt;_gui_test.dart; the tool id is the file name, not the folder name.</span>
+<span class="nd">@Tags</span><span class="p">([</span><span class="s1">'gui'</span><span class="p">])</span><span class="w">                                   </span><span class="c1">// lets CI select GUI tests: --tags gui</span>
+<span class="k">library</span><span class="p">;</span>
+
+<span class="k">import</span><span class="w"> </span><span class="s1">'package:flutter_test/flutter_test.dart'</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="s1">'package:gc_wizard/tools/cryptography/caesar/definition.dart'</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="s1">'package:gc_wizard/tools/cryptography/caesar/model.dart'</span><span class="p">;</span>
+
+<span class="k">import</span><span class="w"> </span><span class="s1">'../../harness/harness.dart'</span><span class="p">;</span><span class="w">              </span><span class="c1">// the only harness import a tool test needs</span>
+
+<span class="c1">// `main` has exactly one expression body: sharding scripts rely on this shape.</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">toolGuiSuite</span><span class="p">(</span><span class="n">caesarTool</span><span class="p">,</span><span class="w"> </span><span class="nl">cases:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="c1">// --- change: at least one case changes a field, otherwise there is no history entry ---</span>
+<span class="w">      </span><span class="c1">// --- every value of the choice field appears in at least one case ---</span>
+<span class="w">      </span><span class="n">ToolTestCase</span><span class="p">(</span><span class="s1">'encrypts with shift three'</span><span class="p">,</span>
+<span class="w">          </span><span class="nl">inputs:</span><span class="w"> </span><span class="p">{</span><span class="s1">'input'</span><span class="o">:</span><span class="w"> </span><span class="s1">'ABC'</span><span class="p">,</span><span class="w"> </span><span class="s1">'mode'</span><span class="o">:</span><span class="w"> </span><span class="n">CaesarMode</span><span class="p">.</span><span class="n">encrypt</span><span class="p">,</span><span class="w"> </span><span class="s1">'shift'</span><span class="o">:</span><span class="w"> </span><span class="m">3</span><span class="p">},</span>
+<span class="w">          </span><span class="nl">expect:</span><span class="w"> </span><span class="p">[</span><span class="n">ExpectResultText</span><span class="p">(</span><span class="s1">'DEF'</span><span class="p">)]),</span><span class="w">            </span><span class="c1">// expected value from a test vector, not from the app</span>
+
+<span class="w">      </span><span class="n">ToolTestCase</span><span class="p">(</span><span class="s1">'decrypts with shift three'</span><span class="p">,</span>
+<span class="w">          </span><span class="nl">inputs:</span><span class="w"> </span><span class="p">{</span><span class="s1">'input'</span><span class="o">:</span><span class="w"> </span><span class="s1">'DEF'</span><span class="p">,</span><span class="w"> </span><span class="s1">'mode'</span><span class="o">:</span><span class="w"> </span><span class="n">CaesarMode</span><span class="p">.</span><span class="n">decrypt</span><span class="p">,</span><span class="w"> </span><span class="s1">'shift'</span><span class="o">:</span><span class="w"> </span><span class="m">3</span><span class="p">},</span>
+<span class="w">          </span><span class="nl">expect:</span><span class="w"> </span><span class="p">[</span><span class="n">ExpectResultText</span><span class="p">(</span><span class="s1">'ABC'</span><span class="p">)]),</span>
+
+<span class="w">      </span><span class="c1">// --- borders of the integer field: min and max (above/below: the field refuses the value) ---</span>
+<span class="w">      </span><span class="n">ToolTestCase</span><span class="p">(</span><span class="s1">'shift zero returns the input'</span><span class="p">,</span>
+<span class="w">          </span><span class="nl">inputs:</span><span class="w"> </span><span class="p">{</span><span class="s1">'input'</span><span class="o">:</span><span class="w"> </span><span class="s1">'ABC'</span><span class="p">,</span><span class="w"> </span><span class="s1">'shift'</span><span class="o">:</span><span class="w"> </span><span class="m">0</span><span class="p">},</span><span class="w"> </span><span class="nl">expect:</span><span class="w"> </span><span class="p">[</span><span class="n">ExpectResultText</span><span class="p">(</span><span class="s1">'ABC'</span><span class="p">)]),</span>
+<span class="w">      </span><span class="n">ToolTestCase</span><span class="p">(</span><span class="s1">'shift twenty-five steps back by one'</span><span class="p">,</span>
+<span class="w">          </span><span class="nl">inputs:</span><span class="w"> </span><span class="p">{</span><span class="s1">'input'</span><span class="o">:</span><span class="w"> </span><span class="s1">'ABC'</span><span class="p">,</span><span class="w"> </span><span class="s1">'shift'</span><span class="o">:</span><span class="w"> </span><span class="m">25</span><span class="p">},</span><span class="w"> </span><span class="nl">expect:</span><span class="w"> </span><span class="p">[</span><span class="n">ExpectResultText</span><span class="p">(</span><span class="s1">'ZAB'</span><span class="p">)]),</span>
+
+<span class="w">      </span><span class="c1">// --- neutral: empty input is allowed to show nothing ---</span>
+<span class="w">      </span><span class="n">ToolTestCase</span><span class="p">(</span><span class="s1">'empty input shows no result'</span><span class="p">,</span><span class="w"> </span><span class="nl">expect:</span><span class="w"> </span><span class="p">[</span><span class="n">ExpectNoResult</span><span class="p">()]),</span>
+
+<span class="w">      </span><span class="c1">// --- the tool has a resultSummary: one case checks the pinned line ---</span>
+<span class="w">      </span><span class="n">ToolTestCase</span><span class="p">(</span><span class="s1">'summary repeats the result'</span><span class="p">,</span>
+<span class="w">          </span><span class="nl">inputs:</span><span class="w"> </span><span class="p">{</span><span class="s1">'input'</span><span class="o">:</span><span class="w"> </span><span class="s1">'ABC'</span><span class="p">},</span><span class="w"> </span><span class="nl">expect:</span><span class="w"> </span><span class="p">[</span><span class="n">ExpectSummary</span><span class="p">(</span><span class="s1">'DEF'</span><span class="p">)]),</span>
+
+<span class="w">      </span><span class="c1">// --- start from a saved state: `pre` is restored before the first frame ---</span>
+<span class="w">      </span><span class="n">ToolTestCase</span><span class="p">(</span><span class="s1">'restores a saved state'</span><span class="p">,</span>
+<span class="w">          </span><span class="nl">pre:</span><span class="w"> </span><span class="p">{</span><span class="s1">'input'</span><span class="o">:</span><span class="w"> </span><span class="s1">'ABC'</span><span class="p">,</span><span class="w"> </span><span class="s1">'shift'</span><span class="o">:</span><span class="w"> </span><span class="m">5</span><span class="p">},</span><span class="w">              </span><span class="c1">// a snapshot: {field id: JSON value}</span>
+<span class="w">          </span><span class="nl">expect:</span><span class="w"> </span><span class="p">[</span><span class="n">ExpectResultText</span><span class="p">(</span><span class="s1">'FGH'</span><span class="p">)]),</span>
+
+<span class="w">      </span><span class="c1">// --- text that depends on the language is an Lx, never a literal ---</span>
+<span class="w">      </span><span class="c1">// ToolTestCase('shows the localized title', expect: [ExpectTextPresent(...)])  // only with an Lx</span>
+
+<span class="w">      </span><span class="c1">// --- tools that need a platform capability declare it ---</span>
+<span class="w">      </span><span class="c1">// ToolTestCase('...', capabilities: {Capability.fileSystem}, skipOn: {TestPlatform.web}, ...)</span>
+<span class="w">    </span><span class="p">]);</span></code></pre></div></details>
+<p>Die Reihenfolge zum Herleiten einer Datei: Zuerst ein Fall je Feldart, dann ein Fall mit geändertem Feld, dann je <code>Err</code>-Pfad der Logik ein Fall, dann der neutrale Fall, dann je Wert eines <code>choice</code>-Feldes ein Fall. Danach <code>flutter test &lt;datei&gt;</code>: Die Suite erzeugt aus diesen Fällen die Tests <code>contract</code>, <code>&lt;fall&gt; [ui]</code>, <code>&lt;fall&gt; [restore+link]</code>, <code>matrix</code>, <code>a11y</code>, <code>keyboard</code>, <code>history round trip</code>, <code>link round trip (model)</code> und <code>dispose</code>.</p>
+<blockquote class="note note-tip">
+<p><strong>Tipp:</strong> Schlägt <code>&lt;fall&gt; [restore+link]</code> fehl, aber <code>[ui]</code> läuft, stimmt meist die Feld-ID nicht mit der Adresse überein oder das Feld lehnt den Wert aus <code>fromJson</code> ab. Einen solchen Fall markiert man mit <code>variants: kUiOnly</code>, wenn die Ablehnung gewollt ist.</p>
+</blockquote>
+<h2 id="5-zuordnung-tool-art-suite">5. Zuordnung Tool-Art → Suite</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Art</th>
+<th>Suite</th>
+<th>Datei</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standard-Tool (<code>kind=form</code>, keine Familie)</td>
+<td><code>toolGuiSuite</code></td>
+<td><code>test/tools/&lt;kategorie&gt;/&lt;id&gt;_gui_test.dart</code></td>
+</tr>
+<tr>
+<td>Ausnahme mit <a class="term" href="12-tool-modell.html#custombody" title="Erklärung: CustomBody"><code>CustomBody</code></a></td>
+<td><code>toolGuiSuite</code> plus Rezept</td>
+<td>wie oben</td>
+</tr>
+<tr>
+<td>Familie</td>
+<td><code>familyGuiSuite</code></td>
+<td><code>test/tools/families/family_&lt;familie&gt;_gui_test.dart</code> (eine je Familie)</td>
+</tr>
+<tr>
+<td>Symboltabellen</td>
+<td><code>symbolTableSuite</code></td>
+<td>eine Sammeldatei</td>
+</tr>
+<tr>
+<td>Auswahlgruppen</td>
+<td><code>selectionSuite</code></td>
+<td>eine Sammeldatei</td>
+</tr>
+<tr>
+<td>App-Seite</td>
+<td>Seitentest, Rezept <code>X5</code></td>
+<td><code>test/app/pages/&lt;id&gt;_page_test.dart</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Jede Zeile des Katalogs wird von <strong>genau einer</strong> Suite erfasst. Ein Abdeckungswächter scheitert, wenn eine Zeile ohne Test bleibt oder doppelt erfasst ist. <code>&lt;kategorie&gt;</code> ist <code>snake_case(ToolCategory.name)</code>, also zum Beispiel <code>science_and_technology</code>. Der Dateiname ist die Tool-ID, nicht der Ordnername.</p>
+<h3 id="51-test-einer-familie">5.1 Test einer Familie</h3>
+<p>Eine Familie hat <strong>eine</strong> Testdatei <code>test/tools/families/family_&lt;familie&gt;_gui_test.dart</code>. <code>familyGuiSuite(family, casesFor: (member) =&gt; [...])</code> führt für den Stellvertreter (Standard: das erste Mitglied) die volle <code>toolGuiSuite</code> aus. Für jedes weitere Mitglied läuft eine Kurzprüfung: Vertrag (<code>expectModelContract</code>), zwei Fälle <code>ui</code>, ein Fall <code>restore+link</code>, die Stichprobenmatrix und <code>dispose</code>. Zusätzlich pumpt die Suite je Sprache der Matrix das Mitglied mit dem längsten Titel in der Worst-Case-Zelle. Aufbau der Familie: <a href="60-tools-bauen.html#6-familien">Tools bauen, Abschnitt 6</a>.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">test/tools/families/family_numbersequence_nth_gui_test.dart</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// test/tools/families/family_numbersequence_nth_gui_test.dart</span>
+<span class="nd">@Tags</span><span class="p">([</span><span class="s1">'gui'</span><span class="p">])</span>
+<span class="k">library</span><span class="p">;</span>
+
+<span class="k">import</span><span class="w"> </span><span class="s1">'package:flutter_test/flutter_test.dart'</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="s1">'package:gc_wizard/tools/science_and_technology/numbersequence/family.dart'</span><span class="p">;</span>
+
+<span class="k">import</span><span class="w"> </span><span class="s1">'../../harness/harness.dart'</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">familyGuiSuite</span><span class="p">(</span>
+<span class="w">      </span><span class="n">nthNumberFamily</span><span class="p">,</span>
+<span class="w">      </span><span class="c1">// Called for every member. Each member brings its OWN input and its OWN expected value,</span>
+<span class="w">      </span><span class="c1">// taken from the reference of the sequence (not from the app).</span>
+<span class="w">      </span><span class="nl">casesFor:</span><span class="w"> </span><span class="p">(</span><span class="n">member</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">member</span><span class="p">.</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s1">'fibonacci_numbersequence_nth'</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="n">ToolTestCase</span><span class="p">(</span><span class="s1">'tenth Fibonacci number is 55'</span><span class="p">,</span><span class="w"> </span><span class="nl">inputs:</span><span class="w"> </span><span class="p">{</span><span class="s1">'index'</span><span class="o">:</span><span class="w"> </span><span class="m">10</span><span class="p">},</span><span class="w"> </span><span class="nl">expect:</span><span class="w"> </span><span class="p">[</span><span class="n">ExpectResultText</span><span class="p">(</span><span class="s1">'55'</span><span class="p">)]),</span>
+<span class="w">            </span><span class="n">ToolTestCase</span><span class="p">(</span><span class="s1">'smallest index'</span><span class="p">,</span><span class="w"> </span><span class="nl">inputs:</span><span class="w"> </span><span class="p">{</span><span class="s1">'index'</span><span class="o">:</span><span class="w"> </span><span class="m">1</span><span class="p">},</span><span class="w"> </span><span class="nl">expect:</span><span class="w"> </span><span class="p">[</span><span class="n">ExpectResultText</span><span class="p">(</span><span class="s1">'1'</span><span class="p">)]),</span>
+<span class="w">          </span><span class="p">],</span>
+<span class="w">        </span><span class="s1">'lucas_numbersequence_nth'</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="n">ToolTestCase</span><span class="p">(</span><span class="s1">'tenth Lucas number is 123'</span><span class="p">,</span><span class="w"> </span><span class="nl">inputs:</span><span class="w"> </span><span class="p">{</span><span class="s1">'index'</span><span class="o">:</span><span class="w"> </span><span class="m">10</span><span class="p">},</span><span class="w"> </span><span class="nl">expect:</span><span class="w"> </span><span class="p">[</span><span class="n">ExpectResultText</span><span class="p">(</span><span class="s1">'123'</span><span class="p">)]),</span>
+<span class="w">            </span><span class="n">ToolTestCase</span><span class="p">(</span><span class="s1">'smallest index'</span><span class="p">,</span><span class="w"> </span><span class="nl">inputs:</span><span class="w"> </span><span class="p">{</span><span class="s1">'index'</span><span class="o">:</span><span class="w"> </span><span class="m">1</span><span class="p">},</span><span class="w"> </span><span class="nl">expect:</span><span class="w"> </span><span class="p">[</span><span class="n">ExpectResultText</span><span class="p">(</span><span class="s1">'1'</span><span class="p">)]),</span>
+<span class="w">          </span><span class="p">],</span>
+<span class="w">        </span><span class="n">_</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">[],</span><span class="w">                                    </span><span class="c1">// every other member: only the generated checks</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">    </span><span class="p">);</span></code></pre></div></details>
+<p>Ist ein Mitglied zugleich Ausnahme (zum Beispiel ein Painter der Familie <code>segmentdisplay_output</code>), läuft es in <code>familyGuiSuite</code> <strong>und</strong> im Rezept (Abschnitt 9).</p>
+<h2 id="6-die-darstellungsmatrix">6. Die Darstellungsmatrix</h2>
+<p>Jede View muss in vielen Fenstern, Schriftgrößen, Helligkeiten und Sprachen ohne Überlauf aufgebaut werden.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Werte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fenster (dp)</td>
+<td>360×640, 412×915 (<code>compact</code>), 800×360, 1024×768 (<code>medium</code>), 1920×1200 (<code>expanded</code>)</td>
+</tr>
+<tr>
+<td>Helligkeit</td>
+<td>hell, dunkel</td>
+</tr>
+<tr>
+<td>Textzelle (Stufe × Systemskala)</td>
+<td>klein × 1.0, mittel × 1.0, groß × 1.0, klein × 3.0, mittel × 3.0</td>
+</tr>
+<tr>
+<td>Sprache</td>
+<td><code>en</code>, <code>de</code>, <code>ko</code> und die Sprache mit den längsten Beschriftungen</td>
+</tr>
+<tr>
+<td>Tastatur</td>
+<td>0 dp, 270 dp (<code>compact</code>), 180 dp (quer)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stufe</th>
+<th>Zellen je View</th>
+<th>Wann</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sample</code></td>
+<td>Worst-Case-Zelle plus eine Zelle je Fenstergröße; Rest rotiert deterministisch nach dem Tool-Namen</td>
+<td>jeder PR</td>
+</tr>
+<tr>
+<td><code>layout</code></td>
+<td>Fenster × Textzelle × Sprache, nur hell</td>
+<td>PR mit Änderung am Rahmen oder an Bausteinen</td>
+</tr>
+<tr>
+<td><code>full</code></td>
+<td>Fenster × Textzelle × Helligkeit × Sprache</td>
+<td>nachts</td>
+</tr>
+</tbody>
+</table></div>
+<p>Die <strong>Worst-Case-Zelle</strong> <code>MatrixCell.worst</code> ist 360×640 dp, Schrift mittel × 3.0 (wirksame Skala 3.0), dunkel, Sprache mit den längsten Beschriftungen. Ein Tool besteht, wenn in jeder Zelle kein Überlauf, kein <code>ErrorWidget</code>, kein <a class="term" href="42-katalog-ausgabe.html#gcwerrorview" title="Erklärung: GcwErrorView"><code>GcwErrorView</code></a> auftritt und bei Skala ab 2.5 kein sichtbarer Text außerhalb des Fensters endet.</p>
+<p>Die Sprache mit den längsten Beschriftungen wird <strong>gemessen</strong> (<code>computeLongestLocale()</code>), nicht gesetzt. Standard-Testschrift ist Ahem (schnell, streng bei Breite). Echte Schriften (Noto Sans, Courier Prime) laufen nachts und bei Kontrasttests.</p>
+<h2 id="7-registry-architektur-und-bausteintests">7. Registry-, Architektur- und Bausteintests</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Datei</th>
+<th>Prüft</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Registry-Suite</td>
+<td><code>test/app/registry_test.dart</code></td>
+<td>Aufbau, <a class="term" href="12-tool-modell.html#toolentry" title="Erklärung: ToolEntry"><code>ToolEntry</code></a> = <a class="term" href="12-tool-modell.html#tooldefinition" title="Erklärung: ToolDefinition"><code>ToolDefinition</code></a>, Unterrouten-Pfade, <code>problems</code> leer</td>
+</tr>
+<tr>
+<td>ID-Test</td>
+<td><code>registry_ids_test</code></td>
+<td>jede alte <code>longId</code> und <code>id</code> löst auf die neue ID auf; Zahlen aus der CSV</td>
+</tr>
+<tr>
+<td>Modelle</td>
+<td><code>test/registry/models_test.dart</code></td>
+<td>Modellvertrag für alle Tools</td>
+</tr>
+<tr>
+<td>Importregeln</td>
+<td><code>test/architecture/imports_test.dart</code></td>
+<td><code>logic/</code> ohne Flutter, <code>core/</code> ohne <code>tools/</code>, keine Tool-zu-Tool-Importe, <code>dart:io</code> nur in <code>*_io.dart</code>, <code>kIsWeb</code> nur in <code>platform/</code></td>
+</tr>
+<tr>
+<td>Verbote</td>
+<td>dasselbe</td>
+<td><code>// GCW-STYLE</code>, <code>// GCW-DATA-COLOR</code>, kein <a class="term" href="30-flutter-grundlagen.html#textfield-texteingabe" title="Erklärung: TextField"><code>TextField</code></a>, <a class="term" href="30-flutter-grundlagen.html#showdialog-dialog" title="Erklärung: showDialog"><code>showDialog</code></a>, <a class="term" href="30-flutter-grundlagen.html#snackbar-kurze-meldung" title="Erklärung: SnackBar"><code>SnackBar</code></a>, <code>Navigator.push</code> in Tool-Views</td>
+</tr>
+<tr>
+<td>Pakete</td>
+<td><code>pubspec_test.dart</code></td>
+<td>keine <code>^</code>, nur Pakete der Liste, Git-Pins ohne Platzhalter</td>
+</tr>
+<tr>
+<td>Lazy-Loading</td>
+<td><code>lazy_imports_test.dart</code></td>
+<td>nur erlaubte Importe aus <code>tools/</code>; <code>deferred as</code> nur in <code>tool_entries.g.dart</code></td>
+</tr>
+<tr>
+<td>Baustein</td>
+<td><code>test/ui_kit/&lt;name&gt;_test.dart</code></td>
+<td>Standardprüfung <code><a class="spec req" href="spec-10-tests.html#ui-s1">UI-S1</a></code> bis <code><a class="spec req" href="spec-10-tests.html#ui-s5">UI-S5</a></code> (Tippziel, Beschriftung, Überlauf, Hell/Dunkel …)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-konzepttests">8. Konzepttests</h2>
+<p>Ein Konzepttest prüft ein Verhalten, das mehrere Kapitel betrifft. Er läuft mit <code>pumpApp</code> oder dem Fixture-Tool <code>tab_fixture</code> (Felder <code>text</code>, <code>secret</code> mit <code>sensitive</code>, <code>note</code> mit <code>shareable: false</code>, <code>n</code>, ein zählender <a class="term" href="11-konzepte-rahmen.html#tooljobcontroller-lange-rechnungen" title="Erklärung: ToolJobController"><code>ToolJobController</code></a>).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Konzept</th>
+<th>Kennungen</th>
+<th>Was belegt wird</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tabs (<a class="spec dec" href="spec-ai-entscheidungen.html#d16">D16</a>)</td>
+<td><code>T-TAB-1</code> bis <code><a class="spec req" href="spec-10-tests.html#t-tab-19">T-TAB-19</a></code></td>
+<td>Tippen legt keinen Tab an; Fortsetzen ohne Tab; "In neuem Tab" und "Tab kopieren" legen an; sensible Werte nur im RAM; Neustart; Grenze ohne Verdrängen; kein doppelter Verlaufseintrag; Lifecycle-Flush; nie <code>clearLast</code> im Tab</td>
+</tr>
+<tr>
+<td>Zwischenablage (<a class="spec dec" href="spec-ai-entscheidungen.html#d7">D7</a>)</td>
+<td><code>T-CLP-1</code> bis <code>T-CLP-7</code></td>
+<td>Kopieren legt Eintrag an; Einfügen-Knopf; Kontextmenü-Reihenfolge; Sheet; Grenzen und Migration; Web; Editor-Seite</td>
+</tr>
+<tr>
+<td>Deep Link und Teilen (<a class="spec dec" href="spec-ai-entscheidungen.html#d10">D10</a>)</td>
+<td><code>T-LNK-1</code> bis <code>T-LNK-7</code></td>
+<td>Link lädt mit Rahmen und Fortschritt; Job startet nicht von selbst; <code>resolveRedirect</code>; Länge; kein <code>_tab</code> im Link; alte Parameternamen; Geräte (manuell)</td>
+</tr>
+<tr>
+<td>Lazy-Loading (<a class="spec dec" href="spec-ai-entscheidungen.html#d11">D11</a>)</td>
+<td><code>T-LZY-1</code> bis <code>T-LZY-6</code></td>
+<td>jeder Eintrag lädt; ein Future, Fehlschlag nicht gemerkt; Ladefehler mit "Erneut versuchen"; Messung</td>
+</tr>
+<tr>
+<td>Startseite (<a class="spec dec" href="spec-ai-entscheidungen.html#d19">D19</a>)</td>
+<td><code>T-HOME-1</code> bis <code>T-HOME-3</code></td>
+<td>beide Profile; Profilwechsel mit Rückfrage nur bei Anpassung</td>
+</tr>
+<tr>
+<td>Werkzeugliste (<a class="spec dec" href="spec-ai-entscheidungen.html#d17">D17</a>)</td>
+<td><code>T-LST-1</code>, <code>T-LST-2</code></td>
+<td>Favoriten sind die normale Liste; Schwellen 13 und 40</td>
+</tr>
+<tr>
+<td>Fehler</td>
+<td><code><a class="spec req" href="spec-07-fehler.html#t-err-01">T-ERR-01</a></code> bis <code><a class="spec req" href="spec-07-fehler.html#t-err-18">T-ERR-18</a></code></td>
+<td>Anzeigearten, Boundary, Jobs, Speicherprobleme; <code>brokenTool</code> im Harnisch</td>
+</tr>
+</tbody>
+</table></div>
+<p>Beispiel eines Konzepttests (verkürzt, nach <code>T-TAB-1</code>):</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">T-TAB-1: tapping a tool never creates a tab</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// T-TAB-1: tapping a tool never creates a tab</span>
+<span class="n">testWidgets</span><span class="p">(</span><span class="s1">'T-TAB-1 tapping a list row opens the tool without a tab'</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">tester</span><span class="p">)</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">app</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">pumpApp</span><span class="p">(</span><span class="n">tester</span><span class="p">,</span><span class="w"> </span><span class="nl">location:</span><span class="w"> </span><span class="s1">'/tools/all'</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">tester</span><span class="p">.</span><span class="n">tap</span><span class="p">(</span><span class="n">find</span><span class="p">.</span><span class="n">byKey</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">ValueKey</span><span class="p">(</span><span class="s1">'tool_row:rotation_rot13'</span><span class="p">)));</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">settle</span><span class="p">(</span><span class="n">tester</span><span class="p">);</span>
+<span class="w">  </span><span class="n">expect</span><span class="p">(</span><span class="n">app</span><span class="p">.</span><span class="n">location</span><span class="p">,</span><span class="w"> </span><span class="s1">'/tool/rotation_rot13'</span><span class="p">);</span><span class="w">          </span><span class="c1">// no _tab, no _resume</span>
+<span class="w">  </span><span class="n">expect</span><span class="p">(</span><span class="n">app</span><span class="p">.</span><span class="n">services</span><span class="p">.</span><span class="n">tabs</span><span class="p">.</span><span class="n">count</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="p">);</span>
+<span class="p">});</span></code></pre></div></details>
+<p>Ein zweiter Konzepttest zeigt, wie vertrauliche Werte behandelt werden (nach <code>T-TAB-4</code>). Er nutzt das Fixture-Tool <code>tab_fixture</code> mit den Feldern <code>text</code> und <code>secret</code> (<code>sensitive</code>):</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">T-TAB-4: sensitive values survive a tab switch in memory only, never in the store</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// T-TAB-4: sensitive values survive a tab switch in memory only, never in the store</span>
+<span class="n">testWidgets</span><span class="p">(</span><span class="s1">'T-TAB-4 secret field is restored per tab but never stored'</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">tester</span><span class="p">)</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">app</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">pumpApp</span><span class="p">(</span><span class="n">tester</span><span class="p">,</span><span class="w"> </span><span class="nl">location:</span><span class="w"> </span><span class="s1">'/tool/tab_fixture'</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// Open the same tool in two tabs with different secrets.</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">services</span><span class="p">.</span><span class="n">tabs</span><span class="p">.</span><span class="n">open</span><span class="p">(</span><span class="s1">'tab_fixture'</span><span class="p">,</span><span class="w"> </span><span class="nl">snapshot:</span><span class="w"> </span><span class="p">{</span><span class="s1">'text'</span><span class="o">:</span><span class="w"> </span><span class="s1">'a'</span><span class="p">},</span><span class="w"> </span><span class="nl">sensitive:</span><span class="w"> </span><span class="p">{</span><span class="s1">'secret'</span><span class="o">:</span><span class="w"> </span><span class="s1">'one'</span><span class="p">});</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">services</span><span class="p">.</span><span class="n">tabs</span><span class="p">.</span><span class="n">open</span><span class="p">(</span><span class="s1">'tab_fixture'</span><span class="p">,</span><span class="w"> </span><span class="nl">snapshot:</span><span class="w"> </span><span class="p">{</span><span class="s1">'text'</span><span class="o">:</span><span class="w"> </span><span class="s1">'b'</span><span class="p">},</span><span class="w"> </span><span class="nl">sensitive:</span><span class="w"> </span><span class="p">{</span><span class="s1">'secret'</span><span class="o">:</span><span class="w"> </span><span class="s1">'two'</span><span class="p">});</span>
+<span class="w">  </span><span class="n">expect</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">isNotNull</span><span class="p">);</span><span class="w">                                   </span><span class="c1">// open() returns null only when the tab limit is reached</span>
+<span class="w">  </span><span class="n">expect</span><span class="p">(</span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">isNotNull</span><span class="p">);</span>
+<span class="w">  </span><span class="n">expect</span><span class="p">(</span><span class="n">app</span><span class="p">.</span><span class="n">services</span><span class="p">.</span><span class="n">tabs</span><span class="p">.</span><span class="n">count</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// Switch A -&gt; B -&gt; A through the real UI, by key, never by text.</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">go</span><span class="p">(</span><span class="s1">'/tool/tab_fixture?_tab=</span><span class="si">${</span><span class="n">a</span><span class="o">!</span><span class="p">.</span><span class="n">id</span><span class="si">}</span><span class="s1">'</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">settle</span><span class="p">(</span><span class="n">tester</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">go</span><span class="p">(</span><span class="s1">'/tool/tab_fixture?_tab=</span><span class="si">${</span><span class="n">b</span><span class="o">!</span><span class="p">.</span><span class="n">id</span><span class="si">}</span><span class="s1">'</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">settle</span><span class="p">(</span><span class="n">tester</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">go</span><span class="p">(</span><span class="s1">'/tool/tab_fixture?_tab=</span><span class="si">${</span><span class="n">a</span><span class="p">.</span><span class="n">id</span><span class="si">}</span><span class="s1">'</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">settle</span><span class="p">(</span><span class="n">tester</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// The tab keeps the secret in RAM: A shows 'one' again.</span>
+<span class="w">  </span><span class="n">expect</span><span class="p">(</span><span class="n">app</span><span class="p">.</span><span class="n">services</span><span class="p">.</span><span class="n">tabs</span><span class="p">.</span><span class="n">byId</span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="n">id</span><span class="p">)</span><span class="o">!</span><span class="p">.</span><span class="n">sensitive</span><span class="p">[</span><span class="s1">'secret'</span><span class="p">],</span><span class="w"> </span><span class="s1">'one'</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// The raw storage contains neither value (compare 06-zustand.md ST-107).</span>
+<span class="w">  </span><span class="c1">// Sketch: `store.data` is the content of the MemoryKeyValueStore of the test environment (T-TAB-4).</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">raw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">env</span><span class="p">.</span><span class="n">store</span><span class="p">.</span><span class="n">data</span><span class="p">.</span><span class="n">values</span><span class="p">.</span><span class="n">join</span><span class="p">();</span>
+<span class="w">  </span><span class="n">expect</span><span class="p">(</span><span class="n">raw</span><span class="p">.</span><span class="n">contains</span><span class="p">(</span><span class="s1">'one'</span><span class="p">),</span><span class="w"> </span><span class="n">isFalse</span><span class="p">);</span>
+<span class="w">  </span><span class="n">expect</span><span class="p">(</span><span class="n">raw</span><span class="p">.</span><span class="n">contains</span><span class="p">(</span><span class="s1">'two'</span><span class="p">),</span><span class="w"> </span><span class="n">isFalse</span><span class="p">);</span>
+<span class="p">});</span></code></pre></div></details>
+<blockquote class="note note-warn">
+<p><strong>Achtung:</strong> Ein Konzepttest sucht Elemente über Schlüssel (<code>tool_row:&lt;id&gt;</code>, <code>tab_card:&lt;tabId&gt;</code>, <code>tabs_close_all</code>), nie über Texte. Fehlt ein Schlüssel, ist das ein Fehler des Bausteins, den man als eigenen Auftrag meldet.</p>
+</blockquote>
+<h2 id="9-rezepte-fur-ausnahme-tools">9. Rezepte für Ausnahme-Tools</h2>
+<p>Ein Rezept <code>recipe&lt;Code&gt;(...)</code> (Datei <code>test/harness/recipes/&lt;code&gt;.dart</code>) <strong>ergänzt</strong> die Suite des Tools. Welches Tool welches Rezept trägt, steht in <a class="spec" href="spec-09a-ausnahmen.html"><code>09a-ausnahmen.md</code></a> und in <code>tools/exception_test_recipes.csv</code>. Aufgerufen wird es aus der Testdatei des Tools nach <code>toolGuiSuite</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Rezept</th>
+<th>Prüft</th>
+<th>Tools heute</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>P1</code></td>
+<td>Zeichnung aus Daten (Painter): Zeichenbefehle über das Datenmodell</td>
+<td>26</td>
+</tr>
+<tr>
+<td><code>P2</code></td>
+<td>Spielbrett oder Raster mit Berührung und Löser</td>
+<td>10</td>
+</tr>
+<tr>
+<td><code>F1</code>, <code>F2</code></td>
+<td>Datei lesen oder schreiben, ohne oder mit Job</td>
+<td>13, 3</td>
+</tr>
+<tr>
+<td><a class="spec dec" href="spec-ai-entscheidungen.html#a1"><code>A1</code></a></td>
+<td>Tonausgabe</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>J1</code>, <code>X2</code>, <code>X3</code></td>
+<td>Löser als Job, Interpreter, Wherigo</td>
+<td>je 1</td>
+</tr>
+<tr>
+<td><code>M1</code>, <code>M2</code></td>
+<td>Karte, Multi-Decoder</td>
+<td>je 1</td>
+</tr>
+<tr>
+<td><code>X1</code></td>
+<td>Formelrechner (drei Ebenen)</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>X4</code></td>
+<td>Referenztabelle ohne Eingabe (<code>cases</code> darf leer sein)</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>X5</code></td>
+<td>App-Seite ohne <a class="term" href="12-tool-modell.html#toolhost" title="Erklärung: ToolHost"><code>ToolHost</code></a> (Seitentest)</td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>X7</code> bis <code>X11</code></td>
+<td>Symboltabelle mit Hooks, Galerie, Symbolersetzer, Farbkorrektur, WASD</td>
+<td>je 1</td>
+</tr>
+<tr>
+<td><code>R1</code></td>
+<td>Unterrouten und Übergabe an ein anderes Tool</td>
+<td>15</td>
+</tr>
+<tr>
+<td><a class="spec dec" href="spec-ai-offen.html#s1"><code>S1</code></a></td>
+<td>Familienmitglied mit Abweichung</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Beispiel <code>P1</code> (Zeichnung aus Daten).</strong> Ein Painter-Tool prüft man über das Datenmodell der Zeichnung, nicht über Pixel. Das Beispiel ist eine Skizze für ein Segmentanzeige-Tool; Aufruf und Name der Rezeptfunktion folgen <code>recipe&lt;Code&gt;(...)</code> (<a class="spec req" href="spec-10-tests.html#tst-143">TST-143</a>), die Parameter legt <code>test/harness/recipes/p1.dart</code> fest.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">test/tools/games/segmentdisplay_7segments_gui_test.dart (sketch)</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// test/tools/games/segmentdisplay_7segments_gui_test.dart (sketch)</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="c1">// 1) The standard suite always runs first and is never replaced by a recipe.</span>
+<span class="w">  </span><span class="n">toolGuiSuite</span><span class="p">(</span><span class="n">sevenSegmentTool</span><span class="p">,</span><span class="w"> </span><span class="nl">cases:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="n">ToolTestCase</span><span class="p">(</span><span class="s1">'digit eight lights all seven segments'</span><span class="p">,</span>
+<span class="w">        </span><span class="nl">inputs:</span><span class="w"> </span><span class="p">{</span><span class="s1">'input'</span><span class="o">:</span><span class="w"> </span><span class="s1">'8'</span><span class="p">},</span><span class="w"> </span><span class="nl">expect:</span><span class="w"> </span><span class="p">[</span><span class="n">ExpectResultText</span><span class="p">(</span><span class="s1">'8'</span><span class="p">)]),</span>
+<span class="w">    </span><span class="n">ToolTestCase</span><span class="p">(</span><span class="s1">'empty input shows no result'</span><span class="p">,</span><span class="w"> </span><span class="nl">expect:</span><span class="w"> </span><span class="p">[</span><span class="n">ExpectNoResult</span><span class="p">()]),</span>
+<span class="w">  </span><span class="p">]);</span>
+
+<span class="w">  </span><span class="c1">// 2) The recipe adds what the schema cannot see.</span>
+<span class="w">  </span><span class="n">group</span><span class="p">(</span><span class="s1">'recipe P1'</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// The drawing comes from `logic/` as data (segment ids), so the test compares data:</span>
+<span class="w">    </span><span class="n">test</span><span class="p">(</span><span class="s1">'T-TL P1 drawing data for three inputs'</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="n">expect</span><span class="p">(</span><span class="n">segmentsFor</span><span class="p">(</span><span class="s1">''</span><span class="p">),</span><span class="w"> </span><span class="n">isEmpty</span><span class="p">);</span><span class="w">                              </span><span class="c1">// empty</span>
+<span class="w">      </span><span class="n">expect</span><span class="p">(</span><span class="n">segmentsFor</span><span class="p">(</span><span class="s1">'8'</span><span class="p">),</span><span class="w"> </span><span class="p">{</span><span class="s1">'a'</span><span class="p">,</span><span class="w"> </span><span class="s1">'b'</span><span class="p">,</span><span class="w"> </span><span class="s1">'c'</span><span class="p">,</span><span class="w"> </span><span class="s1">'d'</span><span class="p">,</span><span class="w"> </span><span class="s1">'e'</span><span class="p">,</span><span class="w"> </span><span class="s1">'f'</span><span class="p">,</span><span class="w"> </span><span class="s1">'g'</span><span class="p">});</span><span class="w">   </span><span class="c1">// normal case</span>
+<span class="w">      </span><span class="n">expect</span><span class="p">(</span><span class="n">segmentsFor</span><span class="p">(</span><span class="s1">'1'</span><span class="p">),</span><span class="w"> </span><span class="p">{</span><span class="s1">'b'</span><span class="p">,</span><span class="w"> </span><span class="s1">'c'</span><span class="p">});</span><span class="w">                          </span><span class="c1">// border case</span>
+<span class="w">    </span><span class="p">});</span>
+
+<span class="w">    </span><span class="n">testWidgets</span><span class="p">(</span><span class="s1">'T-TL P1 painter view builds at 360 dp and scale 3.0 without overflow'</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">tester</span><span class="p">)</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="kd">final</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">pumpTool</span><span class="p">(</span><span class="n">tester</span><span class="p">,</span><span class="w"> </span><span class="n">sevenSegmentTool</span><span class="p">,</span><span class="w"> </span><span class="nl">start:</span><span class="w"> </span><span class="p">{</span><span class="s1">'input'</span><span class="o">:</span><span class="w"> </span><span class="s1">'8'</span><span class="p">},</span><span class="w"> </span><span class="nl">cell:</span><span class="w"> </span><span class="n">DeviceCell</span><span class="p">.</span><span class="n">compactKeyboard</span><span class="p">);</span>
+<span class="w">      </span><span class="c1">// The painter only has to build without error: the pixels are not compared.</span>
+<span class="w">      </span><span class="n">expect</span><span class="p">(</span><span class="n">find</span><span class="p">.</span><span class="n">byType</span><span class="p">(</span><span class="n">GcwPainterView</span><span class="p">),</span><span class="w"> </span><span class="n">findsOneWidget</span><span class="p">);</span>
+<span class="w">      </span><span class="n">expect</span><span class="p">(</span><span class="n">h</span><span class="p">.</span><span class="n">errors</span><span class="p">.</span><span class="n">hasOverflow</span><span class="p">,</span><span class="w"> </span><span class="n">isFalse</span><span class="p">);</span>
+<span class="w">      </span><span class="kd">await</span><span class="w"> </span><span class="n">endTool</span><span class="p">(</span><span class="n">tester</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="p">);</span>
+<span class="w">    </span><span class="p">});</span>
+
+<span class="w">    </span><span class="n">testWidgets</span><span class="p">(</span><span class="s1">'T-TL P1 png export starts with the PNG signature'</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">tester</span><span class="p">)</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="kd">final</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">pumpTool</span><span class="p">(</span><span class="n">tester</span><span class="p">,</span><span class="w"> </span><span class="n">sevenSegmentTool</span><span class="p">,</span><span class="w"> </span><span class="nl">start:</span><span class="w"> </span><span class="p">{</span><span class="s1">'input'</span><span class="o">:</span><span class="w"> </span><span class="s1">'8'</span><span class="p">});</span>
+<span class="w">      </span><span class="kd">await</span><span class="w"> </span><span class="n">tester</span><span class="p">.</span><span class="n">tap</span><span class="p">(</span><span class="n">find</span><span class="p">.</span><span class="n">byKey</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">ValueKey</span><span class="p">(</span><span class="s1">'export_png'</span><span class="p">)));</span><span class="w">          </span><span class="c1">// sketch key</span>
+<span class="w">      </span><span class="kd">await</span><span class="w"> </span><span class="n">settle</span><span class="p">(</span><span class="n">tester</span><span class="p">);</span>
+<span class="w">      </span><span class="c1">// FakeFileAdapter.saved holds (name, bytes) of every save call.</span>
+<span class="w">      </span><span class="kd">final</span><span class="w"> </span><span class="n">saved</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fakeFiles</span><span class="p">(</span><span class="n">h</span><span class="p">).</span><span class="n">saved</span><span class="p">.</span><span class="n">single</span><span class="p">;</span><span class="w">                              </span><span class="c1">// sketch: access path to the fake</span>
+<span class="w">      </span><span class="n">expect</span><span class="p">(</span><span class="n">saved</span><span class="p">.</span><span class="n">bytes</span><span class="p">.</span><span class="n">take</span><span class="p">(</span><span class="m">4</span><span class="p">),</span><span class="w"> </span><span class="p">[</span><span class="mh">0x89</span><span class="p">,</span><span class="w"> </span><span class="mh">0x50</span><span class="p">,</span><span class="w"> </span><span class="mh">0x4E</span><span class="p">,</span><span class="w"> </span><span class="mh">0x47</span><span class="p">]);</span><span class="w">                </span><span class="c1">// 89 50 4E 47 = PNG</span>
+<span class="w">      </span><span class="kd">await</span><span class="w"> </span><span class="n">endTool</span><span class="p">(</span><span class="n">tester</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="p">);</span>
+<span class="w">    </span><span class="p">});</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="p">}</span></code></pre></div></details>
+<p><strong>Beispiel <code>F1</code> (Datei ohne Job).</strong> Datei-Tools bekommen ihre Datei aus einer Fixture, nie vom Dateidialog. Der Fake <code>FakeFileAdapter</code> hält die Antworten bereit:</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">test/tools/images_and_files/&lt;id&gt;_gui_test.dart (sketch of recipe F1 for a made-up file too…</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// test/tools/images_and_files/&lt;id&gt;_gui_test.dart (sketch of recipe F1 for a made-up file tool)</span>
+<span class="n">testWidgets</span><span class="p">(</span><span class="s1">'T-TL F1 picks a fixture and shows the decoded output'</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">tester</span><span class="p">)</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">pumpTool</span><span class="p">(</span><span class="n">tester</span><span class="p">,</span><span class="w"> </span><span class="n">fileInfoTool</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">files</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fakeFiles</span><span class="p">(</span><span class="n">h</span><span class="p">);</span><span class="w">                                  </span><span class="c1">// sketch: the FakeFileAdapter of this test environment</span>
+
+<span class="w">  </span><span class="c1">// Queue the answer of the next file dialog. The bytes come from test/fixtures/ (max 64x64 px for images).</span>
+<span class="w">  </span><span class="n">files</span><span class="p">.</span><span class="n">queueFixture</span><span class="p">(</span><span class="s1">'sample.png'</span><span class="p">,</span><span class="w"> </span><span class="nl">mime:</span><span class="w"> </span><span class="s1">'image/png'</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">tester</span><span class="p">.</span><span class="n">tap</span><span class="p">(</span><span class="n">find</span><span class="p">.</span><span class="n">byKey</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">ValueKey</span><span class="p">(</span><span class="s1">'gcw_file_input_pick'</span><span class="p">)));</span><span class="w">   </span><span class="c1">// sketch key of the pick button</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">settle</span><span class="p">(</span><span class="n">tester</span><span class="p">);</span>
+<span class="w">  </span><span class="n">expect</span><span class="p">(</span><span class="n">files</span><span class="p">.</span><span class="n">pickCalls</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">);</span>
+<span class="w">  </span><span class="n">expect</span><span class="p">(</span><span class="n">readResultTexts</span><span class="p">(</span><span class="n">tester</span><span class="p">),</span><span class="w"> </span><span class="n">contains</span><span class="p">(</span><span class="s1">'64 × 64'</span><span class="p">));</span>
+
+<span class="w">  </span><span class="c1">// A failing dialog shows a snack bar, not an exception in the frame.</span>
+<span class="w">  </span><span class="n">files</span><span class="p">.</span><span class="n">failWith</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AppIoException</span><span class="p">(</span><span class="n">IoKind</span><span class="p">.</span><span class="n">permission</span><span class="p">));</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">tester</span><span class="p">.</span><span class="n">tap</span><span class="p">(</span><span class="n">find</span><span class="p">.</span><span class="n">byKey</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">ValueKey</span><span class="p">(</span><span class="s1">'gcw_file_input_pick'</span><span class="p">)));</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">settle</span><span class="p">(</span><span class="n">tester</span><span class="p">);</span>
+<span class="w">  </span><span class="n">expect</span><span class="p">(</span><span class="n">h</span><span class="p">.</span><span class="n">errors</span><span class="p">.</span><span class="n">problems</span><span class="p">,</span><span class="w"> </span><span class="n">isEmpty</span><span class="p">);</span>
+
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">endTool</span><span class="p">(</span><span class="n">tester</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="p">);</span>
+<span class="p">});</span></code></pre></div></details>
+<blockquote class="note note-warn">
+<p><strong>Achtung:</strong> Die Schlüssel <code>export_png</code> und <code>gcw_file_input_pick</code> sowie <code>fakeFiles(h)</code> sind Skizzen. Maßgeblich sind die Schlüssel des jeweiligen Bausteins im <a href="40-objektkatalog.html">Katalog</a> und die Fakes in <code>test/adapters/</code>. Die Fähigkeiten und Prüfpunkte je Rezept stehen in <a class="spec" href="spec-10a-test-rezepte.html#3-rezepte"><code>10a-test-rezepte.md</code> §3</a>.</p>
+</blockquote>
+<p>Welche Prüfart bei Zeichnungen gilt:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fall</th>
+<th>Mittel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zeichnung entsteht aus einem Datenmodell (Segmente, Striche, Punkte)</td>
+<td>Datenmodell prüfen; der Painter baut nur ohne Fehler (<code>P1</code>)</td>
+</tr>
+<tr>
+<td>Painter setzt Pixel selbst</td>
+<td><code>paints</code>-Matcher oder <code>PictureRecorder</code> mit Pixelproben</td>
+</tr>
+<tr>
+<td>Berührung auf Zelle</td>
+<td><code>tester.tapAt</code> und Modellwert prüfen (<code>P2</code>)</td>
+</tr>
+<tr>
+<td>Bildausgabe aus Bytes</td>
+<td>Bytes mit <code>image</code> dekodieren, Größe und Pixel prüfen</td>
+</tr>
+<tr>
+<td>Designreferenz</td>
+<td>Golden, nur für Tools mit <code>golden: yes</code> (heute <code>braille</code>, <code>segmentdisplay_7segments</code>, <code>telegraph_chappe</code>, <code>mayanumbers</code>, <code>sudokusolver</code>, <code>punchtape</code>)</td>
+</tr>
+<tr>
+<td>Karte, Audio</td>
+<td>Daten und Fake-Adapter, kein Golden</td>
+</tr>
+</tbody>
+</table></div>
+<p>Der Webanteil: <code>run</code> läuft unverändert in Chrome, <code>partial</code> läuft mit eingebetteten Fixtures (sonst <code>skipOn: {TestPlatform.web}</code>), <code>skip-partial</code> läuft im Web nur auf Datenebene.</p>
+<h2 id="10-typische-fehler">10. Typische Fehler</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fehler</th>
+<th>Folge</th>
+<th>Richtig</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pumpAndSettle</code> verwendet</td>
+<td>hängt bei Fortschrittsanzeigen oder Cursor</td>
+<td><code>settle(tester)</code></td>
+</tr>
+<tr>
+<td><code>endTool</code> fehlt</td>
+<td>Modelle nicht freigegeben, Fehler unentdeckt</td>
+<td><code>await endTool(tester, h);</code> als letzte Zeile</td>
+</tr>
+<tr>
+<td><code>tester.takeException()</code> im Test</td>
+<td>Harnisch meldet einen Fehler</td>
+<td><code>h.errors.take&lt;T&gt;()</code></td>
+</tr>
+<tr>
+<td>Erwartungswert aus der App-Ausgabe kopiert</td>
+<td>Test beweist nichts</td>
+<td>Wert aus Testvektor der Logik oder Referenz</td>
+</tr>
+<tr>
+<td>Übersetzten Text als Literal erwartet</td>
+<td>Test scheitert in anderer Sprache</td>
+<td><code>Lx</code>: <code>(l) =&gt; l.something</code></td>
+</tr>
+<tr>
+<td>Feld nicht über <code>field:&lt;id&gt;</code> ansprechbar</td>
+<td>Helfer scheitert mit Hinweis auf <a class="spec req" href="spec-04-ui-kit.html#ui-23">UI-23</a></td>
+<td>Schlüssel im Baustein ergänzen (Auftrag für <code>ui_kit/</code>), nicht per Text suchen</td>
+</tr>
+<tr>
+<td>Wert eingegeben, den das Feld ablehnt, ohne <code>kUiOnly</code></td>
+<td><code>restore</code> und <code>link</code> laufen mit Standardwert</td>
+<td><code>variants: kUiOnly</code></td>
+</tr>
+<tr>
+<td>Fall nur aus <code>ModelStep</code></td>
+<td>beweist die Bindung nicht, unzulässig</td>
+<td>Eingaben über <code>inputs</code></td>
+</tr>
+<tr>
+<td><code>DateTime.now()</code>, <code>Random()</code> ohne Seed, <code>Directory.systemTemp</code></td>
+<td>nicht reproduzierbar</td>
+<td><code>FakeClock</code>, <code>Random(42)</code>, Fakes</td>
+</tr>
+<tr>
+<td>Datei im Test von der Platte gelesen, ohne <code>@TestOn('vm')</code></td>
+<td>scheitert im Web-Lauf</td>
+<td><code>@TestOn('vm')</code> oder eingebettete Fixture</td>
+</tr>
+<tr>
+<td>Tool ohne geänderte Eingabe getestet</td>
+<td><code>isPristine</code>: kein Verlauf, kein <code>last</code></td>
+<td>mindestens ein Fall ändert ein Feld</td>
+</tr>
+<tr>
+<td>Tool-Datei mit eigenem Matrix- oder Überlauftest</td>
+<td>doppelt, bricht Konventionen</td>
+<td>nur Suite-Aufruf</td>
+</tr>
+<tr>
+<td>Mehr als ein öffentliches Widget oder Test in einer Datei ohne Kennung</td>
+<td>Katalogabgleich schlägt fehl</td>
+<td>Kennung am Anfang des Testnamens</td>
+</tr>
+<tr>
+<td>Golden lokal neu erzeugt</td>
+<td>falsche Plattform</td>
+<td>nur CI-Job <code>update-goldens</code></td>
+</tr>
+<tr>
+<td><code>main()</code> einer Tool-Testdatei mit weiterem Rumpf</td>
+<td>Sammeldateien für Sharding brechen</td>
+<td><code>void main() =&gt; toolGuiSuite(...)</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="101-falsch-und-richtig">10.1 Falsch und richtig</h3>
+<p><strong>Warten.</strong> <code>pumpAndSettle</code> hängt bei Fortschrittsanzeigen und blinkendem Cursor.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">WRONG: never returns while a progress indicator or the text cursor animates</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// WRONG: never returns while a progress indicator or the text cursor animates</span>
+<span class="kd">await</span><span class="w"> </span><span class="n">tester</span><span class="p">.</span><span class="n">pumpAndSettle</span><span class="p">();</span>
+
+<span class="c1">// RIGHT: a bounded number of steps with fixed fake time</span>
+<span class="kd">await</span><span class="w"> </span><span class="n">settle</span><span class="p">(</span><span class="n">tester</span><span class="p">);</span><span class="w">                           </span><span class="c1">// 3 steps of 100 ms</span>
+<span class="kd">await</span><span class="w"> </span><span class="n">settle</span><span class="p">(</span><span class="n">tester</span><span class="p">,</span><span class="w"> </span><span class="nl">steps:</span><span class="w"> </span><span class="m">6</span><span class="p">);</span><span class="w">                 </span><span class="c1">// longer, still bounded</span></code></pre></div></details>
+<p><strong>Erwarteter Fehler.</strong> Nur der Harnisch ruft <code>takeException()</code> auf.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">WRONG: the harness cannot tell expected from unexpected errors any more</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// WRONG: the harness cannot tell expected from unexpected errors any more</span>
+<span class="kd">final</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tester</span><span class="p">.</span><span class="n">takeException</span><span class="p">();</span>
+<span class="n">expect</span><span class="p">(</span><span class="n">e</span><span class="p">,</span><span class="w"> </span><span class="n">isA</span><span class="o">&lt;</span><span class="n">StateError</span><span class="o">&gt;</span><span class="p">());</span>
+
+<span class="c1">// RIGHT: collected by the harness, removed on purpose</span>
+<span class="kd">final</span><span class="w"> </span><span class="n">problem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">h</span><span class="p">.</span><span class="n">errors</span><span class="p">.</span><span class="n">take</span><span class="o">&lt;</span><span class="n">StateError</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="n">expect</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span><span class="w"> </span><span class="n">isNotNull</span><span class="p">);</span></code></pre></div></details>
+<p><strong>Erwartungswert.</strong> Er stammt aus einer Referenz, nie aus der Ausgabe der App und nie aus der Funktion, die getestet wird.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">WRONG: the expectation is computed by the code under test, so a bug in caesar() is invisib…</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// WRONG: the expectation is computed by the code under test, so a bug in caesar() is invisible</span>
+<span class="n">ToolTestCase</span><span class="p">(</span><span class="s1">'encrypts'</span><span class="p">,</span><span class="w"> </span><span class="nl">inputs:</span><span class="w"> </span><span class="p">{</span><span class="s1">'input'</span><span class="o">:</span><span class="w"> </span><span class="s1">'Hello'</span><span class="p">},</span><span class="w"> </span><span class="nl">expect:</span><span class="w"> </span><span class="p">[</span><span class="n">ExpectResultText</span><span class="p">(</span><span class="n">caesar</span><span class="p">(</span><span class="s1">'Hello'</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">))])</span>
+
+<span class="c1">// RIGHT: a test vector computed by hand or taken from a reference (the same vector is in the logic test)</span>
+<span class="c1">//        H(7)+3=K(10), e(4)+3=h(7), l(11)+3=o(14), l -&gt; o, o(14)+3=r(17)</span>
+<span class="n">ToolTestCase</span><span class="p">(</span><span class="s1">'encrypts'</span><span class="p">,</span><span class="w"> </span><span class="nl">inputs:</span><span class="w"> </span><span class="p">{</span><span class="s1">'input'</span><span class="o">:</span><span class="w"> </span><span class="s1">'Hello'</span><span class="p">},</span><span class="w"> </span><span class="nl">expect:</span><span class="w"> </span><span class="p">[</span><span class="n">ExpectResultText</span><span class="p">(</span><span class="s1">'Khoor'</span><span class="p">)])</span></code></pre></div></details>
+<p><strong>Übersetzter Text.</strong> Ein Literal bricht in jeder anderen Sprache.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">WRONG: the test only passes in English</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// WRONG: the test only passes in English</span>
+<span class="n">ExpectResultContains</span><span class="p">(</span><span class="s1">'Result'</span><span class="p">)</span>
+<span class="n">ExpectTextPresent</span><span class="p">(</span><span class="s1">'Encrypt'</span><span class="p">)</span>
+
+<span class="c1">// RIGHT: Lx = String Function(AppLocalizations l); the harness resolves it in the language of the cell</span>
+<span class="n">ExpectTextPresent</span><span class="p">((</span><span class="n">l</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="n">toolCaesarModeEncrypt</span><span class="p">)</span><span class="w">      </span><span class="c1">// the exact parameter shape follows ToolExpect in the harness</span>
+<span class="c1">// language independent values (a computed result) stay a plain String</span>
+<span class="n">ExpectResultText</span><span class="p">(</span><span class="s1">'DEF'</span><span class="p">)</span></code></pre></div></details>
+<p><strong>Feld über Text suchen.</strong> Texte ändern sich, Schlüssel nicht.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">WRONG: breaks with the language and with every wording change</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// WRONG: breaks with the language and with every wording change</span>
+<span class="kd">await</span><span class="w"> </span><span class="n">tester</span><span class="p">.</span><span class="n">tap</span><span class="p">(</span><span class="n">find</span><span class="p">.</span><span class="n">text</span><span class="p">(</span><span class="s1">'Close all'</span><span class="p">));</span>
+
+<span class="c1">// RIGHT: the building block sets the key, the test uses it</span>
+<span class="kd">await</span><span class="w"> </span><span class="n">tester</span><span class="p">.</span><span class="n">tap</span><span class="p">(</span><span class="n">find</span><span class="p">.</span><span class="n">byKey</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">ValueKey</span><span class="p">(</span><span class="s1">'tabs_close_all'</span><span class="p">)));</span></code></pre></div></details>
+<p><strong>Eigener Überlauftest.</strong> Die Suite hat ihn schon.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">WRONG: a second matrix in the tool file, slow and out of convention</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// WRONG: a second matrix in the tool file, slow and out of convention</span>
+<span class="n">testWidgets</span><span class="p">(</span><span class="s1">'no overflow at scale 3.0'</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">tester</span><span class="p">)</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">tester</span><span class="p">.</span><span class="n">view</span><span class="p">.</span><span class="n">physicalSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Size</span><span class="p">(</span><span class="m">360</span><span class="p">,</span><span class="w"> </span><span class="m">640</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">tester</span><span class="p">.</span><span class="n">pumpWidget</span><span class="p">(...);</span>
+<span class="w">  </span><span class="n">expect</span><span class="p">(</span><span class="n">tester</span><span class="p">.</span><span class="n">takeException</span><span class="p">(),</span><span class="w"> </span><span class="n">isNull</span><span class="p">);</span>
+<span class="p">});</span>
+
+<span class="c1">// RIGHT: only the suite call; special input for the matrix goes into matrixInput / matrixCheck</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">toolGuiSuite</span><span class="p">(</span><span class="n">caesarTool</span><span class="p">,</span><span class="w"> </span><span class="nl">cases:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">[...],</span><span class="w"> </span><span class="nl">matrixInput:</span><span class="w"> </span><span class="p">{</span><span class="s1">'input'</span><span class="o">:</span><span class="w"> </span><span class="s1">'A long text ...'</span><span class="p">});</span></code></pre></div></details>
+<p><strong>Nicht reproduzierbar.</strong> Zeit, Zufall und Dateien kommen von Fakes.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">WRONG: wall clock, unseeded random, real temp directory</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// WRONG: wall clock, unseeded random, real temp directory</span>
+<span class="kd">final</span><span class="w"> </span><span class="n">now</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DateTime</span><span class="p">.</span><span class="n">now</span><span class="p">();</span>
+<span class="kd">final</span><span class="w"> </span><span class="n">dice</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Random</span><span class="p">().</span><span class="n">nextInt</span><span class="p">(</span><span class="m">6</span><span class="p">);</span>
+<span class="kd">final</span><span class="w"> </span><span class="n">dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Directory</span><span class="p">.</span><span class="n">systemTemp</span><span class="p">.</span><span class="n">createTempSync</span><span class="p">();</span>
+
+<span class="c1">// RIGHT: fake clock of the environment, seeded random, fixtures and fake adapters</span>
+<span class="kd">final</span><span class="w"> </span><span class="n">now</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">h</span><span class="p">.</span><span class="n">env</span><span class="p">.</span><span class="n">clock</span><span class="p">.</span><span class="n">now</span><span class="p">();</span><span class="w">                </span><span class="c1">// sketch: FakeClock starts at 1 700 000 000 000 ms</span>
+<span class="kd">final</span><span class="w"> </span><span class="n">dice</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Random</span><span class="p">(</span><span class="m">42</span><span class="p">).</span><span class="n">nextInt</span><span class="p">(</span><span class="m">6</span><span class="p">);</span>
+<span class="kd">final</span><span class="w"> </span><span class="n">bytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fixtureBytes</span><span class="p">(</span><span class="s1">'sample.png'</span><span class="p">);</span><span class="w">      </span><span class="c1">// test/fixtures/sample.png</span></code></pre></div></details>
+<p><strong>Ablehnung eines Werts.</strong> Ein Fall, den das Feld ablehnt, läuft nur über die Oberfläche.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">WRONG: restore and link fall back to the default silently, so [restore+link] fails</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// WRONG: restore and link fall back to the default silently, so [restore+link] fails</span>
+<span class="n">ToolTestCase</span><span class="p">(</span><span class="s1">'shift above maximum'</span><span class="p">,</span><span class="w"> </span><span class="nl">inputs:</span><span class="w"> </span><span class="p">{</span><span class="s1">'input'</span><span class="o">:</span><span class="w"> </span><span class="s1">'ABC'</span><span class="p">,</span><span class="w"> </span><span class="s1">'shift'</span><span class="o">:</span><span class="w"> </span><span class="m">40</span><span class="p">},</span><span class="w"> </span><span class="nl">expect:</span><span class="w"> </span><span class="p">[</span><span class="n">ExpectFieldValue</span><span class="p">(</span><span class="s1">'shift'</span><span class="p">,</span><span class="w"> </span><span class="m">25</span><span class="p">)])</span>
+
+<span class="c1">// RIGHT: only the UI variant, because fromJson would use the default for a value outside min/max</span>
+<span class="n">ToolTestCase</span><span class="p">(</span><span class="s1">'shift above maximum'</span><span class="p">,</span><span class="w"> </span><span class="nl">inputs:</span><span class="w"> </span><span class="p">{</span><span class="s1">'input'</span><span class="o">:</span><span class="w"> </span><span class="s1">'ABC'</span><span class="p">,</span><span class="w"> </span><span class="s1">'shift'</span><span class="o">:</span><span class="w"> </span><span class="m">40</span><span class="p">},</span><span class="w"> </span><span class="nl">variants:</span><span class="w"> </span><span class="n">kUiOnly</span><span class="p">,</span>
+<span class="w">    </span><span class="nl">expect:</span><span class="w"> </span><span class="p">[</span><span class="n">ExpectFieldValue</span><span class="p">(</span><span class="s1">'shift'</span><span class="p">,</span><span class="w"> </span><span class="m">25</span><span class="p">)])</span></code></pre></div></details>
+<p><strong>Ende des Tests.</strong> Ohne <code>endTool</code> bleiben Fehler und Modelle unentdeckt.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">WRONG: the test ends with an expect, models are never disposed, late errors are missed</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// WRONG: the test ends with an expect, models are never disposed, late errors are missed</span>
+<span class="n">expect</span><span class="p">(</span><span class="n">readResultTexts</span><span class="p">(</span><span class="n">tester</span><span class="p">),</span><span class="w"> </span><span class="n">contains</span><span class="p">(</span><span class="s1">'DEF'</span><span class="p">));</span>
+
+<span class="c1">// RIGHT: endTool is the last line of every harness test</span>
+<span class="n">expect</span><span class="p">(</span><span class="n">readResultTexts</span><span class="p">(</span><span class="n">tester</span><span class="p">),</span><span class="w"> </span><span class="n">contains</span><span class="p">(</span><span class="s1">'DEF'</span><span class="p">));</span>
+<span class="kd">await</span><span class="w"> </span><span class="n">endTool</span><span class="p">(</span><span class="n">tester</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="p">);</span></code></pre></div></details>
+<blockquote class="note note-warn">
+<p><strong>Achtung:</strong> Ein Auftrag "Test für ein Tool schreiben" ändert nur <code>test/tools/&lt;kategorie&gt;/&lt;id&gt;_gui_test.dart</code>, <code>test/fixtures/&lt;id&gt;/</code> und die Zeile des Tools in <code>known_missing_gui_tests.txt</code>. Nie <code>test/harness/**</code>, <code>core/</code>, <code>ui_kit/</code>, <code>app/</code>, <code>pubspec.yaml</code> oder Goldens.</p>
+</blockquote>
+    <nav class="pager" aria-label="Seitenfolge"><a class="prev" href="61-ausnahmen-liste.html" rel="prev"><small>Zurück</small><span>Ausnahme-Tools: vollständige Liste</span></a><a class="next" href="80-mit-ai-arbeiten.html" rel="next"><small>Weiter</small><span>Mit AI arbeiten</span></a></nav>
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="assets/handbuch.js"></script>
+</body>
+</html>

@@ -1,0 +1,1252 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konzepte: Aufbau, Lebenszyklus, Teilen · GC Wizard Handbuch</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="assets/handbuch.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="index.html">GC Wizard Handbuch</a>
+  <a class="proto" href="https://s-man42.de/gcwizard/ui/prototyp/gcw-paper-prototype.html" target="_blank" rel="noopener">Prototyp (führend) <span aria-hidden="true">↗</span></a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <ul class="pages"><li><a href="index.html">GC Wizard: Handbuch zur Flutter-Neuentwicklung</a></li><li class="current"><a href="10-konzepte.html" aria-current="page">Konzepte: Aufbau, Lebenszyklus, Teilen</a><ul class="subtoc" aria-label="Auf dieser Seite"><li class="l2"><a href="#1-eine-ui-fur-app-und-web">1. Eine UI für App und Web</a></li><li class="l3"><a href="#11-fensterklassen">1.1 Fensterklassen</a></li><li class="l3"><a href="#12-fahigkeiten-requires-und-optional">1.2 Fähigkeiten: requires und optional</a></li><li class="l3"><a href="#13-adapter-zugriff-auf-die-plattform">1.3 Adapter: Zugriff auf die Plattform</a></li><li class="l3"><a href="#appservicesscope-dienste-und-adapter-im-baum">AppServicesScope: Dienste und Adapter im Baum</a></li><li class="l2"><a href="#2-aufbau-eines-tools">2. Aufbau eines Tools</a></li><li class="l3"><a href="#21-die-begriffe-im-uberblick">2.1 Die Begriffe im Überblick</a></li><li class="l3"><a href="#22-dateien-eines-tools">2.2 Dateien eines Tools</a></li><li class="l3"><a href="#23-feldarten">2.3 Feldarten</a></li><li class="l3"><a href="#24-der-korper">2.4 Der Körper</a></li><li class="l3"><a href="#25-ein-vollstandiges-beispiel-caesar">2.5 Ein vollständiges Beispiel: Caesar</a></li><li class="l2"><a href="#3-lebenszyklus-und-speichern">3. Lebenszyklus und Speichern</a></li><li class="l3"><a href="#31-start">3.1 Start</a></li><li class="l3"><a href="#32-speichern">3.2 Speichern</a></li><li class="l3"><a href="#toolstaterepository-der-letzte-stand-je-tool">ToolStateRepository: der letzte Stand je Tool</a></li><li class="l3"><a href="#historyrepository-verlauf-fruherer-stande">HistoryRepository: Verlauf früherer Stände</a></li><li class="l3"><a href="#33-drei-ablaufbeispiele">3.3 Drei Ablaufbeispiele</a></li><li class="l3"><a href="#sonderfalle-und-worauf-achten">Sonderfälle und Worauf achten</a></li><li class="l2"><a href="#4-tabs-nur-auf-wunsch">4. Tabs nur auf Wunsch</a></li><li class="l3"><a href="#tabscontroller-tabs-verwalten">TabsController: Tabs verwalten</a></li><li class="l2"><a href="#5-app-zwischenablage">5. App-Zwischenablage</a></li><li class="l3"><a href="#clipboardservice-eintrage-verwalten">ClipboardService: Einträge verwalten</a></li><li class="l2"><a href="#6-teilen-link-und-deeplinks">6. Teilen-Link und Deeplinks</a></li><li class="l3"><a href="#61-beispiel-urls">6.1 Beispiel-URLs</a></li><li class="l3"><a href="#62-was-bei-einem-klick-auf-den-link-passiert">6.2 Was bei einem Klick auf den Link passiert</a></li><li class="l2"><a href="#7-lazy-loading">7. Lazy-Loading</a></li></ul></li><li><a href="11-konzepte-rahmen.html">Konzepte: Rahmen und Betrieb</a></li><li><a href="12-tool-modell.html">Das Tool-Modell im Detail</a></li><li><a href="20-design.html">Design: Farben, Formen, Schrift</a></li><li><a href="30-flutter-grundlagen.html">Flutter-Grundlagen für dieses Projekt</a></li><li><a href="40-objektkatalog.html">Objektkatalog</a></li><li><a href="41-katalog-eingabe.html">Katalog: Eingabe</a></li><li><a href="42-katalog-ausgabe.html">Katalog: Ausgabe</a></li><li><a href="43-katalog-struktur.html">Katalog: Struktur</a></li><li><a href="44-katalog-dialoge.html">Katalog: Dialoge, Sheets, Meldungen</a></li><li><a href="45-katalog-aktionen.html">Katalog: Aktionen</a></li><li><a href="46-katalog-listen.html">Katalog: Listen und Navigation</a></li><li><a href="47-katalog-medien.html">Katalog: Medien</a></li><li><a href="48-katalog-fachwidgets.html">Katalog: Fachwidgets</a></li><li><a href="49-katalog-abloese.html">Katalog: Ablöse der Altklassen</a></li><li><a href="50-bildschirme.html">Bildschirme</a></li><li><a href="60-tools-bauen.html">Tools bauen</a></li><li><a href="61-ausnahmen-liste.html">Ausnahme-Tools: vollständige Liste</a></li><li><a href="70-testen.html">Testen</a></li><li><a href="80-mit-ai-arbeiten.html">Mit AI arbeiten</a></li><li><a href="90-referenz.html">Kurzreferenz</a></li></ul><p class="nav-title">Spezifikation</p><ul class="pages"><li><a href="spec-readme.html">Anforderungen (alle Kapitel) →</a></li><li><a href="spec-ai-entscheidungen.html">Entscheidungen →</a></li></ul>
+  </nav>
+  <main id="inhalt" class="content">
+    <div class="page-tools" role="group" aria-label="Codebeispiele"><button type="button" id="code-open">Code aufklappen</button><button type="button" id="code-close">Code einklappen</button></div>
+    <h1 id="konzepte-aufbau-lebenszyklus-teilen">Konzepte: Aufbau, Lebenszyklus, Teilen</h1>
+<p>Diese Seite erklärt die Ideen, die in jedem Teil der App wiederkehren. Jedes Konzept hat dieselben Teile: <strong>Warum</strong> es das gibt, <strong>Wie</strong> es abläuft (mit Ablauf Schritt für Schritt und Code), <strong>Sonderfälle</strong>, <strong>Worauf achten</strong> und einen Verweis auf die Spezifikation. Die Fortsetzung steht auf der Seite <a href="11-konzepte-rahmen.html">Rahmen und Betrieb</a>: Fehler, Profile, Listen, Sprachen, Registry, Speicher.</p>
+<p>Was auf dieser Seite behandelt wird:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Konzept</th>
+<th>Kernfrage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#1-eine-ui-fur-app-und-web">1</a></td>
+<td>Eine UI für App und Web</td>
+<td>Wer entscheidet über Spalten, Navigation und Plattformfähigkeiten?</td>
+</tr>
+<tr>
+<td><a href="#2-aufbau-eines-tools">2</a></td>
+<td>Aufbau eines Tools</td>
+<td>Woraus besteht ein Tool, und was ist ein <a class="term" href="12-tool-modell.html#toolfield" title="Erklärung: ToolField"><code>ToolField</code></a>?</td>
+</tr>
+<tr>
+<td><a href="#3-lebenszyklus-und-speichern">3</a></td>
+<td>Lebenszyklus und Speichern</td>
+<td>Wann wird gespeichert, fortgesetzt, im Verlauf abgelegt?</td>
+</tr>
+<tr>
+<td><a href="#4-tabs-nur-auf-wunsch">4</a></td>
+<td>Tabs nur auf Wunsch</td>
+<td>Wann entsteht ein Tab, wann verschwindet er?</td>
+</tr>
+<tr>
+<td><a href="#5-app-zwischenablage">5</a></td>
+<td>App-Zwischenablage</td>
+<td>Wie wandern Texte zwischen Tools, auch im Web?</td>
+</tr>
+<tr>
+<td><a href="#6-teilen-link-und-deeplinks">6</a></td>
+<td>Teilen-Link und Deeplinks</td>
+<td>Wie öffnet ein Link ein Tool mit Eingaben?</td>
+</tr>
+<tr>
+<td><a href="#7-lazy-loading">7</a></td>
+<td>Lazy-Loading</td>
+<td>Wie bleibt der Web-Start klein?</td>
+</tr>
+</tbody>
+</table></div>
+<p>Code-Beispiele sind eingeklappt. Mit den Knöpfen über dem Text lassen sich alle gemeinsam öffnen. Code-Kommentare sind Englisch, wie im Projekt. Die Begriffe des Tool-Modells (<code>ToolField</code>, <a class="term" href="12-tool-modell.html#toolmodel" title="Erklärung: ToolModel"><code>ToolModel</code></a>, <a class="term" href="12-tool-modell.html#tooldefinition" title="Erklärung: ToolDefinition"><code>ToolDefinition</code></a> und weitere) erklärt dieses Kapitel kurz. Die vollständige Beschreibung steht auf der Seite <a href="12-tool-modell.html">Das Tool-Modell im Detail</a>.</p>
+<h2 id="1-eine-ui-fur-app-und-web">1. Eine UI für App und Web</h2>
+<p><strong>Warum.</strong> Das Team pflegt eine Oberfläche, nicht drei. Zwei Views je Tool (eine für Handy, eine für Web) würden bei über tausend Werkzeugen auseinanderlaufen. Dazu kommt: Dieselben Fehler müssten zweimal behoben werden, und jede neue Funktion müsste zweimal getestet werden.</p>
+<p><strong>Wie.</strong> Drei Fragen, drei Zuständige:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Frage</th>
+<th>Wer entscheidet</th>
+<th>Mittel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wie viele Spalten, welche Navigation?</td>
+<td>der <strong>Rahmen</strong></td>
+<td><a href="12-tool-modell.html#windowclass"><code>WindowClass</code></a> aus der Fensterbreite</td>
+</tr>
+<tr>
+<td>Was zeigt ein Tool?</td>
+<td>das <strong>Tool</strong></td>
+<td>eine View mit <code>Gcw*</code>-Bausteinen</td>
+</tr>
+<tr>
+<td>Was kann die Plattform?</td>
+<td>die <strong>Plattform</strong></td>
+<td><a href="12-tool-modell.html#capability"><code>Capability</code></a> und Adapter in <code>platform/</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="11-fensterklassen">1.1 Fensterklassen</h3>
+<p>Die Breitenklasse (<a class="term" href="12-tool-modell.html#windowclass" title="Erklärung: WindowClass"><code>WindowClass</code></a>) hat drei Werte:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Klasse</th>
+<th>Breite</th>
+<th>Typisches Gerät</th>
+<th>Navigation</th>
+<th>Tool-Seite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>compact</code></td>
+<td>unter 600 dp</td>
+<td>Handy hoch</td>
+<td>untere Leiste (Start, Tools, Favoriten, Tabs)</td>
+<td>eine Spalte</td>
+</tr>
+<tr>
+<td><code>medium</code></td>
+<td>600 bis unter 1100 dp (die Grenze 1100 wird beim Projektstart gemessen)</td>
+<td>Handy quer, Tablet</td>
+<td>Seitenleiste links</td>
+<td>zwei Spalten: Eingabe und Ausgabe nebeneinander</td>
+</tr>
+<tr>
+<td><code>expanded</code></td>
+<td>ab 1100 dp</td>
+<td>Web im Browser, großes Tablet</td>
+<td>Seitenleiste links, rechts zusätzlich die Karte "Offene Tools"</td>
+<td>zwei Spalten, höchstens 1240 dp breit</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>dp</code> sind geräteunabhängige Pixel von Flutter. Die Klasse wird <strong>nur</strong> an einer Stelle ermittelt und von dort an alle weitergegeben. Ein Tool, das den Rahmen nicht nutzt (ein <a href="12-tool-modell.html#custombody"><code>CustomBody</code></a>), fragt sie mit <code>windowClassOf(context)</code> ab:</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">A custom body adapts with ONE view. There is no second file for the web.</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// A custom body adapts with ONE view. There is no second file for the web.</span>
+<span class="n">Widget</span><span class="w"> </span><span class="n">buildBody</span><span class="p">(</span><span class="n">BuildContext</span><span class="w"> </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">BoardModel</span><span class="w"> </span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">board</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BoardView</span><span class="p">(</span><span class="nl">model:</span><span class="w"> </span><span class="n">m</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">controls</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BoardControls</span><span class="p">(</span><span class="nl">model:</span><span class="w"> </span><span class="n">m</span><span class="p">);</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">windowClassOf</span><span class="p">(</span><span class="n">context</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// phone portrait: board on top (at most 45 % of the height), controls below</span>
+<span class="w">    </span><span class="n">WindowClass</span><span class="p">.</span><span class="n">compact</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Column</span><span class="p">(</span>
+<span class="w">        </span><span class="nl">children:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">          </span><span class="n">ConstrainedBox</span><span class="p">(</span>
+<span class="w">            </span><span class="nl">constraints:</span><span class="w"> </span><span class="n">BoxConstraints</span><span class="p">(</span><span class="nl">maxHeight:</span><span class="w"> </span><span class="n">MediaQuery</span><span class="p">.</span><span class="n">sizeOf</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="n">height</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">0.45</span><span class="p">),</span>
+<span class="w">            </span><span class="nl">child:</span><span class="w"> </span><span class="n">board</span><span class="p">,</span>
+<span class="w">          </span><span class="p">),</span>
+<span class="w">          </span><span class="n">Expanded</span><span class="p">(</span><span class="nl">child:</span><span class="w"> </span><span class="n">SingleChildScrollView</span><span class="p">(</span><span class="nl">child:</span><span class="w"> </span><span class="n">controls</span><span class="p">)),</span>
+<span class="w">        </span><span class="p">],</span>
+<span class="w">      </span><span class="p">),</span>
+<span class="w">    </span><span class="c1">// medium and expanded: side by side; GcwFieldRow wraps again if one child gets too narrow</span>
+<span class="w">    </span><span class="n">WindowClass</span><span class="p">.</span><span class="n">medium</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">WindowClass</span><span class="p">.</span><span class="n">expanded</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">GcwFieldRow</span><span class="p">(</span>
+<span class="w">        </span><span class="nl">minChildWidth:</span><span class="w"> </span><span class="m">320</span><span class="p">,</span>
+<span class="w">        </span><span class="nl">children:</span><span class="w"> </span><span class="p">[</span><span class="n">board</span><span class="p">,</span><span class="w"> </span><span class="n">SingleChildScrollView</span><span class="p">(</span><span class="nl">child:</span><span class="w"> </span><span class="n">controls</span><span class="p">)],</span>
+<span class="w">      </span><span class="p">),</span>
+<span class="w">  </span><span class="p">};</span>
+<span class="p">}</span></code></pre></div></details>
+<p>Der <code>switch</code> ist <strong>vollständig</strong> (alle drei Werte kommen vor). Fügt jemand eine vierte Klasse hinzu, meldet der Compiler jede Stelle, die sie noch nicht behandelt.</p>
+<h3 id="12-fahigkeiten-requires-und-optional">1.2 Fähigkeiten: <code>requires</code> und <code>optional</code></h3>
+<p>Nicht jede Plattform kann alles: Das Web hat keine Kamera und kein MIDI, ein Browser liest die Systemzwischenablage nur nach einer Geste. Ein Tool schreibt deshalb <strong>nicht</strong> <code>if (kIsWeb)</code>, sondern sagt in seiner Definition, was es braucht. Eine <a href="12-tool-modell.html#capability"><code>Capability</code></a> ist eine solche Fähigkeit (Kamera, Dateisystem, Standort, Tonausgabe, MIDI, Zwischenablage lesen, Teilen). Zwei Stufen:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stufe</th>
+<th>Bedeutung</th>
+<th>Wirkung ohne die Fähigkeit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>requires</code></td>
+<td>ohne die Fähigkeit hat das Tool keinen Sinn</td>
+<td>Das Tool bleibt in der Liste. Beim Öffnen steht eine Erklärung statt des Inhalts.</td>
+</tr>
+<tr>
+<td><code>optional</code></td>
+<td>das Tool funktioniert, nur eine Aktion nicht</td>
+<td>Das Tool ist voll nutzbar. Die betroffene Aktion ist deaktiviert und nennt den Grund.</td>
+</tr>
+</tbody>
+</table></div>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">Tool declares needs, the frame reacts. No platform checks inside the tool.</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// Tool declares needs, the frame reacts. No platform checks inside the tool.</span>
+<span class="kd">final</span><span class="w"> </span><span class="n">hexViewerTool</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ToolDefinition</span><span class="o">&lt;</span><span class="n">HexViewerModel</span><span class="o">&gt;</span><span class="p">(</span>
+<span class="w">  </span><span class="nl">id:</span><span class="w"> </span><span class="s1">'hexviewer'</span><span class="p">,</span>
+<span class="w">  </span><span class="nl">category:</span><span class="w"> </span><span class="n">ToolCategory</span><span class="p">.</span><span class="n">imagesAndFiles</span><span class="p">,</span>
+<span class="w">  </span><span class="nl">texts:</span><span class="w"> </span><span class="p">(</span><span class="n">l</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">ToolTexts</span><span class="p">(</span><span class="nl">title:</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="n">toolHexviewerTitle</span><span class="p">,</span><span class="w"> </span><span class="nl">description:</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="n">toolHexviewerDescription</span><span class="p">),</span>
+<span class="w">  </span><span class="nl">createModel:</span><span class="w"> </span><span class="n">HexViewerModel</span><span class="p">.</span><span class="k">new</span><span class="p">,</span>
+
+<span class="w">  </span><span class="c1">// Without a file system the tool cannot do anything useful:</span>
+<span class="w">  </span><span class="c1">// the frame shows an explanation (GcwNotice) instead of the body.</span>
+<span class="w">  </span><span class="nl">requires:</span><span class="w"> </span><span class="p">{</span><span class="n">Capability</span><span class="p">.</span><span class="n">fileSystem</span><span class="p">},</span>
+
+<span class="w">  </span><span class="c1">// Sharing is a bonus: the share action is disabled with a reason,</span>
+<span class="w">  </span><span class="c1">// and on the web "Share" copies the link instead.</span>
+<span class="w">  </span><span class="nl">optional:</span><span class="w"> </span><span class="p">{</span><span class="n">Capability</span><span class="p">.</span><span class="n">share</span><span class="p">},</span>
+
+<span class="w">  </span><span class="nl">body:</span><span class="w"> </span><span class="n">FormBody</span><span class="o">&lt;</span><span class="n">HexViewerModel</span><span class="o">&gt;</span><span class="p">(</span><span class="cm">/* ... */</span><span class="w"> </span><span class="nl">output:</span><span class="w"> </span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">HexDump</span><span class="p">(</span><span class="nl">model:</span><span class="w"> </span><span class="n">m</span><span class="p">)),</span>
+<span class="p">);</span></code></pre></div></details>
+<p>Wie der Rahmen die Auskunft bekommt, zeigt der folgende Ausschnitt. Er ist <strong>vereinfacht</strong> und gehört in den Rahmen, nicht in ein Tool:</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">Simplified: how the frame decides before it builds the tool (app/ and ui_kit/ only)</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// Simplified: how the frame decides before it builds the tool (app/ and ui_kit/ only)</span>
+<span class="n">Widget</span><span class="w"> </span><span class="n">buildToolOrNotice</span><span class="p">(</span><span class="n">BuildContext</span><span class="w"> </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">ToolDefinition</span><span class="o">&lt;</span><span class="n">ToolModel</span><span class="o">&gt;</span><span class="w"> </span><span class="n">def</span><span class="p">,</span><span class="w"> </span><span class="n">Widget</span><span class="w"> </span><span class="n">tool</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">caps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AppServicesScope</span><span class="p">.</span><span class="n">of</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="n">capabilities</span><span class="p">;</span><span class="w">   </span><span class="c1">// PlatformCapabilities</span>
+
+<span class="w">  </span><span class="c1">// requires: collect everything the platform cannot do</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">missing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">final</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">def</span><span class="p">.</span><span class="n">requires</span><span class="p">)</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">caps</span><span class="p">.</span><span class="n">supports</span><span class="p">(</span><span class="n">c</span><span class="p">))</span><span class="w"> </span><span class="n">c</span><span class="p">];</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">missing</span><span class="p">.</span><span class="n">isNotEmpty</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// the reason text comes from ARB (keys errorCapability&lt;Name&gt;) via the one central errorMessage(),</span>
+<span class="w">    </span><span class="c1">// never from the tool</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">GcwNotice</span><span class="p">.</span><span class="n">info</span><span class="p">(</span><span class="n">errorMessage</span><span class="p">(</span><span class="n">context</span><span class="p">.</span><span class="n">l10n</span><span class="p">,</span><span class="w"> </span><span class="n">CapabilityMissingException</span><span class="p">(</span><span class="nl">capability:</span><span class="w"> </span><span class="n">missing</span><span class="p">.</span><span class="n">first</span><span class="p">)));</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">tool</span><span class="p">;</span><span class="w"> </span><span class="c1">// optional: the Gcw blocks check caps.supports(...) and disable themselves</span>
+<span class="p">}</span></code></pre></div></details>
+<p>Die Werte je Plattform: Android und iOS liefern alle sieben. Im Web fehlen <code>camera</code> und <code>midi</code>, <code>clipboardRead</code> hängt von der Browsergeste ab, <code>share</code> von der Web Share API. Die Tabelle steht in der Spezifikation (<a class="spec" href="spec-08-web-und-plattform.html#7-web-unterschiede-je-fahigkeit"><code>08-web-und-plattform.md</code> §7</a>).</p>
+<h3 id="13-adapter-zugriff-auf-die-plattform">1.3 Adapter: Zugriff auf die Plattform</h3>
+<p>Ein <strong>Adapter</strong> ist eine kleine Schnittstelle in <code>lib/platform/adapters/</code>, die eine Fähigkeit ausführt: Datei wählen, Ton spielen, Text kopieren, teilen, URL öffnen, Standort, Karte. Auf dem Handy und im Web stecken dahinter verschiedene Pakete. Das Tool sieht nur die Schnittstelle. Ein Test ersetzt sie durch einen Fake.</p>
+<h3 id="appservicesscope-dienste-und-adapter-im-baum"><code>AppServicesScope</code>: Dienste und Adapter im Baum</h3>
+<p><code>AppServicesScope</code> ist ein <code>InheritedWidget</code> ganz oben im Baum. Es trägt die Dienste der App (Registry, Fähigkeiten, Adapter, Uhr). Eine View erreicht die Adapter nur über <code>AppServicesScope.of(context).adapters</code>. Einen separaten <code>PlatformScope</code> gibt es nicht (<a class="spec dec" href="spec-ai-entscheidungen.html#d14">D14</a>).</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">A view picks a file through the adapter. Never import file_picker in a tool.</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// A view picks a file through the adapter. Never import file_picker in a tool.</span>
+<span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">onPickImage</span><span class="p">(</span><span class="n">BuildContext</span><span class="w"> </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">ColorCorrectionModel</span><span class="w"> </span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">adapters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AppServicesScope</span><span class="p">.</span><span class="n">of</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="n">adapters</span><span class="p">;</span>
+
+<span class="w">  </span><span class="c1">// null means: the user cancelled. That is not an error and shows nothing.</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">picked</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">adapters</span><span class="p">.</span><span class="n">files</span><span class="p">.</span><span class="n">pick</span><span class="p">(</span><span class="nl">extensions:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">[</span><span class="s1">'png'</span><span class="p">,</span><span class="w"> </span><span class="s1">'jpg'</span><span class="p">]);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">picked</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">context</span><span class="p">.</span><span class="n">mounted</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span><span class="w">            </span><span class="c1">// the page may be gone after the await</span>
+
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">accepted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="n">image</span><span class="p">.</span><span class="n">load</span><span class="p">(</span><span class="n">ToolAsset</span><span class="p">(</span>
+<span class="w">    </span><span class="nl">slot:</span><span class="w"> </span><span class="s1">'image'</span><span class="p">,</span><span class="w"> </span><span class="nl">name:</span><span class="w"> </span><span class="n">picked</span><span class="p">.</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="nl">mime:</span><span class="w"> </span><span class="n">picked</span><span class="p">.</span><span class="n">mime</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s1">'image/png'</span><span class="p">,</span><span class="w"> </span><span class="nl">bytes:</span><span class="w"> </span><span class="n">picked</span><span class="p">.</span><span class="n">bytes</span><span class="p">,</span>
+<span class="w">  </span><span class="p">));</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">accepted</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// too large for the slot (default 25 MiB): old value stays, user gets a hint</span>
+<span class="w">    </span><span class="n">showGcwSnack</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">l10n</span><span class="p">.</span><span class="n">commonFileTooLarge</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div></details>
+<p><strong>Ablauf: Was passiert, wenn ein Tool mit <code>requires: {Capability.fileSystem}</code> im Web geöffnet wird?</strong></p>
+<ol>
+<li>Der Rahmen fragt <code>PlatformCapabilities.supports(Capability.fileSystem)</code>. Im Web ist die Antwort ja (die Browser-Dateiauswahl liefert Bytes ohne Pfad), das Tool öffnet normal.</li>
+<li>Bei einer Fähigkeit mit "nein" (zum Beispiel <code>midi</code>) bleibt der Eintrag in der Liste, und beim Öffnen steht ein Hinweis mit dem Grund.</li>
+<li>Bei <code>optional</code> öffnet das Tool normal. Der Knopf der betroffenen Aktion ist ausgegraut, ein Untertitel nennt den Grund ("Teilen ist in diesem Browser nicht verfügbar").</li>
+</ol>
+<p><strong>Worauf achten.</strong></p>
+<ul>
+<li><code>kIsWeb</code>, <code>defaultTargetPlatform</code> und <code>Platform.is*</code> stehen nur unter <code>lib/platform/</code>. Ein Architekturtest prüft das (<a class="spec dec" href="spec-ai-entscheidungen.html#a6">A6</a>).</li>
+<li>Es gibt keine zweite Web-View. Ein <a class="term" href="12-tool-modell.html#custombody" title="Erklärung: CustomBody"><code>CustomBody</code></a> passt sich mit <strong>einer</strong> View über <code>windowClassOf(context)</code> an.</li>
+<li>Kein Tool wird im Web ausgeblendet. Fehlt eine Fähigkeit, bleibt es in der Liste: <code>requires</code> zeigt eine Erklärung, <code>optional</code> deaktiviert nur die Aktion.</li>
+<li>Tool-Views setzen keine festen Breiten oder Höhen und kein <code>Row</code> mit <code>Expanded(flex: …)</code>. Das Layout gehört <code>ui_kit/</code> und <a href="12-tool-modell.html#toolpage"><code>ToolPage</code></a>.</li>
+<li>Zugriff auf Adapter nur über <code>AppServicesScope.of(context).adapters</code>. Tests übergeben <code>PlatformAdapters.fake(...)</code>. Ohne Fake wirft jeder Adapteraufruf (<code>PlatformAdapters.unsupported()</code>), damit ein vergessener Fake laut scheitert.</li>
+<li>Eine Ausnahme-UI für das Web ist nur dort erlaubt, wo eine Fähigkeit fehlt.</li>
+</ul>
+<blockquote class="note note-tip">
+<p><strong>Tipp:</strong> Wer ein Layout-Problem im Tool lösen will, fragt zuerst: Gehört das in <a class="term" href="12-tool-modell.html#toolpage" title="Erklärung: ToolPage"><code>ToolPage</code></a> oder in einen Baustein? Fast immer lautet die Antwort ja.</p>
+</blockquote>
+<p>Spezifikation: <a class="spec" href="spec-03-framework.html#8-adaptives-layout"><code>03-framework.md</code> §8</a> und §13, <a class="spec" href="spec-01-architektur.html#4-schichten-und-importregeln"><code>01-architektur.md</code> §4</a>, <a class="spec" href="spec-08-web-und-plattform.html#5-plattformadapter"><code>08-web-und-plattform.md</code> §5</a> und §7. Weiter: <a href="12-tool-modell.html#windowclass">Fensterklassen im Detail</a>, <a href="12-tool-modell.html#capability">Fähigkeiten im Detail</a>, <a href="https://s-man42.de/gcwizard/ui/prototyp/gcw-paper-prototype.html">Prototyp</a> (Handy- und Web-Ansicht).</p>
+<h2 id="2-aufbau-eines-tools">2. Aufbau eines Tools</h2>
+<p><strong>Warum.</strong> Jede Eingabe wird <strong>einmal</strong> deklariert. Aus dieser Deklaration entstehen Speicherformat, Verlauf, Teilen-Link, Tab-Kopie, Web-API-Beschreibung und die Tests. Handgepflegte Parameterlisten gibt es nicht. Ändert ein Entwickler ein Feld, ändern sich alle diese Stellen mit.</p>
+<h3 id="21-die-begriffe-im-uberblick">2.1 Die Begriffe im Überblick</h3>
+<p>Die folgende Tabelle erklärt jeden Begriff in einem Satz und führt zum Abschnitt, der ihn vollständig beschreibt.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Begriff</th>
+<th>Erklärung</th>
+<th>Nachlesen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tool</strong></td>
+<td>ein einzelnes Werkzeug (zum Beispiel "Caesar"): Logik, Modell, Definition, View</td>
+<td>dieses Kapitel</td>
+</tr>
+<tr>
+<td><a class="term" href="12-tool-modell.html#toolfield" title="Erklärung: ToolField"><code>ToolField&lt;T&gt;</code></a></td>
+<td>ein einzelnes Eingabefeld im Modell: stabile ID, Typ, Standardwert, Grenzen. Es ist ein <a class="term" href="30-flutter-grundlagen.html#valuenotifier-ein-wert-der-sich-beobachten-lasst" title="Erklärung: ValueNotifier"><code>ValueNotifier</code></a>, die View hört darauf.</td>
+<td><a href="12-tool-modell.html#toolfield"><code>ToolField</code></a></td>
+</tr>
+<tr>
+<td><a class="term" href="12-tool-modell.html#fieldkind" title="Erklärung: FieldKind"><code>FieldKind</code></a></td>
+<td>Aufzählung der neun Feldarten (<code>text</code>, <code>integer</code>, <code>decimal</code>, <code>flag</code>, <code>choice</code>, <code>pick</code>, <code>dateTime</code>, <code>stringList</code>, <code>keyValues</code>)</td>
+<td><a href="12-tool-modell.html#fieldkind"><code>FieldKind</code></a></td>
+</tr>
+<tr>
+<td><a class="term" href="12-tool-modell.html#fieldmeta" title="Erklärung: FieldMeta"><code>FieldMeta</code></a></td>
+<td>Zusatzangaben eines Feldes: Art, <code>min</code>, <code>max</code>, Auswahlschlüssel, <code>shareable</code>, <code>sensitive</code></td>
+<td><a href="12-tool-modell.html#fieldmeta"><code>FieldMeta</code></a></td>
+</tr>
+<tr>
+<td><a class="term" href="12-tool-modell.html#choicefield" title="Erklärung: ChoiceField"><code>ChoiceField</code></a></td>
+<td>Feld mit Enum-Wert (Auswahl aus festen Werten im Code)</td>
+<td><a href="12-tool-modell.html#choicefield"><code>ChoiceField</code></a></td>
+</tr>
+<tr>
+<td><a class="term" href="12-tool-modell.html#pickfield" title="Erklärung: PickField"><code>PickField</code></a></td>
+<td>Feld mit Schlüssel aus einer Datenliste (Alphabet, Farbe, Einheit)</td>
+<td><a href="12-tool-modell.html#pickfield"><code>PickField</code></a></td>
+</tr>
+<tr>
+<td><a class="term" href="12-tool-modell.html#toolmodel" title="Erklärung: ToolModel"><code>ToolModel</code></a></td>
+<td>hält alle Felder eines Tools und berechnet daraus das Ergebnis. Ein <a class="term" href="30-flutter-grundlagen.html#changenotifier-horer-benachrichtigen" title="Erklärung: ChangeNotifier"><code>ChangeNotifier</code></a>.</td>
+<td><a href="12-tool-modell.html#toolmodel"><code>ToolModel</code></a></td>
+</tr>
+<tr>
+<td><a class="term" href="12-tool-modell.html#toolassetslot" title="Erklärung: ToolAssetSlot"><code>ToolAssetSlot</code></a></td>
+<td>Speicherplatz für Binärdaten (Bild, Datei, Audio) im Arbeitsspeicher</td>
+<td><a href="12-tool-modell.html#toolassetslot"><code>ToolAssetSlot</code></a></td>
+</tr>
+<tr>
+<td><a class="term" href="12-tool-modell.html#tooltexts" title="Erklärung: ToolTexts"><code>ToolTexts</code></a></td>
+<td>Titel, Beschreibung, Beispiel und Suchbegriffe eines Tools (aus ARB)</td>
+<td><a href="12-tool-modell.html#tooltexts"><code>ToolTexts</code></a></td>
+</tr>
+<tr>
+<td><a class="term" href="12-tool-modell.html#tooldefinition" title="Erklärung: ToolDefinition"><code>ToolDefinition</code></a></td>
+<td>beschreibt ein Tool vollständig: ID, Kategorie, Texte, Modell, Körper, Fähigkeiten</td>
+<td><a href="12-tool-modell.html#tooldefinition"><code>ToolDefinition</code></a></td>
+</tr>
+<tr>
+<td><a class="term" href="12-tool-modell.html#toolplacement" title="Erklärung: ToolPlacement"><code>ToolPlacement</code></a></td>
+<td>wo ein Tool erreichbar ist: <code>catalog</code>, <code>appMenu</code>, <code>linkOnly</code></td>
+<td><a href="12-tool-modell.html#toolplacement"><code>ToolPlacement</code></a></td>
+</tr>
+<tr>
+<td><a class="term" href="12-tool-modell.html#toolentry" title="Erklärung: ToolEntry"><code>ToolEntry</code></a></td>
+<td>der leichte Teil einer Definition (ID, Titel, Kategorie, Aliase) ohne Tool-Code</td>
+<td><a href="12-tool-modell.html#toolentry"><code>ToolEntry</code></a></td>
+</tr>
+<tr>
+<td><a class="term" href="12-tool-modell.html#formbody" title="Erklärung: FormBody"><code>FormBody</code></a></td>
+<td>Standardkörper: Eingabe, Optionen, Ausgabe</td>
+<td><a href="12-tool-modell.html#formbody"><code>FormBody</code></a></td>
+</tr>
+<tr>
+<td><a class="term" href="12-tool-modell.html#custombody" title="Erklärung: CustomBody"><code>CustomBody</code></a></td>
+<td>Ausnahmekörper: das Tool besitzt die ganze Fläche (Begründung Pflicht)</td>
+<td><a href="12-tool-modell.html#custombody"><code>CustomBody</code></a></td>
+</tr>
+<tr>
+<td><a class="term" href="12-tool-modell.html#toolpage" title="Erklärung: ToolPage"><code>ToolPage</code></a></td>
+<td>baut aus einem <code>FormBody</code> das Layout (eine Spalte oder zwei)</td>
+<td><a href="12-tool-modell.html#toolpage"><code>ToolPage</code></a></td>
+</tr>
+<tr>
+<td><code>ToolScaffold</code></td>
+<td>Rahmen um jedes Tool: Titelzeile, Zurück, Menü, Teilen</td>
+<td><a href="50-bildschirme.html#6-tool-seite">Rahmen und Tool-Seite</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="22-dateien-eines-tools">2.2 Dateien eines Tools</h3>
+<p>Ein Tool besteht aus vier Teilen in <code>lib/tools/&lt;kategorie&gt;/&lt;tool&gt;/</code>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Datei</th>
+<th>Inhalt</th>
+<th>Darf importieren</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>logic/</code></td>
+<td>reine Dart-Funktionen, kein Flutter</td>
+<td><code>dart:*</code>, reine Dart-Pakete, <a class="term" href="11-konzepte-rahmen.html#appexception-erwartete-fehler-als-typ" title="Erklärung: AppException"><code>AppException</code></a>, <a class="term" href="11-konzepte-rahmen.html#result-fehler-als-wert" title="Erklärung: Result"><code>Result</code></a>, <a class="term" href="11-konzepte-rahmen.html#jobsink-fortschritt-und-haltepunkte" title="Erklärung: JobSink"><code>JobSink</code></a></td>
+</tr>
+<tr>
+<td><code>model.dart</code></td>
+<td><code>ToolModel</code> mit <code>ToolField</code>s und berechnetem Ergebnis</td>
+<td><code>core/</code>, eigene <code>logic/</code>, <code>flutter/foundation.dart</code></td>
+</tr>
+<tr>
+<td><code>definition.dart</code></td>
+<td><code>ToolDefinition</code>: ID, Kategorie, Texte, Körper</td>
+<td><code>core/</code>, <code>ui_kit/</code>, eigenes Modell</td>
+</tr>
+<tr>
+<td><code>view.dart</code></td>
+<td>Widgets aus <code>ui_kit/</code></td>
+<td><code>core/</code>, <code>ui_kit/</code>, eigene <code>logic/</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Die Trennung hat einen Grund: Reine Logik lässt sich ohne Oberfläche testen (schnell, viele Fälle). Das Modell ist die einzige Quelle für Eingaben. Die View enthält nur noch Darstellung.</p>
+<h3 id="23-feldarten">2.3 Feldarten</h3>
+<p>Das Modell kennt neun Feldarten, jede mit einer Fabrikmethode:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fabrik</th>
+<th>Dart-Typ</th>
+<th>Typisches Widget</th>
+<th>Im Link und Speicher</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>text</code></td>
+<td><code>String</code></td>
+<td><a class="term" href="41-katalog-eingabe.html#gcwtextinput" title="Erklärung: GcwTextInput"><code>GcwTextInput</code></a></td>
+<td>der Text</td>
+</tr>
+<tr>
+<td><code>integer</code> / <code>decimal</code></td>
+<td><code>int</code> / <code>double</code></td>
+<td><a class="term" href="41-katalog-eingabe.html#gcwnumberinput" title="Erklärung: GcwNumberInput"><code>GcwNumberInput</code></a></td>
+<td>Zahl als Text</td>
+</tr>
+<tr>
+<td><code>flag</code></td>
+<td><code>bool</code></td>
+<td><a class="term" href="41-katalog-eingabe.html#gcwswitch" title="Erklärung: GcwSwitch"><code>GcwSwitch</code></a></td>
+<td><code>true</code> oder <code>false</code></td>
+</tr>
+<tr>
+<td><code>choice</code></td>
+<td>Enum</td>
+<td><a class="term" href="41-katalog-eingabe.html#gcwchoice" title="Erklärung: GcwChoice"><code>GcwChoice.enumField</code></a></td>
+<td><code>name</code> des Enum-Werts, nie der Index</td>
+</tr>
+<tr>
+<td><code>pick</code></td>
+<td>Schlüssel aus Datenliste</td>
+<td><code>GcwChoice.pickField</code></td>
+<td>der Schlüssel</td>
+</tr>
+<tr>
+<td><code>dateTime</code></td>
+<td><code>DateTime</code></td>
+<td><a class="term" href="41-katalog-eingabe.html#gcwdatetimeinput" title="Erklärung: GcwDateTimeInput"><code>GcwDateTimeInput</code></a></td>
+<td>ISO-8601 in UTC</td>
+</tr>
+<tr>
+<td><code>stringList</code></td>
+<td><code>List&lt;String&gt;</code></td>
+<td><a class="term" href="41-katalog-eingabe.html#gcwlisteditor" title="Erklärung: GcwListEditor"><code>GcwListEditor</code></a></td>
+<td>JSON-Liste</td>
+</tr>
+<tr>
+<td><code>keyValues</code></td>
+<td><code>List&lt;(String, String)&gt;</code></td>
+<td><code>GcwListEditor</code></td>
+<td>JSON-Liste von Paaren</td>
+</tr>
+</tbody>
+</table></div>
+<p>Der Unterschied zwischen <code>choice</code> und <code>pick</code>: Bei <code>choice</code> kennt der Code die Werte beim Schreiben (<code>CaesarMode.encrypt</code>, <code>CaesarMode.decrypt</code>), bei <code>pick</code> kommen sie aus einer Datenliste (Alphabete, Einheiten) und das Feld speichert nur den Schlüssel.</p>
+<h3 id="24-der-korper">2.4 Der Körper</h3>
+<p>Der <strong>Körper</strong> legt fest, wie das Tool dargestellt wird:</p>
+<ul>
+<li><code>FormBody</code> (Standard): drei Fächer. <code>input</code> (Eingabe), <code>options</code> (einklappbare Optionen), <code>output</code> (Ergebnis, Pflicht). Optional <code>resultSummary</code>: eine Zeile, die auf dem Handy über der Tastatur festgehalten wird, damit man beim Tippen das Ergebnis sieht.</li>
+<li><code>CustomBody(builder, reason)</code>: das Tool besitzt die ganze Fläche (Karte, Spielfeld, Editor). <code>reason</code> ist Pflicht. Alle solchen Tools stehen einzeln in der Spezifikation (<a class="spec" href="spec-09a-ausnahmen.html"><code>09a-ausnahmen.md</code></a>) und auf der Seite <a href="61-ausnahmen-liste.html">Ausnahme-Tools</a>.</li>
+</ul>
+<h3 id="25-ein-vollstandiges-beispiel-caesar">2.5 Ein vollständiges Beispiel: Caesar</h3>
+<p>Das folgende Beispiel zeigt alle Teile an einem Tool. Zuerst das Modell:</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">model.dart: a complete minimal model. Three fields, result derived by a getter.</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// model.dart: a complete minimal model. Three fields, result derived by a getter.</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">CaesarModel</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">ToolModel</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">CaesarModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// The factories register each field with the model and return it.</span>
+<span class="w">    </span><span class="c1">// The first argument is the field id: it is part of the contract (links, storage, web API).</span>
+<span class="w">    </span><span class="n">input</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">text</span><span class="p">(</span><span class="s1">'input'</span><span class="p">);</span>
+<span class="w">    </span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">choice</span><span class="p">(</span><span class="s1">'mode'</span><span class="p">,</span><span class="w"> </span><span class="n">CaesarMode</span><span class="p">.</span><span class="n">values</span><span class="p">,</span><span class="w"> </span><span class="n">CaesarMode</span><span class="p">.</span><span class="n">encrypt</span><span class="p">);</span>
+<span class="w">    </span><span class="n">shift</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">integer</span><span class="p">(</span><span class="s1">'shift'</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="nl">min:</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="nl">max:</span><span class="w"> </span><span class="m">25</span><span class="p">);</span><span class="w">   </span><span class="c1">// values outside 1..25 fall back to 3</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="kd">late</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">ToolField</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">input</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">late</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">ChoiceField</span><span class="o">&lt;</span><span class="n">CaesarMode</span><span class="o">&gt;</span><span class="w"> </span><span class="n">mode</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">late</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">ToolField</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">shift</span><span class="p">;</span>
+
+<span class="w">  </span><span class="c1">// Results are NOT fields. They are computed from the fields, so storage and link stay small</span>
+<span class="w">  </span><span class="c1">// and a restored state always shows a fresh result.</span>
+<span class="w">  </span><span class="kt">String</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">      </span><span class="n">rotate</span><span class="p">(</span><span class="n">input</span><span class="p">.</span><span class="n">value</span><span class="p">,</span><span class="w"> </span><span class="n">mode</span><span class="p">.</span><span class="n">value</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">CaesarMode</span><span class="p">.</span><span class="n">encrypt</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">shift</span><span class="p">.</span><span class="n">value</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">-</span><span class="n">shift</span><span class="p">.</span><span class="n">value</span><span class="p">);</span>
+<span class="p">}</span></code></pre></div></details>
+<p>Dann die Definition, die das Modell, die Texte und die Darstellung zusammenführt:</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">definition.dart: one object describes the whole tool</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// definition.dart: one object describes the whole tool</span>
+<span class="kd">final</span><span class="w"> </span><span class="n">caesarTool</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ToolDefinition</span><span class="o">&lt;</span><span class="n">CaesarModel</span><span class="o">&gt;</span><span class="p">(</span>
+<span class="w">  </span><span class="nl">id:</span><span class="w"> </span><span class="s1">'caesar'</span><span class="p">,</span><span class="w">                                </span><span class="c1">// stable forever; renaming needs an alias</span>
+<span class="w">  </span><span class="nl">category:</span><span class="w"> </span><span class="n">ToolCategory</span><span class="p">.</span><span class="n">cryptography</span><span class="p">,</span>
+<span class="w">  </span><span class="nl">aliases:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">[</span><span class="s1">'Caesar_caesar'</span><span class="p">],</span><span class="w">            </span><span class="c1">// old link id keeps working</span>
+<span class="w">  </span><span class="c1">// Texts are a function of AppLocalizations, never a key string (see "Sprachen und Texte")</span>
+<span class="w">  </span><span class="nl">texts:</span><span class="w"> </span><span class="p">(</span><span class="n">l</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">ToolTexts</span><span class="p">(</span>
+<span class="w">    </span><span class="nl">title:</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="n">toolCaesarTitle</span><span class="p">,</span>
+<span class="w">    </span><span class="nl">description:</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="n">toolCaesarDescription</span><span class="p">,</span>
+<span class="w">    </span><span class="nl">example:</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="n">toolCaesarExample</span><span class="p">,</span>
+<span class="w">    </span><span class="nl">keywords:</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="n">toolCaesarKeywords</span><span class="p">,</span>
+<span class="w">  </span><span class="p">),</span>
+<span class="w">  </span><span class="nl">createModel:</span><span class="w"> </span><span class="n">CaesarModel</span><span class="p">.</span><span class="k">new</span><span class="p">,</span><span class="w">                </span><span class="c1">// no arguments: the model never gets services</span>
+<span class="w">  </span><span class="nl">body:</span><span class="w"> </span><span class="n">FormBody</span><span class="o">&lt;</span><span class="n">CaesarModel</span><span class="o">&gt;</span><span class="p">(</span>
+<span class="w">    </span><span class="nl">input:</span><span class="w"> </span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">GcwStack</span><span class="p">(</span><span class="nl">children:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="n">GcwTextInput</span><span class="p">(</span><span class="nl">field:</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="n">input</span><span class="p">,</span><span class="w"> </span><span class="nl">label:</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">l10n</span><span class="p">.</span><span class="n">commonInput</span><span class="p">),</span>
+<span class="w">      </span><span class="n">GcwChoice</span><span class="p">.</span><span class="n">enumField</span><span class="p">(</span>
+<span class="w">        </span><span class="nl">field:</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="n">mode</span><span class="p">,</span>
+<span class="w">        </span><span class="nl">label:</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">l10n</span><span class="p">.</span><span class="n">commonMode</span><span class="p">,</span>
+<span class="w">        </span><span class="nl">labelOf:</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">CaesarMode</span><span class="p">.</span><span class="n">encrypt</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">l10n</span><span class="p">.</span><span class="n">commonEncrypt</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">l10n</span><span class="p">.</span><span class="n">commonDecrypt</span><span class="p">,</span>
+<span class="w">      </span><span class="p">),</span>
+<span class="w">    </span><span class="p">]),</span>
+<span class="w">    </span><span class="nl">options:</span><span class="w"> </span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">GcwSettings</span><span class="p">(</span>
+<span class="w">      </span><span class="nl">summary:</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">l10n</span><span class="p">.</span><span class="n">caesarShiftSummary</span><span class="p">(</span><span class="n">m</span><span class="p">.</span><span class="n">shift</span><span class="p">.</span><span class="n">value</span><span class="p">),</span>
+<span class="w">      </span><span class="nl">children:</span><span class="w"> </span><span class="p">[</span><span class="n">GcwNumberInput</span><span class="p">(</span><span class="nl">field:</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="n">shift</span><span class="p">,</span><span class="w"> </span><span class="nl">label:</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">l10n</span><span class="p">.</span><span class="n">caesarShift</span><span class="p">)],</span>
+<span class="w">    </span><span class="p">),</span>
+<span class="w">    </span><span class="nl">output:</span><span class="w"> </span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">GcwResult</span><span class="p">(</span><span class="nl">text:</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="n">result</span><span class="p">,</span><span class="w"> </span><span class="nl">monospace:</span><span class="w"> </span><span class="kc">true</span><span class="p">),</span>
+<span class="w">    </span><span class="nl">resultSummary:</span><span class="w"> </span><span class="p">(</span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="n">result</span><span class="p">,</span><span class="w">            </span><span class="c1">// pinned above the keyboard on phones</span>
+<span class="w">  </span><span class="p">),</span>
+<span class="p">);</span></code></pre></div></details>
+<p><strong>Ablauf: Was passiert, wenn der Nutzer im Eingabefeld tippt?</strong></p>
+<ol>
+<li><code>GcwTextInput</code> schreibt den neuen Text in <code>m.input.value</code>.</li>
+<li><code>ToolField</code> ist ein <code>ValueNotifier</code>: Es benachrichtigt seine Hörer und das <code>ToolModel</code>.</li>
+<li>Die Teile der View, die <code>m</code> hören, bauen neu und lesen <code>m.result</code>. Der Getter rechnet neu.</li>
+<li>Der <a class="term" href="12-tool-modell.html#toolhost" title="Erklärung: ToolHost"><code>ToolHost</code></a> bemerkt die Änderung und startet den Speicher-Timer (siehe <a href="#3-lebenszyklus-und-speichern">Lebenszyklus</a>).</li>
+</ol>
+<p><strong>Sonderfälle und Worauf achten.</strong></p>
+<ul>
+<li><strong>Alle Felder existieren in jedem Modus.</strong> Die View blendet bedingte Felder aus (<code>if (m.mode.value == …)</code>). Ausgeblendete Felder behalten ihren Wert (FW-6).</li>
+<li><strong>Feld-IDs sind Vertrag.</strong> Muster <code>^[a-z][a-z0-9_]*$</code>, nie mit <code>_</code> beginnend (<code>_tab</code> und <code>_resume</code> sind lokale Router-Parameter). Umbenennen nur mit Migration.</li>
+<li>Für Tools mit Web-API sind die Feld-IDs die alten Parameternamen (<code>input</code>, <code>key</code>, <code>mode</code>, <code>a</code>, <code>lang</code>, <code>content</code>), damit alte Links weiter funktionieren.</li>
+<li><code>fromJson</code> wirft nie. Ein ungültiger Wert (<code>shift=abc</code>, außerhalb von <code>min</code>/<code>max</code>, unbekannter Enum-Name) ergibt den Standardwert, keine Fehlerseite.</li>
+<li>Das Modell kennt keinen <a class="term" href="30-flutter-grundlagen.html#buildcontext-die-position-im-baum" title="Erklärung: BuildContext"><code>BuildContext</code></a> und bekommt keine Dienste (<code>createModel</code> ohne Parameter). Dienste holt die View über <code>*Scope</code>.</li>
+<li>Das Modell ruft <code>notifyListeners</code> nur bei Änderung durch Nutzer oder Aktion, nicht beim Start. Sonst hielte der Host jedes Öffnen für eine Änderung.</li>
+<li>Binärdaten (Bilder, Dateien, Audio) sind <strong>kein</strong> Feld, sondern ein <code>ToolAssetSlot</code> im Arbeitsspeicher (Standard 25 MiB je Slot, 128 MiB je Sitzung). Gespeichert wird nur ein Hinweis (Name, Typ, Größe).</li>
+<li>Sensible Felder (Schlüssel) tragen <code>sensitive: true</code>. Felder, die nicht in Links und Verlauf sollen, tragen <code>shareable: false</code>.</li>
+<li>Jedes Tool hat genau eine Kategorie. <code>ToolPlacement</code> steuert, ob es im Katalog erscheint (<code>catalog</code>), nur über das Menü (<code>appMenu</code>) oder nur über einen Link erreichbar ist (<code>linkOnly</code>, zum Beispiel der Zwischenablage-Editor).</li>
+</ul>
+<p>Spezifikation: <a class="spec" href="spec-03-framework.html#2-toolfield-fieldkind-fieldmeta"><code>03-framework.md</code> §2</a> bis §4. Schritt-für-Schritt-Anleitung mit drei Beispielen: <a href="60-tools-bauen.html">Tools bauen</a>.</p>
+<h2 id="3-lebenszyklus-und-speichern">3. Lebenszyklus und Speichern</h2>
+<p><strong>Warum.</strong> Nutzer erwarten, dass ein Tool seinen Stand behält, ohne dass sie speichern müssen, und dass ein bloßes Öffnen nichts überschreibt. Beides zugleich verlangt klare Regeln, wann geschrieben wird.</p>
+<p><strong>Wie.</strong> Der <a href="12-tool-modell.html#toolhost"><code>ToolHost</code></a> ist die Laufzeitumgebung eines geöffneten Tools. Er erzeugt das Modell, stellt den Startzustand her, hört auf Änderungen, speichert und fängt Build-Fehler ab. Geladen wird er vom <a href="12-tool-modell.html#toolloader"><code>ToolLoader</code></a>, siehe <a href="#7-lazy-loading">Lazy-Loading</a>.</p>
+<h3 id="31-start">3.1 Start</h3>
+<p>Der Startzustand folgt dieser Priorität:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Start</th>
+<th>Quelle des Stands</th>
+<th>Tab?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tippen auf ein Tool</td>
+<td>leer (Standardwerte)</td>
+<td>nein</td>
+</tr>
+<tr>
+<td>"Fortsetzen" (<code>?_resume=1</code>)</td>
+<td>letzter Stand des Tools (<code>last</code>)</td>
+<td>nein</td>
+</tr>
+<tr>
+<td>Link (<code>?feld=wert</code>)</td>
+<td>Werte aus der Adresse</td>
+<td>nein</td>
+</tr>
+<tr>
+<td>Tab (<code>?_tab=&lt;id&gt;</code>)</td>
+<td>Stand des Tabs</td>
+<td>ja</td>
+</tr>
+</tbody>
+</table></div>
+<p>Reihenfolge im Host: <code>createModel</code>, <code>restore(Start)</code>, <code>applyExtra(extra)</code>, erst danach Listener anhängen. Wiederherstellen macht den Host nicht "geändert".</p>
+<h3 id="32-speichern">3.2 Speichern</h3>
+<p>Der Host merkt sich ein Flag "geändert" (<code>_dirty</code>). Es wird gesetzt, sobald sich das Modell <strong>nach</strong> dem Start ändert.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Host</th>
+<th>geändert?</th>
+<th>Modell leer (<code>isPristine</code>)?</th>
+<th>Aktion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ohne Tab</td>
+<td>nein</td>
+<td>egal</td>
+<td>nichts</td>
+</tr>
+<tr>
+<td>ohne Tab</td>
+<td>ja</td>
+<td>nein</td>
+<td><code>saveLast</code></td>
+</tr>
+<tr>
+<td>ohne Tab</td>
+<td>ja</td>
+<td>ja</td>
+<td><code>clearLast</code>, nur wenn mit "Fortsetzen" gestartet</td>
+</tr>
+<tr>
+<td>mit Tab</td>
+<td>egal</td>
+<td>egal</td>
+<td><code>tabs.update</code>; zusätzlich <code>saveLast</code> bei Änderung; nie <code>clearLast</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Jede Änderung startet einen Entprell-Timer von 400 ms. Bei <code>paused</code>, <code>hidden</code>, <code>detached</code> wird sofort gespeichert und der Speicher geleert (<code>flush</code>), sonst ginge die letzte Änderung bei App-Ende verloren.</li>
+<li>Beim Verlassen eines Tools <strong>ohne</strong> Tab entsteht ein Verlaufseintrag (<code>leave</code>), wenn etwas geändert wurde. Ein Tab schreibt beim Verlassen nichts. Er schreibt einmal beim Schließen (<code>tabClosed</code>).</li>
+</ul>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">Simplified view of the host save decision (see <a class="spec req" href="spec-03-framework.html#fw-144">FW-144</a>, <a class="spec req" href="spec-03-framework.html#fw-145">FW-145</a>).</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// Simplified view of the host save decision (see FW-144, FW-145).</span>
+<span class="c1">// Called after the 400 ms debounce, on app pause and in dispose.</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">saveNow</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">tabId</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// A tab keeps its own copy of the state up to date, always.</span>
+<span class="w">    </span><span class="n">tabs</span><span class="p">.</span><span class="n">update</span><span class="p">(</span><span class="n">tabId</span><span class="o">!</span><span class="p">,</span><span class="w"> </span><span class="n">tabState</span><span class="p">());</span>
+<span class="w">    </span><span class="c1">// The "resume" slot is only written when the user really changed something.</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">dirty</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">model</span><span class="p">.</span><span class="n">isPristine</span><span class="p">)</span><span class="w"> </span><span class="n">saveLast</span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">snapshot</span><span class="p">());</span>
+<span class="w">    </span><span class="k">return</span><span class="p">;</span><span class="w">                                  </span><span class="c1">// never clearLast with a tab</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">dirty</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">model</span><span class="p">.</span><span class="n">isPristine</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">saveLast</span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">snapshot</span><span class="p">());</span><span class="w">          </span><span class="c1">// sensitive fields are not part of snapshot()</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">dirty</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">isPristine</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">resume</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// The user opened via "Fortsetzen" and then emptied everything:</span>
+<span class="w">    </span><span class="c1">// the stored state is obsolete, so the "Fortsetzen" pill disappears.</span>
+<span class="w">    </span><span class="n">clearLast</span><span class="p">(</span><span class="n">id</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div></details>
+<h3 id="toolstaterepository-der-letzte-stand-je-tool"><code>ToolStateRepository</code>: der letzte Stand je Tool</h3>
+<p><code>ToolStateRepository</code> hält je Tool höchstens einen Stand (<code>last</code>). Er treibt "Fortsetzen". <code>saveLast</code> ist entprellt. Ist der Stand größer als 16 KiB, wird <code>last</code> des Tools gelöscht statt veraltet gelassen. Das Repository benachrichtigt Hörer nur beim ersten Speichern eines Tools, damit die Pille "Fortsetzen · vor 2 Std." erscheint, nicht bei jeder Änderung. Es hält höchstens 60 Stände, der älteste fällt heraus. Tabs berühren <code>clearLast</code> nie.</p>
+<h3 id="historyrepository-verlauf-fruherer-stande"><code>HistoryRepository</code>: Verlauf früherer Stände</h3>
+<p><code>HistoryRepository</code> speichert je Tool eine Liste früherer Eingabestände (neueste zuerst, Standard 8 je Tool, einstellbar 3 bis 20). Ein Eintrag ist der Snapshot der Felder plus eine Vorschau von höchstens 80 Zeichen, nie mit sensiblen Werten. Wann ein Eintrag entsteht, bestimmt der Anlass:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Anlass (<code>HistoryReason</code>)</th>
+<th>Auslöser</th>
+<th>Bedingung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>leave</code></td>
+<td>Tool verlassen (Zurück, anderes Ziel)</td>
+<td>Host ohne Tab, Modell nicht leer, seit dem Start geändert</td>
+</tr>
+<tr>
+<td><code>tabClosed</code></td>
+<td>Tab schließen, "Alle schließen"</td>
+<td>Modell nicht leer. Der einzige Verlaufseintrag eines Tabs.</td>
+</tr>
+<tr>
+<td><code>explicit</code></td>
+<td>Knopf "Speichern" in der Aktionsleiste</td>
+<td>immer</td>
+</tr>
+<tr>
+<td><code>beforeReset</code></td>
+<td>"Eingaben zurücksetzen"</td>
+<td>vor dem Löschen</td>
+</tr>
+<tr>
+<td><code>beforeRestore</code></td>
+<td>Verlaufseintrag wählen</td>
+<td>der aktuelle Stand wird zuerst gesichert</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ein identischer Stand (gleicher JSON-Text mit sortierten Schlüsseln) erzeugt keinen zweiten Eintrag. Der vorhandene wandert nach vorn.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">What the host does in dispose() for a host WITHOUT a tab (simplified).</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// What the host does in dispose() for a host WITHOUT a tab (simplified).</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">onLeave</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">tabId</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span><span class="w">                            </span><span class="c1">// a tab commits only when it is closed</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">dirty</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">isPristine</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span><span class="w">               </span><span class="c1">// opening alone writes nothing</span>
+
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">settings</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SettingsScope</span><span class="p">.</span><span class="n">of</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="nl">listen:</span><span class="w"> </span><span class="kc">false</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">entry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">history</span><span class="p">.</span><span class="n">commit</span><span class="p">(</span>
+<span class="w">    </span><span class="n">definition</span><span class="p">.</span><span class="n">id</span><span class="p">,</span>
+<span class="w">    </span><span class="c1">// sensitive fields only if the user switched "Vertrauliche Felder im Verlauf" on;</span>
+<span class="w">    </span><span class="c1">// fields with shareable:false never go into the history</span>
+<span class="w">    </span><span class="n">model</span><span class="p">.</span><span class="n">snapshot</span><span class="p">(</span><span class="nl">includeSensitive:</span><span class="w"> </span><span class="n">settings</span><span class="p">.</span><span class="kd">get</span><span class="p">(</span><span class="n">historyIncludeSensitive</span><span class="p">),</span><span class="w"> </span><span class="nl">shareableOnly:</span><span class="w"> </span><span class="kc">true</span><span class="p">),</span>
+<span class="w">    </span><span class="nl">reason:</span><span class="w"> </span><span class="n">HistoryReason</span><span class="p">.</span><span class="n">leave</span><span class="p">,</span>
+<span class="w">    </span><span class="nl">preview:</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">preview</span><span class="p">,</span><span class="w">                              </span><span class="c1">// first non-empty, non-sensitive text, max 80 chars</span>
+<span class="w">    </span><span class="nl">assets:</span><span class="w"> </span><span class="p">[</span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">final</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">assets</span><span class="p">)</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="n">value</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">value</span><span class="o">!</span><span class="p">.</span><span class="n">hint</span><span class="p">],</span><span class="w">  </span><span class="c1">// names, never bytes</span>
+<span class="w">  </span><span class="p">);</span>
+<span class="w">  </span><span class="c1">// commit returns null if history is off, the state is empty or larger than 16 KiB: fine.</span>
+<span class="p">}</span></code></pre></div></details>
+<h3 id="33-drei-ablaufbeispiele">3.3 Drei Ablaufbeispiele</h3>
+<p><strong>Beispiel A: tippen und verlassen.</strong></p>
+<ol>
+<li>Der Nutzer tippt in der Liste auf "Caesar". Route <code>/tool/caesar</code>: Host ohne Tab, Felder auf Standard. Nichts wird geschrieben.</li>
+<li>Er tippt "Hello" ein. Nach 400 ms schreibt der Host <code>last</code> für <code>caesar</code> (<code>input = Hello</code>). Die Pille "Fortsetzen" erscheint beim nächsten Besuch der Liste.</li>
+<li>Er drückt Zurück. <code>dispose</code> speichert noch einmal und committet einen Verlaufseintrag <code>leave</code> mit der Vorschau "Hello".</li>
+</ol>
+<p><strong>Beispiel B: Fortsetzen.</strong></p>
+<ol>
+<li>Der Nutzer tippt auf die Pille "Fortsetzen · vor 2 Std." Route <code>/tool/caesar?_resume=1</code>: Host ohne Tab, Stand aus <code>last</code>. Das Tool zeigt "Hello" und das Ergebnis.</li>
+<li>Er ändert nichts und geht zurück. Es wird nichts geschrieben, kein Verlaufseintrag entsteht (<a class="spec req" href="spec-03-framework.html#fw-141">FW-141</a>).</li>
+<li>Beim nächsten Mal öffnet er "Fortsetzen", löscht den Text und geht zurück. Das Modell ist leer, <code>_resume</code> war gesetzt: <code>clearLast</code>. Die Pille verschwindet.</li>
+</ol>
+<p><strong>Beispiel C: App in den Hintergrund.</strong></p>
+<ol>
+<li>Der Nutzer tippt "Hell" und wechselt sofort in eine andere App (nach 200 ms).</li>
+<li>Die Lebenszyklus-Meldung <code>paused</code> bricht den Timer ab, der Host ruft <code>saveNow</code>, danach schreibt <code>StorageLifecycle</code> per <code>WriteScheduler.flush</code> alles auf den Datenträger.</li>
+<li>Wird die App vom System beendet, steht "Hell" beim nächsten Start in <code>last</code>.</li>
+</ol>
+<h3 id="sonderfalle-und-worauf-achten">Sonderfälle und Worauf achten</h3>
+<ul>
+<li>Ein unverändertes Tool schreibt <strong>weder</strong> <code>last</code> noch Verlauf. Ein Link, "Fortsetzen" oder leeres Öffnen überschreibt nichts.</li>
+<li>Nicht gespeichert werden: Ergebnisse, Scrollposition, Aufklappzustand, Dateien (nur der Hinweis "Datei erneut wählen: Name (Größe)"), Kartenausschnitt.</li>
+<li><code>sensitive</code>-Felder stehen nie in <code>last</code>, Link, Sicherung oder Tab-Datei. Im Verlauf nur, wenn der Schalter "Vertrauliche Felder im Verlauf" an ist (Standard aus). Sie leben im Arbeitsspeicher des Tabs und fehlen nach einem Neustart.</li>
+<li><code>shareable: false</code> hält ein Feld aus Link und Verlauf heraus, nicht aus <code>last</code> und Tab-Kopie.</li>
+<li>Verlauf pro Tool und gesamt ist begrenzt (200 Einträge, 512 KiB). Bei vollem Speicher halbiert der Verlauf sich einmal selbst und zeigt danach "Speicher voll".</li>
+<li>Ist der Verlauf ausgeschaltet, entstehen keine Einträge. Beim Ausschalten fragt die App "Vorhandenen Verlauf löschen?".</li>
+<li>Ein Modell, in dem nur ein Asset geladen ist (zum Beispiel ein Bild), gilt als leer und erzeugt keinen Verlaufseintrag.</li>
+<li>Die Repositories erreicht der Host über <a href="11-konzepte-rahmen.html#13-speicherschicht-repositories-und-scopes">Scopes</a> (<code>HistoryScope</code>, <code>ToolStateScope</code>), gesucht einmal in <code>initState</code> mit <code>listen: false</code>.</li>
+</ul>
+<p>Spezifikation: <a class="spec" href="spec-03-framework.html#9-toolhost"><code>03-framework.md</code> §9</a>, <a class="spec" href="spec-06-zustand.html#7-letzter-stand-toolstaterepository-fortsetzen"><code>06-zustand.md</code> §7</a> bis §9. Bildschirme: <a href="50-bildschirme.html#73-verlauf">Verlauf-Sheet</a>, <a href="44-katalog-dialoge.html#gcwhistorysheet"><code>GcwHistorySheet</code></a>.</p>
+<h2 id="4-tabs-nur-auf-wunsch">4. Tabs nur auf Wunsch</h2>
+<p><strong>Warum.</strong> Frühere Versionen legten beim Öffnen automatisch Tabs an. Das war unübersichtlich. Jetzt öffnet Tippen ein Tool leer, und nur wer ausdrücklich mehrere Stände nebeneinander braucht, erzeugt Tabs (<a class="spec dec" href="spec-ai-entscheidungen.html#d16">D16</a>).</p>
+<p><strong>Wie.</strong> Ein <strong>Tab</strong> ist ein offenes Tool, das der Nutzer bewusst festgehalten hat. Er hat eine eigene ID, ein eigenes Modell und einen eigenen Stand. Verwaltet wird die Liste vom <a href="#tabscontroller-tabs-verwalten"><code>TabsController</code></a>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Aktion</th>
+<th>Adresse</th>
+<th>Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tool antippen (Liste, Suche, Startseite, Favoriten)</td>
+<td><code>/tool/&lt;id&gt;</code></td>
+<td>leer, <strong>kein</strong> Tab</td>
+</tr>
+<tr>
+<td>"Fortsetzen"</td>
+<td><code>/tool/&lt;id&gt;?_resume=1</code></td>
+<td>letzter Stand, kein Tab</td>
+</tr>
+<tr>
+<td>"In neuem Tab öffnen"</td>
+<td><code>/tool/&lt;id&gt;?_tab=&lt;tabId&gt;</code></td>
+<td>neuer Tab (leer oder mit aktuellem Stand)</td>
+</tr>
+<tr>
+<td>"Tab kopieren"</td>
+<td><code>/tool/&lt;id&gt;?_tab=&lt;neue tabId&gt;</code></td>
+<td>neuer Tab direkt hinter dem Original</td>
+</tr>
+<tr>
+<td>Tab-Karte antippen</td>
+<td><code>/tool/&lt;id&gt;?_tab=&lt;tabId&gt;</code></td>
+<td>vorhandener Tab</td>
+</tr>
+<tr>
+<td>Link</td>
+<td><code>/tool/&lt;id&gt;?&lt;feld&gt;=&lt;wert&gt;</code></td>
+<td>kein Tab</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tabscontroller-tabs-verwalten"><code>TabsController</code>: Tabs verwalten</h3>
+<p><code>TabsController</code> ist ein <a class="term" href="30-flutter-grundlagen.html#changenotifier-horer-benachrichtigen" title="Erklärung: ChangeNotifier"><code>ChangeNotifier</code></a> (siehe <a href="30-flutter-grundlagen.html#2-zustand-teilen-changenotifier-valuenotifier-inheritednotifier">Zustand teilen</a>) und bildet die Tab-Liste ab. Er wird über <code>TabsScope</code> bereitgestellt. Nur die Aktionen unten legen Tabs an oder schließen sie. Der <a class="term" href="12-tool-modell.html#toolhost" title="Erklärung: ToolHost"><code>ToolHost</code></a> ruft nur <code>update</code>, <code>attach</code> und <code>release</code> für den eigenen Tab auf.</p>
+<p><strong>Alle Aktionen mit ihrer Folge:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Aktion</th>
+<th>Auslöser</th>
+<th>Aufruf</th>
+<th>Folge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Öffnen leer</td>
+<td>Tippen auf Zeile, Kachel, Karte; "Leer öffnen"; Suchtreffer</td>
+<td>Route <code>/tool/&lt;id&gt;</code></td>
+<td>Standardwerte, kein Tab. Ein vorhandener Tab desselben Tools bleibt unverändert.</td>
+</tr>
+<tr>
+<td>Fortsetzen</td>
+<td>Pille, Kachel "Zuletzt benutzt"</td>
+<td>Route <code>/tool/&lt;id&gt;?_resume=1</code></td>
+<td>letzter Stand, kein Tab. Ohne gespeicherten Stand gibt es den Eintrag nicht.</td>
+</tr>
+<tr>
+<td>In neuem Tab öffnen</td>
+<td>Optionen-Sheet, Mehr-Sheet</td>
+<td><code>tabs.open(id, ...)</code></td>
+<td>legt <strong>immer</strong> einen neuen Tab an. Aus der Liste leer, aus dem Tool mit dem aktuellen Stand. Zähler +1.</td>
+</tr>
+<tr>
+<td>Tab kopieren</td>
+<td>Mehr-Sheet, Knopf "Kopie"</td>
+<td><code>tabs.copy(tabId)</code></td>
+<td>neuer Tab direkt hinter dem Original mit demselben Stand. Hinweis "Tab kopiert", die aktuelle Seite bleibt. Zähler +1.</td>
+</tr>
+<tr>
+<td>Wechseln</td>
+<td>Karte, Seitenleiste, Spalte "Offene Tools"</td>
+<td><code>tabs.focus(tabId)</code></td>
+<td>macht den Tab aktuell. Der alte Host wird entladen.</td>
+</tr>
+<tr>
+<td>Schließen</td>
+<td>✕</td>
+<td><code>tabs.close(tabId)</code></td>
+<td>ohne Rückfrage. Ein nicht leerer Stand landet im Verlauf (<code>tabClosed</code>). Zähler −1.</td>
+</tr>
+<tr>
+<td>Alle schließen</td>
+<td>Knopf auf der Tabs-Seite</td>
+<td><code>tabs.closeAll()</code></td>
+<td>ohne Rückfrage, jeder nicht leere Stand landet im Verlauf, Hinweis "Alle Tools geschlossen".</td>
+</tr>
+<tr>
+<td>Liste voll</td>
+<td>Öffnen oder Kopieren bei 20 Tabs</td>
+<td><code>open</code>/<code>copy</code> liefern <code>null</code></td>
+<td>Hinweis "Maximal 20 Tabs. Schließe einen Tab." Nichts wird angelegt, geschlossen oder navigiert.</td>
+</tr>
+<tr>
+<td>App-Start</td>
+<td>Neustart</td>
+<td><code>loadTabs</code></td>
+<td>Liste wird wiederhergestellt, kein Tab ist angezeigt. Tabs werden nie automatisch geschlossen.</td>
+</tr>
+</tbody>
+</table></div>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">app/open_tool.dart (shortened): the only places where tabs are created or closed.</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// app/open_tool.dart (shortened): the only places where tabs are created or closed.</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">openToolInNewTab</span><span class="p">(</span><span class="n">BuildContext</span><span class="w"> </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">toolId</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="n">ToolModel</span><span class="o">?</span><span class="w"> </span><span class="n">from</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">replace</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">tabs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TabsScope</span><span class="p">.</span><span class="n">of</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="nl">listen:</span><span class="w"> </span><span class="kc">false</span><span class="p">);</span><span class="w">     </span><span class="c1">// write access: no rebuild needed</span>
+
+<span class="w">  </span><span class="c1">// open() ALWAYS creates a new tab and never focuses an existing one.</span>
+<span class="w">  </span><span class="c1">// With a snapshot the new tab starts with the current inputs, without it starts empty.</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">tab</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tabs</span><span class="p">.</span><span class="n">open</span><span class="p">(</span>
+<span class="w">    </span><span class="n">toolId</span><span class="p">,</span>
+<span class="w">    </span><span class="nl">snapshot:</span><span class="w"> </span><span class="n">from</span><span class="o">?</span><span class="p">.</span><span class="n">snapshot</span><span class="p">(),</span>
+<span class="w">    </span><span class="nl">sensitive:</span><span class="w"> </span><span class="n">from</span><span class="o">?</span><span class="p">.</span><span class="n">sensitiveSnapshot</span><span class="p">(),</span><span class="w">   </span><span class="c1">// memory only, never persisted</span>
+<span class="w">  </span><span class="p">);</span>
+
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">tab</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// The list is full (maxTabs = 20). Nothing was created, so do NOT navigate.</span>
+<span class="w">    </span><span class="n">showGcwSnack</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">l10n</span><span class="p">.</span><span class="n">tabsLimitReached</span><span class="p">(</span><span class="n">StorageLimits</span><span class="p">.</span><span class="n">maxTabs</span><span class="p">));</span>
+<span class="w">    </span><span class="k">return</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">route</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'/tool/</span><span class="si">$</span><span class="n">toolId</span><span class="s1">?_tab=</span><span class="si">${</span><span class="n">tab</span><span class="p">.</span><span class="n">id</span><span class="si">}</span><span class="s1">'</span><span class="p">;</span>
+<span class="w">  </span><span class="n">replace</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">pushReplacement</span><span class="p">(</span><span class="n">route</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="n">route</span><span class="p">);</span><span class="w">   </span><span class="c1">// from a tool: replace; from a list: push</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="n">copyTab</span><span class="p">(</span><span class="n">BuildContext</span><span class="w"> </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">tabId</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">tabs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TabsScope</span><span class="p">.</span><span class="n">of</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="nl">listen:</span><span class="w"> </span><span class="kc">false</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">copy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tabs</span><span class="p">.</span><span class="n">copy</span><span class="p">(</span><span class="n">tabId</span><span class="p">);</span><span class="w">             </span><span class="c1">// inserted directly behind the original; flushes the source host first</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">copy</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">showGcwSnack</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">l10n</span><span class="p">.</span><span class="n">tabsLimitReached</span><span class="p">(</span><span class="n">StorageLimits</span><span class="p">.</span><span class="n">maxTabs</span><span class="p">));</span>
+<span class="w">    </span><span class="k">return</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="n">showGcwSnack</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">l10n</span><span class="p">.</span><span class="n">tabsCopied</span><span class="p">);</span><span class="w">        </span><span class="c1">// stay on the current page</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="n">focusTab</span><span class="p">(</span><span class="n">BuildContext</span><span class="w"> </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">TabEntry</span><span class="w"> </span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">TabsScope</span><span class="p">.</span><span class="n">of</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="nl">listen:</span><span class="w"> </span><span class="kc">false</span><span class="p">).</span><span class="n">focus</span><span class="p">(</span><span class="n">t</span><span class="p">.</span><span class="n">id</span><span class="p">);</span><span class="w">      </span><span class="c1">// marks it current, sets touchedAt</span>
+<span class="w">  </span><span class="n">context</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="s1">'/tool/</span><span class="si">${</span><span class="n">t</span><span class="p">.</span><span class="n">toolId</span><span class="si">}</span><span class="s1">?_tab=</span><span class="si">${</span><span class="n">t</span><span class="p">.</span><span class="n">id</span><span class="si">}</span><span class="s1">'</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="n">closeAllTabs</span><span class="p">(</span><span class="n">BuildContext</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">TabsScope</span><span class="p">.</span><span class="n">of</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="nl">listen:</span><span class="w"> </span><span class="kc">false</span><span class="p">).</span><span class="n">closeAll</span><span class="p">();</span><span class="w">       </span><span class="c1">// no confirmation; non-empty tabs go to the history</span>
+<span class="w">  </span><span class="n">showGcwSnack</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">l10n</span><span class="p">.</span><span class="n">tabsAllClosed</span><span class="p">);</span>
+<span class="p">}</span></code></pre></div></details>
+<p><strong>Ablauf: "In neuem Tab öffnen" aus dem Tool-Menü.</strong></p>
+<ol>
+<li>Der Nutzer hat in "Caesar" den Text "Hello" eingegeben und wählt im Mehr-Sheet "In neuem Tab öffnen".</li>
+<li><code>tabs.open('caesar', snapshot: …)</code> legt Tab <code>tk3x…</code> mit dem aktuellen Stand an. Der Zähler in der Navigation springt auf 1.</li>
+<li>Die Route <code>/tool/caesar?_tab=tk3x…</code> ersetzt die aktuelle Seite. Der Router erzeugt einen neuen <code>ToolHost</code> mit <code>tabId</code>.</li>
+<li>Der Host findet den Tab, stellt dessen Stand wieder her und ruft <code>tabs.attach(tabId, flush)</code>. Der Tab ist jetzt der aktuelle.</li>
+<li>Jede weitere Eingabe aktualisiert den Tab über <code>tabs.update</code> (entprellt). Beim Verlassen schreibt der Tab <strong>nichts</strong> in den Verlauf, aber <code>tabs.release</code> nimmt den Host heraus.</li>
+<li>Später schließt der Nutzer den Tab mit ✕: <code>tabs.close</code> ruft vorher den Flush des Hosts, entfernt den Tab und committet genau einen Verlaufseintrag <code>tabClosed</code>.</li>
+</ol>
+<p><strong>Worauf achten.</strong></p>
+<ul>
+<li>Der Host legt nie einen Tab an und schließt nie einen.</li>
+<li>Eine unbekannte <code>_tab</code> (anderes Fenster, anderes Gerät) wird still ignoriert. Das Tool startet ohne Tab.</li>
+<li>Ist die Liste voll (<code>maxTabs</code>, heute 20), liefern <code>open</code> und <code>copy</code> <code>null</code>. Die UI zeigt den Hinweis und verdrängt nie einen Tab.</li>
+<li>Mit <code>_tab</code> und <code>_resume</code> zugleich gilt <code>_tab</code>.</li>
+<li><code>allowTabs: false</code> in der Definition entfernt die Tab-Einträge für dieses Tool. Die Einstellung "Tabs" bleibt davon getrennt: Tab-Funktionen erscheinen nur, wenn <strong>beide</strong> an sind.</li>
+<li><code>_tab</code> und <code>_resume</code> kommen nie in einen geteilten Link. Ein Link mit <code>_tab</code> ist auf einem anderen Gerät wirkungslos.</li>
+<li>Zwei Browserfenster teilen die Tab-Liste. Es gilt "letzter Schreiber gewinnt", ohne Zusammenführen.</li>
+<li>Bei einem Tab-Wechsel wird der Host entladen. Ein laufender Job wird abgebrochen, die Eingaben bleiben, das Ergebnis wird neu berechnet.</li>
+<li>Sensible Werte eines Tabs liegen nur im Arbeitsspeicher. Nach einem Neustart zeigt die Karte "Vertrauliche Eingaben wurden nicht gespeichert".</li>
+<li>Ein Stand über 16 KiB bleibt im Arbeitsspeicher vollständig, die Datei enthält nur eine Markierung. Die Karte warnt "Zu groß, nach Neustart leer".</li>
+</ul>
+<p>Spezifikation: <a class="spec" href="spec-03-framework.html#92-tabs"><code>03-framework.md</code> §9.2</a> und §12.3, <a class="spec" href="spec-06-zustand.html#9-tabs-tabscontroller-d16"><code>06-zustand.md</code> §9</a>, <a class="spec" href="spec-05-app-rahmen.html#7-tabs"><code>05-app-rahmen.md</code> §7</a>. Bildschirme: <a href="50-bildschirme.html#8-tabs">Tabs-Seite</a>.</p>
+<h2 id="5-app-zwischenablage">5. App-Zwischenablage</h2>
+<p><strong>Warum.</strong> Beim Lösen wandern Texte oft zwischen Tools. Das System kennt nur einen Eintrag. Die App-Zwischenablage hält mehrere Einträge, auch im Web, wo der Browser das Lesen der Systemzwischenablage einschränkt (<a class="spec dec" href="spec-ai-entscheidungen.html#d7">D7</a>).</p>
+<p><strong>Wie.</strong> Mehrere Bausteine arbeiten zusammen:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Baustein</th>
+<th>Aufgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#clipboardservice-eintrage-verwalten"><code>ClipboardService</code></a> (<code>core/clipboard/</code>, reines Dart)</td>
+<td>verwaltet <code>ClipboardEntry(id, text, created)</code>, neueste zuerst</td>
+</tr>
+<tr>
+<td><code>ClipboardAdapter</code> (<code>platform/clipboard/</code>)</td>
+<td>schreibt und liest die Systemzwischenablage</td>
+</tr>
+<tr>
+<td><code>ClipboardScope</code></td>
+<td>stellt den Dienst im Baum bereit</td>
+</tr>
+<tr>
+<td><a href="44-katalog-dialoge.html#gcwclipboardsheet"><code>GcwClipboardSheet</code></a> (<code>showGcwClipboardSheet</code>)</td>
+<td>Sheet mit den Einträgen</td>
+</tr>
+<tr>
+<td><a href="45-katalog-aktionen.html#gcwpastebutton"><code>GcwPasteButton</code></a></td>
+<td>sichtbarer Knopf im Eingabefeld</td>
+</tr>
+<tr>
+<td>Seite <code>clipboard_editor</code></td>
+<td>eigene Editor-Seite (<code>placement: linkOnly</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="clipboardservice-eintrage-verwalten"><code>ClipboardService</code>: Einträge verwalten</h3>
+<p><code>ClipboardService</code> hält die Liste der App-Einträge und kennt zwei Seiten: die <strong>App-Einträge</strong> (gespeichert im <a class="term" href="11-konzepte-rahmen.html#keyvaluestore-der-speicher" title="Erklärung: KeyValueStore"><code>KeyValueStore</code></a> unter <code>data.clipboard.items</code>) und die <strong>Systemzwischenablage</strong> (über den <code>ClipboardAdapter</code>).</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">Interface of the service (core/clipboard/clipboard_service.dart, pure Dart, no Flutter imp…</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// Interface of the service (core/clipboard/clipboard_service.dart, pure Dart, no Flutter import)</span>
+<span class="kd">abstract</span><span class="w"> </span><span class="n">interface</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">ClipboardService</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">List</span><span class="o">&lt;</span><span class="n">ClipboardEntry</span><span class="o">&gt;</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">entries</span><span class="p">;</span><span class="w">            </span><span class="c1">// newest first, pruned by max_items / keep_days</span>
+<span class="w">  </span><span class="n">Stream</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&lt;</span><span class="n">ClipboardEntry</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">changes</span><span class="p">;</span>
+<span class="w">  </span><span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">copy</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">text</span><span class="p">);</span><span class="w">              </span><span class="c1">// system clipboard AND app entry</span>
+<span class="w">  </span><span class="n">Future</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">?&gt;</span><span class="w"> </span><span class="n">pasteFromDevice</span><span class="p">();</span><span class="w">           </span><span class="c1">// system text, also stored as app entry</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">remember</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">text</span><span class="p">);</span><span class="w">                  </span><span class="c1">// app entry only, moves a duplicate to the front</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">update</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">text</span><span class="p">);</span><span class="w">         </span><span class="c1">// used by the editor page</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">remove</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">id</span><span class="p">);</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">clear</span><span class="p">();</span>
+<span class="p">}</span></code></pre></div></details>
+<p>Wie die Bausteine im Alltag zusammenspielen:</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">1. COPY: GcwResult calls this when the user taps &quot;Copy&quot;.</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// 1. COPY: GcwResult calls this when the user taps "Copy".</span>
+<span class="c1">//    The text lands in the system clipboard AND in the app list.</span>
+<span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">onCopy</span><span class="p">(</span><span class="n">BuildContext</span><span class="w"> </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">text</span><span class="p">)</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">clipboard</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ClipboardScope</span><span class="p">.</span><span class="n">of</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="nl">listen:</span><span class="w"> </span><span class="kc">false</span><span class="p">);</span>
+<span class="w">  </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">await</span><span class="w"> </span><span class="n">clipboard</span><span class="p">.</span><span class="n">copy</span><span class="p">(</span><span class="n">text</span><span class="p">);</span><span class="w">                      </span><span class="c1">// the text is cut to 20 KB at a character boundary</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">context</span><span class="p">.</span><span class="n">mounted</span><span class="p">)</span><span class="w"> </span><span class="n">showGcwSnack</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">l10n</span><span class="p">.</span><span class="n">commonCopied</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="kd">on</span><span class="w"> </span><span class="n">AppException</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// e.g. the browser refused: report as a snack, never as a dialog</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">context</span><span class="p">.</span><span class="n">mounted</span><span class="p">)</span><span class="w"> </span><span class="n">showGcwErrorSnack</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// 2. PASTE with the visible button: opens the sheet and writes the chosen text into the field.</span>
+<span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">onPasteButton</span><span class="p">(</span><span class="n">BuildContext</span><span class="w"> </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">ToolField</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">field</span><span class="p">)</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">showGcwClipboardSheet</span><span class="p">(</span><span class="n">context</span><span class="p">);</span><span class="w">  </span><span class="c1">// null = closed without choice</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">text</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="n">field</span><span class="p">.</span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">text</span><span class="p">;</span><span class="w">               </span><span class="c1">// the sheet already moved the entry to the front</span>
+<span class="p">}</span>
+
+<span class="c1">// 3. A menu entry for long press and right click is added by gcwTextContextMenuBuilder:</span>
+<span class="c1">//    standard entries (Cut, Copy, Paste, Select all) and, behind "Paste", the entry "Zwischenablage…".</span>
+<span class="c1">//    A tool never builds this menu itself. It only sets contextMenuBuilder: gcwTextContextMenuBuilder.</span></code></pre></div></details>
+<p><strong>Ablauf: Text von einem Tool in ein anderes übernehmen.</strong></p>
+<ol>
+<li>In "Base64" tippt der Nutzer im Ergebnis auf "Kopieren". Der Text kommt in die Systemzwischenablage und als neuer erster Eintrag in die App-Zwischenablage.</li>
+<li>Er öffnet "Caesar". Im Eingabefeld sind drei Wege möglich:</li>
+<li><strong>System-Einfügen</strong> (Tastatur, Strg+V, Menü "Einfügen"): fügt den Systemtext ein.</li>
+<li><strong>Knopf im Feld</strong> (Einfügen-Symbol, 48 dp): öffnet das Sheet. Zeile 1 ist "Aus der Geräte-Zwischenablage", darunter die App-Einträge. Tippen auf einen Eintrag fügt ihn ein und schiebt ihn nach vorn.</li>
+<li><strong>Langdruck oder Rechtsklick</strong>: Menü mit "Zwischenablage…" hinter "Einfügen". Es öffnet dasselbe Sheet.</li>
+<li>Im Sheet gibt es "Bearbeiten…". Es öffnet die Seite <code>clipboard_editor</code> (Route <code>/tool/clipboard_editor</code>) mit dem Volltext zum Ändern. Die Seite erzeugt keinen Verlaufseintrag.</li>
+<li>Einträge löscht man einzeln (Papierkorb) oder mit "Alle löschen" (mit Rückfrage).</li>
+</ol>
+<p><strong>Sonderfälle: Web.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Verhalten</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Browser erlaubt Lesen der Systemzwischenablage nicht (<code>clipboardRead</code> fehlt)</td>
+<td>Der Knopf bietet ein Einfügefeld an ("Strg+V"). Die App-Einträge funktionieren trotzdem.</td>
+</tr>
+<tr>
+<td>Rechtsklick im Textfeld</td>
+<td>Der Start sperrt das Browsermenü (<code>BrowserContextMenu.disableContextMenu()</code>), damit das App-Menü erscheint. Der Knopf im Feld bleibt der Weg ohne rechte Maustaste.</td>
+</tr>
+<tr>
+<td>Zugriff auf <code>read()</code></td>
+<td>nur nach einer Nutzergeste (Tippen, Klick)</td>
+</tr>
+<tr>
+<td>Lesen scheitert im Sheet</td>
+<td>Zeile 1 zeigt den Fehler, die App-Einträge bleiben nutzbar, Hinweis "Zum Einfügen aus dem Gerät Strg+V benutzen".</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Worauf achten.</strong></p>
+<ul>
+<li>Ein Eintrag wird auf 20 KB gekürzt (an einer Zeichengrenze). Standard: höchstens 10 Einträge (einstellbar 1 bis 50), höchstens 7 Tage (1 bis 365). Beim Start und nach jedem Einfügen wird aufgeräumt.</li>
+<li>Speicherort ist der <code>KeyValueStore</code> (<code>data.clipboard.items</code>), <strong>unverschlüsselt</strong>. Der Hilfetext sagt das.</li>
+<li>Die Systemzwischenablage selbst wird nie gespeichert. Felder mit <code>sensitive</code> schreiben nie in die App-Zwischenablage.</li>
+<li>Der Eintrag "Zwischenablage…" steht hinter "Einfügen". Fehlt dieses (Plattform ohne System-Eintrag), wird er am Ende angehängt.</li>
+<li>Filtert ein Feld Zeichen heraus (<code>inputType</code>, <code>mask</code>), zeigt es einmal einen Hinweis und fügt nur den gültigen Teil ein.</li>
+<li>Alte Einträge der früheren Version <code>{text, created}</code> bekommen beim Import eine ID, neueste zuerst, auf 20 KB gekürzt.</li>
+<li>Die Zwischenablage-Sammlung ist die einzige, bei der der neue Eintrag nie abgelehnt wird: Bei Überschreiten der Größengrenze entfernt der Dienst die ältesten.</li>
+</ul>
+<p>Spezifikation: <a class="spec" href="spec-06-zustand.html#103-zwischenablage-d7-a1-a2"><code>06-zustand.md</code> §10.3</a>, <a class="spec" href="spec-04-ui-kit.html#66-gcwclipboardsheet-und-clipboardservice"><code>04-ui-kit.md</code> §6.6</a> und §1.12, <a class="spec" href="spec-08-web-und-plattform.html#5-plattformadapter"><code>08-web-und-plattform.md</code> §5</a> und §8. Bildschirme: <a href="50-bildschirme.html#10-zwischenablage">Zwischenablage</a>.</p>
+<h2 id="6-teilen-link-und-deeplinks">6. Teilen-Link und Deeplinks</h2>
+<p><strong>Warum.</strong> Ein Link soll ein Tool mit vorausgefüllten Eingaben öffnen, im Browser genauso wie in der App (<a class="spec dec" href="spec-ai-entscheidungen.html#d10">D10</a>). Nur https-Links funktionieren auch ohne installierte App, deshalb gibt es kein eigenes Schema wie <code>gcwizard://</code>.</p>
+<p><strong>Wie.</strong> Ein Format für alles:</p>
+<details class="code"><summary><span class="code-lang">Code</span> <span class="code-sep">·</span> <span class="code-hint">https://gcwizard.net/tool/&lt;id&gt;?&lt;feld-id&gt;=&lt;wert&gt;&amp;&lt;feld-id&gt;=&lt;wert&gt;</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="hl">https://gcwizard.net/tool/&lt;id&gt;?&lt;feld-id&gt;=&lt;wert&gt;&amp;&lt;feld-id&gt;=&lt;wert&gt;
+</code></pre></div></details>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>Quelle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adresse</td>
+<td><code>AppLinks.webBase</code> plus <a href="12-tool-modell.html#toollink"><code>ToolLink</code></a><code>.encode(definition, model)</code></td>
+</tr>
+<tr>
+<td>Parameternamen</td>
+<td>die Feld-IDs, keine Zuordnungstabelle</td>
+</tr>
+<tr>
+<td>Werte</td>
+<td><code>field.toWire()</code>; nur Felder mit <code>shareable &amp;&amp; !sensitive &amp;&amp; !isDefault</code></td>
+</tr>
+<tr>
+<td>Öffnen</td>
+<td><a class="term" href="12-tool-modell.html#toollink" title="Erklärung: ToolLink"><code>ToolLink.apply(model, query)</code></a> ruft <code>fromWire</code> je Feld</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="61-beispiel-urls">6.1 Beispiel-URLs</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Adresse</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>https://gcwizard.net/tool/caesar</code></td>
+<td>Caesar öffnet leer, ohne Tab</td>
+</tr>
+<tr>
+<td><code>https://gcwizard.net/tool/caesar?input=Hello&amp;shift=5</code></td>
+<td>Caesar mit Text "Hello" und Verschiebung 5. Das Ergebnis erscheint sofort.</td>
+</tr>
+<tr>
+<td><code>https://gcwizard.net/tool/caesar?input=Hello&amp;shift=abc</code></td>
+<td><code>shift</code> ist ungültig und fällt auf den Standardwert 3. Keine Fehlerseite.</td>
+</tr>
+<tr>
+<td><code>https://gcwizard.net/tool/caesar?mode=decrypt</code></td>
+<td>Feld <code>mode</code> (Enum) mit dem <code>name</code> des Werts</td>
+</tr>
+<tr>
+<td><code>https://gcwizard.net/tool/caesar?foo=1</code></td>
+<td><code>foo</code> ist kein Feld: wird ignoriert</td>
+</tr>
+<tr>
+<td><code>https://gcwizard.net/caesar?input=Hi</code></td>
+<td>Altform ohne <code>/tool</code>. Der Router leitet auf <code>/tool/caesar?input=Hi</code> um.</td>
+</tr>
+<tr>
+<td><code>https://gcwizard.net/tool/Caesar_caesar</code></td>
+<td>alter Alias. Leitet auf die kanonische ID um.</td>
+</tr>
+<tr>
+<td><code>https://gcwizard.net/#/caesar?input=Hi</code></td>
+<td>alter Hash-Link. Ein Skript in <code>index.html</code> schreibt ihn vor dem Start um.</td>
+</tr>
+<tr>
+<td><code>https://gcwizard.net/tool/gibtsnicht</code></td>
+<td>unbekannte ID: 404-Seite mit Weg zur Startseite</td>
+</tr>
+<tr>
+<td><code>https://gcwizard.net/tool/pi_irrationalnumbers_decimalrange</code></td>
+<td>alter Alias, öffnet das Pi-Tool (<a class="spec dec" href="spec-ai-entscheidungen.html#a15">A15</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">Building and reading a link (core/tool/tool_link.dart)</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// Building and reading a link (core/tool/tool_link.dart)</span>
+<span class="c1">// 1. Share: build the address from the current model.</span>
+<span class="kd">final</span><span class="w"> </span><span class="n">uri</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ToolLink</span><span class="p">.</span><span class="n">encode</span><span class="p">(</span><span class="n">caesarTool</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="p">);</span><span class="w">           </span><span class="c1">// /tool/caesar?input=Hello&amp;shift=5</span>
+<span class="kd">final</span><span class="w"> </span><span class="n">shareUrl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AppLinks</span><span class="p">.</span><span class="n">webBase</span><span class="p">.</span><span class="n">resolveUri</span><span class="p">(</span><span class="n">uri</span><span class="p">);</span><span class="w">         </span><span class="c1">// https://gcwizard.net/tool/caesar?...</span>
+
+<span class="c1">// 2. Open: fill a fresh model from the query of the opened address.</span>
+<span class="n">ToolLink</span><span class="p">.</span><span class="n">apply</span><span class="p">(</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="s1">'input'</span><span class="o">:</span><span class="w"> </span><span class="s1">'Hello'</span><span class="p">,</span><span class="w"> </span><span class="s1">'shift'</span><span class="o">:</span><span class="w"> </span><span class="s1">'abc'</span><span class="p">});</span><span class="w">  </span><span class="c1">// shift falls back to its default (3)</span>
+
+<span class="c1">// 3. Machine-readable description of all fields (web API, tests); never throws.</span>
+<span class="kd">final</span><span class="w"> </span><span class="n">doc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ToolLink</span><span class="p">.</span><span class="n">describe</span><span class="p">(</span><span class="n">model</span><span class="p">);</span>
+<span class="c1">// [{name: input, kind: text, default: ''}, {name: mode, kind: choice, default: encrypt, choices: [...]}, ...]</span>
+
+<span class="c1">// 4. Share without inputs, offered when the full address is longer than 8,000 characters.</span>
+<span class="kd">final</span><span class="w"> </span><span class="n">plain</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ToolLink</span><span class="p">.</span><span class="n">encode</span><span class="p">(</span><span class="n">caesarTool</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="nl">withInputs:</span><span class="w"> </span><span class="kc">false</span><span class="p">);</span><span class="w">   </span><span class="c1">// /tool/caesar</span></code></pre></div></details>
+<h3 id="62-was-bei-einem-klick-auf-den-link-passiert">6.2 Was bei einem Klick auf den Link passiert</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Was passiert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Web, Link aufgerufen</td>
+<td>Die Seite lädt, der Router öffnet <code>/tool/&lt;id&gt;</code>, das Tool-Modul wird nachgeladen, die Felder werden aus der Query gefüllt. Keine Willkommensseite. "Zurück" führt nach <code>/</code>.</td>
+</tr>
+<tr>
+<td>Android, App installiert</td>
+<td>Die App öffnet das Tool direkt mit den Eingaben (App Links).</td>
+</tr>
+<tr>
+<td>iOS/iPadOS, App installiert</td>
+<td>wie Android (Universal Links)</td>
+</tr>
+<tr>
+<td>App läuft schon</td>
+<td>Der Router ersetzt die Seiten. Die bisherige Ansicht speichert vorher ihren Stand. Der Link öffnet <strong>keinen Tab</strong>. Offene Tabs bleiben unverändert.</td>
+</tr>
+<tr>
+<td>App nicht installiert</td>
+<td>Der Browser öffnet die Web-Version. Das ist normal, kein Fehler.</td>
+</tr>
+<tr>
+<td>Alter Hash-Link</td>
+<td>öffnet <strong>immer</strong> die Web-Version (der Teil nach <code>#</code> erreicht App Links nicht), die dann umschreibt</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ablauf beim Teilen:</strong></p>
+<ol>
+<li>Der Nutzer tippt in der Aktionsleiste auf "Teilen". Das Sheet zeigt den Link und den Schalter "Eingaben mitsenden" (letzte Wahl gespeichert).</li>
+<li><code>ToolLink.encode</code> baut die Adresse. Ausgelassen werden Felder mit <code>sensitive</code>, <code>shareable: false</code> und Standardwert sowie Assets, Ergebnisse und Verlauf.</li>
+<li>Das System-Teilen-Blatt öffnet sich (Fähigkeit <code>share</code>). Wo es fehlt (Web ohne Web Share API), kopiert "Teilen" den Link.</li>
+</ol>
+<p><strong>Worauf achten.</strong></p>
+<ul>
+<li>Tool-Aliase und alte Formen bleiben gültig: <code>/&lt;id-oder-alias&gt;</code> ohne <code>/tool</code>, alte <code>longId</code>, alte Hash-Links <code>/#/&lt;id&gt;?…</code>.</li>
+<li><strong>Job-Tools</strong> (lange Rechnungen) starten bei einem Link <strong>nicht</strong> automatisch. Die Eingaben sind gefüllt, der Startknopf hat den Fokus. Ein Link löst keine minutenlange Rechnung auf fremden Geräten aus.</li>
+<li><code>encode</code> kürzt nie. Über 8 000 Zeichen bietet das Teilen-Sheet zusätzlich "Link ohne Eingaben" an.</li>
+<li>Die Abwehr sensibler Felder liegt im <strong>Erzeugen</strong>. Beim Öffnen setzt <code>apply</code> auch einen Wert, der in der Query steht.</li>
+<li>Unbekannte Parameter ändern nichts. Eine unbekannte Tool-ID zeigt die 404-Seite mit Weg zur Startseite.</li>
+<li>Der Router leitet <code>/tool/&lt;alias&gt;</code> auf die kanonische ID und <code>/tool/&lt;gruppen-id&gt;</code> auf <code>/group/&lt;id&gt;</code> um (Query bleibt).</li>
+<li>Die App Links gelten nur für den Pfad <code>/tool/*</code>. Dafür liegen Dateien auf dem Server (Android <code>assetlinks.json</code>, iOS <code>apple-app-site-association</code>). Details: <a class="spec" href="spec-08-web-und-plattform.html#2-app-links-android-und-universal-links-ios"><code>08-web-und-plattform.md</code> §2</a>.</li>
+<li>Die Prüfung auf echten Geräten und in In-App-Browsern (Messenger) ist offen und wird beim Projektstart gemacht (Spike <a class="spec dec" href="spec-ai-offen.html#s6">S6</a>).</li>
+</ul>
+<p>Spezifikation: <a class="spec" href="spec-03-framework.html#11-toollink"><code>03-framework.md</code> §11</a> und §12, <a class="spec" href="spec-08-web-und-plattform.html#1-teilen-link-d10"><code>08-web-und-plattform.md</code> §1</a> bis §3. Weiter: <a href="12-tool-modell.html#toollink"><code>ToolLink</code> im Detail</a>, <a href="50-bildschirme.html#72-teilen">Teilen-Sheet</a>, <a href="44-katalog-dialoge.html#gcwsharesheet"><code>GcwShareSheet</code></a>.</p>
+<h2 id="7-lazy-loading">7. Lazy-Loading</h2>
+<p><strong>Warum.</strong> Mit über tausend Werkzeugen wäre die Web-Startdatei sonst sehr groß. Liste, Suche, Favoriten und Links brauchen aber nur Titel und IDs, nicht den Tool-Code (<a class="spec dec" href="spec-ai-entscheidungen.html#d11">D11</a>).</p>
+<p><strong>Wie.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Wird sofort geladen</th>
+<th>Wird beim Öffnen nachgeladen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>core/</code>, <code>ui_kit/</code>, <code>app/</code></td>
+<td>Modell, View und <code>logic/</code> eines Tools</td>
+</tr>
+<tr>
+<td><a class="term" href="12-tool-modell.html#toolentry" title="Erklärung: ToolEntry"><code>ToolEntry</code></a> aller Tools</td>
+<td>Familien-Bibliothek (alle Mitglieder gemeinsam)</td>
+</tr>
+<tr>
+<td>Lokalisierung</td>
+<td>Datensatz einer Symboltabelle</td>
+</tr>
+<tr>
+<td><a class="term" href="12-tool-modell.html#selectiongroup" title="Erklärung: SelectionGroup"><code>SelectionGroup</code></a>s (nur Daten)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Ein <a href="12-tool-modell.html#toolentry"><code>ToolEntry</code></a> trägt den leichten Teil (ID, Kategorie, Texte, Aliase, Fähigkeiten) und eine Funktion <code>load</code>, die die volle <a href="12-tool-modell.html#tooldefinition"><code>ToolDefinition</code></a> liefert. Der Generator <code>tool/gen_tool_entries.dart</code> erzeugt die Einträge mit <code>deferred as</code>. Der <a href="12-tool-modell.html#toolloader"><code>ToolLoader</code></a> zeigt auf <code>/tool/:id</code> sofort den Rahmen mit Titel und Ladebalken und baut danach den <a class="term" href="12-tool-modell.html#toolhost" title="Erklärung: ToolHost"><code>ToolHost</code></a>. Der Mechanismus dahinter, ein <code>deferred</code>-Import, ist auf der Seite <a href="30-flutter-grundlagen.html#7-deferred-imports">Flutter-Grundlagen</a> erklärt.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">lib/tools/generated/tool_entries.g.dart (generated, excerpt). Never edit by hand.</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// lib/tools/generated/tool_entries.g.dart (generated, excerpt). Never edit by hand.</span>
+<span class="c1">// "deferred as" tells the compiler: put this library into its own part file (web).</span>
+<span class="k">import</span><span class="w"> </span><span class="s1">'../cryptography/caesar/definition.dart'</span><span class="w"> </span><span class="k">deferred</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">t_caesar</span><span class="p">;</span>
+
+<span class="n">ToolEntry</span><span class="p">(</span>
+<span class="w">  </span><span class="nl">id:</span><span class="w"> </span><span class="s1">'caesar'</span><span class="p">,</span>
+<span class="w">  </span><span class="nl">category:</span><span class="w"> </span><span class="n">ToolCategory</span><span class="p">.</span><span class="n">cryptography</span><span class="p">,</span>
+<span class="w">  </span><span class="nl">aliases:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">[</span><span class="s1">'Caesar_caesar'</span><span class="p">],</span>
+<span class="w">  </span><span class="c1">// The light part: texts are available without loading any tool code.</span>
+<span class="w">  </span><span class="nl">texts:</span><span class="w"> </span><span class="p">(</span><span class="n">l</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">ToolTexts</span><span class="p">(</span><span class="nl">title:</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="n">toolCaesarTitle</span><span class="p">,</span><span class="w"> </span><span class="nl">description:</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="n">toolCaesarDescription</span><span class="p">),</span>
+<span class="w">  </span><span class="c1">// The heavy part: only runs when the user opens the tool.</span>
+<span class="w">  </span><span class="nl">load:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">await</span><span class="w"> </span><span class="n">t_caesar</span><span class="p">.</span><span class="n">loadLibrary</span><span class="p">();</span><span class="w">          </span><span class="c1">// web: downloads the part file; app and tests: returns at once</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">t_caesar</span><span class="p">.</span><span class="n">caesarTool</span><span class="p">;</span><span class="w">            </span><span class="c1">// the full ToolDefinition</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="p">),</span></code></pre></div></details>
+<p>Wie die Registry das Laden absichert:</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">ToolRegistry.load (simplified): one Future per tool, failures are NOT remembered</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// ToolRegistry.load (simplified): one Future per tool, failures are NOT remembered</span>
+<span class="kd">final</span><span class="w"> </span><span class="n">_loading</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">Future</span><span class="o">&lt;</span><span class="n">ToolDefinition</span><span class="o">&lt;</span><span class="n">ToolModel</span><span class="o">&gt;&gt;&gt;</span><span class="p">{};</span>
+
+<span class="n">Future</span><span class="o">&lt;</span><span class="n">ToolDefinition</span><span class="o">&lt;</span><span class="n">ToolModel</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">load</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">entry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">byIdOrAlias</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="o">!</span><span class="p">;</span>
+<span class="w">  </span><span class="c1">// Parallel callers (e.g. two tabs of the same tool) share the same Future.</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">_loading</span><span class="p">[</span><span class="n">entry</span><span class="p">.</span><span class="n">id</span><span class="p">]</span><span class="w"> </span><span class="o">??=</span><span class="w"> </span><span class="n">entry</span><span class="p">.</span><span class="n">load</span><span class="p">().</span><span class="n">catchError</span><span class="p">((</span><span class="kt">Object</span><span class="w"> </span><span class="n">e</span><span class="p">,</span><span class="w"> </span><span class="n">StackTrace</span><span class="w"> </span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// A failed load must not stay in the cache, otherwise "Retry" would show the same error forever.</span>
+<span class="w">    </span><span class="n">_loading</span><span class="p">.</span><span class="n">remove</span><span class="p">(</span><span class="n">entry</span><span class="p">.</span><span class="n">id</span><span class="p">);</span>
+<span class="w">    </span><span class="n">log</span><span class="p">.</span><span class="n">e</span><span class="p">(</span><span class="s1">'tool load failed'</span><span class="p">,</span><span class="w"> </span><span class="nl">scope:</span><span class="w"> </span><span class="s1">'tool:</span><span class="si">${</span><span class="n">entry</span><span class="p">.</span><span class="n">id</span><span class="si">}</span><span class="s1">'</span><span class="p">);</span><span class="w">       </span><span class="c1">// raw error only in the log</span>
+<span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="n">AppIoException</span><span class="p">(</span><span class="n">IoKind</span><span class="p">.</span><span class="n">network</span><span class="p">,</span><span class="w"> </span><span class="nl">retryable:</span><span class="w"> </span><span class="kc">true</span><span class="p">);</span><span class="w">       </span><span class="c1">// the user never sees the raw text</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="p">}</span></code></pre></div></details>
+<p><strong>Ablauf: Nutzer öffnet im Web <code>/tool/caesar</code>.</strong></p>
+<ol>
+<li>Der Router liest nur den <code>ToolEntry</code> ("caesar" existiert, Titel bekannt). Er baut den <a class="term" href="12-tool-modell.html#toolloader" title="Erklärung: ToolLoader"><code>ToolLoader</code></a> mit <code>key: ValueKey(uri)</code>.</li>
+<li>Der Loader zeigt sofort den Rahmen mit Titel und <code>LinearProgressIndicator</code>. Im <code>initState</code> entsteht <strong>einmal</strong> das <code>Future</code> aus <code>registry.load('caesar')</code>.</li>
+<li>Der Browser lädt die Teildatei. Dann liefert <code>load</code> die Definition.</li>
+<li>Der Loader baut <code>ToolHost(definition, initial, resume, tabId, extra, frameBuilder: ToolScaffold(...))</code>. Der Host erzeugt das Modell und folgt dem <a href="#3-lebenszyklus-und-speichern">Lebenszyklus</a>.</li>
+<li>Scheitert Schritt 3 (offline), bleibt der Rahmen stehen, und im Toolbereich erscheint <a href="42-katalog-ausgabe.html#gcwerrorview"><code>GcwErrorView</code></a> mit "Erneut versuchen". Der Knopf ersetzt das <code>Future</code> und lädt neu.</li>
+</ol>
+<p><strong>Worauf achten.</strong></p>
+<ul>
+<li>Aus <code>core/</code>, <code>ui_kit/</code> und <code>app/</code> darf nur importiert werden: <code>tools/registry.dart</code>, <code>tools/generated/tool_entries.g.dart</code>, <code>tools/generated/selection_groups.g.dart</code>. Andere Importe von Tool-Code würden das Nachladen aushebeln.</li>
+<li>Tools importieren <strong>einander nie</strong>. Übergabe nur über Route und <code>extra</code>. Gemeinsamer Code liegt in <code>lib/tools/&lt;kategorie&gt;/_common/</code>.</li>
+<li>Verzögert wird nur im Web. In App und Tests liefert <code>load</code> sofort.</li>
+<li><a class="term" href="12-tool-modell.html#toolregistry" title="Erklärung: ToolRegistry"><code>ToolRegistry.load</code></a> lädt eine Definition einmal. Parallele Aufrufer teilen ein <code>Future</code>. Ein <strong>Fehlschlag wird nicht gemerkt</strong>, sonst wirkte "Erneut versuchen" nicht.</li>
+<li>Ladefehler (offline, fehlende Teildatei) werden zu <code>AppIoException(network, retryable: true)</code>. Der Rahmen bleibt. Den Rohtext des Fehlers sieht der Nutzer nie.</li>
+<li>Das <code>Future</code> entsteht einmal im State. Drehen oder Theme-Wechsel startet das Laden nicht neu. Ein anderer Link (anderer <code>ValueKey</code>) lädt neu.</li>
+<li>Ein Test prüft je Eintrag, dass Texte, <code>allowTabs</code>, <code>subRoutePaths</code>, ID und <code>placement</code> des Eintrags gleich denen der geladenen Definition sind. Sonst zeigte die Liste andere Daten als das Tool.</li>
+<li>Server: Alle Teildateien von <code>build/web</code> müssen mit hochgeladen werden. Die Aufteilung (je Tool oder je Kategorie) wird beim Projektstart gemessen (Spike <a class="spec dec" href="spec-ai-offen.html#s8">S8</a>).</li>
+</ul>
+<p>Spezifikation: <a class="spec" href="spec-03-framework.html#5-toolentry-und-lazy-loading"><code>03-framework.md</code> §5</a> und §10, <a class="spec" href="spec-01-architektur.html#42-lazy-loading-web"><code>01-architektur.md</code> §4.2</a>, <a class="spec" href="spec-08-web-und-plattform.html#4-lazy-loading-build-und-messung-d11"><code>08-web-und-plattform.md</code> §4</a>. Weiter: <a href="12-tool-modell.html#toolentry"><code>ToolEntry</code></a>, <a href="12-tool-modell.html#toolloader"><code>ToolLoader</code></a>, <a href="12-tool-modell.html#toolregistry"><code>ToolRegistry</code></a>.</p>
+    <nav class="pager" aria-label="Seitenfolge"><a class="prev" href="index.html" rel="prev"><small>Zurück</small><span>GC Wizard: Handbuch zur Flutter-Neuentwicklung</span></a><a class="next" href="11-konzepte-rahmen.html" rel="next"><small>Weiter</small><span>Konzepte: Rahmen und Betrieb</span></a></nav>
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="assets/handbuch.js"></script>
+</body>
+</html>

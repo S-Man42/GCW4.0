@@ -1,0 +1,2906 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools · GC Wizard Handbuch</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="assets/handbuch.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="index.html">GC Wizard Handbuch</a>
+  <a class="proto" href="https://s-man42.de/gcwizard/ui/prototyp/gcw-paper-prototype.html" target="_blank" rel="noopener">Prototyp (führend) <span aria-hidden="true">↗</span></a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <p class="nav-switch"><a href="index.html">← Handbuch</a></p><p class="nav-title">Spezifikation (Anforderungen)</p><ul class="pages"><li><a href="spec-readme.html">GC Wizard – Spezifikation der Neuentwicklung</a></li><li><a href="spec-01-architektur.html">Architektur</a></li><li><a href="spec-02-theme-schrift-sprache.html">Theme, Schrift, Sprache</a></li><li><a href="spec-03-framework.html">Framework: der Vertrag für Tools</a></li><li><a href="spec-04-ui-kit.html">UI-Kit (lib/uikit/)</a></li><li><a href="spec-04a-ui-kit-abloese.html">04a · UI-Kit: Ablöse der Altklassen</a></li><li><a href="spec-05-app-rahmen.html">App-Rahmen</a></li><li><a href="spec-06-zustand.html">Zustand, Verlauf und Speicher</a></li><li><a href="spec-07-fehler.html">Fehlerbehandlung</a></li><li><a href="spec-08-web-und-plattform.html">Web und Plattform</a></li><li class="current"><a href="spec-09-tools.html" aria-current="page">Tools</a><ul class="subtoc" aria-label="Auf dieser Seite"><li class="l2"><a href="#1-uberblick-und-zahlen">1. Überblick und Zahlen</a></li><li class="l3"><a href="#11-id-regeln">1.1 ID-Regeln</a></li><li class="l2"><a href="#2-kategorien-und-kategorie-ids">2. Kategorien und Kategorie-IDs</a></li><li class="l2"><a href="#3-auswahlgruppen">3. Auswahlgruppen</a></li><li class="l2"><a href="#4-standard-schema">4. Standard-Schema</a></li><li class="l2"><a href="#5-familien">5. Familien</a></li><li class="l2"><a href="#6-symboltabellen">6. Symboltabellen</a></li><li class="l2"><a href="#7-unterseiten-und-tool-zu-tool-ubergaben">7. Unterseiten und Tool-zu-Tool-Übergaben</a></li><li class="l2"><a href="#8-web-api-altlinks-und-aliase">8. Web-API-Altlinks und Aliase</a></li><li class="l2"><a href="#9-lizenzen-und-quellenangaben">9. Lizenzen und Quellenangaben</a></li><li class="l2"><a href="#10-multi-decoder-adapter">10. Multi-Decoder-Adapter</a></li><li class="l2"><a href="#11-datenbeschriftungen-d21-und-suchtexte-d20">11. Datenbeschriftungen (D21) und Suchtexte (D20)</a></li><li class="l2"><a href="#12-fachwidgets-und-koordinatenformate">12. Fachwidgets und Koordinatenformate</a></li><li class="l3"><a href="#121-fachwidgets">12.1 Fachwidgets</a></li><li class="l3"><a href="#122-koordinatenformate-w1">12.2 Koordinatenformate (W1)</a></li><li class="l2"><a href="#13-generatoren-unter-tool">13. Generatoren unter tool/</a></li><li class="l2"><a href="#14-migrationsschritte-je-tool">14. Migrationsschritte je Tool</a></li><li class="l2"><a href="#15-abnahme">15. Abnahme</a></li></ul></li><li><a href="spec-09a-ausnahmen.html">09a · Ausnahme-Tools</a></li><li><a href="spec-09b-familien-und-gruppen.html">09b · Familien und Auswahlgruppen</a></li><li><a href="spec-10-tests.html">Tests</a></li><li><a href="spec-10a-test-rezepte.html">10a · Testrezepte für Ausnahme-Tools</a></li><li><a href="spec-ai-entscheidungen.html">ai/ Entscheidungen (verbindlich)</a></li><li><a href="spec-ai-offen.html">ai/ Offene Punkte und Spike</a></li><li><a href="spec-ai-arbeitsregeln.html">ai/ Arbeitsregeln für AI-Agenten</a></li><li><a href="spec-ai-kapitelvorlage.html">ai/ Vorlage für Kapitel der Spezifikation</a></li><li><a href="spec-ai-daten-und-skripte.html">ai/ Daten und Skripte</a></li></ul>
+  </nav>
+  <main id="inhalt" class="content">
+    <div class="page-tools" role="group" aria-label="Codebeispiele"><button type="button" id="code-open">Code aufklappen</button><button type="button" id="code-close">Code einklappen</button></div>
+    <h1 id="09-tools">Tools</h1>
+<p>Dieses Kapitel legt fest, wie die 1185 Zeilen von <code>tools/id_map.csv</code> (1182 Registry-Einträge der Altapp, 2 neue Symboltabellen, 1 Altroute) in der Neuentwicklung abgebildet werden: Kategorien, Auswahlgruppen, Standard-Schema, Familien, Symboltabellen, Unterseiten, Alt-Links, Lizenzen, Multi-Decoder, Datenbeschriftungen, Generatoren und Migration. Die Ausnahmen stehen in <a class="spec" href="spec-09a-ausnahmen.html"><code>09a-ausnahmen.md</code></a>, die Mitglieder aller Familien und Gruppen in <a class="spec" href="spec-09b-familien-und-gruppen.html"><code>09b-familien-und-gruppen.md</code></a>. Gilt für: alle Dateien unter <code>lib/tools/</code> und die Generatoren unter <code>tool/</code>. Hängt ab von: <a class="spec" href="spec-03-framework.html"><code>03-framework.md</code></a> (Definition, Registry, Familie, Gruppe, Symboltabelle), <a class="spec" href="spec-04-ui-kit.html"><code>04-ui-kit.md</code></a> (Bausteine, Fachwidgets), <a class="spec" href="spec-02-theme-schrift-sprache.html#4-internationalisierung"><code>02-theme-schrift-sprache.md</code> §4</a> (ARB), <a class="spec" href="spec-ai-entscheidungen.html"><code>ai/ENTSCHEIDUNGEN.md</code></a> (<a class="spec dec" href="spec-ai-entscheidungen.html#d10">D10</a>, <a class="spec dec" href="spec-ai-entscheidungen.html#d11">D11</a>, <a class="spec dec" href="spec-ai-entscheidungen.html#d20">D20</a> bis <a class="spec dec" href="spec-ai-entscheidungen.html#d23">D23</a>, <a class="spec dec" href="spec-ai-entscheidungen.html#a8">A8</a> bis <a class="spec dec" href="spec-ai-entscheidungen.html#a12">A12</a>, <a class="spec dec" href="spec-ai-entscheidungen.html#a15">A15</a>).</p>
+<h2 id="1-uberblick-und-zahlen">1. Überblick und Zahlen</h2>
+<p>Quelle aller Zahlen: <code>tools/id_map.csv</code> (Spalten <code>class</code>, <code>kind</code>, <code>body</code>, <code>category</code>, <code>placement</code>). Prüfung: <code>tools/coverage_check.py</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TL-1</td>
+<td><code>tools/id_map.csv</code> hat <strong>1185</strong> Zeilen: 1182 Registry-Einträge (<code>GCWTool(</code> und <code>GCWSymbolTableTool(</code> in <code>registry.dart</code>, davon 810 <code>GCWTool</code> und 372 <code>GCWSymbolTableTool</code>), 2 neue Symboltabellen (<code>class = NEW</code>, D22) und 1 Altroute (<code>class = ROUTE</code>, <code>clipboard_editor</code>, D13).</td>
+</tr>
+<tr>
+<td>TL-2</td>
+<td>Jede Zeile hat genau eine neue ID. Die neue ID ist stabil, entspricht <code>^[a-z][a-z0-9_]*$</code> und ist über alle Zeilen, Aliase und Gruppen eindeutig (<a class="spec req" href="spec-03-framework.html#fw-49">FW-49</a>). 233 Registry-Einträge (ohne Auswahlseiten) ändern ihre ID gegenüber der Altapp; die alte ID bleibt als Alias.</td>
+</tr>
+<tr>
+<td>TL-3</td>
+<td><code>ToolRegistry.all</code> enthält <strong>1185</strong> Einträge (alle Zeilen). <code>ToolRegistry.tools</code> (<code>kind != selection</code> und <code>placement == catalog</code>) enthält <strong>1057</strong>: 1185 − 118 Auswahlgruppen − 8 <code>appMenu</code> − 2 <code>linkOnly</code>.</td>
+</tr>
+<tr>
+<td>TL-4</td>
+<td><code>ToolRegistry.ofKind(ToolKind.symbolTable)</code> liefert <strong>375</strong> Einträge: 372 Symboltabellen der Registry, 2 neue (<a class="spec dec" href="spec-ai-entscheidungen.html#d22">D22</a>) und <code>zamoniannumbers</code>.</td>
+</tr>
+<tr>
+<td>TL-5</td>
+<td><code>ToolRegistry.ofKind(ToolKind.selection)</code> liefert 118 Einträge (§3), <code>ToolRegistry.ofKind(ToolKind.custom)</code> 17 Einträge (die Ausnahmen mit <code>CustomBody</code> und die App-Seiten, <a class="spec" href="spec-09a-ausnahmen.html"><code>09a-ausnahmen.md</code></a>).</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zeilen je Klasse</strong> (<code>class</code>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Klasse</th>
+<th>Zeilen</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>STANDARD</td>
+<td>612</td>
+<td>Standardschema, <code>FormBody</code> (§4); davon 352 Familienmitglieder (§5)</td>
+</tr>
+<tr>
+<td>SELECTION</td>
+<td>118</td>
+<td>Auswahlgruppen (8 Kategorie-Seiten und 110 Gruppen, §3)</td>
+</tr>
+<tr>
+<td>SYMBOLTABLE</td>
+<td>372</td>
+<td>Symboltabellen der Registry (§6)</td>
+</tr>
+<tr>
+<td>NEW</td>
+<td>2</td>
+<td>neue Symboltabellen <code>symboltables_birkenbihl</code>, <code>symboltables_ita1_1929</code> (D22, §6)</td>
+</tr>
+<tr>
+<td>FULLSCREEN</td>
+<td>8</td>
+<td>Ausnahme (<a class="spec" href="spec-09a-ausnahmen.html"><code>09a-ausnahmen.md</code></a>)</td>
+</tr>
+<tr>
+<td>SPECIAL</td>
+<td>63</td>
+<td>Ausnahme (<a class="spec" href="spec-09a-ausnahmen.html"><code>09a-ausnahmen.md</code></a>)</td>
+</tr>
+<tr>
+<td>UNKNOWN</td>
+<td>9</td>
+<td>Ausnahme (<a class="spec" href="spec-09a-ausnahmen.html"><code>09a-ausnahmen.md</code></a>)</td>
+</tr>
+<tr>
+<td>ROUTE</td>
+<td>1</td>
+<td>Altroute <code>clipboard_editor</code> (D13, <a class="spec" href="spec-09a-ausnahmen.html"><code>09a-ausnahmen.md</code></a>)</td>
+</tr>
+<tr>
+<td><strong>Summe</strong></td>
+<td><strong>1185</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zeilen je Art</strong> (<code>kind</code>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><code>kind</code></th>
+<th>Zeilen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>form</code></td>
+<td>675</td>
+</tr>
+<tr>
+<td><code>selection</code></td>
+<td>118</td>
+</tr>
+<tr>
+<td><code>symbolTable</code></td>
+<td>375</td>
+</tr>
+<tr>
+<td><code>custom</code></td>
+<td>17</td>
+</tr>
+<tr>
+<td><strong>Summe</strong></td>
+<td><strong>1185</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zeilen je Körper</strong> (<code>body</code>; <code>Generated:ToolGroup</code> und <code>Generated:ToolCategory</code> sind die Etiketten der Auswahlgruppen und Kategorie-Seiten, <code>AppPage</code> steht für <code>CustomBody(reason: 'app page')</code>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><code>body</code></th>
+<th>Zeilen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FormBody</code></td>
+<td>615</td>
+</tr>
+<tr>
+<td><code>SymbolTableView</code></td>
+<td>375</td>
+</tr>
+<tr>
+<td><code>Generated:ToolGroup</code></td>
+<td>110</td>
+</tr>
+<tr>
+<td><code>FormBody+Painter</code></td>
+<td>32</td>
+</tr>
+<tr>
+<td><code>FormBody+Datei</code></td>
+<td>18</td>
+</tr>
+<tr>
+<td><code>AppPage</code></td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>Generated:ToolCategory</code></td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>CustomBody</code></td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>FormBody+Referenz</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>FormBody+Painter+Datei</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>FormBody+Routen</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>Summe</strong></td>
+<td><strong>1185</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zeilen je Kategorie</strong> (<code>category</code>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><code>ToolCategory</code></th>
+<th>Zeilen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cryptography</code></td>
+<td>241</td>
+</tr>
+<tr>
+<td><code>coordinates</code></td>
+<td>40</td>
+</tr>
+<tr>
+<td><code>scienceAndTechnology</code></td>
+<td>456</td>
+</tr>
+<tr>
+<td><code>imagesAndFiles</code></td>
+<td>19</td>
+</tr>
+<tr>
+<td><code>games</code></td>
+<td>19</td>
+</tr>
+<tr>
+<td><code>generalCodebreakers</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>formulaSolver</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>symbolTables</code></td>
+<td>377</td>
+</tr>
+<tr>
+<td><code>misc</code></td>
+<td>27</td>
+</tr>
+<tr>
+<td><strong>Summe</strong></td>
+<td><strong>1185</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zeilen je Platzierung</strong> (<code>placement</code>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><code>ToolPlacement</code></th>
+<th>Zeilen</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>catalog</code></td>
+<td>1175</td>
+<td>Tools, Auswahlgruppen, Symboltabellen</td>
+</tr>
+<tr>
+<td><code>appMenu</code></td>
+<td>8</td>
+<td><code>settings_general</code>, <code>settings_coordinates</code>, <code>settings_tools</code>, <code>settings_saverestore</code>, <code>mainmenu_changelog</code>, <code>mainmenu_about</code>, <code>mainmenu_callforcontribution</code>, <code>licenses</code></td>
+</tr>
+<tr>
+<td><code>linkOnly</code></td>
+<td>2</td>
+<td><code>iau_constellation_single</code>, <code>clipboard_editor</code></td>
+</tr>
+<tr>
+<td><strong>Summe</strong></td>
+<td><strong>1185</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Klasse je Kategorie</strong> (Zeilen):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kategorie</th>
+<th>STANDARD</th>
+<th>SELECTION</th>
+<th>SYMBOLTABLE</th>
+<th>NEW</th>
+<th>FULLSCREEN</th>
+<th>SPECIAL</th>
+<th>UNKNOWN</th>
+<th>ROUTE</th>
+<th>Summe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cryptography</td>
+<td>199</td>
+<td>26</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+<td>13</td>
+<td>1</td>
+<td>0</td>
+<td>241</td>
+</tr>
+<tr>
+<td>coordinates</td>
+<td>35</td>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>40</td>
+</tr>
+<tr>
+<td>scienceAndTechnology</td>
+<td>354</td>
+<td>80</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>19</td>
+<td>3</td>
+<td>0</td>
+<td>456</td>
+</tr>
+<tr>
+<td>imagesAndFiles</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+<td>16</td>
+<td>0</td>
+<td>0</td>
+<td>19</td>
+</tr>
+<tr>
+<td>games</td>
+<td>7</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>8</td>
+<td>1</td>
+<td>0</td>
+<td>19</td>
+</tr>
+<tr>
+<td>generalCodebreakers</td>
+<td>3</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>5</td>
+</tr>
+<tr>
+<td>formulaSolver</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>symbolTables</td>
+<td>0</td>
+<td>1</td>
+<td>372</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>377</td>
+</tr>
+<tr>
+<td>misc</td>
+<td>14</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>5</td>
+<td>4</td>
+<td>1</td>
+<td>27</td>
+</tr>
+<tr>
+<td><strong>Summe</strong></td>
+<td>612</td>
+<td>118</td>
+<td>372</td>
+<td>2</td>
+<td>8</td>
+<td>63</td>
+<td>9</td>
+<td>1</td>
+<td>1185</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="11-id-regeln">1.1 ID-Regeln</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TL-6</td>
+<td>Die alte <code>id</code> ist nicht eindeutig: 10 alte IDs sind mehrfach vergeben (216 Einträge, <code>tools/id_collisions.csv</code>). Eindeutig ist nur die alte <code>longId</code> (<code>Klasse_id</code>).</td>
+</tr>
+<tr>
+<td>TL-7</td>
+<td>Eine eindeutige, gültige alte ID bleibt die neue ID (Links, Verlauf und Favoriten bleiben ohne Umweg gültig).</td>
+</tr>
+<tr>
+<td>TL-8</td>
+<td>Punkt in der alten ID wird <code>_</code>, Großbuchstaben werden klein; beginnt die ID mit einer Ziffer, wird ein Name vorangestellt (<code>535</code> wird <code>grenztruppen_535</code>).</td>
+</tr>
+<tr>
+<td>TL-9</td>
+<td>Mehrfach vergebene IDs erhalten die Normalform von <code>id_prefix + id</code> (<code>bell_</code> + <code>numbersequence_nth</code> wird <code>bell_numbersequence_nth</code>). Fünf Kollisionen sind ausdrücklich überschrieben: <code>Grenztruppen535_535</code> wird <code>grenztruppen_535</code>, <code>IAUAllConstellations_iau_constellation</code> wird <code>iau_constellation</code>, <code>IAUSingleConstellation_iau_constellation</code> wird <code>iau_constellation_single</code>, <code>SemaphoreTelegraph_symboltables_semaphore</code> wird <code>semaphore_telegraph</code>, <code>TauDecimalRange_…</code> wird <code>tau_irrationalnumbers_decimalrange</code>.</td>
+</tr>
+<tr id="tl-10">
+<td>TL-10</td>
+<td>Auswahlseiten heißen <code>&lt;stamm&gt;_group</code> (Stamm = alte ID ohne <code>_selection</code>), die Kategorie-Seiten <code>category_&lt;snake_case&gt;</code>.</td>
+</tr>
+<tr id="tl-11">
+<td>TL-11</td>
+<td><code>aliases</code> enthält die alte <code>longId</code>, die alte <code>id</code> (wenn geändert und eindeutig), <code>id_prefix + id</code> und die <code>deeplinkAlias</code>-Werte der Registry. Ein Alias, der zugleich neue ID eines anderen Tools ist, entfällt. <code>tools/id_map.csv</code> hat 1559 Aliase.</td>
+</tr>
+<tr id="tl-12">
+<td>TL-12</td>
+<td>Eine veröffentlichte ID ändert sich nie. Umbenennen geht nur mit zusätzlichem Alias (R7).</td>
+</tr>
+<tr id="tl-13">
+<td>TL-13</td>
+<td><code>ToolRegistry.byIdOrAlias</code> löst jede alte <code>longId</code> und jede alte <code>id</code> aus <code>tools/id_map.csv</code> auf die neue ID auf; ein Test prüft alle 1185 Zeilen (Abnahme).</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mehrfach vergebene alte IDs:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Alte <code>id</code></th>
+<th>Einträge</th>
+<th>Neue IDs (Auszug)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>iau_constellation</code></td>
+<td>2</td>
+<td><code>iau_constellation</code>, <code>iau_constellation_single</code></td>
+</tr>
+<tr>
+<td><code>irrationalnumbers_decimalrange</code></td>
+<td>9</td>
+<td><code>e_irrationalnumbers_decimalrange</code>, <code>pau_irrationalnumbers_decimalrange</code>, <code>phi_irrationalnumbers_decimalrange</code> …</td>
+</tr>
+<tr>
+<td><code>irrationalnumbers_nthdecimal</code></td>
+<td>9</td>
+<td><code>e_irrationalnumbers_nthdecimal</code>, <code>pau_irrationalnumbers_nthdecimal</code>, <code>phi_irrationalnumbers_nthdecimal</code> …</td>
+</tr>
+<tr>
+<td><code>irrationalnumbers_search</code></td>
+<td>9</td>
+<td><code>e_irrationalnumbers_search</code>, <code>pau_irrationalnumbers_search</code>, <code>phi_irrationalnumbers_search</code> …</td>
+</tr>
+<tr>
+<td><code>numbersequence_check</code></td>
+<td>37</td>
+<td><code>suitablenumbers_numbersequence_check</code>, <code>lonelynumbers_numbersequence_check</code>, <code>busy_beaver_numbersequence_check</code> …</td>
+</tr>
+<tr>
+<td><code>numbersequence_containsdigits</code></td>
+<td>37</td>
+<td><code>suitablenumbers_numbersequence_containsdigits</code>, <code>lonelynumbers_numbersequence_containsdigits</code>, <code>busy_beaver_numbersequence_containsdigits</code> …</td>
+</tr>
+<tr>
+<td><code>numbersequence_digits</code></td>
+<td>37</td>
+<td><code>suitablenumbers_numbersequence_digits</code>, <code>lonelynumbers_numbersequence_digits</code>, <code>busy_beaver_numbersequence_digits</code> …</td>
+</tr>
+<tr>
+<td><code>numbersequence_nth</code></td>
+<td>37</td>
+<td><code>suitablenumbers_numbersequence_nth</code>, <code>lonelynumbers_numbersequence_nth</code>, <code>busy_beaver_numbersequence_nth</code> …</td>
+</tr>
+<tr>
+<td><code>numbersequence_range</code></td>
+<td>37</td>
+<td><code>suitablenumbers_numbersequence_range</code>, <code>lonelynumbers_numbersequence_range</code>, <code>busy_beaver_numbersequence_range</code> …</td>
+</tr>
+<tr>
+<td><code>symboltables_semaphore</code></td>
+<td>2</td>
+<td><code>symboltables_semaphore</code>, <code>semaphore_telegraph</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-kategorien-und-kategorie-ids">2. Kategorien und Kategorie-IDs</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="tl-14">
+<td>TL-14</td>
+<td><code>ToolCategory</code> hat neun Werte (<a class="spec req" href="spec-03-framework.html#fw-44">FW-44</a>). Acht Kategorien haben eine Kategorie-Seite mit der ID <code>category_&lt;snake_case&gt;</code>; <code>formulaSolver</code> hat keine Seite, sein Tool <code>formulasolver</code> steht direkt in der Tool-Liste (<a class="spec req" href="spec-03-framework.html#fw-45">FW-45</a>).</td>
+</tr>
+<tr id="tl-15">
+<td>TL-15</td>
+<td>Router und Navigation verwenden die Kategorie-ID (<code>category_science_and_technology</code>), nie den Enum-Namen (<code>scienceAndTechnology</code>).</td>
+</tr>
+<tr id="tl-16">
+<td>TL-16</td>
+<td>Die Kategorie eines Tools ist die Spalte <code>category</code> in <code>tools/id_map.csv</code>. Ein Tool hat genau eine Kategorie; weitere Listen entstehen über <code>also_in_groups</code> (§3).</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><code>ToolCategory</code></th>
+<th>Kategorie-ID</th>
+<th>Zeilen</th>
+<th>davon Tools im Katalog</th>
+<th>direkte Mitglieder der Seite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cryptography</code></td>
+<td><code>category_cryptography</code></td>
+<td>241</td>
+<td>215</td>
+<td>97</td>
+</tr>
+<tr>
+<td><code>coordinates</code></td>
+<td><code>category_coordinates</code></td>
+<td>40</td>
+<td>36</td>
+<td>29</td>
+</tr>
+<tr>
+<td><code>scienceAndTechnology</code></td>
+<td><code>category_science_and_technology</code></td>
+<td>456</td>
+<td>375</td>
+<td>77</td>
+</tr>
+<tr>
+<td><code>imagesAndFiles</code></td>
+<td><code>category_images_and_files</code></td>
+<td>19</td>
+<td>18</td>
+<td>17</td>
+</tr>
+<tr>
+<td><code>games</code></td>
+<td><code>category_games</code></td>
+<td>19</td>
+<td>17</td>
+<td>15</td>
+</tr>
+<tr>
+<td><code>generalCodebreakers</code></td>
+<td><code>category_general_codebreakers</code></td>
+<td>5</td>
+<td>4</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>formulaSolver</code></td>
+<td>– (keine Seite)</td>
+<td>1</td>
+<td>1</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>symbolTables</code></td>
+<td><code>category_symbol_tables</code></td>
+<td>377</td>
+<td>376</td>
+<td>376</td>
+</tr>
+<tr>
+<td><code>misc</code></td>
+<td><code>category_misc</code></td>
+<td>27</td>
+<td>15</td>
+<td>4</td>
+</tr>
+</tbody>
+</table></div>
+<p>"Tools im Katalog" zählt <code>kind != selection</code> und <code>placement == catalog</code>; die Summe ist 1057. Die Mitglieder einer Kategorie-Seite sind Tools und Untergruppen (§3), darum weichen die Spalten voneinander ab.</p>
+<h2 id="3-auswahlgruppen">3. Auswahlgruppen</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="tl-17">
+<td>TL-17</td>
+<td>Es gibt 118 Auswahlgruppen (<code>SelectionGroup</code>, <a class="spec req" href="spec-03-framework.html#fw-99">FW-99</a>): 8 Kategorie-Seiten und 110 Gruppen. Sie sind Daten in <code>lib/tools/generated/selection_groups.g.dart</code>, erzeugt aus <code>tools/id_map.csv</code> (<code>parent_group</code>, <code>also_in_groups</code>) und kontrolliert gegen <code>tools/group_members.csv</code> (1175 Mitgliedszeilen). Es gibt keine handgeschriebenen Auswahl-Widgets.</td>
+</tr>
+<tr id="tl-18">
+<td>TL-18</td>
+<td>Tiefe: 8 Gruppen in Tiefe 0, 61 Gruppen in Tiefe 1, 49 Gruppen in Tiefe 2. Keine Gruppe liegt tiefer.</td>
+</tr>
+<tr id="tl-19">
+<td>TL-19</td>
+<td>Navigiert wird über die Route <code>/group/:id</code> mit <code>GcwGroupedList</code> und <code>GcwListItem</code> (<a class="spec" href="spec-04-ui-kit.html#8-listen-und-navigation-lists"><code>04-ui-kit.md</code> §8</a>). <code>byIdOrAlias</code> löst auch die alten Auswahl-<code>longId</code>s auf.</td>
+</tr>
+<tr id="tl-20">
+<td>TL-20</td>
+<td>Die Reihenfolge der Mitglieder ist alphabetisch nach dem lokalisierten Titel. In <code>category_symbol_tables</code> stehen <code>symboltablesexamples</code> und <code>symbol_replacer</code> zuerst (<a class="spec req" href="spec-03-framework.html#fw-103">FW-103</a>).</td>
+</tr>
+<tr id="tl-21">
+<td>TL-21</td>
+<td>Gruppen erscheinen nicht als Suchtreffer; nur ihre Mitglieder (<a class="spec req" href="spec-03-framework.html#fw-87">FW-87</a>).</td>
+</tr>
+<tr id="tl-22">
+<td>TL-22</td>
+<td>Ein Tool steht in mehreren Listen, wenn <code>also_in_groups</code> gesetzt ist (<a class="spec req" href="spec-03-framework.html#fw-101">FW-101</a>). Es gibt 11 solche Tools (Liste in <a class="spec" href="spec-09b-familien-und-gruppen.html#3-auswahlgruppen-118"><code>09b-familien-und-gruppen.md</code> §3</a>).</td>
+</tr>
+<tr id="tl-23">
+<td>TL-23</td>
+<td>Gruppen mit genau einem Mitglied werden übersprungen (A10, <a class="spec req" href="spec-03-framework.html#fw-102">FW-102</a>): Die Eltern-Liste zeigt direkt das Mitglied; <code>/group/&lt;id&gt;</code> und die alte <code>longId</code> leiten per <code>replace</code> auf <code>/tool/&lt;mitglied&gt;</code> weiter. Betroffen sind 13 Gruppen (Tabelle unten). Die Gruppe bleibt in der Registry, damit Alias, Favoriten und alte Links gelten.</td>
+</tr>
+<tr id="tl-24">
+<td>TL-24</td>
+<td>Tools ohne Kategorie und ohne Eltern-Auswahlseite in der Altapp erhalten die Ziele der Tabelle unten (<a class="spec dec" href="spec-ai-entscheidungen.html#a11">A11</a>). Ein Test prüft, dass jede Katalog-Zeile mit <code>kind != selection</code> in <code>tools/id_map.csv</code> entweder eine <code>parent_group</code> hat oder in der Liste der Ausnahmen steht (<code>formulasolver</code> und die 8 App-Seiten).</td>
+</tr>
+<tr id="tl-25">
+<td>TL-25</td>
+<td>Das Menü "Symboltabellen als PDF laden" gehört zur Seite <code>category_symbol_tables</code>: Bestätigungsdialog, dann <code>UrlAdapter.open(https://misc.gcwizard.net/symbol_tables/symboltables_&lt;sprache&gt;.pdf)</code>. Sprachen: de, en, fr, ko, nl, sv, se; sonst en.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Gruppen mit einem Mitglied (<a class="spec dec" href="spec-ai-entscheidungen.html#a10">A10</a>)</strong> und ihr Ziel:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Gruppe</th>
+<th>Mitglied</th>
+<th>Ziel von <code>/group/&lt;id&gt;</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>babylonnumbers_group</code></td>
+<td><code>babylonnumbers</code></td>
+<td><code>/tool/babylonnumbers</code></td>
+</tr>
+<tr>
+<td><code>beaufort_group</code></td>
+<td><code>beaufort</code></td>
+<td><code>/tool/beaufort</code></td>
+</tr>
+<tr>
+<td><code>cistercian_group</code></td>
+<td><code>cistercian</code></td>
+<td><code>/tool/cistercian</code></td>
+</tr>
+<tr>
+<td><code>icecodes_group</code></td>
+<td><code>icecodes</code></td>
+<td><code>/tool/icecodes</code></td>
+</tr>
+<tr>
+<td><code>mayacalendar_group</code></td>
+<td><code>mayacalendar</code></td>
+<td><code>/tool/mayacalendar</code></td>
+</tr>
+<tr>
+<td><code>mayanumbers_group</code></td>
+<td><code>mayanumbers</code></td>
+<td><code>/tool/mayanumbers</code></td>
+</tr>
+<tr>
+<td><code>morse_group</code></td>
+<td><code>morse</code></td>
+<td><code>/tool/morse</code></td>
+</tr>
+<tr>
+<td><code>predator_group</code></td>
+<td><code>predator</code></td>
+<td><code>/tool/predator</code></td>
+</tr>
+<tr>
+<td><code>shadoks_group</code></td>
+<td><code>shadoksnumbers</code></td>
+<td><code>/tool/shadoksnumbers</code></td>
+</tr>
+<tr>
+<td><code>slash_and_pipe_group</code></td>
+<td><code>slash_and_pipe</code></td>
+<td><code>/tool/slash_and_pipe</code></td>
+</tr>
+<tr>
+<td><code>toki_pona_group</code></td>
+<td><code>toki_pona</code></td>
+<td><code>/tool/toki_pona</code></td>
+</tr>
+<tr>
+<td><code>tomtom_group</code></td>
+<td><code>tomtom</code></td>
+<td><code>/tool/tomtom</code></td>
+</tr>
+<tr>
+<td><code>zodiac_group</code></td>
+<td><code>zodiac</code></td>
+<td><code>/tool/zodiac</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tools in mehreren Gruppen</strong> (<code>also_in_groups</code>, 11):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Eltern-Gruppe</th>
+<th>zusätzlich in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>numberpyramidsolver</code></td>
+<td><code>category_games</code></td>
+<td><code>category_cryptography</code></td>
+</tr>
+<tr>
+<td><code>punchtape</code></td>
+<td><code>ccitt_group</code></td>
+<td><code>teletypewriter_group</code></td>
+</tr>
+<tr>
+<td><code>tupper_formula</code></td>
+<td><code>category_images_and_files</code></td>
+<td><code>category_cryptography</code></td>
+</tr>
+<tr>
+<td><code>ufi</code></td>
+<td><code>category_cryptography</code></td>
+<td><code>category_science_and_technology</code></td>
+</tr>
+<tr>
+<td><code>visual_cryptography</code></td>
+<td><code>category_images_and_files</code></td>
+<td><code>category_cryptography</code></td>
+</tr>
+<tr>
+<td><code>checkdigits_uic_group</code></td>
+<td><code>checkdigits_group</code></td>
+<td><code>uic_wagoncode_group</code></td>
+</tr>
+<tr>
+<td><code>elementsofgeocaching</code></td>
+<td><code>elementsofgeocaching_group</code></td>
+<td><code>periodictable_group</code></td>
+</tr>
+<tr>
+<td><code>elementsofgeocaching_dataview</code></td>
+<td><code>elementsofgeocaching_group</code></td>
+<td><code>periodictable_group</code></td>
+</tr>
+<tr>
+<td><code>urwigo_hashbreaker</code></td>
+<td><code>hashes_group</code></td>
+<td><code>wherigourwigo_group</code></td>
+</tr>
+<tr>
+<td><code>atomicnumberstotext</code></td>
+<td><code>elementsofgeocaching_group</code></td>
+<td><code>periodictable_group</code></td>
+</tr>
+<tr>
+<td><code>wherigo</code></td>
+<td><code>wherigourwigo_group</code></td>
+<td><code>category_general_codebreakers</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Sonderfall: Eine Gruppe, deren einziges Mitglied selbst eine Gruppe ist, leitet auf <code>/group/&lt;mitglied&gt;</code> weiter.</p>
+<p><strong>Tools ohne Kategorie in der Altapp (<a class="spec dec" href="spec-ai-entscheidungen.html#a11">A11</a>)</strong> und ihr Ziel:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Klasse</th>
+<th>Kategorie (neu)</th>
+<th>Gruppe (neu)</th>
+<th>Platzierung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dates_calendarweek</code></td>
+<td>STANDARD</td>
+<td>scienceAndTechnology</td>
+<td><code>dates_group</code></td>
+<td>catalog</td>
+</tr>
+<tr>
+<td><code>formulasolver</code></td>
+<td>SPECIAL</td>
+<td>formulaSolver</td>
+<td>–</td>
+<td>catalog</td>
+</tr>
+<tr>
+<td><code>iau_constellation_single</code></td>
+<td>STANDARD</td>
+<td>scienceAndTechnology</td>
+<td><code>astronomy_group</code></td>
+<td>linkOnly</td>
+</tr>
+<tr>
+<td><code>iau_constellation</code></td>
+<td>STANDARD</td>
+<td>scienceAndTechnology</td>
+<td><code>astronomy_group</code></td>
+<td>catalog</td>
+</tr>
+<tr>
+<td><code>licenses</code></td>
+<td>SPECIAL</td>
+<td>misc</td>
+<td>–</td>
+<td>appMenu</td>
+</tr>
+<tr>
+<td><code>mainmenu_about</code></td>
+<td>SPECIAL</td>
+<td>misc</td>
+<td>–</td>
+<td>appMenu</td>
+</tr>
+<tr>
+<td><code>mainmenu_callforcontribution</code></td>
+<td>SPECIAL</td>
+<td>misc</td>
+<td>–</td>
+<td>appMenu</td>
+</tr>
+<tr>
+<td><code>mainmenu_changelog</code></td>
+<td>UNKNOWN</td>
+<td>misc</td>
+<td>–</td>
+<td>appMenu</td>
+</tr>
+<tr>
+<td><code>settings_coordinates</code></td>
+<td>UNKNOWN</td>
+<td>misc</td>
+<td>–</td>
+<td>appMenu</td>
+</tr>
+<tr>
+<td><code>settings_general</code></td>
+<td>UNKNOWN</td>
+<td>misc</td>
+<td>–</td>
+<td>appMenu</td>
+</tr>
+<tr>
+<td><code>settings_saverestore</code></td>
+<td>SPECIAL</td>
+<td>misc</td>
+<td>–</td>
+<td>appMenu</td>
+</tr>
+<tr>
+<td><code>settings_tools</code></td>
+<td>UNKNOWN</td>
+<td>misc</td>
+<td>–</td>
+<td>appMenu</td>
+</tr>
+<tr>
+<td><code>symboltablesexamples</code></td>
+<td>FULLSCREEN</td>
+<td>symbolTables</td>
+<td><code>category_symbol_tables</code></td>
+<td>catalog</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>dates_calendarweek</code> und <code>iau_constellation</code> standen in keiner Liste der Altapp; sie kommen in <code>dates_group</code> und <code>astronomy_group</code>. <code>iau_constellation_single</code> (<code>linkOnly</code>) ist die Detailansicht von <code>iau_constellation</code>. Die acht App-Seiten sind keine Tools der Katalog-Navigation (<code>placement: appMenu</code>, <a class="spec" href="spec-09a-ausnahmen.html#10-app-seiten-9"><code>09a-ausnahmen.md</code> §10</a>).</p>
+<h2 id="4-standard-schema">4. Standard-Schema</h2>
+<p>Ein STANDARD-Tool (612 Zeilen) ist eine <code>ToolDefinition&lt;M&gt;</code> mit <code>kind: form</code>, <code>body: FormBody&lt;M&gt;</code> und eigenem <code>ToolModel</code> (<a class="spec req" href="spec-03-framework.html#fw-51">FW-51</a>, <a class="spec req" href="spec-03-framework.html#fw-56">FW-56</a>). Es besteht aus Eingaben (Felder), optionalen Optionen und einem Ergebnis. Alle Ausnahmen davon stehen in <a class="spec" href="spec-09a-ausnahmen.html"><code>09a-ausnahmen.md</code></a>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="tl-26">
+<td>TL-26</td>
+<td>Jede Eingabe, die das Ergebnis beeinflusst, ist genau ein <code>ToolField</code> im Modell: <code>text</code>, <code>integer</code>, <code>decimal</code>, <code>flag</code>, <code>choice</code>, <code>pick</code>, <code>dateTime</code>, <code>stringList</code> oder <code>keyValues</code> (FW-9). Die Feld-ID ist <code>snake_case</code> und stabil; sie entspricht <code>^[a-z][a-z0-9_]*$</code> und ist weder <code>_tab</code> noch <code>_resume</code> (<a class="spec req" href="spec-03-framework.html#fw-49">FW-49</a>, Präfix <code>_</code> verboten).</td>
+</tr>
+<tr id="tl-27">
+<td>TL-27</td>
+<td>Das Widget bindet das Feld über <code>field:</code>. <code>TextEditingController</code>, <code>FocusNode</code>, <code>GlobalKey</code> und <code>setState</code> kommen im Tool nicht vor.</td>
+</tr>
+<tr id="tl-28">
+<td>TL-28</td>
+<td>Eine feste Werteliste ist ein Enum mit <code>choice&lt;E&gt;</code> und <code>GcwChoice&lt;E&gt;</code>; die Darstellung (Segmente oder Auswahlfeld) entscheidet <code>style: auto</code>, nie die View (<a class="spec" href="spec-04-ui-kit.html#19-steuerelement-nach-konfiguration-style-auto"><code>04-ui-kit.md</code> §1.9</a>).</td>
+</tr>
+<tr id="tl-29">
+<td>TL-29</td>
+<td>Eine Datenliste (Alphabete, Codebücher, Tabellen; mehr als etwa 12 Einträge oder zur Laufzeit gebaut) ist ein <code>pick</code>-Feld mit Schlüsselliste. <code>PickField.legacyNames</code> bildet alte Web-API-Werte auf neue Schlüssel ab (§8).</td>
+</tr>
+<tr id="tl-30">
+<td>TL-30</td>
+<td>Zahlen sind <code>integer</code> oder <code>decimal</code> mit <code>min</code>/<code>max</code> und <code>GcwNumberInput</code>; Schalter sind <code>flag</code> mit <code>GcwSwitch</code>; Text ist <code>GcwTextInput</code>; Datum und Zeit <code>GcwDateTimeInput</code>; Dateien <code>GcwFileInput</code> mit einem <code>ToolAsset</code>-Slot.</td>
+</tr>
+<tr id="tl-31">
+<td>TL-31</td>
+<td>Eine Eingabe, die nur in einem Modus sichtbar ist, bleibt ein Feld: <strong>alle Felder existieren immer</strong>, die View blendet sie per Bedingung auf <code>m.mode.value</code> aus. Ausgeblendete Felder behalten ihren Wert.</td>
+</tr>
+<tr id="tl-32">
+<td>TL-32</td>
+<td>Das Ergebnis ist ein abgeleiteter Wert im Modell (Getter oder Methode). Die Ausgabe ist <code>GcwResult(text: …)</code> oder <code>GcwResult(sections: …)</code> mit einem Abschnitt je Titel; <code>resultSummary</code> liefert die festgehaltene Zeile über der Tastatur.</td>
+</tr>
+<tr id="tl-33">
+<td>TL-33</td>
+<td>Tabellen sind <code>GcwTable</code> ohne feste Spaltenbreiten; Bilder, Dateien und Ton sind <code>GcwImageView</code>, <code>GcwFileList</code>, <code>GcwAudioPlayer</code> mit Export über <code>GcwExportPanel</code>; Koordinaten sind <code>GcwCoordinateInput</code> und <code>GcwCoordinateOutput</code> (§12.2); Optionen stehen im Slot <code>options</code> in <code>GcwSettings</code>; Überschriften sind <code>GcwSection</code>.</td>
+</tr>
+<tr id="tl-34">
+<td>TL-34</td>
+<td>Rechnungen stehen als reine Funktion in <code>logic/</code> ohne Flutter-Import (<a class="spec dec" href="spec-ai-entscheidungen.html#d9">D9</a>); Fehler sind <code>AppException</code>. Eine schwere Rechnung läuft als <code>GcwTask</code>/<code>ToolJobController</code>. Ein Tool zeigt nie selbst einen <code>SnackBar</code>.</td>
+</tr>
+<tr id="tl-35">
+<td>TL-35</td>
+<td>Ein Knopf "Berechnen" (<code>GcwButton</code> mit Modellmethode) bleibt nur bei teuren oder zufallsabhängigen Tools; sonst erscheint das Ergebnis sofort.</td>
+</tr>
+<tr id="tl-36">
+<td>TL-36</td>
+<td>Die Quellenangaben eines Tools stehen in <code>ToolDefinition.licenses</code> (§9); Tool-eigene Menüeinträge in <code>ToolDefinition.menuItems</code> (A9, <a class="spec req" href="spec-03-framework.html#fw-60">FW-60</a>), nie in der View.</td>
+</tr>
+<tr id="tl-37">
+<td>TL-37</td>
+<td>Die 31 Tools mit Web-API (§8) behalten die alten Parameternamen als Feld-IDs (<a class="spec req" href="spec-03-framework.html#fw-26">FW-26</a>). Die Web-API entsteht aus den Feldern (<code>ToolLink.describe</code>); die handgepflegten Beschreibungstexte entfallen.</td>
+</tr>
+<tr id="tl-38">
+<td>TL-38</td>
+<td><code>suppressCopyToTab</code> (6 Tools) wird <code>allowTabs: false</code>, <code>suppressHelpButton</code> (4 Tools) wird <code>showHelp: false</code>, <code>isBeta</code> (10 Tools) bleibt <code>isBeta: true</code>. Quelle: <code>tools/tool_inventory.csv</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Beispiel für ein bedingtes Feld (Regel "alle Felder existieren immer"):</p>
+<details class="code" open><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">lib/tools/cryptography/example/view.dart — Entwurf</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// lib/tools/cryptography/example/view.dart — Entwurf</span>
+<span class="nl">input:</span><span class="w"> </span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">ListenableBuilder</span><span class="p">(</span>
+<span class="w">  </span><span class="nl">listenable:</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="n">mode</span><span class="p">,</span><span class="w">                         </span><span class="c1">// rebuilds only this subtree</span>
+<span class="w">  </span><span class="nl">builder:</span><span class="w"> </span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Column</span><span class="p">(</span><span class="nl">children:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="n">GcwChoice</span><span class="o">&lt;</span><span class="n">ExampleMode</span><span class="o">&gt;</span><span class="p">(</span><span class="nl">field:</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="n">mode</span><span class="p">,</span><span class="w"> </span><span class="nl">label:</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">l10n</span><span class="p">.</span><span class="n">commonMode</span><span class="p">,</span><span class="w"> </span><span class="nl">labelOf:</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">l10n</span><span class="p">.</span><span class="n">exampleModeLabel</span><span class="p">),</span>
+<span class="w">    </span><span class="n">GcwTextInput</span><span class="p">(</span><span class="nl">field:</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="n">input</span><span class="p">,</span><span class="w"> </span><span class="nl">label:</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">l10n</span><span class="p">.</span><span class="n">commonInput</span><span class="p">),</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">m</span><span class="p">.</span><span class="n">mode</span><span class="p">.</span><span class="n">value</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">ExampleMode</span><span class="p">.</span><span class="n">withKey</span><span class="p">)</span><span class="w">  </span><span class="c1">// m.key exists in every mode and keeps its value</span>
+<span class="w">      </span><span class="n">GcwTextInput</span><span class="p">(</span><span class="nl">field:</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="nl">label:</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">l10n</span><span class="p">.</span><span class="n">exampleKey</span><span class="p">),</span>
+<span class="w">  </span><span class="p">]),</span>
+<span class="p">),</span></code></pre></div></details>
+<h2 id="5-familien">5. Familien</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="tl-39">
+<td>TL-39</td>
+<td>Es gibt 25 Familien mit 375 Mitgliedern (<code>tools/family_members.csv</code>); 23 Mitglieder sind zugleich Ausnahmen. Eine Familie ist ein Erzeuger für <code>ToolDefinition</code> mit <strong>einer</strong> View und <strong>einem</strong> Modell (<a class="spec req" href="spec-03-framework.html#fw-93">FW-93</a>). Die Mitglieder-Tabelle ist Daten in <code>lib/tools/generated/families.g.dart</code>.</td>
+</tr>
+<tr id="tl-40">
+<td>TL-40</td>
+<td>Jedes Mitglied hat eine eigene stabile ID, eigene Texte, eigene Aliase (alte <code>longId</code>, alte ID) und gehört in dieselbe Gruppe und Kategorie wie in der Altapp (<code>parent_group</code>, <code>category</code>).</td>
+</tr>
+<tr id="tl-41">
+<td>TL-41</td>
+<td>Die Parameterwerte je Mitglied liest der Generator aus den Altkonstruktoren (<a class="spec" href="spec-09b-familien-und-gruppen.html"><code>09b-familien-und-gruppen.md</code></a> <a class="spec req" href="spec-09b-familien-und-gruppen.html#tl-b3">TL-B3</a>; offen: <a class="spec" href="spec-ai-offen.html"><code>ai/OFFEN.md</code></a> W2).</td>
+</tr>
+<tr id="tl-42">
+<td>TL-42</td>
+<td>Die 37 Zahlenfolgen erscheinen als 5 Familien (<code>numbersequence_nth</code>, <code>_range</code>, <code>_check</code>, <code>_digits</code>, <code>_containsdigits</code>) zu je 37 Mitgliedern; die ID folgt <code>&lt;präfix&gt;_numbersequence_&lt;art&gt;</code>.</td>
+</tr>
+<tr id="tl-43">
+<td>TL-43</td>
+<td>Die Hash-Analyse-Tools (<code>hashes_overview</code>, <code>hashes_identification</code>, <code>hashes_hashbreaker</code>) und die vier App-Seiten <code>mainmenu_*</code>/<code>licenses</code> sind keine Familienmitglieder.</td>
+</tr>
+<tr id="tl-44">
+<td>TL-44</td>
+<td>Das HMAC-Schlüsselfeld der Familie <code>hashes</code> trägt <code>sensitive: true</code> (<a class="spec req" href="spec-03-framework.html#fw-21">FW-21</a>).</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Familie</th>
+<th>Mitglieder</th>
+<th>davon Ausnahmen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alphabet_number_systems</code></td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>base</code></td>
+<td>7</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>bcd</code></td>
+<td>16</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>checkdigits_calculate_digit</code></td>
+<td>8</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>checkdigits_calculate_number</code></td>
+<td>8</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>checkdigits_checknumber</code></td>
+<td>8</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>countries</code></td>
+<td>5</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>crosstotal_output</code></td>
+<td>7</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>distance_bearing</code></td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>epoch_time</code></td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>gauss_weber_telegraph</code></td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>hashes</code></td>
+<td>51</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>irrationalnumbers_decimalrange</code></td>
+<td>9</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>irrationalnumbers_nthdecimal</code></td>
+<td>9</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>irrationalnumbers_search</code></td>
+<td>9</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>numbersequence_check</code></td>
+<td>37</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>numbersequence_containsdigits</code></td>
+<td>37</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>numbersequence_digits</code></td>
+<td>37</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>numbersequence_nth</code></td>
+<td>37</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>numbersequence_range</code></td>
+<td>37</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>rotation</code></td>
+<td>4</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>segmentdisplay_output</code></td>
+<td>23</td>
+<td>22</td>
+</tr>
+<tr>
+<td><code>teletypewriter</code></td>
+<td>14</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>vigenere_variants</code></td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>waypoint_projection</code></td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>Summe</strong></td>
+<td><strong>375</strong></td>
+<td><strong>23</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Basis-Widget der Altapp, variierende Parameter und Mitglieder je Familie: <a class="spec" href="spec-09b-familien-und-gruppen.html#2-familien-25"><code>09b-familien-und-gruppen.md</code> §2</a>.</p>
+<h2 id="6-symboltabellen">6. Symboltabellen</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="tl-45">
+<td>TL-45</td>
+<td>Alle Symboltabellen sind Daten (<code>SymbolTableDefinition</code>, <a class="spec req" href="spec-03-framework.html#fw-105">FW-105</a>) und teilen <strong>eine</strong> View <code>SymbolTableView</code>. Es gibt <strong>374</strong> Tabellen-Datensätze: 372 aus der Registry und 2 neue (<a class="spec dec" href="spec-ai-entscheidungen.html#d22">D22</a>). Dazu kommt <code>zamoniannumbers</code> (Klasse FULLSCREEN, <code>kind: symbolTable</code>) mit denselben Bildern wie <code>symboltables_zamonian</code>; <code>ToolRegistry.ofKind(symbolTable)</code> liefert damit 375 Einträge.</td>
+</tr>
+<tr id="tl-46">
+<td>TL-46</td>
+<td>Die Asset-Ordner <code>lib/tools/symbol_tables/_common/assets/&lt;key&gt;/</code> sind vollständig registriert: 374 Ordner, 374 Zeilen mit <code>class</code> SYMBOLTABLE oder NEW. <code>tools/coverage_check.py</code> (C5) meldet 0 Ordner ohne Registrierung.</td>
+</tr>
+<tr id="tl-47">
+<td>TL-47</td>
+<td><code>birkenbihl</code> und <code>ita1_1929</code> sind Symboltabellen (<a class="spec dec" href="spec-ai-entscheidungen.html#d22">D22</a>): <code>symboltables_birkenbihl</code> und <code>symboltables_ita1_1929</code>, Kategorie <code>symbolTables</code>, Gruppe <code>category_symbol_tables</code>, <code>placement: catalog</code>, <code>body: SymbolTableView</code>, <code>kind: symbolTable</code>. Beide Zeilen stehen in <code>tools/id_map.csv</code> (<code>class = NEW</code>).</td>
+</tr>
+<tr id="tl-48">
+<td>TL-48</td>
+<td><code>ita1_1929</code> hat <code>ita1_1929.zip</code>, <code>logo.png</code> und <code>config.file</code> (Liste <code>translate</code> mit 9 Einträgen) und in <code>en.json</code> 11 Schlüssel (<code>_title</code>, <code>_description</code>, <code>national_1</code> bis <code>national_4</code>, <code>shift_to_sign_table</code>, <code>shift_to_letter_table</code>, <code>crlf</code>, <code>linefeed</code>, <code>rest</code>). Die Schlüssel gehen wie die der übrigen Tabellen nach <code>symbolTable&lt;Key&gt;…</code> (<a class="spec req" href="spec-03-framework.html#fw-109">FW-109</a>).</td>
+</tr>
+<tr id="tl-49">
+<td>TL-49</td>
+<td><code>birkenbihl</code> hat <code>birkenbihl.zip</code> und <code>logo.png</code>, aber keine <code>config.file</code> und keine Schlüssel in <code>en.json</code>. Die ARB-Texte werden neu angelegt: <code>symbolTableBirkenbihlTitle</code> (Pflicht) und <code>symbolTableBirkenbihlDescription</code> (nur wenn ein Text vorliegt); Übersetzungen folgen über Crowdin, bis dahin gilt Englisch (<a class="spec dec" href="spec-ai-entscheidungen.html#d1">D1</a>).</td>
+</tr>
+<tr id="tl-50">
+<td>TL-50</td>
+<td>Die Schlüssel <code>symbolTable&lt;Key&gt;Title</code>, <code>…Description</code>, <code>…Sym&lt;Bild&gt;</code> und die Zuordnung <code>translate</code> erzeugt <code>tool/gen_symbol_tables.dart</code> (<a class="spec req" href="spec-03-framework.html#fw-109">FW-109</a>); der Generator bricht ab, wenn ein Bild der <code>translate</code>-Liste keinen ARB-Schlüssel hat.</td>
+</tr>
+<tr id="tl-51">
+<td>TL-51</td>
+<td>Assets liegen flach in <code>assets/symbol_tables/</code> (<code>&lt;key&gt;.zip</code>, <code>&lt;key&gt;_encryption.zip</code>, <code>&lt;key&gt;.png</code>) mit einem <code>pubspec</code>-Eintrag (<a class="spec req" href="spec-03-framework.html#fw-110">FW-110</a>, Spike <a class="spec dec" href="spec-ai-offen.html#s11">S11</a>). <code>tool/migrate_symbol_assets.dart</code> verschiebt die Dateien aller 374 Ordner; die Konfiguration (<code>config.file</code>) wandert in <code>symbol_tables.g.dart</code>, ein Manifest-Scan entfällt; geladen wird mit <code>rootBundle.load('assets/symbol_tables/$key.zip')</code>.</td>
+</tr>
+<tr id="tl-52">
+<td>TL-52</td>
+<td>Die Asset-Namen sind nach dem Zusammenführen eindeutig (die Ordnernamen sind es); der Generator prüft das.</td>
+</tr>
+<tr id="tl-53">
+<td>TL-53</td>
+<td><code>SymbolTableDefinition.painter != standard</code> schaltet das Feld <code>special_encryption</code> ein (<a class="spec req" href="spec-03-framework.html#fw-111">FW-111</a>); die fünf Painter (<code>color_honey</code>, <code>color_tokki</code>, <code>puzzle</code>, <code>stippelcode</code>, <code>tenctonese_cursive</code>) bleiben <code>CustomPainter</code> in <code>tools/symbol_tables/painters/</code>. Sechs Tabellen haben eine Sondersortierung (<code>SymbolSort</code>: <code>notes_names_altoclef</code>, <code>notes_names_bassclef</code>, <code>notes_names_trebleclef</code>, <code>notes_notevalues</code>, <code>notes_restvalues</code>, <code>trafficsigns_germany</code>).</td>
+</tr>
+<tr id="tl-54">
+<td>TL-54</td>
+<td><code>zamoniannumbers</code> ist <code>SymbolTableDefinition(id: 'zamoniannumbers', symbolKey: 'zamonian', alwaysIgnoreUnknown: true, afterDecode: decodeZamonian, beforeEncode: encodeZamonian)</code>; <code>alwaysIgnoreUnknown</code> wirkt als <code>ignore_unknown = true</code>. Es hat keine eigene View.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Kennzahlen</strong> (<code>tools/symbol_tables.csv</code> für die Registry-Tabellen; Asset-Prüfung für die neuen):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kennzahl</th>
+<th>Registry</th>
+<th>neu (<a class="spec dec" href="spec-ai-entscheidungen.html#d22">D22</a>)</th>
+<th>gesamt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tabellen</td>
+<td>372</td>
+<td>2</td>
+<td>374</td>
+</tr>
+<tr>
+<td>Zip-Archive (inkl. <code>_encryption</code>)</td>
+<td>375</td>
+<td>2</td>
+<td>377</td>
+</tr>
+<tr>
+<td>davon <code>_encryption</code>-Archive</td>
+<td>3</td>
+<td>0</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>logo.png</code></td>
+<td>372</td>
+<td>2</td>
+<td>374</td>
+</tr>
+<tr>
+<td>Logo-Bytes (Summe)</td>
+<td>297520</td>
+<td>464</td>
+<td>297984</td>
+</tr>
+<tr>
+<td>mit <code>config.file</code></td>
+<td>84</td>
+<td>1</td>
+<td>85</td>
+</tr>
+<tr>
+<td><code>case_sensitive: true</code></td>
+<td>39</td>
+<td>0</td>
+<td>39</td>
+</tr>
+<tr>
+<td>mit <code>translate</code>-Liste</td>
+<td>40</td>
+<td>1</td>
+<td>41</td>
+</tr>
+<tr>
+<td>Einträge in <code>special_mappings</code></td>
+<td>699</td>
+<td>0</td>
+<td>699</td>
+</tr>
+<tr>
+<td>Schlüssel <code>_title</code></td>
+<td>372</td>
+<td>1</td>
+<td>373</td>
+</tr>
+<tr>
+<td>Schlüssel <code>_description</code></td>
+<td>290</td>
+<td>1</td>
+<td>291</td>
+</tr>
+<tr>
+<td>Schlüssel für übersetzte Symbolnamen</td>
+<td>698</td>
+<td>9</td>
+<td>707</td>
+</tr>
+<tr>
+<td>Suchbegriffe (<code>symbolSearchStrings</code>)</td>
+<td>561</td>
+<td>0</td>
+<td>561</td>
+</tr>
+<tr>
+<td>mit Spezial-Verschlüsselung</td>
+<td>5</td>
+<td>0</td>
+<td>5</td>
+</tr>
+<tr>
+<td>mit Spezial-Sortierung</td>
+<td>6</td>
+<td>0</td>
+<td>6</td>
+</tr>
+</tbody>
+</table></div>
+<p>Die Suchbegriffe der neuen Tabellen (<code>keywords</code>) sind <code>symbol</code> plus der Tabellenname; sie stehen im ARB-Schlüssel <code>tool&lt;Id&gt;Keywords</code> (D20, §11).</p>
+<p>Option: Die Bündelung der Symboltabellen-Datensätze je Kategorie statt je Datensatz ist ein Schalter des Generators <code>gen_tool_entries</code> (<a class="spec dec" href="spec-ai-entscheidungen.html#a12">A12</a>). Sonderfälle: <code>zamoniannumbers</code> teilt die Bilder von <code>symboltables_zamonian</code>; <code>semaphore_telegraph</code> ist keine Symboltabelle (die ID kollidierte mit <code>symboltables_semaphore</code>); <code>birkenbihl</code> hat keine <code>config.file</code> und keine Übersetzungsliste.</p>
+<p><strong>Funktionen der Symboltabellen-View</strong> (alle bleiben erhalten):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="tl-55">
+<td>TL-55</td>
+<td>Moduswechsel Entschlüsseln (Standard) und Verschlüsseln als <code>GcwChoice&lt;SymbolMode&gt;</code> (Feld <code>mode</code>). Der eingegebene Text bleibt beim Moduswechsel erhalten (Feld <code>decoded</code> im Modell).</td>
+</tr>
+<tr id="tl-56">
+<td>TL-56</td>
+<td>Symbol-Raster <code>SymbolGrid</code>: adaptives Raster (<code>SliverGridDelegateWithMaxCrossAxisExtent</code>, Kachelbreite aus der Bildgröße); <code>GcwZoomPanel</code> ändert die Kachelgröße. Die Preferenzen <code>symboltables_countcolumns_portrait</code> und <code>_landscape</code> entfallen.</td>
+</tr>
+<tr id="tl-57">
+<td>TL-57</td>
+<td>Beschriftung ein/aus (Feld <code>show_overlay</code>, <code>GcwSwitch</code>); der Text steht in <code>FittedBox(scaleDown)</code> mit <code>maxLines: 2</code>; Leerzeichen erscheinen als <code>␣</code>.</td>
+</tr>
+<tr id="tl-58">
+<td>TL-58</td>
+<td>Entschlüsseln: Tippen auf ein Symbol hängt dessen Text an; drei <code>GcwIconButton</code>s (Leerzeichen, Rückschritt, Löschen); <code>afterDecode</code> zeigt Rohtext und Ergebnis als zwei Abschnitte in <code>GcwResult</code>.</td>
+</tr>
+<tr id="tl-59">
+<td>TL-59</td>
+<td>Verschlüsseln: <code>GcwTextInput</code>; <code>beforeEncode</code> läuft im Modellgetter. Die Zerlegung ist die reine Funktion <code>List&lt;int&gt; tokenize(String, SymbolTableData, {ignoreUnknown})</code> in <code>logic/</code> (gierige Suche der längsten Übereinstimmung, erst exakt, dann Großschreibung, wenn nicht <code>case_sensitive</code>).</td>
+</tr>
+<tr id="tl-60">
+<td>TL-60</td>
+<td>Der Schalter "unbekannte Zeichen ignorieren" (Feld <code>ignore_unknown</code>) ist bei <code>alwaysIgnoreUnknown</code> und im Original-Modus ausgeblendet; <code>alwaysIgnoreUnknown</code> wirkt als gesetzter Wert.</td>
+</tr>
+<tr id="tl-61">
+<td>TL-61</td>
+<td>Linienstärke (Feld <code>border_width</code>, <code>decimal</code>, −0,6 bis 1,2, Start 0,1) nur im Standardmodus; Zoom über <code>GcwZoomPanel</code>.</td>
+</tr>
+<tr id="tl-62">
+<td>TL-62</td>
+<td>PNG-Export der Verschlüsselung über <code>GcwExportPanel</code> (im Web als Download). Einen Zwischenablage-Export gibt es nicht.</td>
+</tr>
+<tr id="tl-63">
+<td>TL-63</td>
+<td>Sortierung: Zahlen zuerst, dann Text, übersetzte Schlüssel am Ende; Sonderfälle über <code>SymbolSort</code> in <code>logic/symbol_sort.dart</code>. Gemeinsame Zeichennamen (<code>kCommonSymbols</code>, Dateiname zu Zeichen) bleiben eine const-Map.</td>
+</tr>
+<tr id="tl-64">
+<td>TL-64</td>
+<td>Ein <code>GcwIconButton</code> im Raster-Kopf öffnet <code>/tool/symbol_replacer?table=&lt;key&gt;</code> (Feld <code>table</code>).</td>
+</tr>
+<tr id="tl-65">
+<td>TL-65</td>
+<td>Die Beispiel-Auswahl <code>symboltablesexamples</code> zeigt alle Logos als Raster mit "alle/keine", warnt ab 50 Auswahlen und zeigt je gewählter Tabelle den Text <code>ABC123</code> gerendert; höchstens 5 Tabellen werden gleichzeitig geladen (<code>Pool(5)</code>).</td>
+</tr>
+<tr id="tl-66">
+<td>TL-66</td>
+<td>Lizenzen je Tabelle (<code>SymbolTableDefinition.licenses</code>) erscheinen im Info-Blatt; die Suchbegriffe sind <code>keywords</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="7-unterseiten-und-tool-zu-tool-ubergaben">7. Unterseiten und Tool-zu-Tool-Übergaben</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="tl-67">
+<td>TL-67</td>
+<td>Unterseiten mit <strong>demselben</strong> Modell sind <code>ToolSubRoute(path, builder)</code> in <code>ToolDefinition.subRoutes</code>; der Pfad ist relativ zu <code>/tool/&lt;id&gt;/</code> (<a class="spec req" href="spec-03-framework.html#fw-59">FW-59</a>). Die Wurzel bleibt <code>FormBody</code> oder <code>CustomBody</code>.</td>
+</tr>
+<tr id="tl-68">
+<td>TL-68</td>
+<td>Die Übergabe von Werten an ein <strong>anderes</strong> Tool geschieht nur über Route und <code>ToolLink</code> (Feldwerte) oder <code>ToolHost.extra</code> (Objekte wie <code>MapRequest</code>, nur im Speicher). Kein Tool importiert ein anderes Tool (<a class="spec req" href="spec-03-framework.html#fw-73">FW-73</a>); das Zielmodul wird beim Öffnen nachgeladen (<a class="spec dec" href="spec-ai-entscheidungen.html#d11">D11</a>).</td>
+</tr>
+<tr id="tl-69">
+<td>TL-69</td>
+<td>Die Übergabe füllt das Zielfeld; ein Test prüft je Übergabe, dass das Feld den Wert trägt (Rezept R1).</td>
+</tr>
+<tr id="tl-70">
+<td>TL-70</td>
+<td>Eine Unterseite behält die Kategorie und die Gruppen ihres Tools.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Unterrouten (relativ zu <code>/tool/&lt;id&gt;/</code>)</th>
+<th>Übergabe an</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>randomizer_lists</code></td>
+<td>lists, lists/:listId, lists/:listId/shuffle, lists/:listId/groups</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>mathematical_constants</code></td>
+<td>constant/:key</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>periodictable</code></td>
+<td>element/:number</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>periodictable_dataview</code></td>
+<td>element/:number</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>elementsofgeocaching</code></td>
+<td>element/:key</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>elementsofgeocaching_dataview</code></td>
+<td>element/:number</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>coords_variablecoordinate</code></td>
+<td>formulas, formulas/:formulaId</td>
+<td><code>coords_openmap</code> (<code>ToolHost.extra</code>)</td>
+</tr>
+<tr>
+<td><code>formulasolver</code></td>
+<td>g/:groupId, g/:groupId/values</td>
+<td><code>coords_openmap</code> (<code>MapRequest</code>), <code>coords_variablecoordinate</code></td>
+</tr>
+<tr>
+<td><code>multidecoder</code></td>
+<td>config</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>symbol_replacer</code></td>
+<td>manual, set</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>image_colorcorrections</code></td>
+<td>full</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>binary2image</code></td>
+<td>full</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>gcwizard_script</code></td>
+<td>help</td>
+<td><code>coords_openmap</code></td>
+</tr>
+<tr>
+<td><code>symboltablesexamples</code></td>
+<td>result</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>uic_wagoncode</code></td>
+<td>–</td>
+<td><code>uic_wagoncode_vkm</code>, <code>uic_wagoncode_countrycodes</code>, <code>uic_wagoncode_freight_classification</code>, <code>uic_wagoncode_passenger_lettercodes</code></td>
+</tr>
+<tr>
+<td><code>pantonecolorcodes</code></td>
+<td>–</td>
+<td><code>colors</code> (Feld <code>color</code>)</td>
+</tr>
+<tr>
+<td><code>ralcolorcodes</code></td>
+<td>–</td>
+<td><code>colors</code> (Feld <code>color</code>)</td>
+</tr>
+<tr>
+<td><code>xkcdcolorcodes</code></td>
+<td>–</td>
+<td><code>colors</code> (Feld <code>color</code>)</td>
+</tr>
+<tr>
+<td><code>randomizer_color</code></td>
+<td>–</td>
+<td><code>colors</code> (Feld <code>color</code>)</td>
+</tr>
+<tr>
+<td><code>textanalysis_letterfrequencies</code></td>
+<td>–</td>
+<td><code>substitution</code> (Feld <code>input</code>)</td>
+</tr>
+<tr>
+<td><code>substitutionbreaker</code></td>
+<td>–</td>
+<td><code>substitution</code> (Felder <code>input</code>, Schlüssel)</td>
+</tr>
+<tr>
+<td><code>iau_constellation</code></td>
+<td>–</td>
+<td><code>iau_constellation_single</code> (<code>?constellation=&lt;code&gt;</code>, <code>linkOnly</code>)</td>
+</tr>
+<tr>
+<td><code>exif</code></td>
+<td>–</td>
+<td><code>coords_openmap</code></td>
+</tr>
+<tr>
+<td><code>wherigo</code></td>
+<td>–</td>
+<td><code>coords_openmap</code>, <code>hexviewer</code></td>
+</tr>
+<tr>
+<td><code>symboltables_&lt;key&gt;</code></td>
+<td>–</td>
+<td><code>symbol_replacer</code> (<code>?table=&lt;key&gt;</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Die Feld-IDs der Zielfelder <code>color</code> (<code>colors</code>) und <code>constellation</code> (<code>iau_constellation_single</code>) legt die Umsetzung des Zieltools fest; die Übergabe nutzt die dort definierte Feld-ID. Quelle der 13 STANDARD-Tools mit Unterseiten: <a class="spec" href="spec-09a-ausnahmen.html#12-standard-mit-unterseiten-oder-ubergabe-13"><code>09a-ausnahmen.md</code> §12</a>.</p>
+<h2 id="8-web-api-altlinks-und-aliase">8. Web-API-Altlinks und Aliase</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="tl-71">
+<td>TL-71</td>
+<td>Ein Link der Altapp hat die Form <code>https://gcwizard.net/#/&lt;tool&gt;?&lt;query&gt;</code>. <code>&lt;tool&gt;</code> ist <code>id_prefix + id</code>, ein <code>deeplinkAlias</code> oder die ID (kleingeschrieben). Alle diese Formen stehen in <code>aliases</code> und führen über <code>byIdOrAlias</code> zum Tool (<a class="spec req" href="spec-03-framework.html#fw-84">FW-84</a>).</td>
+</tr>
+<tr id="tl-72">
+<td>TL-72</td>
+<td>Der Hash-Link wird vor dem Start auf <code>/tool/&lt;id&gt;?…</code> umgeschrieben (<a class="spec" href="spec-08-web-und-plattform.html"><code>08-web-und-plattform.md</code></a> <a class="spec req" href="spec-08-web-und-plattform.html#web-37">WEB-37</a>) und öffnet die Web-Version; der neue Link <code>https://gcwizard.net/tool/&lt;id&gt;?&lt;feld&gt;=&lt;wert&gt;</code> öffnet im Web das Tool, auf Geräten mit der App die App (<a class="spec dec" href="spec-ai-entscheidungen.html#d10">D10</a>).</td>
+</tr>
+<tr id="tl-73">
+<td>TL-73</td>
+<td><strong>31</strong> Tools hatten eine Web-API (<code>GCWWebStatefulWidget</code> mit <code>apiSpecification</code>). Ihre Feld-IDs sind die alten Parameternamen (<a class="spec req" href="spec-03-framework.html#fw-26">FW-26</a>): <code>input</code>, <code>key</code>, <code>mode</code>, <code>a</code>, <code>lang</code>, <code>content</code> (Tabelle unten).</td>
+</tr>
+<tr id="tl-74">
+<td>TL-74</td>
+<td><code>mode</code> ist ein <code>pick</code>-Feld mit <code>legacyNames</code>. Die Altapp wertet <code>encode</code> als Kodieren und <strong>jeden anderen Wert</strong> als Dekodieren (nur <code>alphabetvalues</code> wertet <code>decode</code> als Dekodieren); <code>fromWire</code> liest tolerant: unbekannte Werte fallen auf den Standard des Feldes (<a class="spec req" href="spec-03-framework.html#fw-184">FW-184</a>).</td>
+</tr>
+<tr id="tl-75">
+<td>TL-75</td>
+<td><code>key</code> ist je Tool <code>text</code> oder <code>integer</code> (<code>caesar</code>: Zahl, Standard 13; ungültige Zahl fällt auf den Standard). <code>a</code> (<code>onetimepad</code>, <code>vigenere</code>) ist <code>integer</code>.</td>
+</tr>
+<tr id="tl-76">
+<td>TL-76</td>
+<td><code>lang</code> (<code>substitutionbreaker</code>) ist ein <code>pick</code>-Feld mit den Schlüsseln <code>de en nl es pl el fr ru</code>; der Altwert <code>gr</code> (kein ISO-Code, Griechisch) steht in <code>legacyNames</code> und wird zu <code>el</code>.</td>
+</tr>
+<tr id="tl-77">
+<td>TL-77</td>
+<td><code>content</code> (<code>coords_openmap</code>) ist ein eigenes Karten-Feld (gzip + Base64URL der Kartendaten); der Link öffnet die Karte nur lesend.</td>
+</tr>
+<tr id="tl-78">
+<td>TL-78</td>
+<td><code>input</code> bei <code>formulasolver</code> ist das JSON der Formelgruppe <code>{id, name, formulas[{id,name}], values[{id,key,value,type}]}</code>; <code>ToolLink</code> übergibt es an den Import, der die Gruppe <code>[Import] Name (n)</code> anlegt und die Formelebene öffnet.</td>
+</tr>
+<tr id="tl-79">
+<td>TL-79</td>
+<td><strong>A15:</strong> Der Altlink <code>pi_irrationalnumbers_decimalrange</code> öffnet das Pi-Tool. Die Kennung ist die neue ID des Pi-Tools; sie ist kein Alias von <code>tau_irrationalnumbers_decimalrange</code> (Tau trug in der Altapp aus Versehen das Präfix <code>pi_</code>). Altdaten mit dieser Kennung (Favoriten, Zähler, Multidecoder-Ketten) werden über <code>toolIdFor</code> auf das Pi-Tool abgebildet.</td>
+</tr>
+<tr id="tl-80">
+<td>TL-80</td>
+<td>Die Altapp hat 18 Tools mit <code>deeplinkAlias</code> (28 Werte, z. B. <code>rot13</code>, <code>otp</code>, <code>base64</code>, <code>roman</code>); alle stehen in <code>aliases</code>.</td>
+</tr>
+<tr id="tl-81">
+<td>TL-81</td>
+<td>Jobs aus einem Link starten nicht automatisch (<a class="spec" href="spec-08-web-und-plattform.html"><code>08-web-und-plattform.md</code></a> WEB-6): Eingaben sind gefüllt, der Startknopf hat den Fokus.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameter der 31 Tools</strong> (Quelle: <code>tools/konsol_c_data.py</code>, <code>WEBAPI</code>; Spalte <em>Aliase</em> aus <code>tools/id_map.csv</code>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Neue ID</th>
+<th>Alte <code>longId</code></th>
+<th>Klasse</th>
+<th>Parameter (= Feld-IDs)</th>
+<th>Aliase (alte ID, Deeplink)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alphabetvalues</code></td>
+<td><code>AlphabetValues_alphabetvalues</code></td>
+<td>STANDARD</td>
+<td><code>input</code>, <code>mode</code></td>
+<td><code>alphabet_values</code>, <code>av</code>, <code>buchstabenwerte</code>, <code>bww</code></td>
+</tr>
+<tr>
+<td><code>atbash</code></td>
+<td><code>Atbash_atbash</code></td>
+<td>STANDARD</td>
+<td><code>input</code></td>
+<td><code>atbasch</code></td>
+</tr>
+<tr>
+<td><code>base_base122</code></td>
+<td><code>Base122_base_base122</code></td>
+<td>STANDARD</td>
+<td><code>input</code>, <code>mode</code></td>
+<td><code>base122</code></td>
+</tr>
+<tr>
+<td><code>base_base16</code></td>
+<td><code>Base16_base_base16</code></td>
+<td>STANDARD</td>
+<td><code>input</code>, <code>mode</code></td>
+<td><code>base16</code></td>
+</tr>
+<tr>
+<td><code>base_base32</code></td>
+<td><code>Base32_base_base32</code></td>
+<td>STANDARD</td>
+<td><code>input</code>, <code>mode</code></td>
+<td><code>base32</code></td>
+</tr>
+<tr>
+<td><code>base_base58</code></td>
+<td><code>Base58_base_base58</code></td>
+<td>STANDARD</td>
+<td><code>input</code>, <code>mode</code></td>
+<td><code>base58</code></td>
+</tr>
+<tr>
+<td><code>base_base64</code></td>
+<td><code>Base64_base_base64</code></td>
+<td>STANDARD</td>
+<td><code>input</code>, <code>mode</code></td>
+<td><code>base64</code></td>
+</tr>
+<tr>
+<td><code>base_base85</code></td>
+<td><code>Base85_base_base85</code></td>
+<td>STANDARD</td>
+<td><code>input</code>, <code>mode</code></td>
+<td><code>base85</code></td>
+</tr>
+<tr>
+<td><code>base_base91</code></td>
+<td><code>Base91_base_base91</code></td>
+<td>STANDARD</td>
+<td><code>input</code>, <code>mode</code></td>
+<td><code>base91</code></td>
+</tr>
+<tr>
+<td><code>caesar</code></td>
+<td><code>Caesar_caesar</code></td>
+<td>STANDARD</td>
+<td><code>input</code>, <code>key</code>, <code>mode</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>coords_openmap</code></td>
+<td><code>MapView_coords_openmap</code></td>
+<td>FULLSCREEN</td>
+<td><code>content</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>formulasolver</code></td>
+<td><code>FormulaSolverFormulaGroups_formulasolver</code></td>
+<td>SPECIAL</td>
+<td><code>input</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>grenztruppen_535</code></td>
+<td><code>Grenztruppen535_535</code></td>
+<td>STANDARD</td>
+<td><code>input</code>, <code>key</code>, <code>mode</code></td>
+<td><code>535</code></td>
+</tr>
+<tr>
+<td><code>hva</code></td>
+<td><code>HVA_hva</code></td>
+<td>STANDARD</td>
+<td><code>input</code>, <code>key</code>, <code>mode</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>juno</code></td>
+<td><code>Juno_juno</code></td>
+<td>STANDARD</td>
+<td><code>input</code>, <code>key</code>, <code>mode</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>jupiter</code></td>
+<td><code>Jupiter_jupiter</code></td>
+<td>STANDARD</td>
+<td><code>input</code>, <code>key</code>, <code>mode</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>larrabee</code></td>
+<td><code>Larrabee_larrabee</code></td>
+<td>STANDARD</td>
+<td><code>input</code>, <code>key</code>, <code>mode</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>morse</code></td>
+<td><code>Morse_morse</code></td>
+<td>STANDARD</td>
+<td><code>input</code>, <code>mode</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>multidecoder</code></td>
+<td><code>MultiDecoder_multidecoder</code></td>
+<td>SPECIAL</td>
+<td><code>input</code></td>
+<td><code>multitool</code></td>
+</tr>
+<tr>
+<td><code>onetimepad</code></td>
+<td><code>OneTimePad_onetimepad</code></td>
+<td>STANDARD</td>
+<td><code>a</code>, <code>input</code>, <code>key</code>, <code>mode</code></td>
+<td><code>otp</code>, <code>one_time_pad</code></td>
+</tr>
+<tr>
+<td><code>playfair</code></td>
+<td><code>Playfair_playfair</code></td>
+<td>STANDARD</td>
+<td><code>input</code>, <code>key</code>, <code>mode</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>romannumbers</code></td>
+<td><code>RomanNumbers_romannumbers</code></td>
+<td>STANDARD</td>
+<td><code>input</code>, <code>mode</code></td>
+<td><code>roman</code></td>
+</tr>
+<tr>
+<td><code>rotation_general</code></td>
+<td><code>RotationGeneral_rotation_general</code></td>
+<td>STANDARD</td>
+<td><code>input</code>, <code>key</code></td>
+<td><code>rotation</code>, <code>rot</code>, <code>rotx</code></td>
+</tr>
+<tr>
+<td><code>rotation_rot13</code></td>
+<td><code>Rot13_rotation_rot13</code></td>
+<td>STANDARD</td>
+<td><code>input</code></td>
+<td><code>rot13</code></td>
+</tr>
+<tr>
+<td><code>rotation_rot18</code></td>
+<td><code>Rot18_rotation_rot18</code></td>
+<td>STANDARD</td>
+<td><code>input</code></td>
+<td><code>rot18</code></td>
+</tr>
+<tr>
+<td><code>rotation_rot47</code></td>
+<td><code>Rot47_rotation_rot47</code></td>
+<td>STANDARD</td>
+<td><code>input</code></td>
+<td><code>rot47</code></td>
+</tr>
+<tr>
+<td><code>rotation_rot5</code></td>
+<td><code>Rot5_rotation_rot5</code></td>
+<td>STANDARD</td>
+<td><code>input</code></td>
+<td><code>rot5</code></td>
+</tr>
+<tr>
+<td><code>substitutionbreaker</code></td>
+<td><code>SubstitutionBreaker_substitutionbreaker</code></td>
+<td>STANDARD</td>
+<td><code>input</code>, <code>lang</code></td>
+<td><code>substitution_breaker</code>, <code>substbreaker</code>, <code>substbreak</code>, <code>subst_breaker</code>, <code>subst_break</code></td>
+</tr>
+<tr>
+<td><code>tapir</code></td>
+<td><code>Tapir_tapir</code></td>
+<td>STANDARD</td>
+<td><code>input</code>, <code>key</code>, <code>mode</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>vigenere</code></td>
+<td><code>Vigenere_vigenere</code></td>
+<td>STANDARD</td>
+<td><code>a</code>, <code>input</code>, <code>key</code>, <code>mode</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>zebra</code></td>
+<td><code>Zebra_zebra</code></td>
+<td>STANDARD</td>
+<td><code>input</code>, <code>key</code>, <code>mode</code></td>
+<td>–</td>
+</tr>
+</tbody>
+</table></div>
+<p>Parameter und Häufigkeit: <code>input</code> 30, <code>mode</code> 21, <code>key</code> 12, <code>a</code> 2, <code>lang</code> 1, <code>content</code> 1 (Summe über alle Tools).</p>
+<h2 id="9-lizenzen-und-quellenangaben">9. Lizenzen und Quellenangaben</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="tl-82">
+<td>TL-82</td>
+<td>Quellenangaben sind Pflichtangaben (Namensnennung, Genehmigung). Sie bleiben vollständig erhalten. <code>ToolDefinition.licenses</code> ist eine <code>List&lt;ToolLicense&gt;</code> (<a class="spec req" href="spec-03-framework.html#fw-62">FW-62</a>); <code>SymbolTableDefinition.licenses</code> für Symboltabellen.</td>
+</tr>
+<tr id="tl-83">
+<td>TL-83</td>
+<td><code>ToolLicense</code> ist sealed mit <strong>11</strong> Untertypen: <code>OnlineArticle</code>, <code>Font</code>, <code>CodeLibrary</code>, <code>PortedCode</code>, <code>Image</code>, <code>PrivatePermission</code>, <code>OnlineBook</code>, <code>OfflineBook</code>, <code>OfflineArticle</code>, <code>API</code>, <code>File</code> (<a class="spec dec" href="spec-ai-entscheidungen.html#a8">A8</a>). Jeder Untertyp liefert <code>fields()</code> als Liste von <code>(label, value, url?)</code>; fehlende Felder entfallen.</td>
+</tr>
+<tr id="tl-84">
+<td>TL-84</td>
+<td>Die Anzeige ist eine Liste (<code>GcwLicenseList</code>, <a class="spec" href="spec-04-ui-kit.html#87-gcwlicenselist"><code>04-ui-kit.md</code> §8.7</a>): je Eintrag Typ, Titel, Autor, Datum, Quelle, Genehmigung. Sie erscheint im Tool-Menü unter "Lizenzen", nur wenn die Liste nicht leer ist.</td>
+</tr>
+<tr id="tl-85">
+<td>TL-85</td>
+<td>Die Daten sind Code-Daten (Eigennamen, Titel, URLs), keine ARB-Texte. Der Lizenztyp der Quelle (<code>ToolLicenseType</code>: MIT, Apache 2.0, CC BY …) bleibt ein Enum mit Anzeigename.</td>
+</tr>
+<tr id="tl-86">
+<td>TL-86</td>
+<td>Die Altdaten gehen nicht verloren: <code>tool/migrate_licenses.dart</code> liest <code>licenses:</code> aus <code>registry.dart</code> (<code>tool_inventory.csv</code>: 562 Einträge mit <code>licenses:</code>) und schreibt sie als Dart-Daten in das Modul des jeweiligen Tools.</td>
+</tr>
+<tr id="tl-87">
+<td>TL-87</td>
+<td>Die Gesamtzahl der Quellenangaben bleibt bei der Migration gleich (Zählung <code>ToolLicense&lt;Typ&gt;(</code> vorher und nachher, Abnahme).</td>
+</tr>
+</tbody>
+</table></div>
+<p>Anzahl je Typ (Konstruktoraufrufe <code>ToolLicense&lt;Typ&gt;(</code> in <code>lib/</code>, ohne die Typdatei <code>tool_license_types.dart</code>; Felder aus der Altklasse, <code>?</code> = optional):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Typ</th>
+<th>Anzahl</th>
+<th>Felder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OnlineArticle</td>
+<td>295</td>
+<td><code>author</code>, <code>title</code>, <code>customComment?</code>, <code>privatePermission?</code>, <code>year?</code>, <code>month?</code>, <code>day?</code>, <code>publisher?</code>, <code>sourceUrl</code>, <code>licenseUrl?</code>, <code>licenseType?</code></td>
+</tr>
+<tr>
+<td>Font</td>
+<td>89</td>
+<td><code>author</code>, <code>title</code>, <code>customComment?</code>, <code>privatePermission?</code>, <code>version?</code>, <code>sourceUrl</code>, <code>licenseUrl?</code>, <code>licenseType</code>, <code>year?</code>, <code>month?</code>, <code>day?</code></td>
+</tr>
+<tr>
+<td>CodeLibrary</td>
+<td>61</td>
+<td><code>author</code>, <code>title</code>, <code>customComment?</code>, <code>privatePermission?</code>, <code>version?</code>, <code>sourceUrl</code>, <code>licenseUrl?</code>, <code>licenseType</code>, <code>year?</code>, <code>month?</code>, <code>day?</code></td>
+</tr>
+<tr>
+<td>PortedCode</td>
+<td>39</td>
+<td><code>author</code>, <code>title</code>, <code>customComment?</code>, <code>privatePermission?</code>, <code>version?</code>, <code>sourceUrl</code>, <code>licenseUrl?</code>, <code>licenseType</code>, <code>year?</code>, <code>month?</code>, <code>day?</code></td>
+</tr>
+<tr>
+<td>Image</td>
+<td>36</td>
+<td><code>author</code>, <code>title</code>, <code>customComment?</code>, <code>privatePermission?</code>, <code>sourceUrl</code>, <code>licenseUrl?</code>, <code>licenseType</code>, <code>useType?</code>, <code>version?</code>, <code>year?</code>, <code>month?</code>, <code>day?</code></td>
+</tr>
+<tr>
+<td>PrivatePermission</td>
+<td>32</td>
+<td><code>medium</code>, <code>permissionYear</code>, <code>permissionMonth?</code>, <code>permissionDay?</code>, <code>permissionAuthor?</code></td>
+</tr>
+<tr>
+<td>OnlineBook</td>
+<td>20</td>
+<td><code>author</code>, <code>title</code>, <code>customComment?</code>, <code>privatePermission?</code>, <code>isbn?</code>, <code>year?</code>, <code>month?</code>, <code>day?</code>, <code>publisher?</code>, <code>sourceUrl</code>, <code>licenseUrl?</code>, <code>licenseType?</code></td>
+</tr>
+<tr>
+<td>OfflineBook</td>
+<td>17</td>
+<td><code>author</code>, <code>title</code>, <code>customComment?</code>, <code>privatePermission?</code>, <code>isbn?</code>, <code>year?</code>, <code>month?</code>, <code>day?</code>, <code>publisher?</code></td>
+</tr>
+<tr>
+<td>OfflineArticle</td>
+<td>6</td>
+<td><code>author</code>, <code>title</code>, <code>customComment?</code>, <code>privatePermission?</code>, <code>year?</code>, <code>month?</code>, <code>day?</code>, <code>publisher?</code></td>
+</tr>
+<tr>
+<td>API</td>
+<td>3</td>
+<td><code>author</code>, <code>title</code>, <code>customComment?</code>, <code>privatePermission?</code>, <code>version?</code>, <code>sourceUrl</code>, <code>licenseUrl?</code>, <code>licenseType</code>, <code>year?</code>, <code>month?</code>, <code>day?</code></td>
+</tr>
+<tr>
+<td>File</td>
+<td>1</td>
+<td><code>author</code>, <code>title</code>, <code>customComment?</code>, <code>privatePermission?</code>, <code>sourceUrl</code>, <code>licenseUrl?</code>, <code>licenseType</code>, <code>useType?</code>, <code>version?</code>, <code>year?</code>, <code>month?</code>, <code>day?</code></td>
+</tr>
+<tr>
+<td><strong>Summe</strong></td>
+<td><strong>599</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-multi-decoder-adapter">10. Multi-Decoder-Adapter</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="tl-88">
+<td>TL-88</td>
+<td><code>multidecoder</code> führt konfigurierbar viele Verfahren auf einer Eingabe aus (<a class="spec" href="spec-09a-ausnahmen.html#9-unterseiten-4"><code>09a-ausnahmen.md</code> §9</a>). Es gibt <strong>47</strong> Adapter (<code>tools/multidecoder_adapters.csv</code>). Ein Adapter ist ein Datensatz <code>MultiDecoderAdapter { adapterId, toolId, optionFields, decode(input, key, options) }</code>.</td>
+</tr>
+<tr id="tl-89">
+<td>TL-89</td>
+<td>Die Optionen eines Adapters sind <code>ToolField</code>s; die Konfigurationsseite baut ihre Eingabe daraus. Es gibt kein handgeschriebenes Widget je Adapter.</td>
+</tr>
+<tr id="tl-90">
+<td>TL-90</td>
+<td>Alle Adapter stehen in <strong>einer</strong> Liste <code>multidecoder_adapters.g.dart</code>, erzeugt aus <code>tools/multidecoder_adapters.csv</code>. Die Registrierung an vier Stellen der Altapp entfällt.</td>
+</tr>
+<tr id="tl-91">
+<td>TL-91</td>
+<td>Gespeichert wird je Eintrag <code>{id, name, decoderFunctionName, options[]}</code> (<a class="spec" href="spec-06-zustand.html"><code>06-zustand.md</code></a> <a class="spec req" href="spec-06-zustand.html#st-202">ST-202</a>). <code>decoderFunctionName</code> ist der Altwert <code>multidecoder_tool_&lt;name&gt;_title</code>; die Migration bildet ihn über die Spalte <code>old_internal_name</code> auf <code>adapter_id</code> ab. Unbekannte Werte werden verworfen und gezählt.</td>
+</tr>
+<tr id="tl-92">
+<td>TL-92</td>
+<td>Die Standardkette (25 ROT-Einträge und vorkonfigurierte Tools) wird als Datenliste übernommen.</td>
+</tr>
+<tr id="tl-93">
+<td>TL-93</td>
+<td>Ein Adapter, der <code>Future&lt;String&gt;</code> oder <code>Future&lt;Uint8List&gt;</code> liefert (<code>binary2image</code>), läuft als <code>GcwTask</code>. Ein Fehler eines Adapters erscheint als Hinweiszeile in seiner Karte (<code>AppException</code>) und bricht nie die ganze Seite ab.</td>
+</tr>
+<tr id="tl-94">
+<td>TL-94</td>
+<td>Zuordnung zu Tools: 31 Adapter haben genau ein Tool (<code>exact</code>), 3 ein verwandtes (<code>contains</code>), 3 mehrere (<code>ambiguous</code>, Auswahl über die Optionen des Adapters), 10 kein eigenes Tool (<code>none</code>; sie bleiben Adapter ohne Tool-Seite).</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th><code>adapter_id</code></th>
+<th>Altwert (<code>decoderFunctionName</code>)</th>
+<th>Tool-ID(s)</th>
+<th>Zuordnung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>rotation</code></td>
+<td><code>multidecoder_tool_rotation_title</code></td>
+<td><code>rotation_general</code>, <code>rotation_rot123</code>, <code>rotation_rot13</code>, <code>rotation_rot18</code></td>
+<td>ambiguous</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>rot5</code></td>
+<td><code>multidecoder_tool_rot5_title</code></td>
+<td><code>rotation_rot5</code></td>
+<td>contains</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>rot18</code></td>
+<td><code>multidecoder_tool_rot18_title</code></td>
+<td><code>rotation_rot18</code></td>
+<td>contains</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>rot47</code></td>
+<td><code>multidecoder_tool_rot47_title</code></td>
+<td><code>rotation_rot47</code></td>
+<td>contains</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>reverse</code></td>
+<td><code>multidecoder_tool_reverse_title</code></td>
+<td><code>reverse</code></td>
+<td>exact</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>atbash</code></td>
+<td><code>multidecoder_tool_atbash_title</code></td>
+<td><code>atbash</code></td>
+<td>exact</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>alphabetvalues</code></td>
+<td><code>multidecoder_tool_alphabetvalues_title</code></td>
+<td><code>alphabetvalues</code></td>
+<td>exact</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>atomicnumbers</code></td>
+<td><code>multidecoder_tool_atomicnumbers_title</code></td>
+<td>–</td>
+<td>none</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>ascii</code></td>
+<td><code>multidecoder_tool_ascii_title</code></td>
+<td>–</td>
+<td>none</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>numeralbases</code></td>
+<td><code>multidecoder_tool_numeralbases_title</code></td>
+<td><code>numeralbases</code></td>
+<td>exact</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>base</code></td>
+<td><code>multidecoder_tool_base_title</code></td>
+<td><code>base_base122</code>, <code>base_base16</code>, <code>base_base32</code>, <code>base_base58</code></td>
+<td>ambiguous</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>braille_dot_numbers</code></td>
+<td><code>multidecoder_tool_braille_dot_numbers_title</code></td>
+<td><code>brailledotnumbers</code></td>
+<td>exact</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>coordinateformats</code></td>
+<td><code>multidecoder_tool_coordinateformats_title</code></td>
+<td>–</td>
+<td>none</td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>bacon</code></td>
+<td><code>multidecoder_tool_bacon_title</code></td>
+<td><code>bacon</code></td>
+<td>exact</td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>gccode</code></td>
+<td><code>multidecoder_tool_gccode_title</code></td>
+<td><code>gccode</code></td>
+<td>exact</td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>bcd</code></td>
+<td><code>multidecoder_tool_bcd_title</code></td>
+<td>–</td>
+<td>none</td>
+</tr>
+<tr>
+<td>17</td>
+<td><code>kenny</code></td>
+<td><code>multidecoder_tool_kenny_title</code></td>
+<td><code>kenny</code></td>
+<td>exact</td>
+</tr>
+<tr>
+<td>18</td>
+<td><code>enclosedareas</code></td>
+<td><code>multidecoder_tool_enclosedareas_title</code></td>
+<td><code>enclosedareas</code></td>
+<td>exact</td>
+</tr>
+<tr>
+<td>19</td>
+<td><code>beghilos</code></td>
+<td><code>multidecoder_tool_beghilos_title</code></td>
+<td><code>beghilos</code></td>
+<td>exact</td>
+</tr>
+<tr>
+<td>20</td>
+<td><code>segmentdisplay</code></td>
+<td><code>multidecoder_tool_segmentdisplay_title</code></td>
+<td><code>segmentdisplay_14segments</code>, <code>segmentdisplay_16segments</code>, <code>segmentdisplay_7segments</code></td>
+<td>ambiguous</td>
+</tr>
+<tr>
+<td>21</td>
+<td><code>vanity_multitap</code></td>
+<td><code>multidecoder_tool_vanity_multitap_title</code></td>
+<td><code>vanity_multitap</code></td>
+<td>exact</td>
+</tr>
+<tr>
+<td>22</td>
+<td><code>vanity_numbersearch</code></td>
+<td><code>multidecoder_tool_vanity_numbersearch_title</code></td>
+<td>–</td>
+<td>none</td>
+</tr>
+<tr>
+<td>23</td>
+<td><code>romannumbers</code></td>
+<td><code>multidecoder_tool_romannumbers_title</code></td>
+<td><code>romannumbers</code></td>
+<td>exact</td>
+</tr>
+<tr>
+<td>24</td>
+<td><code>binary2image</code></td>
+<td><code>multidecoder_tool_binary2image_title</code></td>
+<td><code>binary2image</code></td>
+<td>exact</td>
+</tr>
+<tr>
+<td>25</td>
+<td><code>keyboardlayout</code></td>
+<td><code>multidecoder_tool_keyboardlayout_title</code></td>
+<td>–</td>
+<td>none</td>
+</tr>
+<tr>
+<td>26</td>
+<td><code>keyboardnumbers</code></td>
+<td><code>multidecoder_tool_keyboardnumbers_title</code></td>
+<td>–</td>
+<td>none</td>
+</tr>
+<tr>
+<td>27</td>
+<td><code>wasd</code></td>
+<td><code>multidecoder_tool_wasd_title</code></td>
+<td><code>wasd</code></td>
+<td>exact</td>
+</tr>
+<tr>
+<td>28</td>
+<td><code>ccitt1</code></td>
+<td><code>multidecoder_tool_ccitt1_title</code></td>
+<td>–</td>
+<td>none</td>
+</tr>
+<tr>
+<td>29</td>
+<td><code>ccitt2</code></td>
+<td><code>multidecoder_tool_ccitt2_title</code></td>
+<td>–</td>
+<td>none</td>
+</tr>
+<tr>
+<td>30</td>
+<td><code>chronogram</code></td>
+<td><code>multidecoder_tool_chronogram_title</code></td>
+<td><code>chronogram</code></td>
+<td>exact</td>
+</tr>
+<tr>
+<td>31</td>
+<td><code>playfair</code></td>
+<td><code>multidecoder_tool_playfair_title</code></td>
+<td><code>playfair</code></td>
+<td>exact</td>
+</tr>
+<tr>
+<td>32</td>
+<td><code>polybios</code></td>
+<td><code>multidecoder_tool_polybios_title</code></td>
+<td><code>polybios</code></td>
+<td>exact</td>
+</tr>
+<tr>
+<td>33</td>
+<td><code>pokemon_code</code></td>
+<td><code>pokemon_code_title</code></td>
+<td><code>pokemon_code</code></td>
+<td>exact</td>
+</tr>
+<tr>
+<td>34</td>
+<td><code>tapir</code></td>
+<td><code>multidecoder_tool_tapir_title</code></td>
+<td><code>tapir</code></td>
+<td>exact</td>
+</tr>
+<tr>
+<td>35</td>
+<td><code>ragbaby</code></td>
+<td><code>multidecoder_tool_ragbaby_title</code></td>
+<td><code>ragbaby</code></td>
+<td>exact</td>
+</tr>
+<tr>
+<td>36</td>
+<td><code>onetimepad</code></td>
+<td><code>multidecoder_tool_onetimepad_title</code></td>
+<td><code>onetimepad</code></td>
+<td>exact</td>
+</tr>
+<tr>
+<td>37</td>
+<td><code>vigenere</code></td>
+<td><code>multidecoder_tool_vigenere_title</code></td>
+<td><code>vigenere</code></td>
+<td>exact</td>
+</tr>
+<tr>
+<td>38</td>
+<td><code>beatnik</code></td>
+<td><code>beatnik_title</code></td>
+<td><code>beatnik</code></td>
+<td>exact</td>
+</tr>
+<tr>
+<td>39</td>
+<td><code>esotericlanguage_brainfk_derivate</code></td>
+<td><code>multidecoder_tool_esotericlanguage_brainfk_derivate_title</code></td>
+<td>–</td>
+<td>none</td>
+</tr>
+<tr>
+<td>40</td>
+<td><code>chef</code></td>
+<td><code>chef_title</code></td>
+<td><code>chef</code></td>
+<td>exact</td>
+</tr>
+<tr>
+<td>41</td>
+<td><code>cow</code></td>
+<td><code>cow_title</code></td>
+<td><code>cow</code></td>
+<td>exact</td>
+</tr>
+<tr>
+<td>42</td>
+<td><code>deadfish</code></td>
+<td><code>deadfish_title</code></td>
+<td><code>deadfish</code></td>
+<td>exact</td>
+</tr>
+<tr>
+<td>43</td>
+<td><code>hohoho</code></td>
+<td><code>hohoho_title</code></td>
+<td><code>hohoho</code></td>
+<td>exact</td>
+</tr>
+<tr>
+<td>44</td>
+<td><code>karol_robot</code></td>
+<td><code>karol_robot_title</code></td>
+<td><code>karol_robot</code></td>
+<td>exact</td>
+</tr>
+<tr>
+<td>45</td>
+<td><code>malbolge</code></td>
+<td><code>malbolge_title</code></td>
+<td><code>malbolge</code></td>
+<td>exact</td>
+</tr>
+<tr>
+<td>46</td>
+<td><code>whitespace_language</code></td>
+<td><code>whitespace_language_title</code></td>
+<td><code>whitespace_language</code></td>
+<td>exact</td>
+</tr>
+<tr>
+<td>47</td>
+<td><code>echo</code></td>
+<td><code>multidecoder_tool_echo_title</code></td>
+<td><code>echo</code></td>
+<td>exact</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="11-datenbeschriftungen-d21-und-suchtexte-d20">11. Datenbeschriftungen (D21) und Suchtexte (D20)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="tl-95">
+<td>TL-95</td>
+<td>Datenbeschriftungen (Elemente, Farben, Wetter, UIC, Alphabete, Symbolnamen und weitere, rund 560 dynamische Zugriffe in 358 Ausdrücken, davon 80 zusammengesetzt; <code>tools/audit_out_04.txt</code>) bleiben in ARB (D21, <a class="spec req" href="spec-02-theme-schrift-sprache.html#thm-90">THM-90</a>). Es gibt keinen zweiten Satz JSON-Dateien.</td>
+</tr>
+<tr id="tl-96">
+<td>TL-96</td>
+<td>Der Generator <code>tool/gen_l10n_tables.dart</code> erzeugt je Datenbereich eine typisierte Zuordnung Daten-ID → <code>L10nLabel</code> in <code>lib/tools/generated/l10n_tables.g.dart</code> (<a class="spec req" href="spec-02-theme-schrift-sprache.html#thm-85">THM-85</a>). Die Daten tragen nur die Daten-ID.</td>
+</tr>
+<tr id="tl-97">
+<td>TL-97</td>
+<td>Eingabe des Generators: <code>key_map.csv</code> (aus <code>tool/i18n_to_arb.dart</code>), die ARB-Dateien und die Liste der Datenbereiche. Er bricht ab, wenn ein Eintrag auf einen fehlenden ARB-Schlüssel zeigt (<a class="spec req" href="spec-02-theme-schrift-sprache.html#thm-86">THM-86</a>). Ein Test prüft, dass jede Daten-ID einen Eintrag hat.</td>
+</tr>
+<tr id="tl-98">
+<td>TL-98</td>
+<td>Die Datenbereiche der Tools (Wochentage, Alphabete, Länder, Farben, Elemente, Wetter, UIC, Hochzeit, RAL, Periodensystem, Symbolnamen) stehen in der Klassifikationsliste des Skripts (<a class="spec req" href="spec-02-theme-schrift-sprache.html#thm-89">THM-89</a>); je Bereich entsteht eine Zuordnung.</td>
+</tr>
+<tr id="tl-99">
+<td>TL-99</td>
+<td>Suchbegriffe sind Teil der Übersetzungen (<a class="spec dec" href="spec-ai-entscheidungen.html#d20">D20</a>): <code>ToolTexts.keywords</code> kommt aus dem ARB-Schlüssel <code>tool&lt;Id&gt;Keywords</code>, kommagetrennt, je Sprache (<a class="spec req" href="spec-02-theme-schrift-sprache.html#thm-91">THM-91</a>). Es gibt keine eigenen Suchtext-Dateien.</td>
+</tr>
+<tr id="tl-100">
+<td>TL-100</td>
+<td><code>tool/i18n_to_arb.dart</code> überführt die 24 Altdateien <code>searchstrings/assets/*.json</code> (1,23 MB; <code>tools/audit_out_08.txt</code>) und die <code>searchKeys</code> der Registry (804 Listen, 1 115 Einträge, 534 verschiedene; <code>tools/audit_out_07.txt</code>) in <code>tool&lt;Id&gt;Keywords</code> (<a class="spec req" href="spec-02-theme-schrift-sprache.html#thm-92">THM-92</a>). Sprachneutrale Begriffe aus <code>common.json</code> landen in <code>en</code> und werden in jede Sprache kopiert, solange keine Übersetzung existiert.</td>
+</tr>
+<tr id="tl-101">
+<td>TL-101</td>
+<td>24 Schlüssel stehen in keiner Datei (<code>befunge</code>, <code>numbersequence_sphenicnumberselection</code>, <code>paudecimalrange</code>, <code>paunthdecimal</code>, <code>pausearch</code>, ein leerer Eintrag u. a.; <code>tools/audit_out_11.txt</code>). Der Generator meldet sie; ihr Tool erhält ein leeres <code>keywords</code> oder einen von Hand gepflegten Begriff.</td>
+</tr>
+<tr id="tl-102">
+<td>TL-102</td>
+<td>Die Texte jedes Tool-Eintrags (<code>title</code>, <code>description</code>, <code>example</code>, <code>keywords</code>) erzeugt <code>tool/gen_tool_entries.dart</code> nach der Schlüsselregel <code>tool&lt;Id&gt;Title/Description/Example/Keywords</code> (<a class="spec req" href="spec-03-framework.html#fw-70">FW-70</a>, <a class="spec req" href="spec-02-theme-schrift-sprache.html#thm-83">THM-83</a>).</td>
+</tr>
+<tr id="tl-103">
+<td>TL-103</td>
+<td>Die Normalisierung der Suche (<code>normalizeSearch</code>) ist eine reine Funktion in <code>core/</code> (<a class="spec req" href="spec-02-theme-schrift-sprache.html#thm-93">THM-93</a>).</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="12-fachwidgets-und-koordinatenformate">12. Fachwidgets und Koordinatenformate</h2>
+<h3 id="121-fachwidgets">12.1 Fachwidgets</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="tl-104">
+<td>TL-104</td>
+<td>Fachwidgets liegen in <code>lib/tools/_shared/</code>, bauen auf <code>ui_kit</code> auf und dürfen von mehreren Tools genutzt werden (<a class="spec req" href="spec-04-ui-kit.html#ui-410">UI-410</a> bis <a class="spec req" href="spec-04-ui-kit.html#ui-412">UI-412</a>). Sie importieren aus <code>ui_kit</code> nur den Barrel.</td>
+</tr>
+<tr id="tl-105">
+<td>TL-105</td>
+<td><code>GcwPainterView({required CustomPainter painter, required Size size, ValueNotifier&lt;double&gt;? scale, String? exportName, String? semanticLabel})</code> (UI-403) zeigt eine Zeichnung mit Zoom und optionalem PNG-Export; das Seitenverhältnis folgt <code>size</code>; <code>semanticLabel</code> ist Pflicht für Bilder. Genutzt von allen <code>FormBody+Painter</code>-Tools (35 Zeilen) und von <code>grid</code>.</td>
+</tr>
+<tr id="tl-106">
+<td>TL-106</td>
+<td><code>GcwPixelGrid</code> (UI-404): Zellen antippen oder ziehen, Zustände, Größe; Zustandsfarben sind Datenfarben (<code>// GCW-DATA-COLOR</code>, A13). Genutzt von <code>tupper_formula</code>, <code>gameoflife</code>, <code>logicalsupporter</code>, <code>machine_identification_code</code>, <code>grid</code>. Große Raster (640 × 480) nutzen ein Offscreen-Bitmap und rechnen Position zu Zelle (Spike <a class="spec dec" href="spec-ai-offen.html#s16">S16</a>).</td>
+</tr>
+<tr id="tl-107">
+<td>TL-107</td>
+<td><code>GcwBoardEditor</code> (UI-405): Spielbrett mit Eingabe je Zelle; jede Zelle ist fokussierbar (<code>FocusableActionDetector</code>) mit Hover und Tastatur; der Ziffernblock ist ein <code>showGcwSheet</code>. Genutzt von <code>sudokusolver</code>, <code>wordokusolver</code>, <code>tridokusolver</code>, <code>numberpyramidsolver</code>, <code>nonogramsolver</code>. Die Zellen sind auf <code>compact</code> mindestens 48 dp (sonst Zoom oder Scroll).</td>
+</tr>
+<tr id="tl-108">
+<td>TL-108</td>
+<td><code>GcwKeyPad</code> (UI-406): Tastenblock als <code>Wrap</code>, Tasten mindestens 48 dp. Genutzt von <code>wasd</code>.</td>
+</tr>
+<tr id="tl-109">
+<td>TL-109</td>
+<td><code>GcwElementGrid</code> (UI-407): große Kachelfläche, waagerecht scrollbar mit sichtbarem <code>Scrollbar</code> im Web, Zoom über <code>GcwZoomPanel</code>-Regeln. Genutzt von <code>periodictable</code>, <code>elementsofgeocaching</code>.</td>
+</tr>
+<tr id="tl-110">
+<td>TL-110</td>
+<td><code>FormulaText</code> (UI-408): farbige Formel (Zahl, Variable, Operator, Fehler) mit Auswahl, Farben aus den Formelrollen; Fehlerstellen zusätzlich unterstrichen. Genutzt von <code>formulasolver</code>.</td>
+</tr>
+<tr id="tl-111">
+<td>TL-111</td>
+<td><code>GcwMapView</code> (UI-409): Karte im <code>Stack</code> mit schwebenden Knöpfen; Quellenangabe (OSM) ist Pflicht und verlinkt. Das Mapbox-Token ist offen (<a class="spec dec" href="spec-ai-entscheidungen.html#d5">D5</a>) und wird hier nicht vorweggenommen. Genutzt von <code>coords_openmap</code>; die Aufrufer aus anderen Tools übergeben ein <code>MapRequest</code> über <code>ToolHost.extra</code> (§7). <code>MapPoint</code>, <code>MapPolyline</code>, <code>MapLine</code>, <code>MapCircle</code> sind reine Dart-Modelle in <code>logic/</code> (<a class="spec dec" href="spec-ai-entscheidungen.html#d9">D9</a>).</td>
+</tr>
+<tr id="tl-112">
+<td>TL-112</td>
+<td><code>SymbolTableView</code>, <code>SymbolGrid</code>, <code>SymbolPainters</code>: Symboltabellen (§6). <code>GcwCodeEditor</code> (<a class="spec" href="spec-04-ui-kit.html#32-gcwcodeeditor"><code>04-ui-kit.md</code> §3.2</a>) dient <code>gcwizard_script</code> und <code>wherigo</code>; der Beeper von <code>gcwizard_script</code> spielt über <code>AudioAdapter</code>.</td>
+</tr>
+<tr id="tl-113">
+<td>TL-113</td>
+<td>Die Karte ist die einzige Ausnahme mit eigenem Verhalten je <code>WindowClass</code>: Menü und Panels verzweigen nach <code>windowClassOf(context)</code>, die Karte selbst bleibt vollflächig.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="122-koordinatenformate-w1">12.2 Koordinatenformate (W1)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="tl-114">
+<td>TL-114</td>
+<td>Es gibt <strong>30</strong> Koordinatenformate (<code>CoordinateFormatKey</code>, Reihenfolge der Auswertung beim Erkennen eines Textes: DMS, DMM, DEC, UTM, MGRS, die Wherigo-Formate, XYZ, die Gitter, … , <code>geohash</code> zuletzt). Das Format <code>ALL</code> ist kein Format.</td>
+</tr>
+<tr id="tl-115">
+<td>TL-115</td>
+<td>Der stabile Schlüssel eines Formats ist sein bisheriger <code>persistenceKey</code> (<code>coords_&lt;name&gt;</code>); er bleibt Wert von <code>default_format</code> (<a class="spec" href="spec-06-zustand.html"><code>06-zustand.md</code></a>) und Parameter der Web-API des Format-Wandlers. Untertypen haben den Schlüssel des Formats plus Suffix (Tabelle).</td>
+</tr>
+<tr id="tl-116">
+<td>TL-116</td>
+<td><code>GcwCoordinateInput</code> und <code>GcwCoordinateOutput</code> enthalten keine Formatliste (<a class="spec req" href="spec-04-ui-kit.html#ui-160">UI-160</a>). Die Formatliste liefert <code>logic/</code> über eine Funktion <code>List&lt;CoordinateFormatInfo&gt; coordinateFormats()</code> mit Schlüssel, Titel (ARB, Datenbeschriftung D21) und Teilfeldern; die Widgets lesen nur diese Liste.</td>
+</tr>
+<tr id="tl-117">
+<td>TL-117</td>
+<td>Ein Format mit Untertypen (<code>GAUSS_KRUEGER</code>, <code>LAMBERT</code>, <code>S2CELLS_HILBERT</code>, <code>SLIPPY_MAP</code>, <code>MAPCODE</code>) zeigt den Untertyp als zweite Auswahl (<code>GcwChoice</code>) unter dem Format.</td>
+</tr>
+<tr id="tl-118">
+<td>TL-118</td>
+<td>Die Teilfelder je Format sind <code>ToolField</code>s des Eingabe-Widgets: Zahlen sind <code>decimal</code> oder <code>integer</code>, Texte <code>text</code>. Das Widget schreibt den eingegebenen Wert als Text in das Feld des Tools (<code>toWire</code>).</td>
+</tr>
+<tr id="tl-119">
+<td>TL-119</td>
+<td>Die Teilfeldnamen der Tabelle stammen aus den Koordinatenklassen der Altapp (Felder der Klasse <code>…Coordinate</code>); für die Wherigo-Formate und <code>xyz</code> nennt die Tabelle die Anzahl der Zahlen. Die stabilen Schlüssel der Teilfelder sind offen (<a class="spec" href="spec-ai-offen.html"><code>ai/OFFEN.md</code></a> W1); sie werden vor dem Bau von <code>GcwCoordinateInput</code> in der Tabelle ergänzt.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Schlüssel (<code>persistenceKey</code>)</th>
+<th>Altes Enum</th>
+<th>Teilfelder</th>
+<th>Untertypen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>coords_dec</code></td>
+<td><code>DEC</code></td>
+<td>Breite, Länge (Dezimalgrad)</td>
+<td>–</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>coords_dmm</code></td>
+<td><code>DMM</code></td>
+<td>Breite: Vorzeichen, Grad, Minuten; Länge: Vorzeichen, Grad, Minuten</td>
+<td>–</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>coords_dms</code></td>
+<td><code>DMS</code></td>
+<td>Breite: Vorzeichen, Grad, Minuten, Sekunden; Länge: ebenso</td>
+<td>–</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>coords_utm</code></td>
+<td><code>UTM</code></td>
+<td>Zone (Nummer, Buchstabe), Ostwert, Nordwert</td>
+<td>–</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>coords_mgrs</code></td>
+<td><code>MGRS</code></td>
+<td>Zone, Digraph, Ostwert, Nordwert</td>
+<td>–</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>coords_reversewhereigo_waldmeister</code></td>
+<td><code>REVERSE_WIG_WALDMEISTER</code></td>
+<td>drei Zahlen</td>
+<td>–</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>coords_reversewhereigo_day1976</code></td>
+<td><code>REVERSE_WIG_DAY1976</code></td>
+<td>zwei Ziffernfolgen (je 5 Stellen)</td>
+<td>–</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>coords_reversewherigo_10y_waldmeister</code></td>
+<td><code>REVERSE_WIG_10Y_WALDMEISTER</code></td>
+<td>drei Zahlen</td>
+<td>–</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>coords_xyz</code></td>
+<td><code>XYZ</code></td>
+<td>x, y, z</td>
+<td>–</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>coords_reversewherigo_hebi63</code></td>
+<td><code>REVERSE_WIG_HEBI63</code></td>
+<td>drei Zahlen</td>
+<td>–</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>coords_swissgrid</code></td>
+<td><code>SWISS_GRID</code></td>
+<td>Ostwert, Nordwert</td>
+<td>–</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>coords_swissgridplus</code></td>
+<td><code>SWISS_GRID_PLUS</code></td>
+<td>Ostwert, Nordwert</td>
+<td>–</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>coords_gausskrueger</code></td>
+<td><code>GAUSS_KRUEGER</code></td>
+<td>Rechtswert, Hochwert</td>
+<td>GK1 bis GK5: <code>coords_gausskrueger_gk1</code> … <code>_gk5</code></td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>coords_lambert</code></td>
+<td><code>LAMBERT</code></td>
+<td>Ostwert, Nordwert</td>
+<td>14 Untertypen: <code>coords_lambert_93</code>, <code>_2008</code>, <code>_etrs89lcc</code>, <code>_72</code>, <code>_93_cc42</code> bis <code>_93_cc50</code> (9), <code>coords_lambert_ntf</code></td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>coords_dutchgrid</code></td>
+<td><code>DUTCH_GRID</code></td>
+<td>x, y</td>
+<td>–</td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>coords_maidenhead</code></td>
+<td><code>MAIDENHEAD</code></td>
+<td>Text</td>
+<td>–</td>
+</tr>
+<tr>
+<td>17</td>
+<td><code>coords_mercator</code></td>
+<td><code>MERCATOR</code></td>
+<td>Ostwert, Nordwert</td>
+<td>–</td>
+</tr>
+<tr>
+<td>18</td>
+<td><code>coords_naturalareacode</code></td>
+<td><code>NATURAL_AREA_CODE</code></td>
+<td>x, y (Text)</td>
+<td>–</td>
+</tr>
+<tr>
+<td>19</td>
+<td><code>coords_geohex</code></td>
+<td><code>GEOHEX</code></td>
+<td>Text</td>
+<td>–</td>
+</tr>
+<tr>
+<td>20</td>
+<td><code>coords_geo3x3</code></td>
+<td><code>GEO3X3</code></td>
+<td>Text</td>
+<td>–</td>
+</tr>
+<tr>
+<td>21</td>
+<td><code>coords_openlocationcode</code></td>
+<td><code>OPEN_LOCATION_CODE</code></td>
+<td>Text</td>
+<td>–</td>
+</tr>
+<tr>
+<td>22</td>
+<td><code>coords_makaney</code></td>
+<td><code>MAKANEY</code></td>
+<td>Text</td>
+<td>–</td>
+</tr>
+<tr>
+<td>23</td>
+<td><code>coords_quadtree</code></td>
+<td><code>QUADTREE</code></td>
+<td>Liste von Ziffern (0 bis 3)</td>
+<td>–</td>
+</tr>
+<tr>
+<td>24</td>
+<td><code>coords_slippymap</code></td>
+<td><code>SLIPPY_MAP</code></td>
+<td>Kachel x, y</td>
+<td>31 Untertypen (Zoomstufe 0 bis 30): Schlüssel <code>coords_slippymap_0</code> … <code>_30</code></td>
+</tr>
+<tr>
+<td>25</td>
+<td><code>coords_mapcode</code></td>
+<td><code>MAPCODE</code></td>
+<td>Text</td>
+<td>2 Untertypen: <code>coords_mapcode_local</code>, <code>coords_mapcode_international</code></td>
+</tr>
+<tr>
+<td>26</td>
+<td><code>coords_bosch</code></td>
+<td><code>BOSCH</code></td>
+<td>Text</td>
+<td>–</td>
+</tr>
+<tr>
+<td>27</td>
+<td><code>coords_gars</code></td>
+<td><code>GARS</code></td>
+<td>Text</td>
+<td>–</td>
+</tr>
+<tr>
+<td>28</td>
+<td><code>coords_s2cellshilbert</code></td>
+<td><code>S2CELLS_HILBERT</code></td>
+<td>Zellnummer (Text)</td>
+<td>3 Untertypen: <code>coords_s2cellshilbert_quadratic</code>, <code>_tan</code>, <code>_linear</code></td>
+</tr>
+<tr>
+<td>29</td>
+<td><code>coords_dfcigrid</code></td>
+<td><code>DFCI_GRID</code></td>
+<td>Text</td>
+<td>–</td>
+</tr>
+<tr>
+<td>30</td>
+<td><code>coords_geohash</code></td>
+<td><code>GEOHASH</code></td>
+<td>Text</td>
+<td>–</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="13-generatoren-unter-tool">13. Generatoren unter <code>tool/</code></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="tl-120">
+<td>TL-120</td>
+<td>Generatoren und Skripte liegen in <code>tool/</code> und sind nicht Teil der App (<a class="spec req" href="spec-01-architektur.html#arc-29">ARC-29</a>). Erzeugte Dateien liegen in <code>lib/tools/generated/*.g.dart</code>, tragen den Kopf "GENERATED" und werden nicht von Hand geändert. Jeder Generator ist wiederholbar und liefert bei gleicher Eingabe dieselbe Datei.</td>
+</tr>
+<tr id="tl-121">
+<td>TL-121</td>
+<td>Jeder Generator bricht mit Exit-Code 1 ab, wenn eine Eingabe unvollständig ist (fehlender Schlüssel, unbekannte ID, leere Gruppe). Er schreibt einen Bericht mit den Zahlen der Tabelle unten.</td>
+</tr>
+<tr id="tl-122">
+<td>TL-122</td>
+<td>Die Reihenfolge ist: <code>i18n_to_arb</code>, <code>migrate_symbol_assets</code>, <code>gen_symbol_tables</code>, <code>gen_families</code>, <code>gen_selection_groups</code>, <code>gen_multidecoder_adapters</code>, <code>gen_l10n_tables</code>, <code>gen_tool_entries</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Generator</th>
+<th>Eingabe</th>
+<th>Ausgabe</th>
+<th>Regeln und Zahlen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gen_tool_entries.dart</code> (<a class="spec dec" href="spec-ai-entscheidungen.html#d11">D11</a>, <a class="spec dec" href="spec-ai-entscheidungen.html#a12">A12</a>)</td>
+<td><code>tools/id_map.csv</code> (1185 Zeilen: <code>new_id</code>, <code>kind</code>, <code>family</code>, <code>category</code>, <code>parent_group</code>, <code>also_in_groups</code>, <code>placement</code>, <code>aliases</code>); Ordner <code>lib/tools/&lt;kategorie&gt;/&lt;tool&gt;/definition.dart</code>; Familien; Symboltabellen; Schlüsselregel <code>tool&lt;Id&gt;…</code></td>
+<td><code>lib/tools/generated/tool_entries.g.dart</code></td>
+<td>Ein <code>ToolEntry</code> je Zeile außer den 118 Auswahlgruppen (also 1067); ein <code>deferred as</code>-Import je Tool-Modul, je Familie und je Symboltabellen-Datensatz (<a class="spec dec" href="spec-ai-entscheidungen.html#a12">A12</a>); Schalter für Bündelung je Kategorie (Standard: je Modul; Messung Spike <a class="spec dec" href="spec-ai-offen.html#s8">S8</a>). <code>texts</code> aus der Schlüsselregel. Test: Eintrag gleich geladener Definition (<a class="spec req" href="spec-03-framework.html#fw-71">FW-71</a>); Zahl der Einträge gleich Zeilen von <code>id_map.csv</code> ohne Gruppen.</td>
+</tr>
+<tr>
+<td><code>gen_selection_groups.dart</code></td>
+<td><code>tools/id_map.csv</code> (<code>parent_group</code>, <code>also_in_groups</code>), Gegenprobe <code>tools/group_members.csv</code></td>
+<td><code>lib/tools/generated/selection_groups.g.dart</code></td>
+<td>118 <code>SelectionGroup</code>s mit <code>memberIds</code>, <code>aliases</code> (alte <code>longId</code>); Fehler bei leerer Gruppe, unbekanntem Mitglied, Zyklus (<code>emptyGroup</code>, <code>unknownGroupMember</code>, <code>groupCycle</code>). Gruppen sind eager (<a class="spec req" href="spec-03-framework.html#fw-74">FW-74</a>).</td>
+</tr>
+<tr>
+<td><code>gen_families.dart</code></td>
+<td><code>tools/family_members.csv</code>; Parameterwerte der Altkonstruktoren (<a class="spec dec" href="spec-ai-offen.html#w2">W2</a>)</td>
+<td><code>lib/tools/generated/families.g.dart</code></td>
+<td>25 Familien, 375 <code>FamilyMember</code>s mit <code>params</code>, <code>texts</code>, <code>aliases</code>, <code>isBeta</code>; Fehler bei fehlendem Parameterwert.</td>
+</tr>
+<tr>
+<td><code>gen_symbol_tables.dart</code> (<a class="spec req" href="spec-03-framework.html#fw-107">FW-107</a>)</td>
+<td><code>config.file</code> (85 Dateien), <code>registry.dart</code> (<code>symbolSearchStrings</code>, <code>licenses</code>), ARB-Schlüssel, <code>tools/symbol_tables.csv</code>, die zwei neuen Ordner (<a class="spec dec" href="spec-ai-entscheidungen.html#d22">D22</a>)</td>
+<td><code>lib/tools/generated/symbol_tables.g.dart</code></td>
+<td>374 <code>SymbolTableDefinition</code>s (372 + 2 neu); <code>translate</code>-Maps (41 Tabellen mit Liste, davon <code>ita1_1929</code>); Fehler bei Bild ohne ARB-Schlüssel.</td>
+</tr>
+<tr>
+<td><code>migrate_symbol_assets.dart</code></td>
+<td><code>lib/tools/symbol_tables/_common/assets/&lt;key&gt;/</code> (374 Ordner)</td>
+<td><code>assets/symbol_tables/&lt;key&gt;.zip</code>, <code>&lt;key&gt;_encryption.zip</code>, <code>&lt;key&gt;.png</code></td>
+<td>Meldet Ordner ohne Logo oder Zip und doppelte Dateinamen; ein <code>pubspec</code>-Eintrag. Bytes bleiben unverändert (Prüfsumme je Datei).</td>
+</tr>
+<tr>
+<td><code>i18n_to_arb.dart</code> (<a class="spec req" href="spec-02-theme-schrift-sprache.html#thm-75">THM-75</a>)</td>
+<td><code>lib/application/i18n/assets/&lt;code&gt;.json</code> (23 Dateien), <code>searchstrings/assets/*.json</code> (24 Dateien), <code>tools/id_map.csv</code></td>
+<td><code>app_en.arb</code>, <code>app_&lt;code&gt;.arb</code>, <code>key_map.csv</code>, <code>report.txt</code></td>
+<td>Schlüssel- und Wertumwandlung nach <a class="spec" href="spec-02-theme-schrift-sprache.html#44-umwandlung-json-arb"><code>02-theme-schrift-sprache.md</code> §4.4</a>; <code>tool&lt;Id&gt;Keywords</code> aus den Suchtexten (<a class="spec dec" href="spec-ai-entscheidungen.html#d20">D20</a>); <code>symbolTable&lt;Key&gt;…</code> für 372 + 1 Tabellen (<code>birkenbihl</code> ohne Altschlüssel, Texte neu); Rundlauftest 100 %.</td>
+</tr>
+<tr>
+<td><code>gen_l10n_tables.dart</code> (<a class="spec req" href="spec-02-theme-schrift-sprache.html#thm-85">THM-85</a>)</td>
+<td><code>key_map.csv</code>, ARB, Datenbereiche</td>
+<td><code>lib/tools/generated/l10n_tables.g.dart</code></td>
+<td>Eine Zuordnung Daten-ID → <code>L10nLabel</code> je Datenbereich (<a class="spec dec" href="spec-ai-entscheidungen.html#d21">D21</a>); Abbruch bei fehlendem Schlüssel.</td>
+</tr>
+<tr>
+<td><code>gen_multidecoder_adapters.dart</code></td>
+<td><code>tools/multidecoder_adapters.csv</code> (47 Zeilen)</td>
+<td><code>lib/tools/generated/multidecoder_adapters.g.dart</code></td>
+<td>Eine Liste, Reihenfolge <code>order</code>; Abbildung <code>old_internal_name</code> → <code>adapter_id</code> für die Migration.</td>
+</tr>
+<tr>
+<td><code>migrate_licenses.dart</code> (<a class="spec dec" href="spec-ai-entscheidungen.html#a8">A8</a>)</td>
+<td><code>registry.dart</code> (<code>licenses:</code>)</td>
+<td>Dart-Daten je Tool-Modul</td>
+<td>Einmalig; Zählung der Angaben vorher und nachher gleich (§9).</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="14-migrationsschritte-je-tool">14. Migrationsschritte je Tool</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="tl-123">
+<td>TL-123</td>
+<td><strong>STANDARD-Tool:</strong> (1) Felder aus den State-Variablen ableiten; (2) <code>logic/</code> übernehmen und Flutter-Importe entfernen (<a class="spec dec" href="spec-ai-entscheidungen.html#d9">D9</a>); (3) View aus den Regeln von §4 bauen; (4) Texte in ARB (<code>tool&lt;Id&gt;…</code>); (5) <code>aliases</code> aus <code>tools/id_map.csv</code> übernehmen; (6) GUI-Test mit <code>pumpTool</code> (<a class="spec dec" href="spec-ai-entscheidungen.html#d12">D12</a>).</td>
+</tr>
+<tr id="tl-124">
+<td>TL-124</td>
+<td><strong>Familienmitglied:</strong> Eintrag in <code>family_members.csv</code> und Parametersatz (<a class="spec dec" href="spec-ai-offen.html#w2">W2</a>); keine eigene View; Test der Familie über alle Mitglieder.</td>
+</tr>
+<tr id="tl-125">
+<td>TL-125</td>
+<td><strong>Symboltabelle:</strong> <code>config.file</code> und Texte in den Generator geben; keine Handarbeit je Tabelle. Neue Tabelle: Ordner mit <code>&lt;key&gt;.zip</code> und <code>logo.png</code>, Zeile <code>class = NEW</code> in <code>tools/id_map.csv</code>, ARB-Schlüssel (<code>symbolTable&lt;Key&gt;Title</code>).</td>
+</tr>
+<tr id="tl-126">
+<td>TL-126</td>
+<td><strong>Auswahlseite:</strong> keine Migration von Code; Mitglieder aus <code>id_map.csv</code>. Alte <code>longId</code> bleibt Alias.</td>
+</tr>
+<tr id="tl-127">
+<td>TL-127</td>
+<td><strong>Ausnahme:</strong> Zeile in <a class="spec" href="spec-09a-ausnahmen.html"><code>09a-ausnahmen.md</code></a> lesen; bei Beleg B zuerst die Quelle lesen und die Zeile prüfen (<a class="spec dec" href="spec-ai-offen.html#w3">W3</a>); Lösung mit den genannten Bausteinen; Testrezept anlegen.</td>
+</tr>
+<tr id="tl-128">
+<td>TL-128</td>
+<td><strong>App-Seite:</strong> <code>CustomBody(reason: 'app page')</code>, <code>placement</code> nach Zeile, <code>allowTabs: false</code>; Seitentest nach Rezept X5.</td>
+</tr>
+<tr id="tl-129">
+<td>TL-129</td>
+<td><strong>Altdaten:</strong> Favoriten, Verlauf, Zähler und Multidecoder-Ketten mit alter ID oder <code>longId</code> laufen über <code>toolIdFor</code> (<code>byIdOrAlias</code>); unbekannte IDs werden verworfen und gezählt (<a class="spec" href="spec-06-zustand.html"><code>06-zustand.md</code></a>).</td>
+</tr>
+<tr id="tl-130">
+<td>TL-130</td>
+<td><strong>Reihenfolge der Umsetzung:</strong> Generatoren und Framework zuerst (<a class="spec" href="spec-03-framework.html"><code>03-framework.md</code></a>), dann STANDARD-Tools und Familien nach Kategorie, dann Symboltabellen, zuletzt die Ausnahmen nach Gruppe (<a class="spec" href="spec-09a-ausnahmen.html#2-zahlung"><code>09a-ausnahmen.md</code> §2</a>).</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="15-abnahme">15. Abnahme</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Prüfung</th>
+<th>Nachweis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jeder Inventar-Eintrag hat genau eine Zeile in <code>tools/id_map.csv</code>; neue IDs eindeutig und gültig; kein Alias doppelt; 1185 Zeilen = 1182 + 2 + 1</td>
+<td><code>python ui/doc/spec/tools/coverage_check.py</code> (C1, C2, C6, C8); T-TL-1, T-TL-2 (<a class="spec" href="spec-10-tests.html"><code>10-tests.md</code></a>)</td>
+</tr>
+<tr>
+<td>Jede Ausnahme hat genau eine Zeile in <a class="spec" href="spec-09a-ausnahmen.html"><code>09a-ausnahmen.md</code></a></td>
+<td><code>coverage_check.py</code> (C3); T-TL-8</td>
+</tr>
+<tr>
+<td>Jede Gruppe hat mindestens ein Mitglied; jeder <code>parent_group</code> existiert</td>
+<td><code>coverage_check.py</code> (C4); T-TL-2, T-TL-7</td>
+</tr>
+<tr>
+<td>Jeder Asset-Ordner ist registriert, jede Tabelle hat Logo und Zip</td>
+<td><code>coverage_check.py</code> (C5); T-TL-5</td>
+</tr>
+<tr>
+<td>Die Zählung in <code>registry.dart</code> stimmt mit dem Inventar</td>
+<td><code>coverage_check.py</code> (C7)</td>
+</tr>
+<tr>
+<td>Jede alte <code>longId</code> und jede alte <code>id</code> löst über <code>byIdOrAlias</code> auf die neue ID auf; <code>pi_irrationalnumbers_decimalrange</code> öffnet Pi (<a class="spec dec" href="spec-ai-entscheidungen.html#a15">A15</a>)</td>
+<td>T-TL-2 (<a class="spec" href="spec-10-tests.html"><code>10-tests.md</code></a>)</td>
+</tr>
+<tr>
+<td><code>ToolRegistry.all.length == 1185</code>, <code>tools.length == 1057</code>, <code>ofKind(symbolTable).length == 375</code>, <code>ofKind(selection).length == 118</code> (die Zahlen liest der Test aus <code>id_map.csv</code>, <a class="spec req" href="spec-10-tests.html#tst-91">TST-91</a>)</td>
+<td><a class="spec req" href="spec-10-tests.html#t-fw-10">T-FW-10</a>, T-TL-2 (<a class="spec" href="spec-10-tests.html"><code>10-tests.md</code></a>)</td>
+</tr>
+<tr>
+<td>Der Generator <code>gen_tool_entries</code> erzeugt 1067 Einträge; Texte gleich der geladenen Definition</td>
+<td>T-LZY-1 (<a class="spec" href="spec-10-tests.html"><code>10-tests.md</code></a>), <a class="spec req" href="spec-03-framework.html#fw-71">FW-71</a></td>
+</tr>
+<tr>
+<td>Je Familie ein Test über alle Mitglieder</td>
+<td>T-TL-3, T-TL-4 (<a class="spec" href="spec-10-tests.html"><code>10-tests.md</code></a>)</td>
+</tr>
+<tr>
+<td>Je Symboltabelle öffnen, Beispieltext verschlüsseln und entschlüsseln; <code>birkenbihl</code> und <code>ita1_1929</code> eingeschlossen</td>
+<td>T-TL-5, T-TL-6 (<a class="spec" href="spec-10-tests.html"><code>10-tests.md</code></a>)</td>
+</tr>
+<tr>
+<td>Die 31 Web-API-Tools öffnen mit den alten Parametern und füllen die Felder</td>
+<td>T-LNK-6 (<a class="spec" href="spec-10-tests.html"><code>10-tests.md</code></a>), <a class="spec" href="spec-08-web-und-plattform.html"><code>08-web-und-plattform.md</code></a> <a class="spec req" href="spec-08-web-und-plattform.html#web-a5">WEB-A5</a></td>
+</tr>
+<tr>
+<td>Anzahl der Quellenangaben je Typ vor und nach der Migration gleich</td>
+<td>Skriptvergleich <code>ToolLicense&lt;Typ&gt;(</code></td>
+</tr>
+<tr>
+<td>Die 47 Multi-Decoder-Adapter erfüllen den Adaptervertrag</td>
+<td>T-TL-9, <a class="spec req" href="spec-10a-test-rezepte.html#tsr-19">TSR-19</a> (Test über <code>tools/multidecoder_adapters.csv</code>, <a class="spec" href="spec-10a-test-rezepte.html"><code>10a-test-rezepte.md</code></a>)</td>
+</tr>
+<tr>
+<td>Jede Fachwidget-Regel (UI-403 bis <a class="spec req" href="spec-04-ui-kit.html#ui-412">UI-412</a>) ist durch einen Widget-Test belegt</td>
+<td>T-UI-6 (<a class="spec" href="spec-10-tests.html"><code>10-tests.md</code></a>)</td>
+</tr>
+<tr>
+<td>Offene Punkte: W1 (Teilfeldnamen), W2 (Parameterwerte je Familienmitglied), W3 (Beleg B der Ausnahmen) sind vor dem Umbau der betroffenen Tools erledigt</td>
+<td><a class="spec" href="spec-ai-offen.html"><code>ai/OFFEN.md</code></a></td>
+</tr>
+</tbody>
+</table></div>
+    <nav class="pager" aria-label="Seitenfolge"><a class="prev" href="spec-08-web-und-plattform.html" rel="prev"><small>Zurück</small><span>Web und Plattform</span></a><a class="next" href="spec-09a-ausnahmen.html" rel="next"><small>Weiter</small><span>09a · Ausnahme-Tools</span></a></nav>
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="assets/handbuch.js"></script>
+</body>
+</html>

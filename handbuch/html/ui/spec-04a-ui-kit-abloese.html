@@ -1,0 +1,1449 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04a · UI-Kit: Ablöse der Altklassen · GC Wizard Handbuch</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="assets/handbuch.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="index.html">GC Wizard Handbuch</a>
+  <a class="proto" href="https://s-man42.de/gcwizard/ui/prototyp/gcw-paper-prototype.html" target="_blank" rel="noopener">Prototyp (führend) <span aria-hidden="true">↗</span></a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <p class="nav-switch"><a href="index.html">← Handbuch</a></p><p class="nav-title">Spezifikation (Anforderungen)</p><ul class="pages"><li><a href="spec-readme.html">GC Wizard – Spezifikation der Neuentwicklung</a></li><li><a href="spec-01-architektur.html">Architektur</a></li><li><a href="spec-02-theme-schrift-sprache.html">Theme, Schrift, Sprache</a></li><li><a href="spec-03-framework.html">Framework: der Vertrag für Tools</a></li><li><a href="spec-04-ui-kit.html">UI-Kit (lib/uikit/)</a></li><li class="current"><a href="spec-04a-ui-kit-abloese.html" aria-current="page">04a · UI-Kit: Ablöse der Altklassen</a><ul class="subtoc" aria-label="Auf dieser Seite"><li class="l2"><a href="#1-anforderungen-an-die-migration">1. Anforderungen an die Migration</a></li><li class="l2"><a href="#2-klassen-101">2. Klassen (101)</a></li><li class="l2"><a href="#3-hilfsfunktionen-hilfsklassen-und-hilfstypen-h1-bis-h83">3. Hilfsfunktionen, Hilfsklassen und Hilfstypen (H1 bis H83)</a></li><li class="l2"><a href="#4-fachtypen-und-fachwidgets">4. Fachtypen und Fachwidgets</a></li><li class="l2"><a href="#5-abnahme">5. Abnahme</a></li></ul></li><li><a href="spec-05-app-rahmen.html">App-Rahmen</a></li><li><a href="spec-06-zustand.html">Zustand, Verlauf und Speicher</a></li><li><a href="spec-07-fehler.html">Fehlerbehandlung</a></li><li><a href="spec-08-web-und-plattform.html">Web und Plattform</a></li><li><a href="spec-09-tools.html">Tools</a></li><li><a href="spec-09a-ausnahmen.html">09a · Ausnahme-Tools</a></li><li><a href="spec-09b-familien-und-gruppen.html">09b · Familien und Auswahlgruppen</a></li><li><a href="spec-10-tests.html">Tests</a></li><li><a href="spec-10a-test-rezepte.html">10a · Testrezepte für Ausnahme-Tools</a></li><li><a href="spec-ai-entscheidungen.html">ai/ Entscheidungen (verbindlich)</a></li><li><a href="spec-ai-offen.html">ai/ Offene Punkte und Spike</a></li><li><a href="spec-ai-arbeitsregeln.html">ai/ Arbeitsregeln für AI-Agenten</a></li><li><a href="spec-ai-kapitelvorlage.html">ai/ Vorlage für Kapitel der Spezifikation</a></li><li><a href="spec-ai-daten-und-skripte.html">ai/ Daten und Skripte</a></li></ul>
+  </nav>
+  <main id="inhalt" class="content">
+    
+    <h1 id="04a-ui-kit-ablose-der-altklassen">04a · UI-Kit: Ablöse der Altklassen</h1>
+<p>Diese Datei ordnet jede Klasse, jede Hilfsfunktion und jeden Fachtyp der Altapp (<code>lib/common_widgets</code>) dem Nachfolger in <a class="spec" href="spec-04-ui-kit.html"><code>04-ui-kit.md</code></a> zu. Sie dient der Migration und ist keine Anforderung an das Verhalten. Zählung: 101 Klassen, 1 Zusatzklasse, 83 Hilfsfunktionen und Hilfstypen (H1 bis H83), 6 Fachwidgets, weitere Fachtypen.
+Gilt für: Migration von Tool-Views (<a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>). Hängt ab von: <a class="spec" href="spec-04-ui-kit.html"><code>04-ui-kit.md</code></a>.</p>
+<p>Schicksale: <strong>ersetzt durch</strong> (anderes Widget, eigene API), <strong>zusammengeführt mit</strong> (gleiche Aufgabe, mehrere Alte werden ein Neues), <strong>aufgeteilt in</strong> (eine Alte wird mehrere Neue), <strong>entfällt</strong> (kein Ersatz nötig), <strong>bleibt</strong> (Fachwidget oder Funktion, weiter vorhanden).</p>
+<h2 id="1-anforderungen-an-die-migration">1. Anforderungen an die Migration</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="ui-413">
+<td>UI-413</td>
+<td>Jede der 101 Klassen, die Zusatzklasse Z1 und jede Hilfsfunktion H1 bis H83 hat genau eine Zeile in Abschnitt 2 bis 4. Ein Skript vergleicht diese Tabellen mit <code>tools/widget_inventory.py</code> (Abnahme).</td>
+</tr>
+<tr id="ui-414">
+<td>UI-414</td>
+<td>Für <code>GCWTwoOptionsSwitch</code> gilt die Regel: zwei gleichrangige Modi (Verschlüsseln/Entschlüsseln, A=1/A=0) werden ein <code>GcwChoice</code> mit Enum; ein Merkmal, das nur zugeschaltet wird ("mit Leerzeichen"), wird ein <code>GcwSwitch</code> mit <code>bool</code>.</td>
+</tr>
+<tr id="ui-415">
+<td>UI-415</td>
+<td>Für <code>GCWDropDown</code> gilt: bis 4 kurze Werte <code>GcwChoice</code> mit <code>auto</code> = Segmente, 5 bis 12 Werte Auswahlfeld, mehr als 12 Werte Auswahlfeld mit Suche.</td>
+</tr>
+<tr id="ui-416">
+<td>UI-416</td>
+<td>Für <code>GCWIntegerSpinner</code> gilt: kleiner Bereich (Spanne ≤ 100) <code>GcwNumberInput</code> mit <code>auto</code> = Stepper, sonst Zahlenfeld.</td>
+</tr>
+<tr id="ui-417">
+<td>UI-417</td>
+<td>Tool-Views verwenden nach der Migration keine Klasse mit dem Präfix <code>GCW</code> und keine Funktion <code>themeColors()</code>, <code>showSnackBar</code>, <code>gcwTextStyle</code> oder eine der übrigen Funktionen mit Schicksal "ersetzt durch" oder "entfällt" (Architekturtest).</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-klassen-101">2. Klassen (101)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Alt</th>
+<th>Schicksal</th>
+<th>Neu</th>
+<th>Parameter alt → neu (Kurzform)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>GCWTextField</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwTextInput</code></td>
+<td>controller, onChanged→<code>field</code>; validate→<code>validator</code>; inputFormatters, keyboardType→<code>inputType</code> (+<code>mask</code>); hintText→<code>hint</code>; title/labelText→<code>label</code>; hintColor, fontSize, style, filled, icon, flexValues entfallen; autofocus, focusNode, maxLength, maxLines unverändert</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>GCWCodeTextField</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwCodeEditor</code></td>
+<td>controller, onChanged→<code>field</code>; language, lineNumbers, wrap, readOnly unverändert; stringMap, patternMap, theme, lineNumberStyle entfallen (Theme)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>GCWIntegerListTextField</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwTextInput</code> (<code>integerList</code>)</td>
+<td><code>inputType: integerList</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>GCWStringlistEditor</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwListEditor.strings</code></td>
+<td>list+controllers→<code>items</code> (<code>ToolField&lt;List&lt;String&gt;&gt;</code>)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>GCWKeyValueEditor</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwListEditor.keyValue</code></td>
+<td>entries, onAddEntry, onUpdateEntry, onNewEntryChanged→<code>items</code>; keyHintText/valueHintText→<code>keyHint</code>/<code>valueHint</code>; validateAdded<em>/validateEdited</em>→<code>validateKey</code>/<code>validateValue</code>; editAllowed→<code>editable</code>; Formatter, valueFlex, middleWidget, trailing, dividerText, onCreateInput, onCreateNewItem, addOnDispose entfallen</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>GCWKeyValueInput</code></td>
+<td>entfällt</td>
+<td>(intern in <code>GcwListEditor</code>)</td>
+<td>entfällt</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>GCWKeyValueItem</code></td>
+<td>entfällt</td>
+<td>(intern in <code>GcwListEditor</code>)</td>
+<td>entfällt</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>GCWFormulaListEditor</code></td>
+<td>aufgeteilt in</td>
+<td><code>GcwListEditor</code> + Formelrechner-Widget (<a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>)</td>
+<td>Listenmechanik→<code>GcwListEditor</code>; Formellogik→Formelrechner (<a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>)</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>GCWIntegerTextField</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwNumberInput</code></td>
+<td>value, onChanged, controller→<code>field</code>; min, max→<code>field.meta</code>; title→<code>label</code>; hintText, textInputFormatter, flexValues entfallen</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>GCWDoubleTextField</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwNumberInput.decimal</code></td>
+<td>wie Nr. 9; numberDecimalDigits→<code>fractionDigits</code></td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>GCWIntegerSpinner</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwNumberInput</code> (<code>auto</code> = Stepper)</td>
+<td>wie Nr. 9; layout (<code>SpinnerLayout</code>)→<code>style</code>; leftPadZeros→<code>padZeros</code>; overflow, suppressOverflow→<code>overflow</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>GCWDoubleSpinner</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwNumberInput.decimal</code></td>
+<td>wie Nr. 11; numberDecimalDigits→<code>fractionDigits</code></td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>GCWDropDownSpinner</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwChoice</code></td>
+<td>Durchblättern→direkte Auswahl; Parameter wie <code>GcwChoice</code></td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>GCWPageSpinner</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwPager</code></td>
+<td>index, onChanged→<code>page</code>; max→<code>pageCount</code>; stepSize→<code>step</code>; suppressOverflow→<code>wrap</code> (invertiert); text, textExtension, style→<code>label</code>; trailing entfällt</td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>GCWABCSpinner</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwChoice.letter</code></td>
+<td>suppressLetterValues→<code>showValues</code> (invertiert)</td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>GCWSlider</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwNumberInput</code> (<code>slider</code>)</td>
+<td>value, onChanged→<code>field</code>; leftValue/rightValue→automatisch <code>min</code>/<code>max</code>; suppressReset→Zurücksetzen immer vorhanden; onChangeEnd entfällt</td>
+</tr>
+<tr>
+<td>17</td>
+<td><code>GCWDistance</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwUnitInput</code> (<code>Length</code>)</td>
+<td>unit: Length→<code>category</code>; allowNegativeValues, max→<code>value.meta</code></td>
+</tr>
+<tr>
+<td>18</td>
+<td><code>GCWLetterValueRelation</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwChoice&lt;int&gt;</code> / <code>GcwNumberInput</code></td>
+<td>minValue, startValue→<code>GcwChoice.letter(startValue)</code> bzw. <code>GcwNumberInput</code></td>
+</tr>
+<tr>
+<td>19</td>
+<td><code>GCWUnitInput</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwUnitInput</code></td>
+<td>value, onChanged, unitList, unitCategory, initialUnit→<code>value</code>, <code>unit</code>, <code>units</code>, <code>category</code>; onlyShow*Symbols→<code>onlySymbols</code>; min, max, numberDecimalDigits, suppressOverflow entfallen</td>
+</tr>
+<tr>
+<td>20</td>
+<td><code>GCWUnits</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwUnitInput</code> (<code>prefix</code>)</td>
+<td>wie Nr. 19; GCWUnitsValue→zwei Felder <code>unit</code>, <code>prefix</code></td>
+</tr>
+<tr>
+<td>21</td>
+<td><code>GCWDropDown</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwChoice</code></td>
+<td>value, onChanged, position→<code>field</code>; title/notitle→<code>label</code>; items, itemList→<code>values</code>+<code>labelOf</code>; GCWDropDownMenuItem→<code>labelOf</code>/<code>subtitleOf</code>; selectedItemBuilder, alternativeColor, flexValues entfallen</td>
+</tr>
+<tr>
+<td>22</td>
+<td><code>GCWABCDropDown</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwChoice.letter</code></td>
+<td>suppressLetterValues→<code>showValues</code> (invertiert)</td>
+</tr>
+<tr>
+<td>23</td>
+<td><code>GCWSignDropDown</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwChoice&lt;int&gt;</code></td>
+<td><code>GcwChoice&lt;int&gt;</code> mit <code>labelOf</code></td>
+</tr>
+<tr>
+<td>24</td>
+<td><code>GCWAlphabetDropDown</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwAlphabetChoice</code></td>
+<td>value, onChanged→<code>alphabetKey</code>; items: Map→<code>alphabets</code>; subtitles→<code>GcwAlphabetOption.subtitle</code>; customModeKey→<code>customKey</code>; textFieldController, onCustomAlphabetChanged→<code>customAlphabet</code>; textFieldHintText entfällt</td>
+</tr>
+<tr>
+<td>25</td>
+<td><code>GCWLanguagesAlphabetDropDown</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwAlphabetChoice</code></td>
+<td>wie Nr. 24</td>
+</tr>
+<tr>
+<td>26</td>
+<td><code>GCWAlphabetModificationDropDown</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwChoice&lt;AlphabetModificationMode&gt;</code></td>
+<td>allowedModifications→<code>values</code> (gefilterte Liste)</td>
+</tr>
+<tr>
+<td>27</td>
+<td><code>GCWUnitDropDown</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwUnitInput.unitOnly</code></td>
+<td>wie Nr. 19 (nur Einheit)</td>
+</tr>
+<tr>
+<td>28</td>
+<td><code>GCWUnitPrefixDropDown</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwUnitInput</code> (<code>prefix</code>)</td>
+<td>wie Nr. 19 (nur Präfix)</td>
+</tr>
+<tr>
+<td>29</td>
+<td><code>GCWTwoOptionsSwitch</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwChoice</code> (Segmente) oder <code>GcwSwitch</code> (Regel: Abschnitt 1 dieser Datei)</td>
+<td>leftValue/rightValue, GCWSwitchPosition→<code>values</code>+<code>labelOf</code> (Enum); Merkmal ein/aus→<code>GcwSwitch</code></td>
+</tr>
+<tr>
+<td>30</td>
+<td><code>GCWThreeOptionsSwitch</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwChoice</code></td>
+<td>labels→<code>values</code>+<code>labelOf</code></td>
+</tr>
+<tr>
+<td>31</td>
+<td><code>GCWOnOffSwitch</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwSwitch</code></td>
+<td>value, onChanged→<code>field</code>; title→<code>label</code>; notitle, flexValues entfallen</td>
+</tr>
+<tr>
+<td>32</td>
+<td><code>GCWSwitch</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwSwitch</code></td>
+<td>Farbparameter entfallen (Theme)</td>
+</tr>
+<tr>
+<td>33</td>
+<td><code>GCWCheckBox</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwSwitch</code> (<code>checkbox</code>)</td>
+<td><code>style: checkbox</code>; tristate entfällt</td>
+</tr>
+<tr>
+<td>34</td>
+<td><code>GCWDatePicker</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwDateTimeInput</code></td>
+<td>date, datetime, duration, onChanged→<code>field</code> (+<code>durationField</code>)</td>
+</tr>
+<tr>
+<td>35</td>
+<td><code>GCWCustomDatePicker</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwDateTimeInput</code> (<code>calendar</code>)</td>
+<td>type: CalendarSystem→<code>calendar</code></td>
+</tr>
+<tr>
+<td>36</td>
+<td><code>GCWDateTimePicker</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwDateTimeInput</code></td>
+<td>config: Set<DateTimePickerConfig>→<code>parts: Set&lt;GcwDatePart&gt;</code>; minDays, maxDays→<code>minDays</code>, <code>maxDays</code>; maxHours, maxSeconds entfallen</td>
+</tr>
+<tr>
+<td>37</td>
+<td><code>GCWColorPicker</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwColorInput</code></td>
+<td>hsvColor, onChanged→<code>field</code></td>
+</tr>
+<tr>
+<td>38</td>
+<td><code>GCWColors</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwColorInput</code></td>
+<td>colorsValue, onChanged→<code>field</code>; die 11 Farbraum-Widgets→<code>spaces</code></td>
+</tr>
+<tr>
+<td>39</td>
+<td><code>GCWOpenFile</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwFileInput</code></td>
+<td>onLoaded, file→<code>asset</code> (<code>ToolAssetSlot</code>); supportedFileTypes→<code>types</code>; title→<code>label</code>; suppressGallery→<code>sources</code>; multipleFiles→<code>multiple</code>; isDialog, suppressHeader entfallen</td>
+</tr>
+<tr>
+<td>40</td>
+<td><code>GCWDefaultOutput</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwResult</code></td>
+<td>child: Object?→<code>text</code> oder <code>child</code>; title→<code>title</code>; suppressCopyButton→<code>copyText: ''</code></td>
+</tr>
+<tr>
+<td>41</td>
+<td><code>GCWOutput</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwResult</code></td>
+<td>wie Nr. 40; trailing→<code>actions</code></td>
+</tr>
+<tr>
+<td>42</td>
+<td><code>GCWMultipleOutput</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwResult.sections</code></td>
+<td>children, suppressDefaultTitle→<code>GcwResult.sections</code>, <code>title: ''</code></td>
+</tr>
+<tr>
+<td>43</td>
+<td><code>GCWOutputText</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwResult</code> (<code>text</code>)</td>
+<td>align, style entfallen; isMonotype→<code>monospace</code></td>
+</tr>
+<tr>
+<td>44</td>
+<td><code>GCWColumnedMultilineOutput</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwTable</code></td>
+<td>data, hasHeader→<code>rows</code>+<code>columns[].header</code>; flexValues→<code>columns[].width</code>; copyColumn, suppressCopyButtons→<code>columns[].copy</code>, <code>copyAll</code>; tappables→<code>onRowTap</code>; style, fontSize→<code>columns[].monospace</code>; firstRows, lastRows→<code>footerRows</code>; maxRowLimit→<code>maxRows</code>; neu: <code>type</code>, <code>sortable</code>, <code>initialSort</code>, <code>filter</code>, <code>showCount</code>, <code>GcwCell</code></td>
+</tr>
+<tr>
+<td>45</td>
+<td><code>GCWFilesOutput</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwFileList</code></td>
+<td>suppressHiddenDataMessage→<code>showHiddenDataHint</code> (invertiert); suppressedButtons→<code>actions</code></td>
+</tr>
+<tr>
+<td>46</td>
+<td><code>GCWText</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwText</code> (<code>role</code>)</td>
+<td>Stil-Helfer→<code>role</code>; Alignment entfällt (<code>TextAlign</code>)</td>
+</tr>
+<tr>
+<td>47</td>
+<td><code>GCWTextViewer</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwResult</code> ("Alles anzeigen"-Sheet)</td>
+<td><code>openInTextViewer</code>→"Alles anzeigen" in <code>GcwResult</code></td>
+</tr>
+<tr>
+<td>48</td>
+<td><code>GCWTextExport</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwExportPanel</code></td>
+<td>text→<code>text</code>; possibleExportMode→<code>modes</code>; initMode→<code>initial</code>; onModeChanged entfällt; saveFileTypeText entfällt; saveFilenamePrefix→<code>filenamePrefix</code></td>
+</tr>
+<tr>
+<td>49</td>
+<td><code>GCWImageView</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwImageView</code></td>
+<td>imageData→<code>images</code>; toolBarRight, suppressedButtons→<code>actions</code>; suppressOpenInTool→<code>openIn</code>; maxHeightInPreview→<code>maxHeightFraction</code>; onBeforeLoadBigImage→<code>loadFull</code>; extension, fileName→<code>GcwImage</code></td>
+</tr>
+<tr>
+<td>50</td>
+<td><code>GCWImageViewFullScreen</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwImageView</code> (Vollbild)</td>
+<td>bgColor entfällt (Theme)</td>
+</tr>
+<tr>
+<td>51</td>
+<td><code>GCWGallery</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwImageView</code> (<code>images</code>)</td>
+<td>onDoubleTap entfällt (Antippen öffnet Vollbild)</td>
+</tr>
+<tr>
+<td>52</td>
+<td><code>GCWSoundPlayer</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwAudioPlayer</code></td>
+<td>file: GCWFile→<code>file: ToolAsset</code>; <code>kIsWeb</code>-Zweig entfällt</td>
+</tr>
+<tr>
+<td>53</td>
+<td><code>GCWTextDivider</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwSection</code></td>
+<td>text→<code>title</code>; trailing→<code>trailing</code>; style, suppressTopSpace, suppressBottomSpace, color entfallen</td>
+</tr>
+<tr>
+<td>54</td>
+<td><code>GCWDivider</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwSection.divider</code></td>
+<td><code>GcwSection.divider()</code></td>
+</tr>
+<tr>
+<td>55</td>
+<td><code>GCWExpandableTextDivider</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwSettings</code></td>
+<td>text→<code>title</code>; expanded→<code>initiallyExpanded</code>; child→<code>children</code>; trailing→<code>onReset</code>; onChanged, style, suppress*Space entfallen</td>
+</tr>
+<tr>
+<td>56</td>
+<td><code>GCWToolBar</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwFieldRow</code></td>
+<td>children→<code>children</code>; flexValues entfällt (gleich breit/Umbruch)</td>
+</tr>
+<tr>
+<td>57</td>
+<td><code>GCWSelection</code></td>
+<td>entfällt</td>
+<td>–</td>
+<td>entfällt</td>
+</tr>
+<tr>
+<td>58</td>
+<td><code>GCWWebStatefulWidget</code></td>
+<td>entfällt</td>
+<td>– (<code>ToolField</code> + <code>ToolLink</code>, <a class="spec" href="spec-03-framework.html"><code>03-framework.md</code></a>)</td>
+<td>entfällt</td>
+</tr>
+<tr>
+<td>59</td>
+<td><code>GCWDialogButton</code></td>
+<td>entfällt</td>
+<td>– (<code>GcwSheetAction</code>)</td>
+<td>text, onPressed, suppressClose→<code>GcwSheetAction(label, onPressed, closes)</code></td>
+</tr>
+<tr>
+<td>60</td>
+<td><code>GCWPopupMenu</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwMenuButton</code></td>
+<td>menuItemBuilder→<code>groups</code> (statisch); icon/customIcon→<code>icon</code>; rotateDegrees, size, iconColor, backgroundColor, buttonNoBorder, onBeforePressed entfallen</td>
+</tr>
+<tr>
+<td>61</td>
+<td><code>GCWAsyncExecuter</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwTask</code></td>
+<td>isolatedFunction+parameter→<code>run</code>; onReady→<code>builder</code>; onEvent→<code>GcwTaskContext.progress</code>; isOverlay→<code>overlay</code>; <code>kIsWeb</code>-Zweig und 8 feste Farben entfallen</td>
+</tr>
+<tr>
+<td>62</td>
+<td><code>GCWClipboardEditor</code></td>
+<td>aufgeteilt in</td>
+<td>Editor-Seite <code>clipboard_editor</code> (<a class="spec dec" href="spec-ai-entscheidungen.html#d13">D13</a>) + <code>ClipboardService</code> (<a class="spec" href="spec-04-ui-kit.html">04-ui-kit.md</a> 6.6)</td>
+<td>Daten→<code>ClipboardService</code>; Oberfläche→Editor-Seite</td>
+</tr>
+<tr>
+<td>63</td>
+<td><code>GCWButton</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwButton</code></td>
+<td>text→<code>label</code>; enabled→<code>onPressed: null</code>; textStyle, margin entfallen; suppressClose→<code>GcwSheetAction.closes</code></td>
+</tr>
+<tr>
+<td>64</td>
+<td><code>GCWSubmitButton</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwButton.submit</code></td>
+<td><code>GcwButton.submit</code></td>
+</tr>
+<tr>
+<td>65</td>
+<td><code>GCWIconButton</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwIconButton</code></td>
+<td>size, iconSize→entfällt (eine Größe); iconColor, backgroundColor→<code>style</code>; rotateDegrees→<code>iconWidget</code>; noBorder→<code>standard</code>; customIcon→<code>iconWidget</code>; neu: <code>tooltip</code> Pflicht</td>
+</tr>
+<tr>
+<td>66</td>
+<td><code>GCWPasteButton</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwPasteButton</code></td>
+<td>onSelected→<code>onPasted</code>; iconSize, backgroundColor, customIcon→<code>style</code>; onBeforePressed, isTextSelectionToolBarButton* entfallen</td>
+</tr>
+<tr>
+<td>67</td>
+<td><code>GCWPainterContainer</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwZoomPanel</code></td>
+<td>scale, onChanged→<code>scale</code>; minScale, maxScale unverändert; trailing, suppress*Space entfallen; Zoom-Schieber entfällt</td>
+</tr>
+<tr>
+<td>68</td>
+<td><code>GCWMapView</code></td>
+<td>bleibt</td>
+<td><code>GcwMapView</code> (Fachwidget, <a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>)</td>
+<td>unverändert bzw. Fachwidget (<a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>)</td>
+</tr>
+<tr>
+<td>69</td>
+<td><code>GCWMapViewScalebar</code></td>
+<td>bleibt</td>
+<td>Teil von <code>GcwMapView</code> (<a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>)</td>
+<td>unverändert bzw. Fachwidget (<a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>)</td>
+</tr>
+<tr>
+<td>70</td>
+<td><code>GCWTool</code></td>
+<td>ersetzt durch</td>
+<td><code>ToolDefinition</code> + <code>ToolHost</code> + <code>ToolPage</code> (<a class="spec" href="spec-03-framework.html"><code>03-framework.md</code></a>, <a class="spec" href="spec-05-app-rahmen.html"><code>05-app-rahmen.md</code></a>)</td>
+<td>suppressHelpButton→<code>showHelp</code>; suppressCopyToTab→<code>allowTabs</code>; toolBarItemList→<code>menuItems</code>; suppressAppBarButtons entfällt</td>
+</tr>
+<tr>
+<td>71</td>
+<td><code>GCWToolList</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwToolList</code> (nutzt <code>GcwGroupedList</code>, <code>GcwListItem</code>, <code>GcwSearchField</code>, <code>GcwChipBar</code>)</td>
+<td>toolList→<code>entries</code>; Filter/Sortierung/Reiter→in <code>GcwToolList</code></td>
+</tr>
+<tr>
+<td>72</td>
+<td><code>GCWTabMenu</code></td>
+<td>aufgeteilt in</td>
+<td>App-Rahmen (<a class="spec" href="spec-05-app-rahmen.html"><code>05-app-rahmen.md</code></a>) + <code>GcwSessionCard</code> + <code>GcwChipBar</code></td>
+<td>Reiter→<code>GcwSessionCard</code> (Vorschauzeilen, "Kopie"→<code>onCopy</code>)</td>
+</tr>
+<tr>
+<td>73</td>
+<td><code>GCWTextSelectionControls</code></td>
+<td>entfällt</td>
+<td>– (<code>gcwTextContextMenuBuilder</code>, <a class="spec" href="spec-04-ui-kit.html">04-ui-kit.md</a> 1.12)</td>
+<td>–</td>
+</tr>
+<tr>
+<td>74</td>
+<td><code>GCWBearingTextInputFormatter</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwTextInput</code> (<code>bearing</code>)</td>
+<td><code>inputType: bearing</code></td>
+</tr>
+<tr>
+<td>75</td>
+<td><code>GCWDoubleTextInputFormatter</code></td>
+<td>ersetzt durch</td>
+<td>(intern in <code>GcwNumberInput.decimal</code>)</td>
+<td>intern</td>
+</tr>
+<tr>
+<td>76</td>
+<td><code>GCWIntegerTextInputFormatter</code></td>
+<td>ersetzt durch</td>
+<td>(intern in <code>GcwNumberInput</code>)</td>
+<td>intern</td>
+</tr>
+<tr>
+<td>77</td>
+<td><code>GCWMinutesSecondsTextInputFormatter</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwTextInput</code> (<code>minutesSeconds</code>)</td>
+<td><code>inputType: minutesSeconds</code></td>
+</tr>
+<tr>
+<td>78</td>
+<td><code>GCWOnly01AndDotInputFormatter</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwTextInput</code> (<code>binaryDot</code>)</td>
+<td><code>inputType: binaryDot</code></td>
+</tr>
+<tr>
+<td>79</td>
+<td><code>GCWOnly01AndSpaceInputFormatter</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwTextInput</code> (<code>binarySpace</code>)</td>
+<td><code>inputType: binarySpace</code></td>
+</tr>
+<tr>
+<td>80</td>
+<td><code>GCWOnlyDigitsAndCommaInputFormatter</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwTextInput</code> (<code>digitsAndComma</code>)</td>
+<td><code>inputType: digitsAndComma</code></td>
+</tr>
+<tr>
+<td>81</td>
+<td><code>GCWOnlyDigitsAndSpaceInputFormatter</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwTextInput</code> (<code>digitsAndSpace</code>)</td>
+<td><code>inputType: digitsAndSpace</code></td>
+</tr>
+<tr>
+<td>82</td>
+<td><code>GCWOnlyHexDigitsAndSpaceInputFormatter</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwTextInput</code> (<code>hexSpace</code>)</td>
+<td><code>inputType: hexSpace</code></td>
+</tr>
+<tr>
+<td>83</td>
+<td><code>GCWMaskTextInputFormatter</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwTextInput</code> (<code>mask</code>)</td>
+<td>Maske→<code>mask</code> (<code>#</code>, <code>A</code>, <code>*</code>; Paket entfällt)</td>
+</tr>
+<tr>
+<td>84</td>
+<td><code>GCWCoords</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwCoordinateInput</code></td>
+<td>Format→<code>format</code>, Wert→<code>value</code>; Einfügen→<code>showPaste</code></td>
+</tr>
+<tr>
+<td>85</td>
+<td><code>GCWAngle</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwNumberInput.decimal</code> (<code>suffix: '°'</code>)</td>
+<td><code>GcwNumberInput.decimal(suffix: '°')</code></td>
+</tr>
+<tr>
+<td>86</td>
+<td><code>GCWBearing</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwNumberInput.decimal</code> / <code>GcwTextInput</code> (<code>bearing</code>)</td>
+<td><code>GcwNumberInput.decimal</code> oder <code>inputType: bearing</code></td>
+</tr>
+<tr>
+<td>87</td>
+<td><code>GCWCoordsFormatSelector</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwCoordinateInput</code> (+ <code>GcwChoice</code>)</td>
+<td>–</td>
+</tr>
+<tr>
+<td>88</td>
+<td><code>GCWCoordsPasteButton</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwPasteButton</code> (in <code>GcwCoordinateInput</code>)</td>
+<td>–</td>
+</tr>
+<tr>
+<td>89</td>
+<td><code>GCWCoordsOutput</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwCoordinateOutput</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>90</td>
+<td><code>GCWCoordsOutputFormat</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwCoordinateOutput</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>91</td>
+<td><code>GCWCoordsOutputFormatDistance</code></td>
+<td>bleibt</td>
+<td>Fachwidget (<a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>), nutzt <code>GcwUnitInput</code>, <code>GcwChoice</code></td>
+<td>unverändert bzw. Fachwidget (<a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>)</td>
+</tr>
+<tr>
+<td>92</td>
+<td><code>GCWCoordsOutputFormatDistanceArea</code></td>
+<td>bleibt</td>
+<td>Fachwidget (<a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>)</td>
+<td>unverändert bzw. Fachwidget (<a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>)</td>
+</tr>
+<tr>
+<td>93</td>
+<td><code>GCWSymbolContainer</code></td>
+<td>bleibt</td>
+<td>Fachwidget <code>SymbolGrid</code>/<code>SymbolPainters</code> (<a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>), nutzt <code>GcwZoomPanel</code></td>
+<td>unverändert bzw. Fachwidget (<a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>)</td>
+</tr>
+<tr>
+<td>94</td>
+<td><code>GCWSymbolTableDecryption</code></td>
+<td>bleibt</td>
+<td>Fachwidget <code>SymbolTableView</code> (<a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>)</td>
+<td>unverändert bzw. Fachwidget (<a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>)</td>
+</tr>
+<tr>
+<td>95</td>
+<td><code>GCWSymbolTableEncryption</code></td>
+<td>bleibt</td>
+<td>Fachwidget <code>SymbolTableView</code> (<a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>)</td>
+<td>unverändert bzw. Fachwidget (<a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>)</td>
+</tr>
+<tr>
+<td>96</td>
+<td><code>GCWSymbolTableSymbolMatrix</code></td>
+<td>bleibt</td>
+<td>Fachwidget <code>SymbolGrid</code> (<a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>)</td>
+<td>unverändert bzw. Fachwidget (<a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>)</td>
+</tr>
+<tr>
+<td>97</td>
+<td><code>GCWSymbolTableTextToSymbols</code></td>
+<td>bleibt</td>
+<td>Fachwidget <code>SymbolTableView</code> (<a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>)</td>
+<td>unverändert bzw. Fachwidget (<a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>)</td>
+</tr>
+<tr>
+<td>98</td>
+<td><code>GCWSymbolTableZoomButtons</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwZoomPanel</code> (<code>showControls</code>)</td>
+<td>Zoom-Knöpfe→<code>showControls</code></td>
+</tr>
+<tr>
+<td>99</td>
+<td><code>GCWizardScript</code></td>
+<td>bleibt</td>
+<td>Fachwidget (<a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>), nutzt <code>GcwCodeEditor</code></td>
+<td>unverändert bzw. Fachwidget (<a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>)</td>
+</tr>
+<tr>
+<td>100</td>
+<td><code>GCWizardScriptHelp</code></td>
+<td>bleibt</td>
+<td>Fachwidget (<a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>)</td>
+<td>unverändert bzw. Fachwidget (<a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>)</td>
+</tr>
+<tr>
+<td>101</td>
+<td><code>GCWIPAddress</code></td>
+<td>bleibt</td>
+<td>Fachwidget (<a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>), nutzt <code>GcwTextInput</code></td>
+<td>unverändert bzw. Fachwidget (<a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Zählung nach Schicksal: aufgeteilt in 3, bleibt 12, entfällt 6, ersetzt durch 43, zusammengeführt mit 37; Summe 101.</p>
+<p>Zusatzklasse (im Quelltext gefunden, in der Bestandsliste nur als "Domänen-Widgets" gezählt):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Alt</th>
+<th>Schicksal</th>
+<th>Neu</th>
+</tr>
+</thead>
+<tbody>
+<tr id="z1">
+<td>Z1</td>
+<td><code>GCWSymbolTableTool</code></td>
+<td>bleibt</td>
+<td>Basisklasse der Symboltabellen-Tools (<a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-hilfsfunktionen-hilfsklassen-und-hilfstypen-h1-bis-h83">3. Hilfsfunktionen, Hilfsklassen und Hilfstypen (H1 bis H83)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Alt</th>
+<th>Schicksal</th>
+<th>Neu</th>
+</tr>
+</thead>
+<tbody>
+<tr id="h1">
+<td>H1</td>
+<td><code>showSnackBar</code></td>
+<td>ersetzt durch</td>
+<td><code>showGcwMessage</code></td>
+</tr>
+<tr id="h2">
+<td>H2</td>
+<td><code>showGCWDialog</code></td>
+<td>ersetzt durch</td>
+<td><code>showGcwSheet</code></td>
+</tr>
+<tr id="h3">
+<td>H3</td>
+<td><code>showGCWAlertDialog</code></td>
+<td>ersetzt durch</td>
+<td><code>showGcwConfirm</code></td>
+</tr>
+<tr id="h4">
+<td>H4</td>
+<td><code>showDeleteAlertDialog</code></td>
+<td>zusammengeführt mit</td>
+<td><code>showGcwConfirm(destructive: true)</code></td>
+</tr>
+<tr id="h5">
+<td>H5</td>
+<td><code>showExportedFileDialog</code></td>
+<td>ersetzt durch</td>
+<td><code>showGcwMessage</code> mit Aktion</td>
+</tr>
+<tr id="h6">
+<td>H6</td>
+<td><code>insertIntoGCWClipboard</code></td>
+<td>bleibt</td>
+<td><code>ClipboardService.copy</code>/<code>remember</code> (<a class="spec" href="spec-04-ui-kit.html">04-ui-kit.md</a> 6.6), von <code>GcwResult</code> aufgerufen</td>
+</tr>
+<tr id="h7">
+<td>H7</td>
+<td><code>iconedGCWPopupMenuItem</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwMenuItem(icon:)</code></td>
+</tr>
+<tr id="h8">
+<td>H8</td>
+<td><code>GCWPopupMenuItem</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwMenuItem</code></td>
+</tr>
+<tr id="h9">
+<td>H9</td>
+<td><code>GCWDropDownMenuItem</code></td>
+<td>entfällt</td>
+<td>– (<code>values</code> + <code>labelOf</code> + <code>subtitleOf</code>)</td>
+</tr>
+<tr id="h10">
+<td>H10</td>
+<td><code>GCWTouchCanvas</code></td>
+<td>bleibt</td>
+<td><code>GcwTouchCanvas</code></td>
+</tr>
+<tr id="h11">
+<td>H11</td>
+<td><code>GCWAsyncExecuterParameters</code></td>
+<td>entfällt</td>
+<td>– (<code>GcwTask.run</code>)</td>
+</tr>
+<tr id="h12">
+<td>H12</td>
+<td><code>GCWImageViewData</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwImage</code></td>
+</tr>
+<tr id="h13">
+<td>H13</td>
+<td><code>GCWUnitsValue</code></td>
+<td>entfällt</td>
+<td>– (zwei Felder <code>unit</code>, <code>prefix</code>)</td>
+</tr>
+<tr id="h14">
+<td>H14</td>
+<td><code>showOpenFileDialog</code></td>
+<td>entfällt</td>
+<td>– (<code>GcwFileInput</code>)</td>
+</tr>
+<tr id="h15">
+<td>H15</td>
+<td><code>openFileExplorer</code></td>
+<td>bleibt</td>
+<td>Adapterfunktion <code>platform/files</code></td>
+</tr>
+<tr id="h16">
+<td>H16</td>
+<td><code>gcwTextStyle</code></td>
+<td>ersetzt durch</td>
+<td><code>TextTheme.bodyMedium</code> / <code>GcwText(role: body)</code></td>
+</tr>
+<tr id="h17">
+<td>H17</td>
+<td><code>gcwMonotypeTextStyle</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwTextRole.mono</code></td>
+</tr>
+<tr id="h18">
+<td>H18</td>
+<td><code>gcwDescriptionTextStyle</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwTextRole.description</code></td>
+</tr>
+<tr id="h19">
+<td>H19</td>
+<td><code>gcwDialogTextStyle</code></td>
+<td>entfällt</td>
+<td>–</td>
+</tr>
+<tr id="h20">
+<td>H20</td>
+<td><code>gcwHyperlinkTextStyle</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwTextRole.link</code></td>
+</tr>
+<tr id="h21">
+<td>H21</td>
+<td><code>gcwBoldTextStyle</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwTextRole.bold</code></td>
+</tr>
+<tr id="h22">
+<td>H22</td>
+<td><code>gcwBetaStyle</code></td>
+<td>ersetzt durch</td>
+<td>Beta-Plakette im Tool-Kopf (<a class="spec" href="spec-05-app-rahmen.html"><code>05-app-rahmen.md</code></a>)</td>
+</tr>
+<tr id="h23">
+<td>H23</td>
+<td><code>fontSizeSmall</code></td>
+<td>entfällt</td>
+<td>– (<code>TextTheme.bodySmall</code>)</td>
+</tr>
+<tr id="h24">
+<td>H24</td>
+<td><code>defaultFontSize</code></td>
+<td>entfällt</td>
+<td>– (<code>FontSizeLevel</code>, <a class="spec" href="spec-02-theme-schrift-sprache.html"><code>02-theme-schrift-sprache.md</code></a>)</td>
+</tr>
+<tr id="h25">
+<td>H25</td>
+<td><code>maxScreenWidth</code></td>
+<td>entfällt</td>
+<td>– (<code>MediaQuery.sizeOf</code>, <code>windowClassOf</code>)</td>
+</tr>
+<tr id="h26">
+<td>H26</td>
+<td><code>maxScreenHeight</code></td>
+<td>entfällt</td>
+<td>– (<code>MediaQuery.sizeOf</code>)</td>
+</tr>
+<tr id="h27">
+<td>H27</td>
+<td><code>themeColors()</code></td>
+<td>ersetzt durch</td>
+<td><code>ColorScheme</code> + <code>GcwTokens</code></td>
+</tr>
+<tr id="h28">
+<td>H28</td>
+<td><code>ROUNDED_BORDER_RADIUS</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwMetrics.fieldRadius</code> / <code>cardRadius</code></td>
+</tr>
+<tr id="h29">
+<td>H29</td>
+<td><code>buildTheme</code></td>
+<td>bleibt</td>
+<td><code>buildTheme</code> (neu, <a class="spec" href="spec-02-theme-schrift-sprache.html"><code>02-theme-schrift-sprache.md</code></a>)</td>
+</tr>
+<tr id="h30">
+<td>H30</td>
+<td><code>openInTextViewer</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwResult</code> ("Alles anzeigen")</td>
+</tr>
+<tr id="h31">
+<td>H31</td>
+<td><code>openInFullScreen</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwImageView</code> (Vollbild)</td>
+</tr>
+<tr id="h32">
+<td>H32</td>
+<td><code>GCWImageViewButtons</code> (Enum)</td>
+<td>ersetzt durch</td>
+<td><code>GcwImageAction</code> (positives Set <code>GcwImageView.actions</code>)</td>
+</tr>
+<tr id="h33">
+<td>H33</td>
+<td><code>GCWImageViewOpenInTools</code> (Enum)</td>
+<td>ersetzt durch</td>
+<td><code>GcwOpenInTarget(toolId, label)</code> (<code>GcwImageView.openIn</code>)</td>
+</tr>
+<tr id="h34">
+<td>H34</td>
+<td><code>GCWSwitchPosition</code> (Enum)</td>
+<td>entfällt</td>
+<td>– (<code>GcwChoice</code> mit Enum-Werten)</td>
+</tr>
+<tr id="h35">
+<td>H35</td>
+<td><code>GCWCodeTextFieldLineNumberStyle</code></td>
+<td>entfällt</td>
+<td>– (<code>GcwCodeEditor</code>, Farben aus Theme)</td>
+</tr>
+<tr id="h36">
+<td>H36</td>
+<td><code>DateTimePickerConfig</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwDateTimeInput.parts</code> (<code>Set&lt;GcwDatePart&gt;</code>)</td>
+</tr>
+<tr id="h37">
+<td>H37</td>
+<td><code>TimeZone</code> (eigene Zeitzonenliste)</td>
+<td>bleibt</td>
+<td>Fachdaten in <code>core/time/time_zones.dart</code> (reines Dart, D9); Auswahl über <code>GcwDateTimeInput.zoneField</code></td>
+</tr>
+<tr id="h38">
+<td>H38</td>
+<td><code>OpenFileType</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwFileInput.types</code></td>
+</tr>
+<tr id="h39">
+<td>H39</td>
+<td><code>PlayerState</code></td>
+<td>ersetzt durch</td>
+<td>interner Zustand von <code>GcwAudioPlayer</code></td>
+</tr>
+<tr id="h40">
+<td>H40</td>
+<td><code>OffsetValue</code> (typedef)</td>
+<td>entfällt</td>
+<td>–</td>
+</tr>
+<tr id="h41">
+<td>H41</td>
+<td><code>TextExportMode</code></td>
+<td>ersetzt durch</td>
+<td>Formatwahl in <code>GcwExportPanel</code> (<code>GcwChoice</code>)</td>
+</tr>
+<tr id="h42">
+<td>H42</td>
+<td><code>PossibleExportMode</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwExportPanel</code> (Liste der Formate)</td>
+</tr>
+<tr id="h43">
+<td>H43</td>
+<td><code>IconButtonSize</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwIconButtonStyle</code></td>
+</tr>
+<tr id="h44">
+<td>H44</td>
+<td><code>ClipboardItem</code></td>
+<td>ersetzt durch</td>
+<td><code>ClipboardEntry</code> (<a class="spec" href="spec-04-ui-kit.html">04-ui-kit.md</a> 6.6)</td>
+</tr>
+<tr id="h45">
+<td>H45</td>
+<td><code>KeyValueEditorControl</code></td>
+<td>entfällt</td>
+<td>– (Zustand liegt in <code>ToolField&lt;List&lt;GcwKeyValue&gt;&gt;</code>)</td>
+</tr>
+<tr id="h46">
+<td>H46</td>
+<td><code>SpinnerOverflowType</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwNumberInput.overflow</code> (<code>clamp</code>/<code>wrap</code>)</td>
+</tr>
+<tr id="h47">
+<td>H47</td>
+<td><code>SpinnerLayout</code></td>
+<td>entfällt</td>
+<td>– (<code>style: auto</code>, <a class="spec" href="spec-04-ui-kit.html">04-ui-kit.md</a> 1.9)</td>
+</tr>
+<tr id="h48">
+<td>H48</td>
+<td><code>CodeHighlightingLanguage</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwCodeLanguage</code></td>
+</tr>
+<tr id="h49">
+<td>H49</td>
+<td><code>buildSubOrSuperscriptedRichTextIfNecessary</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwText.script(text)</code> (Tief-/Hochstellung)</td>
+</tr>
+<tr id="h50">
+<td>H50</td>
+<td><code>buildUrl</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwText(role: link, onTap:)</code></td>
+</tr>
+<tr id="h51">
+<td>H51</td>
+<td><code>canCopy</code></td>
+<td>entfällt</td>
+<td>– (<code>gcwTextContextMenuBuilder</code>, <a class="spec" href="spec-04-ui-kit.html">04-ui-kit.md</a> 1.12)</td>
+</tr>
+<tr id="h52">
+<td>H52</td>
+<td><code>canCut</code></td>
+<td>entfällt</td>
+<td>–</td>
+</tr>
+<tr id="h53">
+<td>H53</td>
+<td><code>canPaste</code></td>
+<td>entfällt</td>
+<td>–</td>
+</tr>
+<tr id="h54">
+<td>H54</td>
+<td><code>canSelectAll</code></td>
+<td>entfällt</td>
+<td>–</td>
+</tr>
+<tr id="h55">
+<td>H55</td>
+<td><code>className</code></td>
+<td>entfällt</td>
+<td>– (<code>longId</code> entfällt, <a class="spec" href="spec-03-framework.html"><code>03-framework.md</code></a>)</td>
+</tr>
+<tr id="h56">
+<td>H56</td>
+<td><code>colorToHexString</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwColorInput</code> / <code>logic/</code> (Hex-Umrechnung in <code>colors</code>-Logik)</td>
+</tr>
+<tr id="h57">
+<td>H57</td>
+<td><code>colorValue</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwColorInput</code> / <code>logic/</code></td>
+</tr>
+<tr id="h58">
+<td>H58</td>
+<td><code>deepLinkURL</code></td>
+<td>ersetzt durch</td>
+<td><code>ToolLink.encode</code> (<a class="spec" href="spec-03-framework.html"><code>03-framework.md</code></a>)</td>
+</tr>
+<tr id="h59">
+<td>H59</td>
+<td><code>deepLinkUriWithParameter</code></td>
+<td>ersetzt durch</td>
+<td><code>ToolLink.encode</code></td>
+</tr>
+<tr id="h60">
+<td>H60</td>
+<td><code>deeplinkToolId</code></td>
+<td>ersetzt durch</td>
+<td>Alias-Regel <code>id_prefix + id</code> (A15, <a class="spec" href="spec-03-framework.html"><code>03-framework.md</code></a>)</td>
+</tr>
+<tr id="h61">
+<td>H61</td>
+<td><code>downloadFileAsync</code></td>
+<td>aufgeteilt in</td>
+<td><code>platform/files</code> (Download) und <code>GcwFileInput</code> (URL-Quelle)</td>
+</tr>
+<tr id="h62">
+<td>H62</td>
+<td><code>getAlphabetName</code></td>
+<td>ersetzt durch</td>
+<td><code>context.alphabetName(a)</code> (Datenbeschriftungen, D21), <code>GcwAlphabetChoice</code></td>
+</tr>
+<tr id="h63">
+<td>H63</td>
+<td><code>getAndValidateUri</code></td>
+<td>bleibt</td>
+<td>Adapterfunktion <code>platform/files</code> (Schema <code>http</code>/<code>https</code>)</td>
+</tr>
+<tr id="h64">
+<td>H64</td>
+<td><code>getLanguage</code></td>
+<td>entfällt</td>
+<td>– (<code>GcwCodeLanguage</code>)</td>
+</tr>
+<tr id="h65">
+<td>H65</td>
+<td><code>handleCopy</code></td>
+<td>entfällt</td>
+<td>– (<code>gcwTextContextMenuBuilder</code>, <a class="spec" href="spec-04-ui-kit.html">04-ui-kit.md</a> 1.12)</td>
+</tr>
+<tr id="h66">
+<td>H66</td>
+<td><code>handleCut</code></td>
+<td>entfällt</td>
+<td>–</td>
+</tr>
+<tr id="h67">
+<td>H67</td>
+<td><code>handleSelectAll1</code></td>
+<td>entfällt</td>
+<td>–</td>
+</tr>
+<tr id="h68">
+<td>H68</td>
+<td><code>hexStringToColor</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwColorInput</code> / <code>logic/</code></td>
+</tr>
+<tr id="h69">
+<td>H69</td>
+<td><code>imageContent</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwImageView</code> (Vorschau im Export-Hinweis)</td>
+</tr>
+<tr id="h70">
+<td>H70</td>
+<td><code>input2Image</code></td>
+<td>bleibt</td>
+<td><code>logic/</code>-Funktion der Zeichentools (<a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>, <code>GcwPainterView</code>), Rückgabe <code>Uint8List</code></td>
+</tr>
+<tr id="h71">
+<td>H71</td>
+<td><code>languageISOCodeToI18nLanguageName</code></td>
+<td>ersetzt durch</td>
+<td>Sprachnamen aus der Locale-Liste (<a class="spec" href="spec-02-theme-schrift-sprache.html"><code>02-theme-schrift-sprache.md</code></a>, D1), <code>GcwChoice</code></td>
+</tr>
+<tr id="h72">
+<td>H72</td>
+<td><code>newValueEditingValue</code></td>
+<td>entfällt</td>
+<td>– (<code>inputType</code>-Filter)</td>
+</tr>
+<tr id="h73">
+<td>H73</td>
+<td><code>onPasteMenuButtonPressed</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwPasteButton</code> + <code>GcwClipboardSheet</code></td>
+</tr>
+<tr id="h74">
+<td>H74</td>
+<td><code>onPopupMenuPressed</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwMenuButton</code></td>
+</tr>
+<tr id="h75">
+<td>H75</td>
+<td><code>printErrorMessage</code></td>
+<td>ersetzt durch</td>
+<td><code>errorMessage(l10n, e)</code> (<a class="spec" href="spec-07-fehler.html"><code>07-fehler.md</code></a>), <code>GcwErrorView</code></td>
+</tr>
+<tr id="h76">
+<td>H76</td>
+<td><code>saveByteDataToFile</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwExportPanel</code> / <code>FileAdapter.save</code> (<code>platform/files</code>)</td>
+</tr>
+<tr id="h77">
+<td>H77</td>
+<td><code>saveStringToFile</code></td>
+<td>ersetzt durch</td>
+<td>wie H76</td>
+</tr>
+<tr id="h78">
+<td>H78</td>
+<td><code>selectedText</code></td>
+<td>entfällt</td>
+<td>–</td>
+</tr>
+<tr id="h79">
+<td>H79</td>
+<td><code>subscriptedTextForRichText</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwText.script</code></td>
+</tr>
+<tr id="h80">
+<td>H80</td>
+<td><code>superscriptedTextForRichText</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwText.script</code></td>
+</tr>
+<tr id="h81">
+<td>H81</td>
+<td><code>textControllerDoBackSpace</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwKeyPad</code> (Fachwidget, <a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>); Einfügen/Löschen am Cursor über den Helfer der Eingabe (<a class="spec" href="spec-04-ui-kit.html">04-ui-kit.md</a> 1.12)</td>
+</tr>
+<tr id="h82">
+<td>H82</td>
+<td><code>textControllerInsertText</code></td>
+<td>ersetzt durch</td>
+<td>wie H81</td>
+</tr>
+<tr id="h83">
+<td>H83</td>
+<td><code>toKeyValueJson</code></td>
+<td>zusammengeführt mit</td>
+<td><code>GcwListEditor.keyValue</code> (JSON durch das <code>keyValues</code>-Feld, C1)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Zählung nach Schicksal: aufgeteilt in 1, bleibt 7, entfällt 25, ersetzt durch 44, zusammengeführt mit 6; Summe 83.</p>
+<h2 id="4-fachtypen-und-fachwidgets">4. Fachtypen und Fachwidgets</h2>
+<p>Diese Typen bleiben Fachbestandteile. Ihre Spezifikation steht in <a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>; sie bauen auf <a class="spec" href="spec-04-ui-kit.html"><code>04-ui-kit.md</code></a> auf.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Alt</th>
+<th>Schicksal</th>
+<th>Neu</th>
+<th>Basiert auf <code>ui_kit</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GCWPainterContainer</code> (Teil), Muster <code>input2Image</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwPainterView</code></td>
+<td><code>GcwZoomPanel</code>, <code>GcwTouchCanvas</code>, <code>GcwIconButton</code></td>
+</tr>
+<tr>
+<td><code>touchable</code>-Canvas der Raster-Tools (<code>tupper_formula</code>, <code>gameoflife</code>, <code>logicalsupporter</code>, <code>machine_identification_code</code>, <code>grid</code>)</td>
+<td>ersetzt durch</td>
+<td><code>GcwPixelGrid</code></td>
+<td><code>GcwTouchCanvas</code>, <code>GcwPainterView</code></td>
+</tr>
+<tr>
+<td>vier fast gleiche <code>*_board.dart</code> (Sudoku, Wordoku, Tridoku, Zahlenpyramide)</td>
+<td>zusammengeführt mit</td>
+<td><code>GcwBoardEditor</code></td>
+<td><code>GcwTouchCanvas</code>, <code>showGcwSheet</code></td>
+</tr>
+<tr>
+<td>Muster <code>textControllerInsertText</code>/<code>DoBackSpace</code> (feste 40×55-<code>GCWButton</code>s in <code>wasd</code>)</td>
+<td>ersetzt durch</td>
+<td><code>GcwKeyPad</code></td>
+<td><code>GcwButton</code>, <code>GcwIconButton</code></td>
+</tr>
+<tr>
+<td>Raster mit <code>auto_size_text</code> (Periodensystem, Elemente)</td>
+<td>ersetzt durch</td>
+<td><code>GcwElementGrid</code></td>
+<td><code>GcwCard</code>, <code>GcwZoomPanel</code>-Regeln</td>
+</tr>
+<tr>
+<td><code>FormulaPainter</code> + <code>SelectableText.rich</code></td>
+<td>ersetzt durch</td>
+<td><code>FormulaText</code></td>
+<td><code>GcwText</code>-Formelrollen</td>
+</tr>
+<tr>
+<td><code>GCWMapView</code>, <code>GCWMapViewScalebar</code></td>
+<td>bleibt</td>
+<td><code>GcwMapView</code></td>
+<td><code>GcwMenuButton</code>, <code>showGcwSheet</code></td>
+</tr>
+<tr>
+<td><code>GCWSymbolTable*</code>, <code>SymbolTable</code>, <code>special_encryption_painters</code></td>
+<td>bleibt</td>
+<td><code>SymbolTableView</code>, <code>SymbolGrid</code>, <code>SymbolPainters</code></td>
+<td><code>GcwZoomPanel</code></td>
+</tr>
+<tr>
+<td><code>GCWizardScriptBeeper</code></td>
+<td>bleibt</td>
+<td>Teil von <code>GCWizardScript</code>, spielt über <code>platform/audio</code></td>
+<td><code>GcwCodeEditor</code>, <code>GcwIconButton</code></td>
+</tr>
+<tr>
+<td><code>GCWMapPoint</code>, <code>GCWMapPolyline</code>, <code>GCWMapLine</code>, <code>GCWMapCircle</code></td>
+<td>bleibt</td>
+<td>reine Dart-Modelle in <code>logic/</code> (<a class="spec dec" href="spec-ai-entscheidungen.html#d9">D9</a>)</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>UnitCategory&lt;T&gt;</code> (Einheiten)</td>
+<td>bleibt</td>
+<td>Logik; Anzeige über <code>GcwUnitInput</code></td>
+<td><code>GcwUnitInput</code></td>
+</tr>
+<tr>
+<td><code>TimeZone</code> (Zeitzonenliste)</td>
+<td>bleibt</td>
+<td><code>core/time/time_zones.dart</code>; Auswahl über <code>GcwDateTimeInput.zoneField</code></td>
+<td><code>GcwChoice</code></td>
+</tr>
+<tr>
+<td><code>ToolLicenses</code> (Seite, Tool-ID <code>toollicenses</code>), <code>ToolLicense*</code>-Anzeigen (11 Typen), <code>ToolLicenseEntry</code></td>
+<td>ersetzt durch</td>
+<td><code>GcwLicenseList</code>; Daten bleiben in <code>ToolDefinition.licenses</code></td>
+<td><code>GcwCard</code>, <code>GcwText</code></td>
+</tr>
+<tr>
+<td><code>GCWClipboard</code> (Funktionen), <code>ClipboardItem</code></td>
+<td>ersetzt durch</td>
+<td><code>ClipboardService</code>, <code>ClipboardEntry</code>, <code>GcwClipboardSheet</code></td>
+<td><code>showGcwSheet</code></td>
+</tr>
+<tr>
+<td><code>GCWCoordsOutputFormatDistance</code>, <code>GCWCoordsOutputFormatDistanceArea</code></td>
+<td>bleibt</td>
+<td>Einstellungs-Teil der Koordinatenausgabe (<a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>)</td>
+<td><code>GcwUnitInput</code>, <code>GcwChoice</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-abnahme">5. Abnahme</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Prüfung</th>
+<th>Nachweis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Die Tabellen in Abschnitt 2 und 3 enthalten genau 101 Klassenzeilen und 83 Hilfszeilen; die Summen nach Schicksal stimmen mit den Zählungen unter den Tabellen überein.</td>
+<td>Prüfskript über diese Datei (<a class="spec" href="spec-10-tests.html"><code>10-tests.md</code></a>)</td>
+</tr>
+<tr>
+<td>Jede Altklasse und jede Hilfsfunktion aus <code>tools/widget_inventory.py</code> kommt genau einmal vor.</td>
+<td>Prüfskript gegen <code>tools/widget_inventory.py</code></td>
+</tr>
+<tr>
+<td>Nach der Migration enthält kein Tool-Modul in <code>lib/tools/**</code> mehr einen Namen mit Präfix <code>GCW</code> aus Abschnitt 2 mit Schicksal "ersetzt durch", "zusammengeführt mit", "aufgeteilt in" oder "entfällt".</td>
+<td>Architekturtest</td>
+</tr>
+</tbody>
+</table></div>
+    <nav class="pager" aria-label="Seitenfolge"><a class="prev" href="spec-04-ui-kit.html" rel="prev"><small>Zurück</small><span>UI-Kit (lib/uikit/)</span></a><a class="next" href="spec-05-app-rahmen.html" rel="next"><small>Weiter</small><span>App-Rahmen</span></a></nav>
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="assets/handbuch.js"></script>
+</body>
+</html>

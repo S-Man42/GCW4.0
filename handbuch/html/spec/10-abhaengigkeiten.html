@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10-abhaengigkeiten – GC Wizard 4.0</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="../assets/handbuch.css">
+<link rel="stylesheet" href="../assets/extra.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="../index.html">GC Wizard 4.0 – Handbuch</a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <p class="nav-title">Handbuch</p>
+    <ul class="pages"><li class="nav-group">Einstieg</li><li><a href="../00-einstieg.html">Einstieg: Wie dieses Handbuch funktioniert</a></li><li><a href="../03-konzepte.html">Alle Konzepte auf einen Blick</a></li><li><a href="../01-rundgang.html">Rundgang durch den Prototyp</a></li><li><a href="../02-prototyp.html">Der Prototyp von innen: Dateien, Datenfluss, Start</a></li><li class="nav-group">UI/UX: was man sieht</li><li><a href="../05-ui-ueberblick.html">UI/UX im Überblick: Quellen, Rahmen, Fensterklassen</a></li><li><a href="../09-ui-design.html">Design: Tokens, Farben, Typografie, Schriftstufen</a></li><li><a href="../06-ui-start-listen.html">Willkommen, Startseite, Suche, Werkzeuglisten, Favoriten</a></li><li><a href="../07-ui-tool-seite.html">Die Tool-Seite: Eingabe, Ergebnis, Aktionsleiste, Verlauf</a></li><li><a href="../31-zwischenablage.html">Zwischenablage und Kontextmenü</a></li><li><a href="../08-ui-tabs-menue.html">Tabs, Menü, Einstellungen, Capabilities</a></li><li class="nav-group">UI-Technik: wie es gebaut ist</li><li><a href="../57-ui-und-architektur.html">UI-Handbuch und Architektur: wer regelt was</a></li><li><a href="../55-ui.html">UI-Technik: Objektkatalog, Renderer, Bausteine</a></li><li><a href="../56-objektkatalog.html">Objektkatalog: alle Bausteine und ihre Abbildung</a></li><li><a href="../80-spezial.html">Spezialkomponenten</a></li><li class="nav-group">Architektur-Grundlagen</li><li><a href="../10-architektur.html">Architektur: Pakete, Schichten, Abhängigkeitsregel</a></li><li><a href="../12-tool-modell.html">Das Tool-Modell: Definition, Tool-Arten, Eintrag</a></li><li><a href="../13-feldmodell.html">Das Feldmodell: FieldSpec, Feldarten, zentrale Prüfung</a></li><li><a href="../15-generator.html">Der Generator: aus Ordnern wird die Registrierung</a></li><li><a href="../58-erweiterungen.html">Erweiterungspunkte im Überblick</a></li><li class="nav-group">Querschnittskonzepte</li><li><a href="../30-zustand.html">Zustand: Eingaben, Tabs, Verlauf, Favoriten, Persistenz</a></li><li><a href="../35-navigation.html">Navigation, Deeplinks und Web-Auslieferung</a></li><li><a href="../40-fehler.html">Fehler: melden, zeigen, abfangen</a></li><li><a href="../45-jobs.html">Lang laufende Tools (Jobs)</a></li><li><a href="../50-i18n.html">Texte, Übersetzungen und Suche</a></li><li class="nav-group">HowTos</li><li><a href="../20-neues-tool.html">HowTo: ein neues Tool bauen</a></li><li><a href="../21-familien.html">HowTo: Familien und Zahlenfolgen</a></li><li><a href="../22-symboltabellen.html">HowTo: Symboltabellen und Assets</a></li><li><a href="../23-coord-multitool.html">HowTo: Koordinatenformat und Multitool-Decoder</a></li><li><a href="../24-daten-erweiterungen.html">HowTo: Einheiten, Konstanten, Alphabete</a></li><li class="nav-group">Qualität, Auslieferung, Betrieb</li><li><a href="../60-tests.html">Tests: Logik, UI, Architektur</a></li><li><a href="../65-server.html">Server: derselbe Kern als REST-API</a></li><li><a href="../70-varianten.html">Build-Varianten: Normal, Gold, Nightly</a></li><li><a href="../90-build-pipeline.html">Build-Pipeline und Setup</a></li><li><a href="../75-abhaengigkeiten.html">Abhängigkeiten und Wrapper</a></li><li class="nav-group">Bewertung und Weiterarbeit</li><li><a href="../16-architektur-qualitaet.html">Architekturanalyse: Clean Architecture und SOLID</a></li><li><a href="../85-migration.html">Migration: vom Bestand zum Neubau</a></li><li><a href="../88-ai.html">Arbeiten mit AI-Agents</a></li><li class="nav-group">Referenz</li><li><a href="../95-glossar.html">Glossar</a></li><li><a href="../96-dart-flutter-referenz.html">Dart- und Flutter-Referenz für Einsteiger</a></li></ul>
+    <p class="nav-title">Quellen</p>
+    <ul class="pages">
+      <li><a href="../spec/README.html">Spezifikation</a></li>
+      <li><a href="../adr/README.html">ADR-Überblick</a></li>
+      <li><a href="../adr/index.html">Alle ADRs</a></li>
+      <li><a href="../zielbild.html">Zielbild</a></li>
+      <li><a href="../anforderungen.html">Anforderungen</a></li>
+      <li><a href="../ui-abgleich.html">UI-Abgleich</a></li>
+      <li><a href="../spikes/index.html">Spikes</a></li>
+      <li><a href="../prototype/HOWTO.html">Prototyp-HOWTO</a></li>
+      <li><a href="../ui/00-start.html">UI-/UX-Handbuch</a></li>
+    </ul>
+  </nav>
+  <main id="inhalt" class="content">
+<h1 id="10-abhaengigkeiten">10 · Abhängigkeiten</h1>
+<p>Status: Entwurf (Runde 4) · Datum: 2026-12-01 · Betrifft: Q4</p>
+<h2 id="1-auswahl-und-versionen">1. Auswahl und Versionen</h2>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Regel</th><th>Bezug</th><th>Prüfweg</th></tr></thead><tbody><tr><td>DEP-001</td><td>Bordmittel (SDK, dart.dev, flutter.dev, Google) MÜSSEN Vorrang haben.</td><td>Q4</td><td>Review</td></tr><tr><td>DEP-002</td><td>Eine neue Abhängigkeit MUSS gegen Maintainer, Pflege, Lizenz, transitive Last, Plattformen und Ersetzbarkeit geprüft werden.</td><td>Q4</td><td>Review</td></tr><tr><td>DEP-003</td><td>Reguläre Abhängigkeiten MÜSSEN Caret-Constraints (<code>^x.y.z</code>) nutzen; exakte Pins nur für <code>material_ui</code> und Git-Abhängigkeiten; <code>any</code> ist unzulässig.</td><td>Q4, ADR-0027</td><td><code>pubspec_test.dart</code></td></tr><tr><td>DEP-004</td><td><code>pubspec.lock</code> MUSS eingecheckt sein und zur <code>pubspec.yaml</code> passen.</td><td>Q4, ADR-0027</td><td><code>pubspec_test.dart</code></td></tr><tr><td>DEP-005</td><td>Git-Abhängigkeiten MÜSSEN auf einen Commit gepinnt oder vendored sein.</td><td>Q4, ADR-0027</td><td><code>pubspec_test.dart</code></td></tr><tr><td>DEP-006</td><td>Ein Paket darf nur in einer Version vorkommen.</td><td>Q4</td><td><code>pubspec_test.dart</code></td></tr></tbody></table></div>
+<h2 id="2-kapselung">2. Kapselung</h2>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Regel</th><th>Bezug</th><th>Prüfweg</th></tr></thead><tbody><tr><td>DEP-007</td><td>Jedes Paket der Klasse <strong>a</strong> MUSS hinter einem Wrapper liegen. Klasse <strong>b</strong> (reines Dart) darf direkt genutzt werden, wenn es keine Plattform-/UI-Abhängigkeit hat; die Ausnahmen stehen in ADR-0011.</td><td>Q4</td><td><code>imports_test.dart</code></td></tr><tr><td>DEP-008</td><td>Klasse <strong>a</strong> (Plugin/Plattform) darf nur in <code>platform/</code> und <code>ui_kit/</code> stehen; Klasse <strong>b</strong> (reines Dart) auch in <code>core</code>.</td><td>Q4, ADR-0002</td><td><code>imports_test.dart</code></td></tr><tr><td>DEP-009</td><td>Ein Tool DARF NICHT direkt ein Paket der Klasse a importieren.</td><td>Q4</td><td><code>imports_test.dart</code></td></tr><tr><td>DEP-010</td><td>Jede Ausnahme trägt an der Importstelle <code>// EXCEPTION(&lt;pkg&gt;): &lt;Grund&gt;</code>.</td><td>Q4, ARC-9</td><td>Lint/Review</td></tr><tr><td>DEP-011</td><td>Die Lizenz MUSS mit GPLv3 vereinbar sein.</td><td>Q4</td><td>Review</td></tr></tbody></table></div>
+<h2 id="3-pruefung-und-liste">3. Prüfung und Liste</h2>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Regel</th><th>Bezug</th><th>Prüfweg</th></tr></thead><tbody><tr><td>DEP-012</td><td>Ein Architekturtest MUSS <code>pubspec.lock</code> gegen die Klassenlisten prüfen.</td><td>Q4</td><td><code>pubspec_test.dart</code></td></tr><tr><td>DEP-013</td><td>Die Paketliste MUSS in <code>packages/DEPENDENCIES.md</code> geführt werden; ADR-0011 bleibt die Begründung.</td><td>Q4</td><td>Review</td></tr><tr><td>DEP-014</td><td>Die Pakete <code>provider</code>, <code>prefs</code>, <code>universal_html</code>, <code>cached_network_image</code> und <code>http_parser</code> MÜSSEN im Zielcode fehlen.</td><td>Q4, D2</td><td><code>pubspec_test.dart</code></td></tr><tr><td>DEP-015</td><td><code>shelf</code> darf nur in <code>gcw_server</code> stehen, nie in der App.</td><td>Q4</td><td><code>pubspec_test.dart</code></td></tr><tr><td>DEP-016</td><td>CI und lokal MÜSSEN mit <code>dart pub get --enforce-lockfile</code> auflösen.</td><td>Q4, ADR-0027</td><td>Pipeline-Lauf</td></tr><tr><td>DEP-017</td><td>Die Lizenzliste MUSS aus <code>pubspec.lock</code> erzeugt werden (Name, Version, Quelle, Lizenz).</td><td>Q4, ADR-0027</td><td><code>license_report</code></td></tr><tr><td>DEP-018</td><td>Die App MUSS <code>package:material_ui/material_ui.dart</code> importieren; <code>package:flutter/material.dart</code> ist abgelöst. <code>deprecated_member_use</code> DARF NICHT global unterdrückt werden.</td><td>Q4, U1, UI-Spec R1, ADR-0041</td><td><code>flutter analyze</code> (0 Hinweise)</td></tr></tbody></table></div>
+<h2 id="4-bekannte-risiken">4. Bekannte Risiken</h2>
+<div class="table-wrap"><table><thead><tr><th>Paket</th><th>Risiko</th><th>Maßnahme</th></tr></thead><tbody><tr><td><code>r_scan</code></td><td>letztes Release 2021, <code>has:error</code></td><td>Wrapper, Fork auf Commit, Ersatz prüfen</td></tr><tr><td><code>unrar_file</code></td><td>letztes Release 2021, kein Publisher</td><td>Wrapper, vendoren oder Ersatz prüfen</td></tr><tr><td><code>material_ui</code></td><td>häufige Releases</td><td>exakt pinnen, ein Importpunkt</td></tr><tr><td><code>flutter_midi_engine</code></td><td>kleiner Publisher</td><td>Audio-Adapter, Capability</td></tr><tr><td><code>code_text_field</code>, <code>flutter_dtmf</code></td><td>eigene Forks</td><td>Commit pinnen, Wrapper</td></tr></tbody></table></div>
+
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="../assets/handbuch.js"></script>
+<script src="../assets/extra.js"></script>
+</body>
+</html>

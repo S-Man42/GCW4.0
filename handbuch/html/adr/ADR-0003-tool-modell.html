@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADR-0003-tool-modell – GC Wizard 4.0</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="../assets/handbuch.css">
+<link rel="stylesheet" href="../assets/extra.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="../index.html">GC Wizard 4.0 – Handbuch</a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <p class="nav-title">Handbuch</p>
+    <ul class="pages"><li class="nav-group">Einstieg</li><li><a href="../00-einstieg.html">Einstieg: Wie dieses Handbuch funktioniert</a></li><li><a href="../03-konzepte.html">Alle Konzepte auf einen Blick</a></li><li><a href="../01-rundgang.html">Rundgang durch den Prototyp</a></li><li><a href="../02-prototyp.html">Der Prototyp von innen: Dateien, Datenfluss, Start</a></li><li class="nav-group">UI/UX: was man sieht</li><li><a href="../05-ui-ueberblick.html">UI/UX im Überblick: Quellen, Rahmen, Fensterklassen</a></li><li><a href="../09-ui-design.html">Design: Tokens, Farben, Typografie, Schriftstufen</a></li><li><a href="../06-ui-start-listen.html">Willkommen, Startseite, Suche, Werkzeuglisten, Favoriten</a></li><li><a href="../07-ui-tool-seite.html">Die Tool-Seite: Eingabe, Ergebnis, Aktionsleiste, Verlauf</a></li><li><a href="../31-zwischenablage.html">Zwischenablage und Kontextmenü</a></li><li><a href="../08-ui-tabs-menue.html">Tabs, Menü, Einstellungen, Capabilities</a></li><li class="nav-group">UI-Technik: wie es gebaut ist</li><li><a href="../57-ui-und-architektur.html">UI-Handbuch und Architektur: wer regelt was</a></li><li><a href="../55-ui.html">UI-Technik: Objektkatalog, Renderer, Bausteine</a></li><li><a href="../56-objektkatalog.html">Objektkatalog: alle Bausteine und ihre Abbildung</a></li><li><a href="../80-spezial.html">Spezialkomponenten</a></li><li class="nav-group">Architektur-Grundlagen</li><li><a href="../10-architektur.html">Architektur: Pakete, Schichten, Abhängigkeitsregel</a></li><li><a href="../12-tool-modell.html">Das Tool-Modell: Definition, Tool-Arten, Eintrag</a></li><li><a href="../13-feldmodell.html">Das Feldmodell: FieldSpec, Feldarten, zentrale Prüfung</a></li><li><a href="../15-generator.html">Der Generator: aus Ordnern wird die Registrierung</a></li><li><a href="../58-erweiterungen.html">Erweiterungspunkte im Überblick</a></li><li class="nav-group">Querschnittskonzepte</li><li><a href="../30-zustand.html">Zustand: Eingaben, Tabs, Verlauf, Favoriten, Persistenz</a></li><li><a href="../35-navigation.html">Navigation, Deeplinks und Web-Auslieferung</a></li><li><a href="../40-fehler.html">Fehler: melden, zeigen, abfangen</a></li><li><a href="../45-jobs.html">Lang laufende Tools (Jobs)</a></li><li><a href="../50-i18n.html">Texte, Übersetzungen und Suche</a></li><li class="nav-group">HowTos</li><li><a href="../20-neues-tool.html">HowTo: ein neues Tool bauen</a></li><li><a href="../21-familien.html">HowTo: Familien und Zahlenfolgen</a></li><li><a href="../22-symboltabellen.html">HowTo: Symboltabellen und Assets</a></li><li><a href="../23-coord-multitool.html">HowTo: Koordinatenformat und Multitool-Decoder</a></li><li><a href="../24-daten-erweiterungen.html">HowTo: Einheiten, Konstanten, Alphabete</a></li><li class="nav-group">Qualität, Auslieferung, Betrieb</li><li><a href="../60-tests.html">Tests: Logik, UI, Architektur</a></li><li><a href="../65-server.html">Server: derselbe Kern als REST-API</a></li><li><a href="../70-varianten.html">Build-Varianten: Normal, Gold, Nightly</a></li><li><a href="../90-build-pipeline.html">Build-Pipeline und Setup</a></li><li><a href="../75-abhaengigkeiten.html">Abhängigkeiten und Wrapper</a></li><li class="nav-group">Bewertung und Weiterarbeit</li><li><a href="../16-architektur-qualitaet.html">Architekturanalyse: Clean Architecture und SOLID</a></li><li><a href="../85-migration.html">Migration: vom Bestand zum Neubau</a></li><li><a href="../88-ai.html">Arbeiten mit AI-Agents</a></li><li class="nav-group">Referenz</li><li><a href="../95-glossar.html">Glossar</a></li><li><a href="../96-dart-flutter-referenz.html">Dart- und Flutter-Referenz für Einsteiger</a></li></ul>
+    <p class="nav-title">Quellen</p>
+    <ul class="pages">
+      <li><a href="../spec/README.html">Spezifikation</a></li>
+      <li><a href="../adr/README.html">ADR-Überblick</a></li>
+      <li><a href="../adr/index.html">Alle ADRs</a></li>
+      <li><a href="../zielbild.html">Zielbild</a></li>
+      <li><a href="../anforderungen.html">Anforderungen</a></li>
+      <li><a href="../ui-abgleich.html">UI-Abgleich</a></li>
+      <li><a href="../spikes/index.html">Spikes</a></li>
+      <li><a href="../prototype/HOWTO.html">Prototyp-HOWTO</a></li>
+      <li><a href="../ui/00-start.html">UI-/UX-Handbuch</a></li>
+    </ul>
+  </nav>
+  <main id="inhalt" class="content">
+<h1 id="adr-0003-tool-modell-registrierung-metadaten-und-assets">ADR-0003: Tool-Modell, Registrierung, Metadaten und Assets</h1>
+<p>Hinweis: KI-unterstützter Entwurf, nicht reviewt</p>
+<p>Status: Vorschlag   Klasse: C   Datum: 2026-12-01 Teilweise ersetzt durch ADR-0042: Feldmodell (ToolField, parse) und Codec-Feld. Betrifft: T1, T2, T3, T4, T5, T6, U2</p>
+<p>Nachtrag (Runde 4.1): Generator/Assets/Observable durch ADR-0021 präzisiert; Ausgabe durch ADR-0020.</p>
+<h2 id="entscheidung">Entscheidung</h2>
+<p>Ein Tool ist <strong>ein Ordner</strong> in <code>packages/gcw_core/lib/tools/&lt;kategorie&gt;/&lt;tool_id&gt;/</code>:</p>
+<details class="code" open><summary><span class="code-lang">Code</span><button type="button" class="code-copy">Kopieren</button></summary><div class="code-body"><pre><code class="hl">definition.dart     // ToolDefinition: id, aliases, category, groups, order, sortMode,
+                    // texts, keywords, icon, beta, capabilities, server, codec, licenses
+model.dart          // ToolModel + ToolField-Liste (Feld-IDs, Typen, Defaults)
+form.dart           // optional: FormBody-Deskriptor (Layout, Aktionen)
+logic/              // reines Dart
+l10n/en.arb         // englische Quelltexte (Tool-Präfix), siehe ADR-0008 (Runde 2)
+assets/             // Bilder/Daten des Tools</code></pre></div></details>
+<p><strong>Es gibt keine handgepflegte Registry.</strong> <code>tool/gen_tool_entries.dart</code> <strong>importiert die Definitionen</strong> (reines Dart, keine zweite Metadatenquelle), scannt die Ordner und erzeugt <code>packages/gcw_core/lib/tools/generated/tool_entries.g.dart</code> (IDs, Kategorien, Gruppen, Reihenfolge, Textschlüssel, Aliase, Fähigkeiten, Server-Status, <code>deferred as</code>-Lader). Die erzeugte Datei wird eingecheckt; ein Architekturtest prüft mit <code>--check</code>, dass sie zum Bestand passt. Ein CSV-Master existiert nicht (nur als Migrationsartefakt in Runde 7).</p>
+<h2 id="kontext">Kontext</h2>
+<p>T1 verlangt „neues Tool = ein Ordner, keine zentralen Änderungen"; T2 verbietet eine monolithische Registry und akzeptiert einen Generator nur, wenn er automatisch läuft und Pflegelast entfernt. Der Bestand braucht heute 6–8 zentrale Änderungen je Tool (Registry, <code>all_tools_view</code>-Set, Selector-Liste, <code>en.json</code>, Suchtexte, <code>pubspec</code>, ggf. Lizenz) und hat zwei Tool-Listen.</p>
+<h2 id="optionen-registrierung">Optionen (Registrierung)</h2>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Deckt IDs ab</th><th>Wartbarkeit</th><th>Abhängigkeiten</th><th>Migration</th><th>Web/Performance</th></tr></thead><tbody><tr><td>1. Handgeschriebene Registry (Status quo)</td><td>T1/T2 nein</td><td>zwei Listen, 12k Zeilen</td><td>keine</td><td>keine</td><td>Monolith</td></tr><tr><td>2. <strong>Generator scannt Tool-Ordner, Ausgabe eingecheckt + Drift-Test</strong></td><td>T1, T2, T3, T4</td><td>eine Quelle, sichtbare Ausgabe</td><td>ein Dart-Skript</td><td>automatierbar</td><td>Lazy Loading je Modul</td></tr><tr><td>3. Laufzeit-Manifest (AssetManifest) ohne Codegen</td><td>T1 teilweise</td><td>keine Typisierung, kein Tree-Shaking</td><td>Assets</td><td>mittel</td><td>langsamer Start, kein <code>deferred</code></td></tr></tbody></table></div>
+<p>Option 3 scheitert an Typsicherheit und Lazy Loading: Ein Manifest liefert Strings, keine <code>ToolDefinition</code>; <code>deferred as</code> braucht statische Importe. Option 2 ist gewählt.</p>
+<h2 id="begruendung">Begründung</h2>
+<p><strong>T1/T2.</strong> Die Ordnerstruktur ist die einzige Wahrheit. Der Generator läuft als ein Befehl (<code>dart run tool/gen_tool_entries.dart</code>) und wird durch den Drift-Test bei jedem <code>flutter test</code> erzwungen. Damit ist die Registry ein <strong>sichtbares Artefakt</strong>, keine versteckte zweite Pflegequelle. Das ist die Bedingung, die T2 an Generatoren stellt. Flutter bietet keinen allgemeinen Pre-Build-Hook für Codegen; der Drift-Test ist deshalb die Absicherung, die CI (Pflicht, ADR-0023) nur beschleunigt.</p>
+<p><strong>T3 (Reihenfolge).</strong> Jede Definition und jede Gruppe trägt <code>order</code> (int) und <code>sortMode</code> (<code>manual</code> | <code>alphabetical</code> | <code>usage</code>). Standard ist <code>alphabetical</code>; Auswahlgruppen mit fachlicher Reihenfolge setzen <code>manual</code> und nummerieren. Der Generator schreibt die Reihenfolge deterministisch; ein Test baut zweimal und vergleicht.</p>
+<p><strong>T4 (Plugin im Kleinen).</strong> Familien liegen als <strong>eine</strong> View + Modell + Mitgliederdaten vor:</p>
+<ul><li><em>Zahlenfolge:</em> <strong>eine</strong> Sequenzdefinition (Mode, Logikklasse, Grenzen, Texte) erzeugt automatisch die fünf Werkzeuge (n-te Zahl, Vorkommen, Bereich, Ziffern, Prüfen). Neue Folge = ein Datensatz + eine Logikklasse, keine fünf Widget-Klassen und keine Selector-Liste.</li><li><em>Multitool:</em> je Decoder eine Deklaration im Tool-Ordner (<code>MultiToolMember</code>); der Generator sammelt sie. Kein zentrales <code>md_tools.dart</code> mehr.</li><li><em>Koordinatenformat:</em> je Format eine Definition (Parser, Formatierung, Widget-Info) in seinem Ordner; die Familie rendert die Auswahl. Neues Format = ein Ordner.</li><li><em>Irrationale Zahlen:</em> je Zahl ein Datenobjekt (Nachkommastellen, Suche, Name); die Familie erzeugt Bereichs-, n-te- und Suche-Werkzeuge.</li><li><em>Symboltabellen:</em> je Tabelle <strong>ein</strong> Ordner (<code>symbol_tables/&lt;key&gt;/</code> mit Config, ZIP(s), Logo und Texten); der Generator erzeugt die Definition. <code>birkenbihl</code> und <code>ita1_1929</code> kommen dazu (D22).</li></ul>
+<p><strong>T5 (Encode/Decode).</strong> Die Definition führt <code>codecModeField</code> (Kennung des Modus-Feldes); die beiden reinen Funktionen (<code>encode</code>, <code>decode</code>) liegen als <code>ToolCodec</code> in <code>run.dart</code> und werden nachgeladen. Die View erzeugt daraus den Umschalter; der Server nutzt denselben Modus als Parameter. <strong>Die Auswahl passiert genau einmal im Kern</strong> (<code>ToolEntry.runValues</code>); das Tool-Modell enthält keinen Modus, ein Runner ist für Codec-Tools unzulässig. Dadurch enthält weder eine View noch ein Tool ein <code>if (mode == …)</code>. Tools ohne <code>codecModeField</code> sind strukturell unterscheidbar.</p>
+<p><strong>T6 (Assets).</strong> Assets liegen im Tool-Ordner. <code>tool/gen_assets.dart</code> scannt alle <code>assets/</code>-Ordner und schreibt einen markierten Block in <code>packages/gcw_core/pubspec.yaml</code> (eine Zeile je Verzeichnis, weil Flutter nicht rekursiv deklariert). Ein Test prüft den Block. Kein Mensch editiert Asset-Zeilen.</p>
+<p><strong>Metadaten.</strong> Texte (Titel, Beschreibung, Beispiel, Feldtexte), Suchbegriffe, Lizenzangaben, Icon, Beta-Kennzeichen, Fähigkeiten und Server-Status stehen in der Definition bzw. im Tool-Ordner – nicht in der Registry. Die Registry ist nur die Summe der Definitionen.</p>
+<h2 id="konsequenzen-und-risiken">Konsequenzen und Risiken</h2>
+<ul><li><strong>Generator + Drift-Test</strong> sind Pflichtbestandteil des Builds; ohne sie ist die Registry veraltet.</li><li><strong>CustomBody-Ausnahmen</strong> haben zusätzlich <code>view.dart</code> in <code>gcw_app</code> (ADR-0002); sie bleiben in der Ausnahmenliste und werden einzeln getestet.</li><li><strong>1.182 Einträge</strong> erzeugen eine große, aber generierte Datei; sie wird nicht von Hand gelesen.</li><li><strong><code>deferred as</code> je Tool-Modul</strong> kann den Web-Build verlangsamen, wenn zu fein geschnitten; der Generator kennt einen Schalter „je Kategorie bündeln" (A12).</li><li><strong>Asset-Block</strong> wächst mit der Zahl der Asset-Ordner (nicht der Dateien). Das ist gewollt: ein Eintrag je Ordner, kein Eintrag je Datei.</li></ul>
+<h2 id="umkehrbarkeit-ueberpruefen-wenn">Umkehrbarkeit / Überprüfen, wenn</h2>
+<p>Hoch: Die generierte Datei kann jederzeit durch eine handgeschriebene ersetzt werden (dann gelten T1/T2 wieder als verletzt). Überprüfen, wenn der Drift-Test bei mehr als 1.182 Einträgen zu langsam wird oder wenn Flutter Workspace-Assets nicht lädt (Rückfall: Assets im App-Paket, ADR-0002).</p>
+<h2 id="annahmen">Annahmen</h2>
+<p>A-03 (Assets im Tool-Ordner), A-04 (mehrere Dateien), A-08 (IDs stabil), A-13 (Symboltabellen als Datenfamilie). Q-04 (Texte) und Q-06 (Assets) sind die Maintainer-Entscheidungen.</p>
+<h2 id="nachtrag-runde-4-4-voll-review">Nachtrag Runde 4.4 (Voll-Review)</h2>
+<p>Symboltabellen (ein Ordner, Textausgabe) durch ADR-0025; Tool-Begriff und Shared-Code durch ADR-0026.</p>
+<h2 id="nachtrag-2026-12-01">Nachtrag 2026-12-01</h2>
+<p>Die Option „Generatorausgabe eingecheckt + Drift-Test“ ist <strong>überholt</strong> (ADR-0040): Generierte Dateien werden nicht versioniert, der Build erzeugt sie vor Analyse und Tests. <code>definition.dart</code> enthält nur Daten; Mitglieder-Funktionen liegen in <code>members.dart</code> des Tool-Ordners.</p>
+
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="../assets/handbuch.js"></script>
+<script src="../assets/extra.js"></script>
+</body>
+</html>

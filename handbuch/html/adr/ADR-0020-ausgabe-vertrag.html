@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADR-0020-ausgabe-vertrag – GC Wizard 4.0</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="../assets/handbuch.css">
+<link rel="stylesheet" href="../assets/extra.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="../index.html">GC Wizard 4.0 – Handbuch</a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <p class="nav-title">Handbuch</p>
+    <ul class="pages"><li class="nav-group">Einstieg</li><li><a href="../00-einstieg.html">Einstieg: Wie dieses Handbuch funktioniert</a></li><li><a href="../03-konzepte.html">Alle Konzepte auf einen Blick</a></li><li><a href="../01-rundgang.html">Rundgang durch den Prototyp</a></li><li><a href="../02-prototyp.html">Der Prototyp von innen: Dateien, Datenfluss, Start</a></li><li class="nav-group">UI/UX: was man sieht</li><li><a href="../05-ui-ueberblick.html">UI/UX im Überblick: Quellen, Rahmen, Fensterklassen</a></li><li><a href="../09-ui-design.html">Design: Tokens, Farben, Typografie, Schriftstufen</a></li><li><a href="../06-ui-start-listen.html">Willkommen, Startseite, Suche, Werkzeuglisten, Favoriten</a></li><li><a href="../07-ui-tool-seite.html">Die Tool-Seite: Eingabe, Ergebnis, Aktionsleiste, Verlauf</a></li><li><a href="../31-zwischenablage.html">Zwischenablage und Kontextmenü</a></li><li><a href="../08-ui-tabs-menue.html">Tabs, Menü, Einstellungen, Capabilities</a></li><li class="nav-group">UI-Technik: wie es gebaut ist</li><li><a href="../57-ui-und-architektur.html">UI-Handbuch und Architektur: wer regelt was</a></li><li><a href="../55-ui.html">UI-Technik: Objektkatalog, Renderer, Bausteine</a></li><li><a href="../56-objektkatalog.html">Objektkatalog: alle Bausteine und ihre Abbildung</a></li><li><a href="../80-spezial.html">Spezialkomponenten</a></li><li class="nav-group">Architektur-Grundlagen</li><li><a href="../10-architektur.html">Architektur: Pakete, Schichten, Abhängigkeitsregel</a></li><li><a href="../12-tool-modell.html">Das Tool-Modell: Definition, Tool-Arten, Eintrag</a></li><li><a href="../13-feldmodell.html">Das Feldmodell: FieldSpec, Feldarten, zentrale Prüfung</a></li><li><a href="../15-generator.html">Der Generator: aus Ordnern wird die Registrierung</a></li><li><a href="../58-erweiterungen.html">Erweiterungspunkte im Überblick</a></li><li class="nav-group">Querschnittskonzepte</li><li><a href="../30-zustand.html">Zustand: Eingaben, Tabs, Verlauf, Favoriten, Persistenz</a></li><li><a href="../35-navigation.html">Navigation, Deeplinks und Web-Auslieferung</a></li><li><a href="../40-fehler.html">Fehler: melden, zeigen, abfangen</a></li><li><a href="../45-jobs.html">Lang laufende Tools (Jobs)</a></li><li><a href="../50-i18n.html">Texte, Übersetzungen und Suche</a></li><li class="nav-group">HowTos</li><li><a href="../20-neues-tool.html">HowTo: ein neues Tool bauen</a></li><li><a href="../21-familien.html">HowTo: Familien und Zahlenfolgen</a></li><li><a href="../22-symboltabellen.html">HowTo: Symboltabellen und Assets</a></li><li><a href="../23-coord-multitool.html">HowTo: Koordinatenformat und Multitool-Decoder</a></li><li><a href="../24-daten-erweiterungen.html">HowTo: Einheiten, Konstanten, Alphabete</a></li><li class="nav-group">Qualität, Auslieferung, Betrieb</li><li><a href="../60-tests.html">Tests: Logik, UI, Architektur</a></li><li><a href="../65-server.html">Server: derselbe Kern als REST-API</a></li><li><a href="../70-varianten.html">Build-Varianten: Normal, Gold, Nightly</a></li><li><a href="../90-build-pipeline.html">Build-Pipeline und Setup</a></li><li><a href="../75-abhaengigkeiten.html">Abhängigkeiten und Wrapper</a></li><li class="nav-group">Bewertung und Weiterarbeit</li><li><a href="../16-architektur-qualitaet.html">Architekturanalyse: Clean Architecture und SOLID</a></li><li><a href="../85-migration.html">Migration: vom Bestand zum Neubau</a></li><li><a href="../88-ai.html">Arbeiten mit AI-Agents</a></li><li class="nav-group">Referenz</li><li><a href="../95-glossar.html">Glossar</a></li><li><a href="../96-dart-flutter-referenz.html">Dart- und Flutter-Referenz für Einsteiger</a></li></ul>
+    <p class="nav-title">Quellen</p>
+    <ul class="pages">
+      <li><a href="../spec/README.html">Spezifikation</a></li>
+      <li><a href="../adr/README.html">ADR-Überblick</a></li>
+      <li><a href="../adr/index.html">Alle ADRs</a></li>
+      <li><a href="../zielbild.html">Zielbild</a></li>
+      <li><a href="../anforderungen.html">Anforderungen</a></li>
+      <li><a href="../ui-abgleich.html">UI-Abgleich</a></li>
+      <li><a href="../spikes/index.html">Spikes</a></li>
+      <li><a href="../prototype/HOWTO.html">Prototyp-HOWTO</a></li>
+      <li><a href="../ui/00-start.html">UI-/UX-Handbuch</a></li>
+    </ul>
+  </nav>
+  <main id="inhalt" class="content">
+<h1 id="adr-0020-ausfuehrungs-und-ausgabevertrag-tooloutput-run">ADR-0020: Ausführungs- und Ausgabevertrag (ToolOutput, run)</h1>
+<p>Hinweis: KI-unterstützter Entwurf, nicht reviewt</p>
+<p>Status: Vorschlag   Klasse: C   Datum: 2026-12-01 Betrifft: T5, P2, Q2, U2 Ersetzt teilweise: ADR-0003, ADR-0006</p>
+<p>Nachtrag (Runde 4.4): <code>run()</code> ist durch ADR-0024 async-fähig; seit ADR-0034 gilt für lange Läufe <code>runJob</code> als <code>Stream&lt;JobEvent&gt;</code>. Die Ausgabe bleibt <code>ToolOutput</code>. Nachtrag (Runde 4.5): <code>run</code>/<code>codec</code> liegen in <code>run.dart</code>; <code>definition.dart</code> ist metadaten-only (ADR-0028).</p>
+<h2 id="entscheidung">Entscheidung</h2>
+<p>Jede Tool-Definition MUSS Ausführung und Ergebnis beschreiben:</p>
+<details class="code" open><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">definition.dart: nur Metadaten (ADR-0028)</span><button type="button" class="code-copy">Kopieren</button></summary><div class="code-body"><pre><code class="language-dart hl"><span class="c1">// definition.dart: nur Metadaten (ADR-0028)</span>
+<span class="kd">abstract</span><span class="w"> </span><span class="n">interface</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">ToolDefinition</span><span class="o">&lt;</span><span class="n">M</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">ToolModel</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">String</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+<span class="w">  </span><span class="n">ToolSchema</span><span class="w"> </span><span class="n">describe</span><span class="p">();</span><span class="w">                       </span><span class="c1">// Eingabeschema aus ToolField</span>
+<span class="w">  </span><span class="n">ToolBody</span><span class="o">&lt;</span><span class="n">M</span><span class="o">&gt;</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">body</span><span class="p">;</span><span class="w">                        </span><span class="c1">// FormBody-Deskriptor oder CustomBody</span>
+<span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">longRunning</span><span class="p">;</span><span class="w">                        </span><span class="c1">// true ⇒ runJob (ADR-0034)</span>
+<span class="p">}</span>
+
+<span class="c1">// run.dart: Ausführung</span>
+<span class="kd">abstract</span><span class="w"> </span><span class="n">interface</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">ToolRunner</span><span class="o">&lt;</span><span class="n">M</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">ToolModel</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">FutureOr</span><span class="o">&lt;</span><span class="n">Result</span><span class="o">&lt;</span><span class="n">ToolOutput</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">run</span><span class="p">(</span><span class="n">M</span><span class="w"> </span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">RunContext</span><span class="w"> </span><span class="n">ctx</span><span class="p">);</span><span class="w">   </span><span class="c1">// kurz</span>
+<span class="w">  </span><span class="c1">// oder: Stream&lt;JobEvent&gt; runJob(M model, RunContext ctx);   // lang</span>
+<span class="w">  </span><span class="n">ToolCodec</span><span class="o">&lt;</span><span class="n">M</span><span class="o">&gt;?</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">codec</span><span class="p">;</span><span class="w">                     </span><span class="c1">// optional, encode/decode</span>
+<span class="p">}</span></code></pre></div></details>
+<p><code>ToolOutput</code> ist <code>sealed</code> und hat genau diese Varianten: <code>Text</code>, <code>Number</code>, <code>Boolean</code>, <code>Table(TableData)</code>, <code>Coordinate</code>, <code>List</code>, <code>PainterScene</code>, <code>Bytes</code>, <code>Empty</code>. <code>ToolCodec</code> heißt nicht <code>Codec</code> (Kollision mit <code>dart:convert</code>).</p>
+<h2 id="kontext">Kontext</h2>
+<p>Bisher beschreibt <code>ToolDefinition</code> nur Eingaben; <code>FormBody</code> liefert kein Ergebnis, <code>execute(fields, mode)</code> im Zielbild ist nirgends definiert. Ohne Ausgabevertrag gibt es kein generisches Rendering, kein REST-Ausgabeschema (BUILD-009), keine Contract-Tests (TEST-004) und kein <code>resultSummary</code> (Review B2).</p>
+<h2 id="optionen">Optionen</h2>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Deckt IDs ab</th><th>Wartbarkeit</th><th>Abhängigkeiten</th><th>Migration</th><th>Web/Performance</th></tr></thead><tbody><tr><td>1. Ausgabe als Widget (UI-Spec FW-51)</td><td>P2 nein</td><td>UI und Server getrennt</td><td>Flutter</td><td>–</td><td>–</td></tr><tr><td>2. <strong><code>run()</code> + <code>ToolOutput</code></strong></td><td>T5, P2, Q2</td><td>eine Berechnung, zwei Ausgaben</td><td>keine</td><td>Logik anpassen</td><td>klein</td></tr><tr><td>3. Nur Server-Ausgabe, UI frei</td><td>Q2 nein</td><td>zwei Wahrheiten</td><td>–</td><td>–</td><td>–</td></tr></tbody></table></div>
+<h2 id="begruendung">Begründung</h2>
+<p><code>run()</code> ist die einzige Stelle, die rechnet; UI und Server rendern/serialisieren dasselbe Ergebnis. <code>ToolOutput</code> ist bewusst klein und auf die vorhandenen Ausgaben (Text, Tabelle, Koordinate, Bild) zugeschnitten. Ein Widget als Ausgabe (Option 1) kann der Server nicht nutzen; Option 3 würde UI und Server auseinanderlaufen lassen.</p>
+<h2 id="konsequenzen-und-risiken">Konsequenzen und Risiken</h2>
+<ul><li><strong>Jedes Tool braucht <code>run()</code></strong>; die bestehende Logik wird dorthin verschoben. Das ist der größte mechanische Teil der Migration (familienweise).</li><li><strong>JSON-Abbildung</strong> ist festgelegt: <code>{"type":"text","value":"…"}</code>, <code>{"type":"table","columns":[…],"rows":[…]}</code>, <code>{"type":"coordinate","latitude":…,"longitude":…}</code>, <code>{"type":"bytes","base64":"…"}</code>.</li><li><strong>Bytes:</strong> nur bei explizit <code>exposed</code> Tools, maximal 1 MB base64; größere/streaming-Dateien sind <code>omitted</code> (404, ADR-0030).</li><li><strong>UI:</strong> Der Rahmen rendert <code>ToolOutput</code>; <code>CustomBody</code> darf zusätzlich eigene Darstellung haben, muss aber <code>run()</code> liefern (Server).</li><li><strong><code>describe()</code></strong> liefert das Eingabeschema; die Feldtypen bleiben Quelle.</li><li><strong>Tests:</strong> Contract-Test Kern ↔ REST ↔ UI-Harnisch nutzt dieselben <code>examples</code>.</li><li><strong><code>PainterScene</code>/<code>Bytes</code></strong> sind im Server base64 (max. 1 MB) oder <code>omitted</code> (404); die Grenze steht in BUILD-011/022.</li></ul>
+<h2 id="umkehrbarkeit-ueberpruefen-wenn">Umkehrbarkeit / Überprüfen, wenn</h2>
+<p>Mittel: <code>ToolOutput</code> ist eine kleine API; Erweiterungen sind additiv. Überprüfen, wenn ein Tool eine Ausgabe braucht, die sich nicht auf die Varianten abbilden lässt (dann Variante ergänzen, nicht <code>dynamic</code>).</p>
+<h2 id="spikergebnis">Spikergebnis</h2>
+<p>S-6 (2026-12-01): Schema, <code>Result</code>, <code>ToolOutput</code> und JSON-Roundtrip bestanden (<code>output-contract-ok</code>).</p>
+<h2 id="annahmen">Annahmen</h2>
+<p>Q2 (Testharnisch), P2 (Server). Review B2.</p>
+<h2 id="nachtrag-2026-12-01-codec-ohne-runner">Nachtrag 2026-12-01: Codec ohne Runner</h2>
+<p><strong>Entscheidung:</strong> <code>ToolCodec</code> ist <strong>keine</strong> Runner-Eigenschaft. Ein Encode/Decode-Tool stellt in <code>run.dart</code> direkt <code>encode</code>/<code>decode</code> bereit; die Definition führt nur <code>codecModeField</code>. Der Kern (<code>ToolEntry.runValues</code>) wählt die Richtung. Ein <code>run()</code> gibt es bei Codec-Tools nicht.</p>
+<p><strong>Grund:</strong> Definitionen werden für Katalog und Suche <strong>eager</strong> geladen. Lägen die Funktionen dort, wären sie im Startbundle – bei ~800 Tools ein messbarer Web-Nachteil (P4). Im <code>run.dart</code> bleiben sie im nachladbaren Modul (TOOL-031).</p>
+
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="../assets/handbuch.js"></script>
+<script src="../assets/extra.js"></script>
+</body>
+</html>

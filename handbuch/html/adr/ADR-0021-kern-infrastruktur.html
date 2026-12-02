@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADR-0021-kern-infrastruktur – GC Wizard 4.0</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="../assets/handbuch.css">
+<link rel="stylesheet" href="../assets/extra.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="../index.html">GC Wizard 4.0 – Handbuch</a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <p class="nav-title">Handbuch</p>
+    <ul class="pages"><li class="nav-group">Einstieg</li><li><a href="../00-einstieg.html">Einstieg: Wie dieses Handbuch funktioniert</a></li><li><a href="../03-konzepte.html">Alle Konzepte auf einen Blick</a></li><li><a href="../01-rundgang.html">Rundgang durch den Prototyp</a></li><li><a href="../02-prototyp.html">Der Prototyp von innen: Dateien, Datenfluss, Start</a></li><li class="nav-group">UI/UX: was man sieht</li><li><a href="../05-ui-ueberblick.html">UI/UX im Überblick: Quellen, Rahmen, Fensterklassen</a></li><li><a href="../09-ui-design.html">Design: Tokens, Farben, Typografie, Schriftstufen</a></li><li><a href="../06-ui-start-listen.html">Willkommen, Startseite, Suche, Werkzeuglisten, Favoriten</a></li><li><a href="../07-ui-tool-seite.html">Die Tool-Seite: Eingabe, Ergebnis, Aktionsleiste, Verlauf</a></li><li><a href="../31-zwischenablage.html">Zwischenablage und Kontextmenü</a></li><li><a href="../08-ui-tabs-menue.html">Tabs, Menü, Einstellungen, Capabilities</a></li><li class="nav-group">UI-Technik: wie es gebaut ist</li><li><a href="../57-ui-und-architektur.html">UI-Handbuch und Architektur: wer regelt was</a></li><li><a href="../55-ui.html">UI-Technik: Objektkatalog, Renderer, Bausteine</a></li><li><a href="../56-objektkatalog.html">Objektkatalog: alle Bausteine und ihre Abbildung</a></li><li><a href="../80-spezial.html">Spezialkomponenten</a></li><li class="nav-group">Architektur-Grundlagen</li><li><a href="../10-architektur.html">Architektur: Pakete, Schichten, Abhängigkeitsregel</a></li><li><a href="../12-tool-modell.html">Das Tool-Modell: Definition, Tool-Arten, Eintrag</a></li><li><a href="../13-feldmodell.html">Das Feldmodell: FieldSpec, Feldarten, zentrale Prüfung</a></li><li><a href="../15-generator.html">Der Generator: aus Ordnern wird die Registrierung</a></li><li><a href="../58-erweiterungen.html">Erweiterungspunkte im Überblick</a></li><li class="nav-group">Querschnittskonzepte</li><li><a href="../30-zustand.html">Zustand: Eingaben, Tabs, Verlauf, Favoriten, Persistenz</a></li><li><a href="../35-navigation.html">Navigation, Deeplinks und Web-Auslieferung</a></li><li><a href="../40-fehler.html">Fehler: melden, zeigen, abfangen</a></li><li><a href="../45-jobs.html">Lang laufende Tools (Jobs)</a></li><li><a href="../50-i18n.html">Texte, Übersetzungen und Suche</a></li><li class="nav-group">HowTos</li><li><a href="../20-neues-tool.html">HowTo: ein neues Tool bauen</a></li><li><a href="../21-familien.html">HowTo: Familien und Zahlenfolgen</a></li><li><a href="../22-symboltabellen.html">HowTo: Symboltabellen und Assets</a></li><li><a href="../23-coord-multitool.html">HowTo: Koordinatenformat und Multitool-Decoder</a></li><li><a href="../24-daten-erweiterungen.html">HowTo: Einheiten, Konstanten, Alphabete</a></li><li class="nav-group">Qualität, Auslieferung, Betrieb</li><li><a href="../60-tests.html">Tests: Logik, UI, Architektur</a></li><li><a href="../65-server.html">Server: derselbe Kern als REST-API</a></li><li><a href="../70-varianten.html">Build-Varianten: Normal, Gold, Nightly</a></li><li><a href="../90-build-pipeline.html">Build-Pipeline und Setup</a></li><li><a href="../75-abhaengigkeiten.html">Abhängigkeiten und Wrapper</a></li><li class="nav-group">Bewertung und Weiterarbeit</li><li><a href="../16-architektur-qualitaet.html">Architekturanalyse: Clean Architecture und SOLID</a></li><li><a href="../85-migration.html">Migration: vom Bestand zum Neubau</a></li><li><a href="../88-ai.html">Arbeiten mit AI-Agents</a></li><li class="nav-group">Referenz</li><li><a href="../95-glossar.html">Glossar</a></li><li><a href="../96-dart-flutter-referenz.html">Dart- und Flutter-Referenz für Einsteiger</a></li></ul>
+    <p class="nav-title">Quellen</p>
+    <ul class="pages">
+      <li><a href="../spec/README.html">Spezifikation</a></li>
+      <li><a href="../adr/README.html">ADR-Überblick</a></li>
+      <li><a href="../adr/index.html">Alle ADRs</a></li>
+      <li><a href="../zielbild.html">Zielbild</a></li>
+      <li><a href="../anforderungen.html">Anforderungen</a></li>
+      <li><a href="../ui-abgleich.html">UI-Abgleich</a></li>
+      <li><a href="../spikes/index.html">Spikes</a></li>
+      <li><a href="../prototype/HOWTO.html">Prototyp-HOWTO</a></li>
+      <li><a href="../ui/00-start.html">UI-/UX-Handbuch</a></li>
+    </ul>
+  </nav>
+  <main id="inhalt" class="content">
+<h1 id="adr-0021-kern-infrastruktur-generator-assets-observable-deferred-views">ADR-0021: Kern-Infrastruktur (Generator, Assets, Observable, deferred Views)</h1>
+<p>Hinweis: KI-unterstützter Entwurf, nicht reviewt</p>
+<p>Status: Vorschlag   Klasse: C   Datum: 2026-12-01 Teilweise ersetzt durch ADR-0040/0042: Ausgabe nach <code>lib/*.g.dart</code>, Definitionsname wird gelesen, keine Generator-Modi. Betrifft: T1, T2, T6, P2, P4, U1 Ersetzt teilweise: ADR-0002, ADR-0003, ADR-0005</p>
+<h2 id="entscheidung">Entscheidung</h2>
+<p><strong>1. Generator-Mechanik.</strong> Jede <code>definition.dart</code> exportiert genau eine Top-Level-Konstante <code>toolDefinition</code>. <code>tool/gen.dart</code> ist der <strong>einzige</strong> Einstieg (Modi: <code>entries</code>, <code>families</code>, <code>groups</code>, <code>symbols</code>, <code>assets</code>, <code>text</code>, <code>search</code>, <code>openapi</code>, <code>unsupported</code>, <code>--check</code>). Er scannt die Ordner, schreibt eine Bootstrap-Datei mit den Importen nach <code>.dart_tool/gen/</code>, führt sie aus und erzeugt die Zieldateien. Kein dynamischer Import, keine Mirrors, kein <code>package:analyzer</code> als Pflicht.</p>
+<p><strong>2. Assets.</strong> Der Kern kennt nur <code>AssetSource</code>:</p>
+<details class="code" open><summary><span class="code-lang">Code (dart)</span><button type="button" class="code-copy">Kopieren</button></summary><div class="code-body"><pre><code class="language-dart hl"><span class="kd">abstract</span><span class="w"> </span><span class="n">interface</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">AssetSource</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">Future</span><span class="o">&lt;</span><span class="n">Uint8List</span><span class="o">&gt;</span><span class="w"> </span><span class="n">load</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">path</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Future</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">loadString</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">path</span><span class="p">);</span>
+<span class="p">}</span></code></pre></div></details>
+<p>Die App implementiert <code>RootBundleAssetSource</code>, der Server <code>FileAssetSource(root)</code> mit <code>GCW_ASSET_ROOT</code>. Der Kern importiert weder <code>rootBundle</code> noch <code>dart:io</code>.</p>
+<p><strong>3. Reaktivität.</strong> Der Kern hat <code>GcwObservable</code>/<code>GcwChangeNotifier</code> (eigene, minimale API). Die App adaptiert sie an <code>Listenable</code>/<code>ValueListenable</code>; <code>ToolModel</code> und <code>ToolField</code> hängen nicht von Flutter ab.</p>
+<p><strong>4. Nachladen von CustomBody-Views.</strong> <code>packages/gcw_app/lib/tools/generated/custom_views.g.dart</code> enthält je Sonder-Tool einen <code>deferred as</code>-Import und eine Factory. Der Router lädt das Modul beim Öffnen; der Kern bleibt frei von View-Code.</p>
+<p><strong>5. Absicherung.</strong> <code>tool/gen.dart --check</code> ist Teil von <code>flutter test</code>/<code>dart test</code>; zusätzlich SOLL ein Pre-Commit-Hook und eine CI (Codeberg) den Lauf erzwingen. Ohne CI bleibt T2 „teilweise".</p>
+<h2 id="kontext">Kontext</h2>
+<p>Der bisherige Entwurf sagte „der Generator importiert die Definitionen", konnte aber neu gefundene Dateien nicht dynamisch importieren (Review M2). Asset-Laden, Reaktivität und das Nachladen der Sonder-Views waren nicht spezifiziert (M5–M7).</p>
+<h2 id="optionen">Optionen</h2>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Deckt IDs ab</th><th>Wartbarkeit</th><th>Abhängigkeiten</th><th>Migration</th><th>Web/Performance</th></tr></thead><tbody><tr><td>1. Analyzer parst Definitionen</td><td>T2</td><td>mächtig, aber komplex</td><td><code>analyzer</code></td><td>–</td><td>–</td></tr><tr><td>2. <strong>Bootstrap + Ausführung</strong></td><td>T2</td><td>nachvollziehbar, ein Skript</td><td>keine</td><td>–</td><td>–</td></tr><tr><td>3. Pfade + JSON-Manifest je Tool</td><td>T2 teilweise</td><td>zweite Quelle</td><td>–</td><td>hoch</td><td>–</td></tr></tbody></table></div>
+<h2 id="begruendung">Begründung</h2>
+<p>Option 2 nutzt den Dart-Compiler als Parser und bleibt ohne Zusatzpaket. Die Bootstrap-Datei ist generiert und wird nicht eingecheckt. Ein Analyzer (Option 1) wäre nur nötig, wenn Definitionen nicht ausführbar sein dürfen; das sind sie. Option 3 würde eine zweite Metadatenquelle schaffen (T1/T2).</p>
+<h2 id="konsequenzen-und-risiken">Konsequenzen und Risiken</h2>
+<ul><li><strong>Laufzeit:</strong> Der Generator kompiliert alle Definitionen inkl. großer Daten; Ziel &lt; 30 s, sonst Aufteilung nach Kategorie (Spike S-4).</li><li><strong>Determinismus:</strong> Sortierung nach ID, keine Zeitstempel; <code>--check</code> vergleicht Bytes.</li><li><strong>Assets:</strong> Der Server braucht einen Asset-Wurzelpfad; fehlt er, sind assetbasierte Tools <code>omitted</code> (404).</li><li><strong>Observable:</strong> Eine kleine eigene API statt <code>ChangeNotifier</code>; die App darf sie adaptieren, der Kern nicht.</li><li><strong>CustomBody:</strong> Die App-Generatdatei ist erlaubt; ARC-010/NAV-015 werden entsprechend präzisiert.</li></ul>
+<h2 id="umkehrbarkeit-ueberpruefen-wenn">Umkehrbarkeit / Überprüfen, wenn</h2>
+<p>Mittel: Der Generator ist ein Werkzeug; die Konvention <code>toolDefinition</code> bleibt. Überprüfen, wenn die Laufzeit &gt; 30 s liegt oder wenn <code>--check</code> bei identischem Input abweicht.</p>
+<h2 id="spikergebnisse">Spikergebnisse</h2>
+<ul><li>S-2: Kern-Assets erscheinen in <code>flutter test</code>, <code>flutter build bundle</code> und <code>flutter build web</code>.</li><li>S-4: 1.200 Ordner in 3,1 s, <code>--check</code> deterministisch; Bootstrap ohne Analyzer/Mirrors.</li></ul>
+<p>Beide bestanden am 2026-12-01.</p>
+<h2 id="annahmen">Annahmen</h2>
+<p>A-03 (Assets im Tool-Ordner), Q-06. Review M2/M5/M6/M7.</p>
+<h2 id="nachtrag-2026-12-01">Nachtrag 2026-12-01</h2>
+<p>Generierte Dateien werden <strong>nicht</strong> eingecheckt; der Generator läuft vor Analyse und Tests (ADR-0040). Ausnahme ist der Asset-Block der <code>pubspec.yaml</code>: Er ist eingecheckt, <code>--check</code> prüft ihn in der CI (TOOL-010).</p>
+
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="../assets/handbuch.js"></script>
+<script src="../assets/extra.js"></script>
+</body>
+</html>

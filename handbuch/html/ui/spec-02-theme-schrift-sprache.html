@@ -1,0 +1,1706 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theme, Schrift, Sprache · GC Wizard Handbuch</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="assets/handbuch.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="index.html">GC Wizard Handbuch</a>
+  <a class="proto" href="https://s-man42.de/gcwizard/ui/prototyp/gcw-paper-prototype.html" target="_blank" rel="noopener">Prototyp (führend) <span aria-hidden="true">↗</span></a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <p class="nav-switch"><a href="index.html">← Handbuch</a></p><p class="nav-title">Spezifikation (Anforderungen)</p><ul class="pages"><li><a href="spec-readme.html">GC Wizard – Spezifikation der Neuentwicklung</a></li><li><a href="spec-01-architektur.html">Architektur</a></li><li class="current"><a href="spec-02-theme-schrift-sprache.html" aria-current="page">Theme, Schrift, Sprache</a><ul class="subtoc" aria-label="Auf dieser Seite"><li class="l2"><a href="#1-farben">1. Farben</a></li><li class="l3"><a href="#11-palette">1.1 Palette</a></li><li class="l3"><a href="#12-abbildung-auf-colorscheme-und-gcwtokens">1.2 Abbildung auf ColorScheme und GcwTokens</a></li><li class="l3"><a href="#13-kontrast-fokus-auswahl">1.3 Kontrast, Fokus, Auswahl</a></li><li class="l3"><a href="#14-datenfarben-a13">1.4 Datenfarben (A13)</a></li><li class="l3"><a href="#15-migration-der-alten-themecolors-r1-bis-r31">1.5 Migration der alten ThemeColors (R1 bis R31)</a></li><li class="l2"><a href="#2-formen-und-mae">2. Formen und Maße</a></li><li class="l3"><a href="#21-werte">2.1 Werte</a></li><li class="l2"><a href="#3-typografie">3. Typografie</a></li><li class="l3"><a href="#31-schriftstufen">3.1 Schriftstufen</a></li><li class="l3"><a href="#32-textrollen">3.2 Textrollen</a></li><li class="l3"><a href="#33-schriften-d6">3.3 Schriften (D6)</a></li><li class="l2"><a href="#4-internationalisierung">4. Internationalisierung</a></li><li class="l3"><a href="#41-mechanismus">4.1 Mechanismus</a></li><li class="l3"><a href="#42-sprachen-sind-daten-d1">4.2 Sprachen sind Daten (D1)</a></li><li class="l3"><a href="#43-schlusselregeln-und-eigentexte-gruppen">4.3 Schlüsselregeln und Eigentexte-Gruppen</a></li><li class="l3"><a href="#44-umwandlung-json-arb">4.4 Umwandlung JSON → ARB</a></li><li class="l3"><a href="#45-typisierte-texte-und-datenbeschriftungen-d21">4.5 Typisierte Texte und Datenbeschriftungen (D21)</a></li><li class="l3"><a href="#46-suchtexte-d20">4.6 Suchtexte (D20)</a></li><li class="l3"><a href="#47-tests-der-internationalisierung">4.7 Tests der Internationalisierung</a></li><li class="l2"><a href="#5-abnahme">5. Abnahme</a></li></ul></li><li><a href="spec-03-framework.html">Framework: der Vertrag für Tools</a></li><li><a href="spec-04-ui-kit.html">UI-Kit (lib/uikit/)</a></li><li><a href="spec-04a-ui-kit-abloese.html">04a · UI-Kit: Ablöse der Altklassen</a></li><li><a href="spec-05-app-rahmen.html">App-Rahmen</a></li><li><a href="spec-06-zustand.html">Zustand, Verlauf und Speicher</a></li><li><a href="spec-07-fehler.html">Fehlerbehandlung</a></li><li><a href="spec-08-web-und-plattform.html">Web und Plattform</a></li><li><a href="spec-09-tools.html">Tools</a></li><li><a href="spec-09a-ausnahmen.html">09a · Ausnahme-Tools</a></li><li><a href="spec-09b-familien-und-gruppen.html">09b · Familien und Auswahlgruppen</a></li><li><a href="spec-10-tests.html">Tests</a></li><li><a href="spec-10a-test-rezepte.html">10a · Testrezepte für Ausnahme-Tools</a></li><li><a href="spec-ai-entscheidungen.html">ai/ Entscheidungen (verbindlich)</a></li><li><a href="spec-ai-offen.html">ai/ Offene Punkte und Spike</a></li><li><a href="spec-ai-arbeitsregeln.html">ai/ Arbeitsregeln für AI-Agenten</a></li><li><a href="spec-ai-kapitelvorlage.html">ai/ Vorlage für Kapitel der Spezifikation</a></li><li><a href="spec-ai-daten-und-skripte.html">ai/ Daten und Skripte</a></li></ul>
+  </nav>
+  <main id="inhalt" class="content">
+    <div class="page-tools" role="group" aria-label="Codebeispiele"><button type="button" id="code-open">Code aufklappen</button><button type="button" id="code-close">Code einklappen</button></div>
+    <h1 id="02-theme-schrift-sprache">Theme, Schrift, Sprache</h1>
+<p>Dieses Kapitel legt Farben (hell und dunkel), Formen und Maße, Schriften und Schriftstufen sowie Internationalisierung (ARB, Schlüsselregeln, Umwandlung der Altübersetzungen, Datenbeschriftungen, Suchtexte) fest.
+Gilt für: <code>core/theme/</code>, <code>core/l10n/</code>, <code>ui_kit/_internal/gcw_metrics.dart</code>, <code>assets/fonts/</code>, <code>l10n.yaml</code>, <code>tool/</code>-Generatoren für Texte.
+Hängt ab von: <a class="spec" href="spec-01-architektur.html"><code>01-architektur.md</code></a> (Pakete, Ordner), <a class="spec" href="spec-ai-entscheidungen.html"><code>ai/ENTSCHEIDUNGEN.md</code></a> (<a class="spec dec" href="spec-ai-entscheidungen.html#d1">D1</a>, <a class="spec dec" href="spec-ai-entscheidungen.html#d6">D6</a>, <a class="spec dec" href="spec-ai-entscheidungen.html#d18">D18</a>, <a class="spec dec" href="spec-ai-entscheidungen.html#d20">D20</a>, <a class="spec dec" href="spec-ai-entscheidungen.html#d21">D21</a>, <a class="spec dec" href="spec-ai-entscheidungen.html#a13">A13</a>). Palette und Formen folgen dem Prototyp <code>ui/prototyp/gcw-paper-prototype.html</code> (<a class="spec dec" href="spec-ai-entscheidungen.html#d18">D18</a>).</p>
+<h2 id="1-farben">1. Farben</h2>
+<h3 id="11-palette">1.1 Palette</h3>
+<p>Der Akzent ist Orange. Orange ist Signal (Auswahl, Hauptaktion, Fokus), nie Dekoration. Die Werte sind verbindlich; bei Abweichung zwischen <code>ui/doc/ui-konzept.md</code> §3 und dem Prototyp gilt der Prototyp (<a class="spec dec" href="spec-ai-entscheidungen.html#d18">D18</a>).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Rolle</th>
+<th>Hell</th>
+<th>Dunkel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>canvas</code></td>
+<td>Seitenhintergrund</td>
+<td><code>#F5F3ED</code></td>
+<td><code>#2A2B33</code></td>
+</tr>
+<tr>
+<td><code>surface</code></td>
+<td>Karten, Kacheln, Listenflächen</td>
+<td><code>#FFFFFF</code></td>
+<td><code>#33333D</code></td>
+</tr>
+<tr>
+<td><code>raised</code></td>
+<td>Menüs, erhöhte Flächen</td>
+<td><code>#FFFFFF</code> (mit Rand <code>hairline</code>)</td>
+<td><code>#3D3E49</code></td>
+</tr>
+<tr>
+<td><code>sheet</code></td>
+<td>Hintergrund von Sheets und Dialogen</td>
+<td><code>#F1EEE5</code></td>
+<td><code>#3D3E49</code></td>
+</tr>
+<tr>
+<td><code>field</code></td>
+<td>Eingabefelder, Suchfeld, Segmentspur, Schalterspur</td>
+<td><code>#FFFFFF</code></td>
+<td><code>#26282F</code></td>
+</tr>
+<tr>
+<td><code>hairline</code></td>
+<td>Trennlinien, Kartenrand (dekorativ)</td>
+<td><code>#D9D4C7</code></td>
+<td><code>#4F505E</code></td>
+</tr>
+<tr>
+<td><code>border-strong</code></td>
+<td>Rahmen interaktiver Elemente</td>
+<td><code>#85807A</code></td>
+<td><code>#7C7E8E</code></td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td>Haupttext</td>
+<td><code>#1E1E24</code></td>
+<td><code>#FFFFFF</code></td>
+</tr>
+<tr>
+<td><code>text2</code></td>
+<td>Beschreibungen, Untertitel</td>
+<td><code>#4A4A55</code></td>
+<td><code>#C9CBD3</code></td>
+</tr>
+<tr>
+<td><code>text3</code></td>
+<td>Hinweise, Platzhalter</td>
+<td><code>#6B6B76</code></td>
+<td><code>#B0B2BE</code></td>
+</tr>
+<tr>
+<td><code>accent</code></td>
+<td>Flächen, Hauptaktion, Auswahl</td>
+<td><code>#FF9800</code></td>
+<td><code>#FFAB40</code></td>
+</tr>
+<tr>
+<td><code>accent-text</code></td>
+<td>Orange Schrift, Links, Fokusring</td>
+<td><code>#9A4F00</code></td>
+<td><code>#FFAB40</code></td>
+</tr>
+<tr>
+<td><code>on-accent</code></td>
+<td>Text auf Akzentfläche</td>
+<td><code>#1E1E24</code></td>
+<td><code>#1F1F26</code></td>
+</tr>
+<tr>
+<td><code>accent-soft</code></td>
+<td>Hintergrund ausgewählter Elemente</td>
+<td><code>#FFE8C7</code></td>
+<td><code>#4A3D2A</code></td>
+</tr>
+<tr>
+<td><code>error</code></td>
+<td>Fehler</td>
+<td><code>#C62828</code></td>
+<td><code>#FF8A80</code></td>
+</tr>
+<tr>
+<td><code>success</code></td>
+<td>Erfolg</td>
+<td><code>#1B6E3C</code></td>
+<td><code>#69F0AE</code></td>
+</tr>
+<tr>
+<td><code>scrim</code></td>
+<td>Abdunkelung hinter Sheets</td>
+<td><code>#591E1E24</code> (ARGB, 35 %)</td>
+<td><code>#8C000000</code> (ARGB, 55 %)</td>
+</tr>
+<tr>
+<td><code>formula-variable</code></td>
+<td>Variable im Formeltext</td>
+<td><code>#B35900</code></td>
+<td><code>#FFA726</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Anmerkung: Die Seitenfarben des Prototyps (<code>--page</code>, <code>--page-text</code>) gehören nicht zur App.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>THM-1</td>
+<td><code>buildTheme(Brightness)</code> in <code>core/theme/gcw_theme.dart</code> liefert für <code>Brightness.light</code> und <code>Brightness.dark</code> genau die Werte der Tabelle 1.1.</td>
+</tr>
+<tr>
+<td>THM-2</td>
+<td>Das <code>ColorScheme</code> entsteht aus <code>ColorScheme.fromSeed(seedColor: #FF9800, brightness: …)</code>. Danach überschreibt <code>copyWith</code> jede in Tabelle 1.2 genannte Rolle mit dem Palettenwert.</td>
+</tr>
+<tr>
+<td>THM-3</td>
+<td>Alle Farben außerhalb von Daten stammen aus <code>Theme.of(context).colorScheme</code> oder <code>GcwTokens</code>. Kein <code>Color(0x…)</code> und kein <code>Colors.*</code> in Tool- und <code>ui_kit</code>-Code.</td>
+</tr>
+<tr>
+<td>THM-4</td>
+<td>Die Palette ist an genau einer Stelle definiert (<code>core/theme/gcw_theme.dart</code>).</td>
+</tr>
+<tr>
+<td>THM-5</td>
+<td>Der Akzent Orange tritt nur als Signal auf: Auswahl, Hauptaktion, Fokus, Link.</td>
+</tr>
+<tr>
+<td>THM-6</td>
+<td>Das Theme ist durch <code>ThemeMode.system</code> (Standard), <code>light</code> und <code>dark</code> wählbar. Beide Themes sind immer vorhanden.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="12-abbildung-auf-colorscheme-und-gcwtokens">1.2 Abbildung auf <code>ColorScheme</code> und <code>GcwTokens</code></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Ziel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>canvas</code></td>
+<td><code>ThemeData.scaffoldBackgroundColor</code>, zusätzlich <code>colorScheme.surfaceContainerLow</code></td>
+</tr>
+<tr>
+<td><code>surface</code></td>
+<td><code>colorScheme.surface</code></td>
+</tr>
+<tr>
+<td><code>raised</code></td>
+<td><code>colorScheme.surfaceContainerHigh</code></td>
+</tr>
+<tr>
+<td><code>sheet</code></td>
+<td><code>GcwTokens.sheet</code> (für <code>bottomSheetTheme</code> und <code>dialogTheme</code>)</td>
+</tr>
+<tr>
+<td><code>field</code></td>
+<td><code>GcwTokens.fieldFill</code></td>
+</tr>
+<tr>
+<td><code>hairline</code></td>
+<td><code>GcwTokens.hairline</code>, <code>colorScheme.outlineVariant</code></td>
+</tr>
+<tr>
+<td><code>border-strong</code></td>
+<td><code>colorScheme.outline</code></td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td><code>colorScheme.onSurface</code>; <code>colorScheme.inverseSurface</code> (Snackbar-Hintergrund)</td>
+</tr>
+<tr>
+<td><code>canvas</code> (Snackbar-Text)</td>
+<td><code>colorScheme.onInverseSurface</code></td>
+</tr>
+<tr>
+<td><code>text2</code></td>
+<td><code>colorScheme.onSurfaceVariant</code>, <code>GcwTokens.textSecondary</code></td>
+</tr>
+<tr>
+<td><code>text3</code></td>
+<td><code>GcwTokens.textTertiary</code></td>
+</tr>
+<tr>
+<td><code>accent</code></td>
+<td><code>colorScheme.primary</code></td>
+</tr>
+<tr>
+<td><code>on-accent</code></td>
+<td><code>colorScheme.onPrimary</code></td>
+</tr>
+<tr>
+<td><code>accent-text</code></td>
+<td><code>GcwTokens.accentText</code></td>
+</tr>
+<tr>
+<td><code>accent-soft</code></td>
+<td><code>GcwTokens.accentSoft</code></td>
+</tr>
+<tr>
+<td><code>error</code></td>
+<td><code>colorScheme.error</code></td>
+</tr>
+<tr>
+<td><code>success</code></td>
+<td><code>GcwTokens.success</code></td>
+</tr>
+<tr>
+<td><code>scrim</code></td>
+<td><code>GcwTokens.scrim</code></td>
+</tr>
+<tr>
+<td><code>formula-variable</code></td>
+<td><code>GcwTokens.formulaVariable</code></td>
+</tr>
+</tbody>
+</table></div>
+<details class="code" open><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">lib/core/theme/gcw_theme.dart — Entwurf</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// lib/core/theme/gcw_theme.dart — Entwurf</span>
+<span class="nd">@immutable</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">GcwTokens</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">ThemeExtension</span><span class="o">&lt;</span><span class="n">GcwTokens</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">GcwTokens</span><span class="p">({</span>
+<span class="w">    </span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">accentSoft</span><span class="p">,</span><span class="w"> </span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">accentText</span><span class="p">,</span><span class="w"> </span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">hairline</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">fieldFill</span><span class="p">,</span><span class="w"> </span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">sheet</span><span class="p">,</span><span class="w"> </span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">textSecondary</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">textTertiary</span><span class="p">,</span><span class="w"> </span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">scrim</span><span class="p">,</span><span class="w"> </span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">success</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">formulaVariable</span><span class="p">,</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">Color</span><span class="w"> </span><span class="n">accentSoft</span><span class="p">;</span><span class="w">       </span><span class="c1">// selected background</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">Color</span><span class="w"> </span><span class="n">accentText</span><span class="p">;</span><span class="w">       </span><span class="c1">// orange text, links, focus ring</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">Color</span><span class="w"> </span><span class="n">hairline</span><span class="p">;</span><span class="w">         </span><span class="c1">// decorative separators</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">Color</span><span class="w"> </span><span class="n">fieldFill</span><span class="p">;</span><span class="w">        </span><span class="c1">// input fields</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">Color</span><span class="w"> </span><span class="n">sheet</span><span class="p">;</span><span class="w">            </span><span class="c1">// sheet and dialog background</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">Color</span><span class="w"> </span><span class="n">textSecondary</span><span class="p">;</span><span class="w">    </span><span class="c1">// descriptions</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">Color</span><span class="w"> </span><span class="n">textTertiary</span><span class="p">;</span><span class="w">     </span><span class="c1">// hints, placeholders</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">Color</span><span class="w"> </span><span class="n">scrim</span><span class="p">;</span><span class="w">            </span><span class="c1">// overlay behind sheets</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">Color</span><span class="w"> </span><span class="n">success</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">Color</span><span class="w"> </span><span class="n">formulaVariable</span><span class="p">;</span><span class="w">  </span><span class="c1">// formula solver variables</span>
+<span class="w">  </span><span class="c1">// copyWith and lerp: one entry per field (Color.lerp)</span>
+<span class="p">}</span>
+
+<span class="n">ThemeData</span><span class="w"> </span><span class="n">buildTheme</span><span class="p">(</span><span class="n">Brightness</span><span class="w"> </span><span class="n">brightness</span><span class="p">);</span><span class="w">   </span><span class="c1">// light and dark use the palette of table 1.1</span></code></pre></div></details>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>THM-7</td>
+<td><code>GcwTokens</code> ist eine <code>ThemeExtension</code> mit genau den Feldern <code>accentSoft</code>, <code>accentText</code>, <code>hairline</code>, <code>fieldFill</code>, <code>sheet</code>, <code>textSecondary</code>, <code>textTertiary</code>, <code>scrim</code>, <code>success</code>, <code>formulaVariable</code>; <code>copyWith</code> und <code>lerp</code> decken jedes Feld ab.</td>
+</tr>
+<tr>
+<td>THM-8</td>
+<td><code>buildTheme</code> registriert <code>GcwTokens</code> in <code>ThemeData.extensions</code> und setzt die Abbildung der Tabelle 1.2.</td>
+</tr>
+<tr>
+<td>THM-9</td>
+<td><code>scaffoldBackgroundColor</code> ist <code>canvas</code>; Karten, Kacheln und Listenflächen sind <code>surface</code>.</td>
+</tr>
+<tr id="thm-10">
+<td>THM-10</td>
+<td>Namen und Parameter der Component-Themes (<code>inputDecorationTheme</code>, <code>segmentedButtonTheme</code>, <code>dropdownMenuTheme</code>, <code>bottomSheetTheme</code>, <code>dialogTheme</code>, <code>snackBarTheme</code>, <code>switchTheme</code>, <code>checkboxTheme</code>) richten sich nach <code>material_ui</code> (Spike <a class="spec dec" href="spec-ai-offen.html#s2">S2</a>). Jedes setzt Farben, Radien und Linien aus den Tabellen 1.1 und 2.1.</td>
+</tr>
+<tr id="thm-11">
+<td>THM-11</td>
+<td>Die Schalterspur (aus) ist <code>field</code> mit 2 dp Rahmen <code>border-strong</code>; der Daumen (aus) ist <code>border-strong</code>, der Daumen (ein) <code>on-accent</code>, die Spur (ein) <code>accent</code>.</td>
+</tr>
+<tr id="thm-12">
+<td>THM-12</td>
+<td>Die Snackbar nutzt <code>inverseSurface</code> = <code>text</code> als Hintergrund und <code>onInverseSurface</code> = <code>canvas</code> als Text. Sie hat keinen Schatten.</td>
+</tr>
+<tr id="thm-13">
+<td>THM-13</td>
+<td><code>colorScheme.secondary</code> und <code>colorScheme.tertiary</code> bleiben die Werte aus <code>fromSeed</code>. Sie dienen nur den Formelfarben (Operator, Zahl) und erreichen auf <code>surface</code> mindestens 4,5:1 (Kontrasttest).</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="13-kontrast-fokus-auswahl">1.3 Kontrast, Fokus, Auswahl</h3>
+<p>Berechnete Kontrastwerte der Palette (WCAG, Verhältnis zu 1):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Paar</th>
+<th>Hell</th>
+<th>Dunkel</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>text</code> auf <code>canvas</code></td>
+<td>14,94</td>
+<td>14,08</td>
+<td>Text 4,5</td>
+</tr>
+<tr>
+<td><code>text2</code> auf <code>surface</code></td>
+<td>8,74</td>
+<td>7,71</td>
+<td>Text 4,5</td>
+</tr>
+<tr>
+<td><code>text3</code> auf <code>surface</code></td>
+<td>5,26</td>
+<td>5,92</td>
+<td>Text 4,5</td>
+</tr>
+<tr>
+<td><code>text3</code> auf <code>raised</code></td>
+<td>5,26</td>
+<td>5,02</td>
+<td>Text 4,5</td>
+</tr>
+<tr>
+<td><code>accent-text</code> auf <code>surface</code></td>
+<td>6,01</td>
+<td>6,63</td>
+<td>Text 4,5</td>
+</tr>
+<tr>
+<td><code>accent-text</code> auf <code>accent-soft</code></td>
+<td>5,05</td>
+<td>5,60</td>
+<td>Text 4,5</td>
+</tr>
+<tr>
+<td><code>on-accent</code> auf <code>accent</code></td>
+<td>7,69</td>
+<td>8,70</td>
+<td>Text 4,5</td>
+</tr>
+<tr>
+<td><code>error</code> auf <code>surface</code></td>
+<td>5,62</td>
+<td>5,47</td>
+<td>Text 4,5</td>
+</tr>
+<tr>
+<td><code>border-strong</code> auf <code>field</code> / <code>surface</code></td>
+<td>3,91 / 3,91</td>
+<td>3,67 / 3,11</td>
+<td>Nicht-Text 3,0</td>
+</tr>
+<tr>
+<td><code>hairline</code> auf <code>canvas</code></td>
+<td>1,33</td>
+<td>1,77</td>
+<td>nur dekorativ</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="thm-14">
+<td>THM-14</td>
+<td>Jedes Paar der Tabelle 1.3 erfüllt die Anforderung der letzten Spalte in Hell und Dunkel; ein Test berechnet die Werte aus <code>buildTheme</code>.</td>
+</tr>
+<tr id="thm-15">
+<td>THM-15</td>
+<td>Orange Schrift im hellen Theme verwendet <code>accent-text</code>, nie <code>accent</code> (<code>#FF9800</code> hat auf <code>surface</code> nur 2,16:1). Das gilt für Links, Fokusring und Akzentschrift.</td>
+</tr>
+<tr id="thm-16">
+<td>THM-16</td>
+<td>Der Fokusring hat 2 dp Breite und die Farbe <code>GcwTokens.accentText</code>.</td>
+</tr>
+<tr id="thm-17">
+<td>THM-17</td>
+<td>Fokus, Auswahl und Fehler sind nie nur durch Farbe erkennbar: Auswahl hat zusätzlich einen 2-dp-Rahmen oder Fettschrift, Fehler zusätzlich Text, Links zusätzlich Unterstrich.</td>
+</tr>
+<tr id="thm-18">
+<td>THM-18</td>
+<td><code>hairline</code> trägt keine Information und ist von der Kontrastpflicht ausgenommen.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="14-datenfarben-a13">1.4 Datenfarben (A13)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="thm-19">
+<td>THM-19</td>
+<td>Feste Farbwerte sind nur für Daten erlaubt (Farbtabellen, Spielfelder, Karten).</td>
+</tr>
+<tr id="thm-20">
+<td>THM-20</td>
+<td>Jede Zeile mit einem festen Farbwert trägt den Kommentar <code>// GCW-DATA-COLOR</code>.</td>
+</tr>
+<tr id="thm-21">
+<td>THM-21</td>
+<td>Ein Architekturtest findet jedes <code>Color(0x…)</code> und <code>Colors.*</code> in <code>lib/</code> ohne <code>// GCW-DATA-COLOR</code> und meldet Datei und Zeile (<a class="spec" href="spec-01-architektur.html"><code>01-architektur.md</code></a> <a class="spec req" href="spec-01-architektur.html#arc-52">ARC-52</a>).</td>
+</tr>
+<tr id="thm-22">
+<td>THM-22</td>
+<td>Beschriftung, Rahmen, Fokus und Auswahl um eine Datenfarbe verwenden Tokens aus <code>Theme</code>, nie die Datenfarbe selbst.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="15-migration-der-alten-themecolors-r1-bis-r31">1.5 Migration der alten <code>ThemeColors</code> (R1 bis R31)</h3>
+<p>Die 31 Rollen aus <code>ThemeColors</code> der Altapp gehen auf <code>ColorScheme</code> oder <code>GcwTokens</code>. <code>themeColors()</code> (240 Aufrufe in <code>lib/</code>) entfällt.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Alt (<code>ThemeColors</code>)</th>
+<th>Neu</th>
+<th>Bemerkung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="r1">
+<td>R1</td>
+<td><code>mainFont</code></td>
+<td><code>colorScheme.onSurface</code></td>
+<td>Standardtext</td>
+</tr>
+<tr id="r2">
+<td>R2</td>
+<td><code>primaryBackground</code></td>
+<td><code>scaffoldBackgroundColor</code> (<code>canvas</code>)</td>
+<td>Seitenhintergrund</td>
+</tr>
+<tr id="r3">
+<td>R3</td>
+<td><code>inputBackground</code></td>
+<td><code>GcwTokens.fieldFill</code></td>
+<td>Feldhintergrund</td>
+</tr>
+<tr id="r4">
+<td>R4</td>
+<td><code>secondary</code></td>
+<td><code>colorScheme.primary</code></td>
+<td>Akzent (alt <code>orangeAccent</code> / <code>orange</code>)</td>
+</tr>
+<tr id="r5">
+<td>R5</td>
+<td><code>focused</code></td>
+<td><code>GcwTokens.accentText</code></td>
+<td>Fokusring 2 dp (alt grün bzw. cyan)</td>
+</tr>
+<tr id="r6">
+<td>R6</td>
+<td><code>inactive</code></td>
+<td><code>colorScheme.onSurfaceVariant</code></td>
+<td>deaktivierter Text oder Icon</td>
+</tr>
+<tr id="r7">
+<td>R7</td>
+<td><code>textFieldHintText</code></td>
+<td><code>GcwTokens.textTertiary</code></td>
+<td>Hinweistext in Feldern</td>
+</tr>
+<tr id="r8">
+<td>R8</td>
+<td><code>textFieldFill</code></td>
+<td><code>GcwTokens.fieldFill</code></td>
+<td>Feldfüllung</td>
+</tr>
+<tr id="r9">
+<td>R9</td>
+<td><code>textFieldFillText</code></td>
+<td><code>colorScheme.onSurface</code></td>
+<td>Text im gefüllten Feld</td>
+</tr>
+<tr id="r10">
+<td>R10</td>
+<td><code>hyperLinkText</code></td>
+<td><code>GcwTokens.accentText</code></td>
+<td>Link (alt <code>deepOrange</code>, 2,85:1)</td>
+</tr>
+<tr id="r11">
+<td>R11</td>
+<td><code>switchThumb1</code></td>
+<td><code>colorScheme.onPrimary</code></td>
+<td>Daumen ein</td>
+</tr>
+<tr id="r12">
+<td>R12</td>
+<td><code>switchThumb2</code></td>
+<td><code>colorScheme.outline</code></td>
+<td>Daumen aus</td>
+</tr>
+<tr id="r13">
+<td>R13</td>
+<td><code>switchTrack1</code></td>
+<td><code>colorScheme.primary</code></td>
+<td>Spur ein</td>
+</tr>
+<tr id="r14">
+<td>R14</td>
+<td><code>switchTrack2</code></td>
+<td><code>GcwTokens.fieldFill</code></td>
+<td>Spur aus (mit 2-dp-Rahmen <code>outline</code>)</td>
+</tr>
+<tr id="r15">
+<td>R15</td>
+<td><code>checkBoxActiveColor</code></td>
+<td><code>colorScheme.primary</code></td>
+<td>Checkbox aktiv</td>
+</tr>
+<tr id="r16">
+<td>R16</td>
+<td><code>checkBoxFillColor</code></td>
+<td><code>colorScheme.primary</code></td>
+<td>Checkbox Füllung</td>
+</tr>
+<tr id="r17">
+<td>R17</td>
+<td><code>checkBoxCheckColor</code></td>
+<td><code>colorScheme.onPrimary</code></td>
+<td>Häkchen</td>
+</tr>
+<tr id="r18">
+<td>R18</td>
+<td><code>checkBoxFocusColor</code></td>
+<td><code>colorScheme.primary</code> mit Transparenz</td>
+<td>Fokus-Overlay</td>
+</tr>
+<tr id="r19">
+<td>R19</td>
+<td><code>checkBoxHoverColor</code></td>
+<td><code>colorScheme.primary</code> mit Transparenz</td>
+<td>Hover-Overlay</td>
+</tr>
+<tr id="r20">
+<td>R20</td>
+<td><code>checkBoxOverlayColor</code></td>
+<td><code>colorScheme.primary</code> mit Transparenz</td>
+<td>Druck-Overlay</td>
+</tr>
+<tr id="r21">
+<td>R21</td>
+<td><code>outputListOddRows</code></td>
+<td><code>colorScheme.surfaceContainerLow</code> (<code>canvas</code>)</td>
+<td>ungerade Tabellenzeilen</td>
+</tr>
+<tr id="r22">
+<td>R22</td>
+<td><code>listSubtitle</code></td>
+<td><code>GcwTokens.textSecondary</code></td>
+<td>Listenuntertitel</td>
+</tr>
+<tr id="r23">
+<td>R23</td>
+<td><code>iconImageBackground</code></td>
+<td><code>colorScheme.surfaceContainerHigh</code></td>
+<td>Icon-Hintergrund</td>
+</tr>
+<tr id="r24">
+<td>R24</td>
+<td><code>dialog</code></td>
+<td><code>GcwTokens.sheet</code></td>
+<td>Dialog- und Sheet-Hintergrund</td>
+</tr>
+<tr id="r25">
+<td>R25</td>
+<td><code>dialogText</code></td>
+<td><code>colorScheme.onSurface</code></td>
+<td>Text in Dialog und Sheet</td>
+</tr>
+<tr id="r26">
+<td>R26</td>
+<td><code>messageBackground</code></td>
+<td><code>colorScheme.inverseSurface</code></td>
+<td>Snackbar</td>
+</tr>
+<tr id="r27">
+<td>R27</td>
+<td><code>gridBackground</code></td>
+<td><code>colorScheme.surface</code></td>
+<td>Rasterhintergrund (Spielfelder)</td>
+</tr>
+<tr id="r28">
+<td>R28</td>
+<td><code>formulaNumber</code></td>
+<td><code>colorScheme.tertiary</code></td>
+<td>Zahl im Formeltext</td>
+</tr>
+<tr id="r29">
+<td>R29</td>
+<td><code>formulaMath</code></td>
+<td><code>colorScheme.secondary</code></td>
+<td>Operator im Formeltext</td>
+</tr>
+<tr id="r30">
+<td>R30</td>
+<td><code>formulaVariable</code></td>
+<td><code>GcwTokens.formulaVariable</code></td>
+<td>Variable im Formeltext</td>
+</tr>
+<tr id="r31">
+<td>R31</td>
+<td><code>formulaError</code></td>
+<td><code>colorScheme.error</code></td>
+<td>Fehler im Formeltext</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="thm-23">
+<td>THM-23</td>
+<td>Jede Rolle R1 bis R31 hat in der Neuentwicklung genau das in Tabelle 1.5 genannte Ziel; <code>ThemeColors</code> und <code>themeColors()</code> kommen im neuen Code nicht vor.</td>
+</tr>
+<tr id="thm-24">
+<td>THM-24</td>
+<td>Die Abbildung der Tabelle 1.5 wird beim Aufbau des Themes gegen die Werte der Altthemes (13 verschiedene Farben je Thema) und die Kontrasttabelle 1.3 geprüft (Spike <a class="spec dec" href="spec-ai-offen.html#s2">S2</a>).</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-formen-und-mae">2. Formen und Maße</h2>
+<h3 id="21-werte">2.1 Werte</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Größe</th>
+<th>Wert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Abstände</td>
+<td>4 · 8 · 12 · 16 · 24 · 32 dp; Standardabstand zwischen Feldern 12 dp (<code>gap</code>); Seitenrand Telefon 16 dp (<code>pagePadding</code>)</td>
+</tr>
+<tr>
+<td>Radius Feld</td>
+<td>12 dp</td>
+</tr>
+<tr>
+<td>Radius Karte, Kachel</td>
+<td>16 dp</td>
+</tr>
+<tr>
+<td>Radius Sheet (unten)</td>
+<td>24 dp, nur obere Ecken</td>
+</tr>
+<tr>
+<td>Radius Dialog (mittlere und weite Fenster)</td>
+<td>20 dp (Prototyp)</td>
+</tr>
+<tr>
+<td>Radius Suchfeld, Segmentleiste, Schalter, Pille</td>
+<td>voll (Pille)</td>
+</tr>
+<tr>
+<td>Mindest-Tippziel</td>
+<td>48 × 48 dp, skaliert nicht mit der Schrift</td>
+</tr>
+<tr>
+<td>Rahmen, dekorativ</td>
+<td>1 dp <code>hairline</code></td>
+</tr>
+<tr>
+<td>Rahmen, interaktiv</td>
+<td>1 dp <code>border-strong</code></td>
+</tr>
+<tr>
+<td>Fokusring</td>
+<td>2 dp <code>accent-text</code></td>
+</tr>
+<tr>
+<td>Schatten</td>
+<td>keine</td>
+</tr>
+<tr>
+<td>Dialog-Höchstbreite</td>
+<td>560 dp</td>
+</tr>
+</tbody>
+</table></div>
+<details class="code" open><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">lib/ui_kit/_internal/gcw_metrics.dart — Entwurf</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// lib/ui_kit/_internal/gcw_metrics.dart — Entwurf</span>
+<span class="kd">abstract</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">GcwMetrics</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">minTap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">48</span><span class="p">;</span><span class="w">            </span><span class="c1">// minimum tap target (dp)</span>
+<span class="w">  </span><span class="kd">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">gap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">12</span><span class="p">;</span><span class="w">               </span><span class="c1">// spacing between fields</span>
+<span class="w">  </span><span class="kd">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">pagePadding</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">16</span><span class="p">;</span><span class="w">       </span><span class="c1">// page margin on phones</span>
+<span class="w">  </span><span class="kd">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">fieldRadius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">12</span><span class="p">,</span><span class="w"> </span><span class="n">cardRadius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">16</span><span class="p">,</span><span class="w"> </span><span class="n">sheetRadius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">24</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">dialogMaxWidth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">560</span><span class="p">;</span><span class="w">   </span><span class="c1">// dialog on wide windows</span>
+<span class="w">  </span><span class="kd">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">hairline</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">focusWidth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">;</span>
+<span class="p">}</span></code></pre></div></details>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="thm-25">
+<td>THM-25</td>
+<td><code>GcwMetrics</code> in <code>ui_kit/_internal/gcw_metrics.dart</code> enthält genau die Konstanten des Entwurfs mit den Werten der Tabelle 2.1.</td>
+</tr>
+<tr id="thm-26">
+<td>THM-26</td>
+<td>Abstände sind nur 4, 8, 12, 16, 24 oder 32 dp; zwischen Feldern gilt <code>GcwMetrics.gap</code>.</td>
+</tr>
+<tr id="thm-27">
+<td>THM-27</td>
+<td>Jedes Antippbare hat eine Trefferfläche von mindestens 48 × 48 dp. Sichtbar kleinere Elemente (Chip 36 dp, Pille 32 dp) erhalten die Fläche über <code>ConstrainedBox(minHeight, minWidth)</code> und <code>HitTestBehavior.opaque</code>.</td>
+</tr>
+<tr id="thm-28">
+<td>THM-28</td>
+<td>Der Test <code>meetsGuideline(androidTapTargetGuideline)</code> besteht für jedes <code>ui_kit</code>-Widget (Spike <a class="spec dec" href="spec-ai-offen.html#s17">S17</a>).</td>
+</tr>
+<tr id="thm-29">
+<td>THM-29</td>
+<td>Es gibt keine Schatten: <code>elevation</code> ist 0 oder <code>shadowColor</code> transparent in allen Component-Themes. Tiefe entsteht durch Fläche und Rahmen.</td>
+</tr>
+<tr id="thm-30">
+<td>THM-30</td>
+<td>Karten und Kacheln haben 1 dp <code>hairline</code> Rand, Felder und interaktive Elemente 1 dp <code>border-strong</code>.</td>
+</tr>
+<tr id="thm-31">
+<td>THM-31</td>
+<td>Die Fensterklassen (<code>compact</code> &lt; 600 dp, <code>medium</code> &lt; 1100 dp, <code>expanded</code>) legt <a class="spec" href="spec-03-framework.html"><code>03-framework.md</code></a> fest; dieses Kapitel setzt keine eigenen Schwellen.</td>
+</tr>
+<tr id="thm-32">
+<td>THM-32</td>
+<td>Layouts nutzen keine festen Höhen oder Breiten für Inhalt; erlaubt sind <code>minHeight</code>, <code>minWidth</code> und <code>maxWidth</code> in Dialogen.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Option: Auf <code>medium</code> und <code>expanded</code> erscheinen Sheets als zentrierter Dialog (Radius 20 dp, Höchstbreite <code>dialogMaxWidth</code>); auf <code>compact</code> als Bottom Sheet (Radius 24 dp).</p>
+<h2 id="3-typografie">3. Typografie</h2>
+<h3 id="31-schriftstufen">3.1 Schriftstufen</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="thm-33">
+<td>THM-33</td>
+<td>Es gibt drei Schriftstufen <code>FontSizeLevel</code>: <code>small</code> 0,875, <code>medium</code> 1,0 (Standard), <code>large</code> 1,25. Es gibt keinen Schieberegler.</td>
+</tr>
+<tr id="thm-34">
+<td>THM-34</td>
+<td><code>GcwTextScale</code> setzt <code>TextScaler.linear(clamp(systemScale × level.factor, 0.8, 3.0))</code>; die Stufe wirkt zusätzlich zur Systemskalierung.</td>
+</tr>
+<tr id="thm-35">
+<td>THM-35</td>
+<td>Texte in Widgets haben keine festen Pixelhöhen und kein <code>TextStyle(fontSize: n)</code>. Größen kommen aus <code>Theme.of(context).textTheme</code>.</td>
+</tr>
+<tr id="thm-36">
+<td>THM-36</td>
+<td>Jedes <code>ui_kit</code>-Widget und jede Tool-Seite besteht ohne Überlauf bei 360 dp Breite und Skalierung 3,0.</td>
+</tr>
+<tr id="thm-37">
+<td>THM-37</td>
+<td>Labels und Fließtext brechen um. Nur Sekundärtext darf auf ein bis zwei Zeilen mit Ellipse gekürzt werden; der volle Text steht dann in <code>Tooltip</code> oder <code>Semantics.label</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<details class="code" open><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">lib/core/theme/font_size_level.dart — Entwurf</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// lib/core/theme/font_size_level.dart — Entwurf</span>
+<span class="n">enum</span><span class="w"> </span><span class="n">FontSizeLevel</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">small</span><span class="p">(</span><span class="m">0.875</span><span class="p">),</span><span class="w"> </span><span class="n">medium</span><span class="p">(</span><span class="m">1.0</span><span class="p">),</span><span class="w"> </span><span class="n">large</span><span class="p">(</span><span class="m">1.25</span><span class="p">);</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">FontSizeLevel</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="n">factor</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">factor</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">/// Wraps [child]; all text honours system scale x user level, clamped to 0.8 .. 3.0.</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">GcwTextScale</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">StatelessWidget</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">GcwTextScale</span><span class="p">({</span><span class="k">super</span><span class="p">.</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">level</span><span class="p">,</span><span class="w"> </span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">child</span><span class="p">});</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">FontSizeLevel</span><span class="w"> </span><span class="n">level</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">Widget</span><span class="w"> </span><span class="n">child</span><span class="p">;</span>
+<span class="p">}</span></code></pre></div></details>
+<p>Migration: Das alte Setting <code>theme_font_size</code> (Wert 10 bis 30, Standard 16) wird einmalig auf eine Stufe abgebildet.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Altwert</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>≤ 12</td>
+<td><code>small</code></td>
+</tr>
+<tr>
+<td>≤ 18</td>
+<td><code>medium</code></td>
+</tr>
+<tr>
+<td>&gt; 18</td>
+<td><code>large</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="thm-38">
+<td>THM-38</td>
+<td>Die Migration bildet <code>theme_font_size</code> nach der Tabelle ab; fehlt der Wert, gilt der Altschlüssel <code>font_size</code>, fehlt auch er, gilt <code>medium</code>. Speicherschlüssel und Ablauf: <a class="spec" href="spec-06-zustand.html"><code>06-zustand.md</code></a>.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="32-textrollen">3.2 Textrollen</h3>
+<p>Größen bei Stufe <code>medium</code> in dp (Stufe <code>small</code> = 0,875-fach, <code>large</code> = 1,25-fach):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Rolle</th>
+<th>Mittel</th>
+<th>Klein</th>
+<th>Groß</th>
+<th>Verwendung</th>
+<th><code>TextTheme</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>title</code></td>
+<td>20 / w600</td>
+<td>17,5</td>
+<td>25</td>
+<td>AppBar-Titel, Dialogtitel</td>
+<td><code>titleLarge</code></td>
+</tr>
+<tr>
+<td><code>headline</code></td>
+<td>17 / w600</td>
+<td>14,9</td>
+<td>21,3</td>
+<td>Kartentitel, Abschnitt</td>
+<td><code>titleMedium</code></td>
+</tr>
+<tr>
+<td><code>body</code></td>
+<td>16</td>
+<td>14</td>
+<td>20</td>
+<td>Eingabe, Listen</td>
+<td><code>bodyMedium</code></td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td>13 / w500</td>
+<td>11,4</td>
+<td>16,3</td>
+<td>Feldbeschriftung</td>
+<td><code>labelMedium</code></td>
+</tr>
+<tr>
+<td><code>caption</code></td>
+<td>12</td>
+<td>10,5</td>
+<td>15</td>
+<td>Hinweise, Beschreibung</td>
+<td><code>bodySmall</code></td>
+</tr>
+<tr>
+<td><code>mono</code></td>
+<td>16 (Courier Prime)</td>
+<td>14</td>
+<td>20</td>
+<td>Ergebnisse, Koordinaten</td>
+<td>eigener Stil mit <code>kMonoFont</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>GcwText</code> bietet die Rollen <code>body</code>, <code>description</code>, <code>hint</code>, <code>mono</code>, <code>bold</code>, <code>link</code>, <code>error</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><code>GcwTextRole</code></th>
+<th>Stil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>body</code></td>
+<td><code>bodyMedium</code></td>
+</tr>
+<tr>
+<td><code>description</code>, <code>hint</code></td>
+<td><code>bodySmall</code> in <code>onSurfaceVariant</code> (<code>hint</code>: <code>textTertiary</code>)</td>
+</tr>
+<tr>
+<td><code>mono</code></td>
+<td>Festbreitenschrift <code>kMonoFont</code>, <code>fontFamilyFallback</code> wie UI</td>
+</tr>
+<tr>
+<td><code>bold</code></td>
+<td><code>titleSmall</code></td>
+</tr>
+<tr>
+<td><code>link</code></td>
+<td><code>accentText</code> mit Unterstrich</td>
+</tr>
+<tr>
+<td><code>error</code></td>
+<td><code>colorScheme.error</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="thm-39">
+<td>THM-39</td>
+<td><code>buildTheme</code> setzt das <code>TextTheme</code> nach Tabelle 3.2.</td>
+</tr>
+<tr id="thm-40">
+<td>THM-40</td>
+<td>Ergebnisse, Code und Festbreitentabellen verwenden die Rolle <code>mono</code> (Courier Prime). Alles andere verwendet Noto Sans.</td>
+</tr>
+<tr id="thm-41">
+<td>THM-41</td>
+<td><code>GcwText</code> bildet die Rollen nach der zweiten Tabelle von 3.2 ab. Die Rolle <code>link</code> hat immer einen Unterstrich.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="33-schriften-d6">3.3 Schriften (D6)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Familie</th>
+<th>Verwendung</th>
+<th>Schnitte</th>
+<th>Lizenz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Noto Sans</td>
+<td>UI-Text und Unicode-Rückfall (<code>fontFamilyFallback</code>)</td>
+<td>Regular, Italic, Bold (700), BoldItalic</td>
+<td>SIL OFL 1.1</td>
+</tr>
+<tr>
+<td>Courier Prime</td>
+<td>Ergebnisse, Code, Festbreite</td>
+<td>Regular, Italic, Bold (700), BoldItalic</td>
+<td>SIL OFL 1.1</td>
+</tr>
+</tbody>
+</table></div>
+<details class="code" open><summary><span class="code-lang">Code (yaml)</span> <span class="code-sep">·</span> <span class="code-hint">pubspec.yaml (Ausschnitt) — Entwurf</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-yaml hl"><span class="c1"># pubspec.yaml (Ausschnitt) — Entwurf</span>
+<span class="nt">flutter</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">fonts</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">family</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NotoSans</span>
+<span class="w">      </span><span class="nt">fonts</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">asset</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">assets/fonts/NotoSans/NotoSans-Regular.ttf</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">asset</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">assets/fonts/NotoSans/NotoSans-Italic.ttf</span>
+<span class="w">          </span><span class="nt">style</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">italic</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">asset</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">assets/fonts/NotoSans/NotoSans-Bold.ttf</span>
+<span class="w">          </span><span class="nt">weight</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">700</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">asset</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">assets/fonts/NotoSans/NotoSans-BoldItalic.ttf</span>
+<span class="w">          </span><span class="nt">weight</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">700</span>
+<span class="w">          </span><span class="nt">style</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">italic</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">family</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CourierPrime</span>
+<span class="w">      </span><span class="nt">fonts</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">asset</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">assets/fonts/CourierPrime/CourierPrime-Regular.ttf</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">asset</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">assets/fonts/CourierPrime/CourierPrime-Italic.ttf</span>
+<span class="w">          </span><span class="nt">style</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">italic</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">asset</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">assets/fonts/CourierPrime/CourierPrime-Bold.ttf</span>
+<span class="w">          </span><span class="nt">weight</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">700</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">asset</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">assets/fonts/CourierPrime/CourierPrime-BoldItalic.ttf</span>
+<span class="w">          </span><span class="nt">weight</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">700</span>
+<span class="w">          </span><span class="nt">style</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">italic</span></code></pre></div></details>
+<details class="code" open><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">lib/core/theme/gcw_theme.dart (Ausschnitt) — Entwurf</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// lib/core/theme/gcw_theme.dart (Ausschnitt) — Entwurf</span>
+<span class="k">const</span><span class="w"> </span><span class="n">kUiFont</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'NotoSans'</span><span class="p">;</span>
+<span class="k">const</span><span class="w"> </span><span class="n">kMonoFont</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'CourierPrime'</span><span class="p">;</span>
+<span class="k">const</span><span class="w"> </span><span class="n">kFontFallback</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="p">[</span><span class="s1">'NotoSans'</span><span class="w"> </span><span class="cm">/* plus files for Hangul, Hebrew, symbols */</span><span class="p">];</span></code></pre></div></details>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="thm-42">
+<td>THM-42</td>
+<td>Noto Sans und Courier Prime werden mitgeliefert. Es gibt keine Systemschrift und keinen Schriftabruf von einem CDN. Roboto entfällt. (<a class="spec dec" href="spec-ai-entscheidungen.html#d6">D6</a>)</td>
+</tr>
+<tr id="thm-43">
+<td>THM-43</td>
+<td><code>ThemeData.fontFamily</code> ist <code>kUiFont</code>; <code>fontFamilyFallback</code> ist <code>kFontFallback</code>.</td>
+</tr>
+<tr id="thm-44">
+<td>THM-44</td>
+<td><code>kFontFallback</code> enthält zusätzlich Noto-Sans-Dateien für Hangul, Hebräisch und Symbole (Braille, Runen, Schachfiguren, Pfeile). Koreanischer Text erscheint im Web ohne Ersatzkästchen (Handtest mit Hangul-Text).</td>
+</tr>
+<tr id="thm-45">
+<td>THM-45</td>
+<td>Die Lizenztexte <code>assets/fonts/NotoSans/OFL.txt</code> und <code>assets/fonts/CourierPrime/OFL.txt</code> liegen im Repository und stehen auf der Lizenzseite der App (<code>LicenseRegistry.addLicense</code>). Schriftdateien werden nicht umbenannt.</td>
+</tr>
+<tr id="thm-46">
+<td>THM-46</td>
+<td><code>pubspec.yaml</code> deklariert nur Schriftdateien, die existieren; in <code>assets/fonts/</code> liegt keine Datei, die nicht deklariert ist. Die Schrift <code>SourceCode</code> wird nicht übernommen.</td>
+</tr>
+<tr id="thm-47">
+<td>THM-47</td>
+<td>Im Test laden dieselben Dateien über <code>FontLoader</code> (<a class="spec" href="spec-10-tests.html"><code>10-tests.md</code></a>).</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sonderfall: Die Icon-Schrift <code>MyFlutterApp</code> (ein Zeichen <code>primitive_dot</code>, <code>0xe800</code>, nur im Morse-Tool) bleibt deklariert, bis der Maintainer den Ersatz (Painter oder <code>Icons</code>) freigibt.</p>
+<h2 id="4-internationalisierung">4. Internationalisierung</h2>
+<h3 id="41-mechanismus">4.1 Mechanismus</h3>
+<p>Texte kommen aus ARB-Dateien über <code>flutter gen-l10n</code>. Quelle ist <code>lib/core/l10n/arb/app_en.arb</code>; Übersetzungen entstehen über Crowdin. (R4)</p>
+<details class="code" open><summary><span class="code-lang">Code (yaml)</span> <span class="code-sep">·</span> <span class="code-hint">l10n.yaml — Entwurf</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-yaml hl"><span class="c1"># l10n.yaml — Entwurf</span>
+<span class="nt">arb-dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lib/core/l10n/arb</span>
+<span class="nt">template-arb-file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">app_en.arb</span>
+<span class="nt">output-localization-file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">app_localizations.dart</span>
+<span class="nt">output-class</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AppLocalizations</span>
+<span class="nt">output-dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lib/core/l10n/generated</span>
+<span class="nt">synthetic-package</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="nt">nullable-getter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="nt">use-escaping</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="nt">use-deferred-loading</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="nt">untranslated-messages-file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">build/l10n_untranslated.json</span></code></pre></div></details>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="thm-48">
+<td>THM-48</td>
+<td><code>l10n.yaml</code> hat die Werte des Entwurfs; <code>pubspec.yaml</code> setzt <code>flutter: generate: true</code>.</td>
+</tr>
+<tr id="thm-49">
+<td>THM-49</td>
+<td>Die Vorlage ist <code>app_en.arb</code>; neue Schlüssel entstehen nur dort. Übersetzte ARB-Dateien ändert nur der Crowdin-Austausch.</td>
+</tr>
+<tr id="thm-50">
+<td>THM-50</td>
+<td><code>import 'package:gc_wizard/core/l10n/generated/app_localizations.dart'</code> ist der einzige Importpfad; <code>context.l10n</code> (in <code>core/l10n/l10n.dart</code>) liefert <code>AppLocalizations</code>. Der Ordner <code>generated/</code> ist nicht eingecheckt.</td>
+</tr>
+<tr id="thm-51">
+<td>THM-51</td>
+<td><code>use-deferred-loading: true</code> lädt im Web jede Sprache einzeln nach. Auf Android und iOS ist die Option ohne Wirkung. (<a class="spec dec" href="spec-ai-entscheidungen.html#d11">D11</a>, Spike <a class="spec dec" href="spec-ai-offen.html#s3">S3</a>)</td>
+</tr>
+<tr id="thm-52">
+<td>THM-52</td>
+<td>Der Sprachwechsel zur Laufzeit läuft über <code>MaterialApp.router(locale: …)</code>; die Wahl liegt im <code>SettingsRepository</code> (Spike <a class="spec dec" href="spec-ai-offen.html#s3">S3</a>).</td>
+</tr>
+<tr id="thm-53">
+<td>THM-53</td>
+<td>Die Tool-Beschreibung nutzt keine String-Schlüssel zur Laufzeit. Jede <code>ToolDefinition</code> und jeder <code>ToolEntry</code> übergibt <code>ToolTexts Function(AppLocalizations l)</code>.</td>
+</tr>
+<tr id="thm-54">
+<td>THM-54</td>
+<td>Gen-l10n baut rund 8 000 Schlüssel je Sprache (heute 8 349 in <code>en</code>). Buildzeit, Plural, Platzhalter, Crowdin-Roundtrip mit 20 Schlüsseln und Sprachwechsel prüft Spike <a class="spec dec" href="spec-ai-offen.html#s3">S3</a>; scheitert er, teilt sich der Bestand in mehrere ARB-Bündel.</td>
+</tr>
+<tr id="thm-55">
+<td>THM-55</td>
+<td>Es gibt keine eigene Übersetzungsdatei-Struktur (<code>lib/application/i18n/assets/</code>) mehr.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="42-sprachen-sind-daten-d1">4.2 Sprachen sind Daten (D1)</h3>
+<p>Heute: 23 Sprachdateien (cs, da, de, el, en, es, fi, fr, he, hu, it, ja, ko, nl, no, pl, pt, ru, sk, sl, sv, tr, zh), davon 17 aktiv (cs, da, de, el, en, es, fi, fr, it, ko, nl, pl, pt, ru, sk, sv, tr). Die sechs toten Dateien (he, hu, ja, no, sl, zh) werden nicht übernommen.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="thm-56">
+<td>THM-56</td>
+<td>Die Zahl der Sprachen steht nirgends im Code. <code>AppLocalizations.supportedLocales</code> entsteht aus den vorhandenen <code>app_&lt;code&gt;.arb</code>. Eine neue Sprache ist eine neue ARB-Datei, ohne Codeänderung.</td>
+</tr>
+<tr id="thm-57">
+<td>THM-57</td>
+<td>Jede ARB-Datei enthält den Schlüssel <code>languageName</code> mit der Eigenbezeichnung ("Deutsch", "한국어"). Fehlt er, gilt der Sprachcode als Anzeigename.</td>
+</tr>
+<tr id="thm-58">
+<td>THM-58</td>
+<td>Die Spracheinstellung listet <code>supportedLocales</code> nach Eigenbezeichnung sortiert; Eintrag 1 ist "System". <code>SettingsRepository.locale</code> ist <code>Locale?</code>, <code>null</code> bedeutet System.</td>
+</tr>
+<tr id="thm-59">
+<td>THM-59</td>
+<td>Die Anzeige des Übersetzungsgrads je Sprache ist optional. Sie wird berechnet (<code>tool/l10n_stats.dart</code>, Quote nichtleerer Werte, Ausgabe <code>lib/core/l10n/l10n_stats.g.dart</code>) und nie von Hand geschrieben.</td>
+</tr>
+<tr id="thm-60">
+<td>THM-60</td>
+<td>Ein fehlender Schlüssel in einer Sprache fällt je Schlüssel auf den englischen Text zurück. Hält der erzeugte Code das nicht ein, ergänzt <code>tool/l10n_fill_fallback.dart</code> fehlende Schlüssel vor <code>flutter gen-l10n</code> (Spike <a class="spec dec" href="spec-ai-offen.html#s3">S3</a>).</td>
+</tr>
+<tr id="thm-61">
+<td>THM-61</td>
+<td><code>resolveLocale</code> wählt: exakter Treffer (Sprache und Land), sonst gleiche Sprache, sonst Englisch. Eine gespeicherte Sprache, die es nicht mehr gibt, gilt wie <code>null</code>.</td>
+</tr>
+<tr id="thm-62">
+<td>THM-62</td>
+<td>Die Migration übernimmt den gespeicherten Sprachcode der 17 aktiven Sprachen 1:1; ein unbekannter Code fällt auf System bzw. Englisch (<a class="spec" href="spec-06-zustand.html"><code>06-zustand.md</code></a>).</td>
+</tr>
+<tr id="thm-63">
+<td>THM-63</td>
+<td>Die Sprachlisten für iOS (<code>CFBundleLocalizations</code>) und Android (<code>resConfigs</code>) entstehen aus derselben Liste (<code>tool/gen_locale_names.dart</code>). Store-Texte (Fastlane, 23 Sprachen) sind nicht die App-Sprachen.</td>
+</tr>
+<tr id="thm-64">
+<td>THM-64</td>
+<td>Jede Übersetzung hat dieselbe Menge Platzhalter wie <code>en</code>.</td>
+</tr>
+<tr id="thm-65">
+<td>THM-65</td>
+<td><code>crowdin.yml</code> verweist auf <code>lib/core/l10n/arb/app_&lt;locale&gt;.arb</code> als Quelle und Ziel.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="43-schlusselregeln-und-eigentexte-gruppen">4.3 Schlüsselregeln und Eigentexte-Gruppen</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="thm-66">
+<td>THM-66</td>
+<td>ARB-Schlüssel sind lowerCamelCase und passen auf <code>^[a-z][A-Za-z0-9]*$</code>.</td>
+</tr>
+<tr id="thm-67">
+<td>THM-67</td>
+<td>Ein Schlüssel enthält einen Satz. Es gibt keine zusammengesetzten Sätze; Plural nutzt ICU (<code>{count, plural, one{…} other{…}}</code>). Sprachen ohne Plural (ko) brauchen nur <code>other</code>.</td>
+</tr>
+<tr id="thm-68">
+<td>THM-68</td>
+<td>Tool-Texte heißen <code>tool&lt;Id&gt;Title</code>, <code>tool&lt;Id&gt;Description</code>, <code>tool&lt;Id&gt;Example</code>, <code>tool&lt;Id&gt;Keywords</code>; <code>&lt;Id&gt;</code> ist die neue Tool-ID in UpperCamelCase (<code>toolCaesarTitle</code>).</td>
+</tr>
+<tr id="thm-69">
+<td>THM-69</td>
+<td>Symboltabellen-Texte heißen <code>symbolTable&lt;Key&gt;…</code>.</td>
+</tr>
+<tr id="thm-70">
+<td>THM-70</td>
+<td>Texte aus Datenlisten (Elemente, Farben, Wetter, UIC, Alphabete …) bleiben in ARB (Abschnitt 4.5).</td>
+</tr>
+<tr id="thm-71">
+<td>THM-71</td>
+<td>Das Präfix ist die Gruppe des Eigentextes; jede Gruppe der folgenden Tabelle verwendet nur ihr Präfix.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Präfix</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tool&lt;Id&gt;…</code></td>
+<td>Titel, Beschreibung, Beispiel, Stichwörter je Tool</td>
+</tr>
+<tr>
+<td><code>symbolTable&lt;Key&gt;…</code></td>
+<td>Namen und Beschreibungen der Symboltabellen</td>
+</tr>
+<tr>
+<td><code>common…</code></td>
+<td>gemeinsame Texte der <code>ui_kit</code> und Seiten (<code>commonCopy</code>, <code>commonClose</code>, <code>commonSearch</code>, <code>commonClipboard…</code>, <code>commonHistory…</code>, <code>commonShare…</code>, <code>commonOpen…</code>, <code>commonLicense…</code>, <code>commonError…</code> für Feldfehler)</td>
+</tr>
+<tr>
+<td><code>error…</code></td>
+<td>Fehlerdarstellung (<code>errorRetry</code>, <code>errorReset</code>, <code>errorCopyDetails</code>, <code>errorReport</code>, <code>errorDetails</code>, <code>errorUnexpectedSnack</code>, <code>errorCapability…</code>); Katalog in <a class="spec" href="spec-07-fehler.html"><code>07-fehler.md</code></a></td>
+</tr>
+<tr>
+<td><code>nav…</code></td>
+<td>Navigationsziele (<code>navStart</code>, <code>navTools</code>, <code>navFavorites</code>, <code>navTabs</code>, <code>navSymbolTables</code>, <code>navMenu</code>)</td>
+</tr>
+<tr>
+<td><code>menu…</code>, <code>settings…</code>, <code>mainmenu…</code></td>
+<td>Hauptmenü und Einstellungen</td>
+</tr>
+<tr>
+<td><code>welcome…</code>, <code>profile…</code></td>
+<td>Willkommensseite und Profile</td>
+</tr>
+<tr>
+<td><code>start…</code>, <code>intent…</code></td>
+<td>Startseite, Blöcke, Absichten</td>
+</tr>
+<tr>
+<td><code>tools…</code>, <code>tabs…</code></td>
+<td>Seiten Werkzeuge und Tabs</td>
+</tr>
+<tr>
+<td><code>category…</code></td>
+<td>Kategorienamen, je ein Wert von <code>ToolCategory</code> (<code>categoryLabel(l, c)</code> ist ein erschöpfender <code>switch</code> in <code>core/l10n/category_label.dart</code>)</td>
+</tr>
+<tr>
+<td><code>licenseType…</code></td>
+<td>Typnamen der Lizenzangaben (12 Typen)</td>
+</tr>
+<tr>
+<td><code>notFound…</code>, <code>app…</code></td>
+<td>404-Seite, App-Titel</td>
+</tr>
+</tbody>
+</table></div>
+<p>Die einzelnen Schlüssel jedes Präfixes legen die Kapitel der jeweiligen Bausteine fest (<a class="spec" href="spec-04-ui-kit.html"><code>04-ui-kit.md</code></a>, <a class="spec" href="spec-05-app-rahmen.html"><code>05-app-rahmen.md</code></a>, <a class="spec" href="spec-07-fehler.html"><code>07-fehler.md</code></a>, <a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="thm-72">
+<td>THM-72</td>
+<td>Jeder Text eines <code>ui_kit</code>-Widgets stammt aus der Gruppe <code>common…</code> oder <code>error…</code>; Texte des Tools bekommt das Widget vom Aufrufer als <code>String</code>.</td>
+</tr>
+<tr id="thm-73">
+<td>THM-73</td>
+<td><code>SafeMode</code>-Hinweise nutzen <code>startSafeModeStorage</code>, <code>startSafeModeFuture</code>, <code>startSafeModeMigration</code>.</td>
+</tr>
+<tr id="thm-74">
+<td>THM-74</td>
+<td>Die Notfallseite <code>StartupFailureApp</code> ist die einzige Stelle mit festem englischem Text (<a class="spec" href="spec-01-architektur.html"><code>01-architektur.md</code></a> <a class="spec req" href="spec-01-architektur.html#arc-85">ARC-85</a>).</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="44-umwandlung-json-arb">4.4 Umwandlung JSON → ARB</h3>
+<p>Das Skript <code>tool/i18n_to_arb.dart</code> liest <code>lib/application/i18n/assets/&lt;code&gt;.json</code> (flache Map Schlüssel → Text mit <code>%s1</code>-Platzhaltern) und <code>tools/id_map.csv</code>. Es schreibt <code>app_en.arb</code>, <code>app_&lt;code&gt;.arb</code>, <code>key_map.csv</code> (alt, neu, Familie) und <code>report.txt</code>. Das Altprojekt bleibt unverändert.</p>
+<p>Schlüsselumwandlung:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fall (Altformat)</th>
+<th>Zahl</th>
+<th>Regel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Schlüssel in <code>snake_case</code></td>
+<td>7 925</td>
+<td><code>common_deletealtert_text</code> → <code>commonDeletealtertText</code> (erster Teil klein, jeder weitere Teil mit großem Anfangsbuchstaben)</td>
+</tr>
+<tr>
+<td>Schlüssel mit Punkt oder anderen Zeichen</td>
+<td>111</td>
+<td>Punkt wird Trenner; <code>changelog_3.7.1</code> → <code>changelog371</code></td>
+</tr>
+<tr>
+<td>Großbuchstaben im Altschlüssel</td>
+<td>317</td>
+<td>bleiben als Wortgrenze (<code>binary2image_squareFormat</code> → <code>binary2imageSquareFormat</code>)</td>
+</tr>
+<tr>
+<td>Schlüssel beginnt mit einer Ziffer</td>
+<td>3</td>
+<td>Präfix <code>n</code>: <code>535_title</code> → <code>n535Title</code></td>
+</tr>
+<tr>
+<td>Ergebnis ist ein Dart-Schlüsselwort</td>
+<td>0</td>
+<td>Suffix <code>Text</code></td>
+</tr>
+<tr>
+<td>zwei Altschlüssel ergeben denselben Neuschlüssel</td>
+<td>0 bekannt</td>
+<td>Abbruch, Eintrag in <code>report.txt</code>, manuelle Wahl in <code>key_overrides.csv</code></td>
+</tr>
+<tr>
+<td><code>&lt;id&gt;_title</code>, <code>_description</code>, <code>_example</code>, <code>_keywords</code></td>
+<td>1 175 / 883 / 249</td>
+<td><code>tool&lt;Id&gt;Title</code> usw. mit <code>&lt;Id&gt;</code> aus <code>id_map.csv</code></td>
+</tr>
+<tr>
+<td><code>symboltables_*</code></td>
+<td>1 293</td>
+<td><code>symbolTable&lt;Key&gt;…</code></td>
+</tr>
+<tr>
+<td><code>changelog_*</code></td>
+<td>48</td>
+<td>kein ARB-Schlüssel</td>
+</tr>
+<tr>
+<td>Schlüssel nur in Fremdsprachen (veraltet)</td>
+<td>29</td>
+<td>nicht übernommen, nur in <code>report.txt</code></td>
+</tr>
+<tr>
+<td>Schlüssel nur in <code>en</code> (neu)</td>
+<td>54</td>
+<td>übernommen; Fremdsprachen lassen den Schlüssel weg (Rückfall Englisch)</td>
+</tr>
+<tr>
+<td><code>*_url</code>, <code>*_manual</code></td>
+<td>24</td>
+<td>bleiben als ARB-Schlüssel (sprachabhängig)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Wertumwandlung (Reihenfolge der Anwendung: W3, W4, W1):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Fall</th>
+<th>Zahl (en / alle Sprachen)</th>
+<th>Regel</th>
+</tr>
+</thead>
+<tbody>
+<tr id="w3">
+<td>W3</td>
+<td>Apostroph <code>'</code></td>
+<td>218 / 5 040</td>
+<td>wird <code>''</code> (ICU-Quote), vor W1</td>
+</tr>
+<tr id="w4">
+<td>W4</td>
+<td><code>{</code> oder <code>}</code> im Text, kein Platzhalter</td>
+<td>2 / 46</td>
+<td>wird <code>'{'</code> bzw. <code>'}'</code> (<code>rotation_rot47_example</code>, <code>tower_of_hanoi_move_message</code>)</td>
+</tr>
+<tr id="w1">
+<td>W1</td>
+<td>Platzhalter <code>%s1</code>, <code>%s2</code></td>
+<td>36 / 798</td>
+<td>wird <code>{p1}</code>, <code>{p2}</code>; im <code>@key</code>-Block <code>"placeholders": {"p1": {"type": "String"}}</code>; Reihenfolge im Text bleibt</td>
+</tr>
+<tr>
+<td>W1a</td>
+<td>Platzhalter in Apostrophen (<code>'%s1'</code>)</td>
+<td>8</td>
+<td>wird <code>''{p1}''</code></td>
+</tr>
+<tr id="w2">
+<td>W2</td>
+<td><code>%s</code> ohne Ziffer</td>
+<td>0 / 7</td>
+<td>wird <code>{p1}</code>; Eintrag in <code>report.txt</code></td>
+</tr>
+<tr id="w5">
+<td>W5</td>
+<td><code>$</code> und <code>\n</code></td>
+<td>2 / 25 und 115 / 2 578</td>
+<td>bleiben unverändert</td>
+</tr>
+<tr id="w6">
+<td>W6</td>
+<td>HTML-Tags, <code>#</code>, <code>|</code>, <code>@</code>, Anführungszeichen</td>
+<td>4, 11, 17, 8, 19</td>
+<td>bleiben unverändert; der Rundlauftest entscheidet</td>
+</tr>
+<tr id="w7">
+<td>W7</td>
+<td>Plural-ähnliche Schlüssel (<code>*_plural</code>, <code>_one</code>, <code>_other</code>, <code>_zero</code>, <code>_singular</code>)</td>
+<td>5</td>
+<td>nicht automatisch umwandeln; <code>report.txt</code> zur Handprüfung. <code>checkdigits_iban_data_x_other</code> und <code>common_other</code> sind keine Plurale</td>
+</tr>
+<tr id="w8">
+<td>W8</td>
+<td>fehlender oder leerer Wert in einer Fremdsprache</td>
+<td>54 neu</td>
+<td>Schlüssel weglassen; zählen in <code>report.txt</code></td>
+</tr>
+<tr id="w9">
+<td>W9</td>
+<td>Platzhaltermenge einer Sprache weicht von <code>en</code> ab</td>
+<td>6 Schlüssel</td>
+<td>Fehler in <code>report.txt</code>; Wert wird erst nach Korrektur übernommen</td>
+</tr>
+<tr id="w10">
+<td>W10</td>
+<td><code>languageName</code> je Datei</td>
+<td>17</td>
+<td>aus fester Tabelle (Deutsch, English, Français, 한국어 …)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Die sechs Schlüssel mit abweichender Platzhaltermenge je Sprache (W9): <code>alphabetvalues_edit_mode_customize_deletealphabet_text</code>, <code>common_deletealtert_text</code>, <code>common_newversion_title</code>, <code>coords_averaging_averagedcoordinate</code>, <code>gameoflife_livingcells</code>, <code>irrationalnumbers_nooccurrence</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="thm-75">
+<td>THM-75</td>
+<td>Das Skript wandelt Schlüssel und Werte nach den Tabellen von 4.4 um und schreibt <code>key_map.csv</code> und <code>report.txt</code>.</td>
+</tr>
+<tr id="thm-76">
+<td>THM-76</td>
+<td><code>key_map.csv</code> ist die einzige Zuordnung alt → neu; jeder Neuschlüssel kommt genau einmal vor und passt auf <code>^[a-z][A-Za-z0-9]*$</code>. Die Spalte <code>family</code> kennzeichnet dynamische Schlüsselfamilien (Abschnitt 4.5).</td>
+</tr>
+<tr id="thm-77">
+<td>THM-77</td>
+<td>Der Rundlauftest wertet jeden ARB-Wert mit einem ICU-Auswerter aus (Quote <code>''</code>, <code>'{'</code>, Platzhalter), ersetzt <code>{pN}</code> durch <code>%sN</code> und vergleicht mit dem Altwert; Soll: 100 % gleich.</td>
+</tr>
+<tr id="thm-78">
+<td>THM-78</td>
+<td>Nach <code>flutter gen-l10n</code> ruft ein Test für 20 ausgewählte Schlüssel (Platzhalter, Apostroph, Klammer, Zeilenumbruch) den Getter in jeder Sprache auf und vergleicht mit <code>test/l10n/golden_values.json</code> (Spike <a class="spec dec" href="spec-ai-offen.html#s3">S3</a>).</td>
+</tr>
+<tr id="thm-79">
+<td>THM-79</td>
+<td>Der Rundlauf deckt alle Fälle mit verdoppeltem Apostroph (8), gequoteten Klammern (2) und Plural-ähnlichen Schlüsseln (5) ab (Spike <a class="spec dec" href="spec-ai-offen.html#s3">S3</a>).</td>
+</tr>
+<tr id="thm-80">
+<td>THM-80</td>
+<td>Die 48 <code>changelog_*</code>-Schlüssel sind nicht Teil der ARB-Dateien.</td>
+</tr>
+<tr id="thm-81">
+<td>THM-81</td>
+<td>Die 13 im Altcode benutzten, aber in <code>en.json</code> fehlenden Schlüssel (<code>DeltaT</code>, <code>about_email</code>, <code>astronomy_astrotimes_gmst</code>, <code>astronomy_astrotimes_lmst</code>, <code>astronomy_astrotimestimes_utc</code>, <code>burrowswheeler_index_symbol</code>, <code>coords_dmmaddintegers_end</code>, <code>coords_dmmaddintegers_start</code>, <code>coords_orthogonalprojection_projected</code>, <code>formulasolver_values_alert_markastext_text</code>, <code>midi_number</code>, <code>rabbit_error_iv_format</code>, <code>uic_gaugechangemode</code>) werden von Hand entschieden und angelegt.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="45-typisierte-texte-und-datenbeschriftungen-d21">4.5 Typisierte Texte und Datenbeschriftungen (D21)</h3>
+<p>Gen-l10n bietet keinen Zugriff per String-Schlüssel. Im Altcode gibt es 3 843 Aufrufe <code>i18n(context, …)</code>, davon 558 mit Variable (358 verschiedene Ausdrücke, 80 zusammengesetzt). Datenbeschriftungen sind rund 560 dynamische Schlüssel (Elemente, Farben, Wetter, UIC, Alphabete, Symbolnamen …).</p>
+<details class="code" open><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">lib/core/tool/tool_texts.dart — Entwurf</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// lib/core/tool/tool_texts.dart — Entwurf</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">ToolTexts</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">ToolTexts</span><span class="p">({</span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">title</span><span class="p">,</span><span class="w"> </span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">description</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">example</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">''</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">keywords</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">''</span><span class="p">});</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">title</span><span class="p">,</span><span class="w"> </span><span class="n">description</span><span class="p">,</span><span class="w"> </span><span class="n">example</span><span class="p">,</span><span class="w"> </span><span class="n">keywords</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kd">typedef</span><span class="w"> </span><span class="n">L10nLabel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="kt">Function</span><span class="p">(</span><span class="n">AppLocalizations</span><span class="w"> </span><span class="n">l</span><span class="p">);</span>
+
+<span class="c1">// Pattern 1: enum labels (exhaustive switch; a missing case breaks the build)</span>
+<span class="n">enum</span><span class="w"> </span><span class="n">KarolMode</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">move</span><span class="p">,</span><span class="w"> </span><span class="n">turn</span><span class="p">;</span>
+<span class="w">  </span><span class="n">L10nLabel</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="k">this</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">move</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="n">l</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="n">karolModeMove</span><span class="p">,</span><span class="w"> </span><span class="n">turn</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="n">l</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="n">karolModeTurn</span><span class="w"> </span><span class="p">};</span>
+<span class="p">}</span>
+
+<span class="c1">// Pattern 2: generated lookup, data holds only the data id</span>
+<span class="c1">// lib/tools/generated/l10n_tables.g.dart — GENERATED</span>
+<span class="kd">final</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">L10nLabel</span><span class="o">&gt;</span><span class="w"> </span><span class="n">ralColorNames</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s1">'ral_1000'</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="n">l</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="n">ralcolorcodes1000</span><span class="w"> </span><span class="cm">/* … */</span><span class="p">};</span></code></pre></div></details>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="thm-82">
+<td>THM-82</td>
+<td>Zur Laufzeit gibt es keinen Textzugriff über einen String-Schlüssel.</td>
+</tr>
+<tr id="thm-83">
+<td>THM-83</td>
+<td><code>ToolTexts</code> trägt <code>title</code>, <code>description</code>, <code>example</code>, <code>keywords</code>; die Funktion <code>ToolTexts Function(AppLocalizations)</code> wird für alle Tool-Einträge per Generator erzeugt (1 067 <code>ToolEntry</code>s, das sind alle Zeilen von <code>tools/id_map.csv</code> außer den 118 Auswahlgruppen).</td>
+</tr>
+<tr id="thm-84">
+<td>THM-84</td>
+<td>Muster 1, Enum- und Wertelabels: Der Enum trägt die Beschriftung als <code>L10nLabel</code> über einen erschöpfenden <code>switch</code>.</td>
+</tr>
+<tr id="thm-85">
+<td>THM-85</td>
+<td>Muster 2, Datentabellen mit vielen Einträgen (Symbolnamen, UIC, RAL, Wetter, Periodensystem, Hochzeit, Elemente, Farben, Alphabete): Der Generator <code>tool/gen_l10n_tables.dart</code> erzeugt je Datenbereich eine typisierte Zuordnung Datenschlüssel → <code>L10nLabel</code> in <code>lib/tools/generated/l10n_tables.g.dart</code>. Die Daten tragen nur die Daten-ID.</td>
+</tr>
+<tr id="thm-86">
+<td>THM-86</td>
+<td>Der Generator bricht ab, wenn ein Eintrag auf einen nicht vorhandenen ARB-Schlüssel zeigt. Ein Test prüft, dass jede Daten-ID einen Eintrag hat.</td>
+</tr>
+<tr id="thm-87">
+<td>THM-87</td>
+<td>Muster 3, zusammengesetzte Schlüssel (<code>key + '_title'</code>, <code>'${prefix}_$name'</code>): Der Generator löst sie zur Generierzeit auf und erzeugt je Mitglied einen Eintrag (z. B. Hash-Identifikation → <code>Map&lt;String, ToolTexts Function(AppLocalizations)&gt;</code>).</td>
+</tr>
+<tr id="thm-88">
+<td>THM-88</td>
+<td>Muster 4, Fehlermeldungen: <code>AppException</code> trägt einen Fehlercode-Enum und optionale Argumente; <code>GcwErrorView</code> wählt den Text über <code>switch (code)</code> auf typisierte Getter. Nie ein Schlüssel in der Meldung (<a class="spec" href="spec-07-fehler.html"><code>07-fehler.md</code></a>).</td>
+</tr>
+<tr id="thm-89">
+<td>THM-89</td>
+<td>Die 558 dynamischen Aufrufe werden einmal per Skript-Bericht nach den vier Mustern klassifiziert (Liste der 358 Ausdrücke je Muster); die 80 interpolierten Fälle entscheidet der Mensch je Tool bei der Migration.</td>
+</tr>
+<tr id="thm-90">
+<td>THM-90</td>
+<td>Datenbeschriftungen bleiben in ARB (<a class="spec dec" href="spec-ai-entscheidungen.html#d21">D21</a>); es gibt keinen zweiten Satz JSON-Dateien neben ARB.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="46-suchtexte-d20">4.6 Suchtexte (D20)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="thm-91">
+<td>THM-91</td>
+<td>Suchbegriffe sind Teil der Übersetzungen: <code>ToolTexts.keywords</code> kommt aus dem ARB-Schlüssel <code>tool&lt;Id&gt;Keywords</code> (kommagetrennt, je Sprache). Es gibt keine eigenen Suchtext-Dateien mehr.</td>
+</tr>
+<tr id="thm-92">
+<td>THM-92</td>
+<td>Die 24 Altdateien <code>searchstrings/assets/*.json</code> werden per Skript in <code>tool&lt;Id&gt;Keywords</code> überführt. Sprachneutrale Begriffe aus <code>common.json</code> landen in <code>en</code> und werden in jede Sprache kopiert, solange keine Übersetzung existiert.</td>
+</tr>
+<tr id="thm-93">
+<td>THM-93</td>
+<td><code>normalizeSearch(String)</code> ist eine reine Funktion in <code>core/</code>: Akzente entfernen, Reduktion auf <code>a-z0-9</code>, Behandlung von Griechisch und <code>¥</code>. Ein Test deckt die Sonderfälle ab.</td>
+</tr>
+<tr id="thm-94">
+<td>THM-94</td>
+<td>Suche und Index (Schwellen, Treffer) beschreibt <a class="spec" href="spec-05-app-rahmen.html"><code>05-app-rahmen.md</code></a>.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="47-tests-der-internationalisierung">4.7 Tests der Internationalisierung</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="thm-95">
+<td>THM-95</td>
+<td><code>test/l10n/fallback_test.dart</code>: Für jede Sprache aus <code>supportedLocales</code> und jeden Schlüssel der Vorlage liefert der Getter einen nichtleeren Text.</td>
+</tr>
+<tr id="thm-96">
+<td>THM-96</td>
+<td>Eine Test-ARB <code>app_xx.arb</code> mit fehlenden Schlüsseln liefert für diese Schlüssel den englischen Text.</td>
+</tr>
+<tr id="thm-97">
+<td>THM-97</td>
+<td>Jeder Schlüssel in <code>app_en.arb</code> hat die Platzhaltermenge, die jede vorhandene Übersetzung des Schlüssels hat.</td>
+</tr>
+<tr id="thm-98">
+<td>THM-98</td>
+<td>Jedes <code>ToolEntry.texts</code> verwendet nur Schlüssel aus <code>app_en.arb</code> (Test <code>arb_test.dart</code>, nur VM).</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-abnahme">5. Abnahme</h2>
+<p>Die Zuordnung zu Test-IDs steht in <a class="spec" href="spec-10-tests.html"><code>10-tests.md</code></a>. Prüfungen dieses Kapitels:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Prüfung</th>
+<th>Belegt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Theme-Test: <code>buildTheme</code> liefert für Hell und Dunkel exakt die Werte der Tabelle 1.1 und die Abbildung 1.2</td>
+<td>THM-1 bis THM-13</td>
+</tr>
+<tr>
+<td>Kontrasttest: alle Paare der Tabelle 1.3 in beiden Themes</td>
+<td>THM-14, THM-15</td>
+</tr>
+<tr>
+<td>Widget-Test Fokus und Auswahl: Ring 2 dp <code>accentText</code>, Auswahl nicht nur durch Farbe</td>
+<td>THM-16, THM-17</td>
+</tr>
+<tr>
+<td>Architekturtest <code>imports_test.dart</code>: <code>Color(0x…)</code> und <code>Colors.*</code> nur mit <code>// GCW-DATA-COLOR</code></td>
+<td>THM-3, THM-19 bis THM-21</td>
+</tr>
+<tr>
+<td>Migrationstest <code>ThemeColors</code> R1 bis R31: Tabelle 1.5 vollständig, keine Verwendung von <code>themeColors()</code></td>
+<td>THM-23, THM-24</td>
+</tr>
+<tr>
+<td>Test <code>GcwMetrics</code>: Konstanten, Radien, keine Schatten in den Component-Themes</td>
+<td>THM-25, THM-26, THM-29, THM-30</td>
+</tr>
+<tr>
+<td>Tippziel-Test <code>meetsGuideline(androidTapTargetGuideline)</code> je <code>ui_kit</code>-Widget (Spike <a class="spec dec" href="spec-ai-offen.html#s17">S17</a>)</td>
+<td>THM-27, THM-28</td>
+</tr>
+<tr>
+<td>Matrix-Test Skalierung: 360 dp, Schriftfaktor 3,0, kein Überlauf (Spike <a class="spec dec" href="spec-ai-offen.html#s4">S4</a>)</td>
+<td>THM-34 bis THM-37</td>
+</tr>
+<tr>
+<td>Test <code>GcwTextScale</code> und Migration <code>theme_font_size</code> (Grenzen 12, 18)</td>
+<td>THM-33, THM-34, THM-38</td>
+</tr>
+<tr>
+<td>Schrifttest: <code>pubspec.yaml</code> ↔ <code>assets/fonts/</code>, <code>GcwResult</code> nutzt <code>kMonoFont</code>, Lizenzdateien vorhanden; Handtest Hangul im Web</td>
+<td>THM-40, THM-42 bis THM-47</td>
+</tr>
+<tr>
+<td>Test <code>l10n.yaml</code> und gen-l10n-Lauf (<code>flutter pub get</code>), Buildzeit-Messung (Spike <a class="spec dec" href="spec-ai-offen.html#s3">S3</a>)</td>
+<td>THM-48 bis THM-55</td>
+</tr>
+<tr>
+<td>Test Sprachen: <code>supportedLocales</code> ↔ ARB-Dateien, <code>languageName</code>, <code>resolveLocale</code>, Rückfall</td>
+<td>THM-56 bis THM-65, THM-95, THM-96</td>
+</tr>
+<tr>
+<td>Schlüsseltest: Muster <code>^[a-z][A-Za-z0-9]*$</code>, Präfixe, Tool-Schlüssel je Eintrag</td>
+<td>THM-66 bis THM-74, THM-98</td>
+</tr>
+<tr>
+<td>Skript-Tests <code>i18n_to_arb.dart</code>: Schlüssel-/Wertregeln, <code>key_map.csv</code>, Rundlauf, Golden-Werte</td>
+<td>THM-75 bis THM-81, THM-97</td>
+</tr>
+<tr>
+<td>Generator-Tests <code>gen_l10n_tables.dart</code>: Abbruch bei fehlendem Schlüssel, Vollständigkeit je Daten-ID; Klassifikationsbericht der 358 Ausdrücke</td>
+<td>THM-82 bis THM-90</td>
+</tr>
+<tr>
+<td>Suchtest <code>normalizeSearch</code> und Keywords je Tool</td>
+<td>THM-91 bis THM-94</td>
+</tr>
+</tbody>
+</table></div>
+    <nav class="pager" aria-label="Seitenfolge"><a class="prev" href="spec-01-architektur.html" rel="prev"><small>Zurück</small><span>Architektur</span></a><a class="next" href="spec-03-framework.html" rel="next"><small>Weiter</small><span>Framework: der Vertrag für Tools</span></a></nav>
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="assets/handbuch.js"></script>
+</body>
+</html>

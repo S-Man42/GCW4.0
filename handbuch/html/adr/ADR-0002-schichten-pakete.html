@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADR-0002-schichten-pakete – GC Wizard 4.0</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="../assets/handbuch.css">
+<link rel="stylesheet" href="../assets/extra.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="../index.html">GC Wizard 4.0 – Handbuch</a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <p class="nav-title">Handbuch</p>
+    <ul class="pages"><li class="nav-group">Einstieg</li><li><a href="../00-einstieg.html">Einstieg: Wie dieses Handbuch funktioniert</a></li><li><a href="../03-konzepte.html">Alle Konzepte auf einen Blick</a></li><li><a href="../01-rundgang.html">Rundgang durch den Prototyp</a></li><li><a href="../02-prototyp.html">Der Prototyp von innen: Dateien, Datenfluss, Start</a></li><li class="nav-group">UI/UX: was man sieht</li><li><a href="../05-ui-ueberblick.html">UI/UX im Überblick: Quellen, Rahmen, Fensterklassen</a></li><li><a href="../09-ui-design.html">Design: Tokens, Farben, Typografie, Schriftstufen</a></li><li><a href="../06-ui-start-listen.html">Willkommen, Startseite, Suche, Werkzeuglisten, Favoriten</a></li><li><a href="../07-ui-tool-seite.html">Die Tool-Seite: Eingabe, Ergebnis, Aktionsleiste, Verlauf</a></li><li><a href="../31-zwischenablage.html">Zwischenablage und Kontextmenü</a></li><li><a href="../08-ui-tabs-menue.html">Tabs, Menü, Einstellungen, Capabilities</a></li><li class="nav-group">UI-Technik: wie es gebaut ist</li><li><a href="../57-ui-und-architektur.html">UI-Handbuch und Architektur: wer regelt was</a></li><li><a href="../55-ui.html">UI-Technik: Objektkatalog, Renderer, Bausteine</a></li><li><a href="../56-objektkatalog.html">Objektkatalog: alle Bausteine und ihre Abbildung</a></li><li><a href="../80-spezial.html">Spezialkomponenten</a></li><li class="nav-group">Architektur-Grundlagen</li><li><a href="../10-architektur.html">Architektur: Pakete, Schichten, Abhängigkeitsregel</a></li><li><a href="../12-tool-modell.html">Das Tool-Modell: Definition, Tool-Arten, Eintrag</a></li><li><a href="../13-feldmodell.html">Das Feldmodell: FieldSpec, Feldarten, zentrale Prüfung</a></li><li><a href="../15-generator.html">Der Generator: aus Ordnern wird die Registrierung</a></li><li><a href="../58-erweiterungen.html">Erweiterungspunkte im Überblick</a></li><li class="nav-group">Querschnittskonzepte</li><li><a href="../30-zustand.html">Zustand: Eingaben, Tabs, Verlauf, Favoriten, Persistenz</a></li><li><a href="../35-navigation.html">Navigation, Deeplinks und Web-Auslieferung</a></li><li><a href="../40-fehler.html">Fehler: melden, zeigen, abfangen</a></li><li><a href="../45-jobs.html">Lang laufende Tools (Jobs)</a></li><li><a href="../50-i18n.html">Texte, Übersetzungen und Suche</a></li><li class="nav-group">HowTos</li><li><a href="../20-neues-tool.html">HowTo: ein neues Tool bauen</a></li><li><a href="../21-familien.html">HowTo: Familien und Zahlenfolgen</a></li><li><a href="../22-symboltabellen.html">HowTo: Symboltabellen und Assets</a></li><li><a href="../23-coord-multitool.html">HowTo: Koordinatenformat und Multitool-Decoder</a></li><li><a href="../24-daten-erweiterungen.html">HowTo: Einheiten, Konstanten, Alphabete</a></li><li class="nav-group">Qualität, Auslieferung, Betrieb</li><li><a href="../60-tests.html">Tests: Logik, UI, Architektur</a></li><li><a href="../65-server.html">Server: derselbe Kern als REST-API</a></li><li><a href="../70-varianten.html">Build-Varianten: Normal, Gold, Nightly</a></li><li><a href="../90-build-pipeline.html">Build-Pipeline und Setup</a></li><li><a href="../75-abhaengigkeiten.html">Abhängigkeiten und Wrapper</a></li><li class="nav-group">Bewertung und Weiterarbeit</li><li><a href="../16-architektur-qualitaet.html">Architekturanalyse: Clean Architecture und SOLID</a></li><li><a href="../85-migration.html">Migration: vom Bestand zum Neubau</a></li><li><a href="../88-ai.html">Arbeiten mit AI-Agents</a></li><li class="nav-group">Referenz</li><li><a href="../95-glossar.html">Glossar</a></li><li><a href="../96-dart-flutter-referenz.html">Dart- und Flutter-Referenz für Einsteiger</a></li></ul>
+    <p class="nav-title">Quellen</p>
+    <ul class="pages">
+      <li><a href="../spec/README.html">Spezifikation</a></li>
+      <li><a href="../adr/README.html">ADR-Überblick</a></li>
+      <li><a href="../adr/index.html">Alle ADRs</a></li>
+      <li><a href="../zielbild.html">Zielbild</a></li>
+      <li><a href="../anforderungen.html">Anforderungen</a></li>
+      <li><a href="../ui-abgleich.html">UI-Abgleich</a></li>
+      <li><a href="../spikes/index.html">Spikes</a></li>
+      <li><a href="../prototype/HOWTO.html">Prototyp-HOWTO</a></li>
+      <li><a href="../ui/00-start.html">UI-/UX-Handbuch</a></li>
+    </ul>
+  </nav>
+  <main id="inhalt" class="content">
+<h1 id="adr-0002-schichten-flutterfreier-kern-und-paketstruktur">ADR-0002: Schichten, flutterfreier Kern und Paketstruktur</h1>
+<p>Hinweis: KI-unterstützter Entwurf, nicht reviewt</p>
+<p>Status: Vorschlag   Klasse: C   Datum: 2026-12-01 Betrifft: P2, Q3, T1, T2, U1</p>
+<p>Nachtrag (Runde 4.1): Die Alternative „View im Tool-Ordner, Flutterfreiheit per Erreichbarkeit“ wird nach den Spikes geprüft (Q-11); bis dahin gilt diese Entscheidung. Nachtrag (Runde 4.6): Q-11 ist entschieden – drei Pakete bleiben, Tool-Ordner im Kern, <code>ToolBody</code>-Varianten (ADR-0033).</p>
+<h2 id="entscheidung">Entscheidung</h2>
+<p>Drei Pakete in <strong>einem Pub-Workspace</strong>; Abhängigkeiten zeigen nur nach innen:</p>
+<details class="code" open><summary><span class="code-lang">Code</span><button type="button" class="code-copy">Kopieren</button></summary><div class="code-body"><pre><code class="hl">pubspec.yaml                  Workspace-Wurzel (nur workspace/resolution)
+packages/gcw_core/            reines Dart: Tool-Vertrag, Definitionen, Modelle, Logik,
+                              Assets, Texte, Fehler, Storage-Schnittstellen, i18n-Katalog
+packages/gcw_app/             Flutter: app/, ui_kit/, platform/, nur CustomBody-Views
+packages/gcw_server/          reines Dart: REST-Einstieg, hängt nur von gcw_core ab</code></pre></div></details>
+<p><code>gcw_core</code> importiert <strong>kein</strong> <code>package:flutter/*</code>, kein <code>dart:ui</code>, kein <code>dart:io</code> (Web-Kompatibilität) und kein Paket der Klasse a (Definition in ADR-0011, Runde 2). <code>gcw_app</code> und <code>gcw_server</code> dürfen <code>gcw_core</code> importieren, nie umgekehrt. Die Verdrahtung (Composition Root) liegt ausschließlich in <code>gcw_app</code> bzw. <code>gcw_server</code>.</p>
+<h2 id="kontext">Kontext</h2>
+<p>P2 verlangt eine GUI-lose Server-Variante mit demselben Kern. Der Bestand zeigt, warum Ordnerdisziplin allein nicht reicht: <code>gcw_server</code> importiert heute <code>application/webapi/deeplinks/deeplinks.dart</code>, eine Datei mit Flutter-UI; nur 5 von 1.056 Tools sind erreichbar. Zusätzlich verbietet die UI-Spec <code>package:flutter/foundation.dart</code> im Modell nicht (ARC-42), was einem <code>dart run</code> im Weg steht (unverifiziert, Spike Runde 6).</p>
+<h2 id="optionen">Optionen</h2>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Deckt IDs ab</th><th>Wartbarkeit</th><th>Abhängigkeiten</th><th>Migration</th><th>Web/Performance</th></tr></thead><tbody><tr><td>1. Ein Paket, Trennung nur per Ordner + Architekturtest</td><td>P2 nur auf dem Papier</td><td>einfach, aber keine Garantie</td><td>unverändert</td><td>keine</td><td>unverändert</td></tr><tr><td>2. <strong>Core + App + Server im Workspace</strong></td><td>P2, Q3, T1 (Regelfall)</td><td>klare Grenze, 3 Pakete</td><td>Workspace statt Einzelpaket</td><td>mittel (Neubau)</td><td>gut, Lazy Loading möglich</td></tr><tr><td>3. Vier Pakete (zusätzlich <code>gcw_ui_kit</code>)</td><td>wie 2</td><td>mehr Zeremonie</td><td>mehr Pflege</td><td>höher</td><td>kein Zusatznutzen</td></tr></tbody></table></div>
+<h2 id="begruendung">Begründung</h2>
+<p>Nur eine echte Paketgrenze macht „flutterfrei" prüfbar: Ein Architekturtest kann Imports prüfen, aber keinen transitiven Flutter-Import verhindern, der über eine gemeinsam genutzte Datei entsteht. Der Workspace hält den Aufwand klein: ein Lockfile, ein <code>dart pub get</code>, gemeinsame Auflösung und ein Analyzer-Kontext (Dart 3.6+, Glob 3.11+; Projekt: Dart 3.14 — Quellen in <code>stand-der-technik.md</code>). Ein eigenes UI-Kit-Paket bringt dem Server nichts und erhöht nur die Pflege (Option 3 verworfen).</p>
+<p>Der Regelfall eines Tools (FormBody) liegt <strong>vollständig</strong> in <code>gcw_core</code>, inklusive Texten und Assets. Nur CustomBody-Ausnahmen (Painter, Karte, Dateien) haben zusätzlich eine View in <code>gcw_app</code>. Damit gilt T1 für den Regelfall; die Ausnahmen sind ohnehin einzeln zu dokumentieren (D23/<code>09a</code>).</p>
+<h2 id="konsequenzen-und-risiken">Konsequenzen und Risiken</h2>
+<ul><li><strong>Tool-Ordner geteilt</strong> bei CustomBody: <code>definition/model/logic</code> im Kern, <code>view.dart</code> in der App. Das ist die einzige Stelle, an der T1 „ein Ordner" nicht wörtlich gilt; sie wird in ADR-0003 und in der Ausnahmenliste geführt.</li><li><strong><code>ToolBody</code> wird Daten-Deskriptor</strong>, kein Widget-Builder (Abw-13); die App rendert generisch.</li><li><strong>Assets</strong> liegen im Tool-Ordner des Kerns; die App lädt sie über <code>packages/gcw_core/…</code>. Der <code>pubspec</code>-Block wird generiert (ADR-0003).</li><li><strong>Workspace-Risiko:</strong> Flutter-Unterstützung für Workspaces und <code>flutter:</code>-Assets in einem reinen Dart-Paket sind im Prototyp zu verifizieren (Runde 6). Rückfall: Pfadabhängigkeiten ohne Workspace, Assets im App-Paket.</li><li><strong>Testaufteilung:</strong> Kern-Tests im Kern, GUI-Tests in der App, Architekturtests im App-Paket; der Server hat Contract-Tests gegen denselben Kern.</li><li><strong>Lockfile:</strong> Der Workspace-Lockfile wird eingecheckt; das Alt-Repo ignoriert <code>pubspec.lock</code> heute (<code>.gitignore</code>), das wird für 4.0 korrigiert.</li></ul>
+<h2 id="umkehrbarkeit-ueberpruefen-wenn">Umkehrbarkeit / Überprüfen, wenn</h2>
+<p>Mittel: Pakete lassen sich wieder zusammenführen (Verzeichnisse verschieben, Imports anpassen); der umgekehrte Weg (nachträgliche Teilung) ist teurer. Überprüfen, wenn der Workspace in Flutter nicht stabil läuft oder wenn die Tool-Ordner-Teilung bei CustomBody in der Praxis mehr als ~10 % der Tools betrifft.</p>
+<h2 id="spikergebnis">Spikergebnis</h2>
+<p>S-1 (2026-12-01): Workspace baut, <code>dart compile exe</code> des Servers läuft. <strong>Bestanden mit Einschränkung</strong>: kein eigenständiges Dart-SDK installiert, daher „ohne Flutter-SDK“ nicht voll bewiesen (S-1b offen).</p>
+<h2 id="annahmen">Annahmen</h2>
+<p>A-02 (Definition „flutterfrei"), A-04 (mehrere Dateien je Tool-Ordner), A-13 (Symboltabellen als Datenfamilie). Q-09 ist die zugrunde liegende Maintainer-Entscheidung.</p>
+
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="../assets/handbuch.js"></script>
+<script src="../assets/extra.js"></script>
+</body>
+</html>

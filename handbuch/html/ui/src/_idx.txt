@@ -1,0 +1,77 @@
+## 41-katalog-eingabe.md # 41 · Katalog: Eingabe
+GcwTextInput | Ein- oder mehrzeiliges Textfeld mit Einfügen, Löschen und Tastaturvorgabe je Eingabeart.
+GcwCodeEditor | Code-Eingabe mit Zeilennummern und Farbhervorhebung für LUA und BASIC.
+GcwListEditor | Bearbeitbare Liste mit Zeile „Hinzufügen“ für Texte oder Schlüssel/Wert-Paare.
+GcwNumberInput | Eine Zahl, ganz oder dezimal, als Stepper, Zahlenfeld oder Schieber.
+GcwPager | Blättern in Seiten 1 bis n (Spiele, Bildfolgen).
+GcwChoice | Auswahl aus 2 bis n Optionen; die Konfiguration bestimmt die Darstellung.
+GcwAlphabetChoice | Auswahl eines Alphabets (Standard, Sprache oder eigenes Alphabet).
+GcwSwitch | An/Aus-Zeile für einen `bool`.
+GcwChoiceCard | Große Auswahlkarte für eine Einzelwahl mit Erklärtext (Willkommensseite „Neu hier“ / „Erfahren“).
+GcwDateTimeInput | Datum, Uhrzeit und Dauer in einem Widget.
+GcwColorInput | Farbe wählen oder eingeben.
+GcwFileInput | Datei laden aus Datei, URL, Galerie oder Kamera.
+GcwUnitInput | Zahl mit Einheit (Länge, Fläche …), optional mit Präfix.
+GcwCoordinateInput | Koordinateneingabe in einem wählbaren Format. Der Baustein ist die Hülle; Formate und Teilfelder je Format stehen in `09-tools.md`.
+## 42-katalog-ausgabe.md # 42 · Katalog: Ausgabe
+GcwResult | Der eine Ergebnisblock jedes Tools: Karte mit Titel, Inhalt, Kopierknopf und Aktionsmenü.
+GcwTable | Tabellen und Wertelisten mit Kopfzeile, Sortierung, Filter, Zähler und Kopierspalten.
+GcwText | Text in festen Rollen statt eigener Stile.
+GcwNotice | Hinweis-, Warn-, Fehler-, Erfolgs- und Tippbox. Der Tipp (`tip`) ist die Variante des Prototyps mit Glühbirne; einen eigenen `GcwTip` gibt es nicht.
+GcwImageView | Ein oder mehrere Bilder mit Werkzeugleiste.
+GcwFileList | Dateiliste als Ausgabe, z. B. aus einem Archiv.
+GcwAudioPlayer | Audio abspielen.
+GcwExportPanel | Text als Text oder QR-Code speichern, kopieren, teilen.
+GcwTask | View-gebundene, rechenintensive Aufgabe mit Fortschritt und Abbruch, z. B. Vorschau oder Regler.
+GcwCoordinateOutput | Koordinate in den eingestellten Formaten ausgeben (Hülle; die Formate stehen in `09-tools.md §12.2`).
+GcwErrorView | Zeigt eine `AppException` verständlich mit passenden Aktionen.
+GcwResultArea | Der Standard-Ausgabeblock jeder synchronen Berechnung. Er entscheidet anhand von `Result<T>`, was erscheint.
+GcwJobArea | Ausgabeblock für Läufe mit Zustand im Modell (`ToolJobController`), etwa lange Suchen.
+## 43-katalog-struktur.md # 43 · Katalog: Struktur
+GcwSection | Abschnittsüberschrift mit Linie, optional mit Aktion rechts; auch als reine Trennlinie.
+GcwSettings | Einklappbare Optionsgruppe mit Kurzfassung für den Slot `options` eines Tools.
+GcwCard | Karte als Inhaltsfläche und Auswahlfläche.
+GcwStack | Senkrechte Abstandsfolge von Kindern.
+GcwFieldRow | Gleich breite Nebeneinanderstellung mit Umbruch.
+## 44-katalog-dialoge.md # 44 · Katalog: Dialoge, Sheets, Meldungen
+showGcwSheet | Eine API für Sheets und Dialoge: kompakt unten, breit als Dialog.
+showGcwConfirm | Ja/Nein-Rückfrage, auch für Löschen. Nur für Entscheidungen, nie für reine Information.
+showGcwMessage | Kurze Rückmeldung (Kopiert, Fehler) als Snackbar.
+showGcwSnack | Kurzform von `showGcwMessage(kind: info)`.
+showGcwErrorSnack | Zeigt eine `AppException` als Snackbar, für Nebenaktionen (Kopieren, Teilen, Export).
+GcwMenuButton | Knopf, der ein Menü öffnet.
+GcwClipboardSheet | Sheet „Zwischenablage“ mit den App-Einträgen zum Einfügen.
+GcwToolMenu | Inhalt des „Mehr“-Menüs im Tool: Favorit, Tabs, Eingaben zurücksetzen, Hilfe, Lizenzen, tool-eigene Einträge.
+GcwToolInfoSheet | Info zu einem Werkzeug. Geöffnet durch Tippen auf den Titel im Tool-Kopf und über „Info und Handbuch“ im Optionen-Sheet der Liste.
+GcwShareSheet | Teilen eines Tool-Zustands als Link, QR-Code oder Text.
+GcwHistorySheet | Verlauf eines Tools zum Zurückholen früherer Eingaben; auf dem Handy ein Sheet, im Web ein Seitenpanel.
+## 45-katalog-aktionen.md # 45 · Katalog: Aktionen
+GcwButton | Der eine Knopf der App (Pille).
+GcwIconButton | Symbolknopf mit Pflicht-`tooltip`.
+GcwPasteButton | Einfügen-Knopf in Textfeldern: System-Einfügen oder App-Zwischenablage.
+GcwActionBar | Aktionsleiste im Tool mit Teilen, Verlauf, Tabs (n) und Mehr. Der Stern (Favorit) gehört zum Tool-Kopf.
+## 46-katalog-listen.md # 46 · Katalog: Listen und Navigation
+GcwListItem | Listenzeile für ein Tool oder einen Eintrag mit Titel, Untertitel, Beispiel, Stern und Fortsetzen-Pille.
+GcwGroupedList | Liste in Gruppen mit angehefteten Kopfzeilen und Buchstabenleiste.
+GcwReorderableList | Sortierbare Liste. Einziger Einsatz ist „Startseite anpassen“ im Profil „Erfahren“. Die Favoriten haben keine eigene Reihenfolge.
+GcwSearchField | Suchfeld mit Löschen-Knopf. Auf der Startseite ist es zugleich der Knopf zur Suchseite.
+GcwChipBar | Chipleiste für einen Ansichtsfilter.
+GcwSessionCard | Tab-Karte mit Titel, Vorschau der Eingabe und des Ergebnisses.
+GcwLicenseList | Quellen und Lizenzen eines Tools („Namensnennung“).
+GcwToolList | Die eine Werkzeugliste. Dieselbe Komponente zeigt „Alle Tools (A–Z)“, eine Kategorie, Auswahlgruppen, Symboltabellen, Favoriten und Suchtreffer; nur die übergebenen Einträge unterscheiden sich.
+GcwTile | Kachel für Kategorien, Absichten und die Kachelansicht der Startseite.
+GcwTileGrid | Raster für `GcwTile` und `GcwIntentRow`.
+GcwIntentRow | Absichtszeile mit Symbolfläche, Titel, Untertitel und Chevron.
+GcwCardRail | Waagerechte Reihe kleiner Karten, z. B. „Beliebte Einstiege“ der Startseite „Neu hier“.
+## 47-katalog-medien.md # 47 · Katalog: Medien
+GcwZoomPanel | Zoombare Fläche für Zeichnungen, Bilder und Symboltabellen.
+GcwTouchCanvas | Hilfsklasse für Zeichnungen mit antippbaren Formen. Sie ist kein Widget, zählt aber zu den 61 Bausteinen.
+## 48-katalog-fachwidgets.md # 48 · Katalog: Fachwidgets
+GcwPainterView | Zeichnung mit Zoom und optionalem Export, für alle Tools, die ein Bild aus einem `CustomPainter` erzeugen (35 Tools).
+GcwPixelGrid | Raster als Eingabe (Game of Life, Tupper-Formel, Logik-Raster u. a.).
+GcwBoardEditor | Spielbrett mit Eingabe je Zelle (Sudoku, Wordoku, Tridoku, Zahlenpyramide, Nonogramm).
+GcwKeyPad | Tastenblock aus Pfeilen, Leerzeichen und Rücktaste (Tool `wasd`).
+GcwElementGrid | Große Kachelfläche mit Scrollen und Zoom (Periodensystem, Elemente im Geocaching).
+FormulaText | Farbige Formel mit Auswahl (Tool `formulasolver`).
+GcwMapView | Karte, bearbeitbar oder nur lesend (Tool `coords_openmap`; andere Tools übergeben ein `MapRequest`).
+Koordinaten-Hüllen | 

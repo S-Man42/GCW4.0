@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADR-0039-validierender-tool-vertrag – GC Wizard 4.0</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="../assets/handbuch.css">
+<link rel="stylesheet" href="../assets/extra.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="../index.html">GC Wizard 4.0 – Handbuch</a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <p class="nav-title">Handbuch</p>
+    <ul class="pages"><li class="nav-group">Einstieg</li><li><a href="../00-einstieg.html">Einstieg: Wie dieses Handbuch funktioniert</a></li><li><a href="../03-konzepte.html">Alle Konzepte auf einen Blick</a></li><li><a href="../01-rundgang.html">Rundgang durch den Prototyp</a></li><li><a href="../02-prototyp.html">Der Prototyp von innen: Dateien, Datenfluss, Start</a></li><li class="nav-group">UI/UX: was man sieht</li><li><a href="../05-ui-ueberblick.html">UI/UX im Überblick: Quellen, Rahmen, Fensterklassen</a></li><li><a href="../09-ui-design.html">Design: Tokens, Farben, Typografie, Schriftstufen</a></li><li><a href="../06-ui-start-listen.html">Willkommen, Startseite, Suche, Werkzeuglisten, Favoriten</a></li><li><a href="../07-ui-tool-seite.html">Die Tool-Seite: Eingabe, Ergebnis, Aktionsleiste, Verlauf</a></li><li><a href="../31-zwischenablage.html">Zwischenablage und Kontextmenü</a></li><li><a href="../08-ui-tabs-menue.html">Tabs, Menü, Einstellungen, Capabilities</a></li><li class="nav-group">UI-Technik: wie es gebaut ist</li><li><a href="../57-ui-und-architektur.html">UI-Handbuch und Architektur: wer regelt was</a></li><li><a href="../55-ui.html">UI-Technik: Objektkatalog, Renderer, Bausteine</a></li><li><a href="../56-objektkatalog.html">Objektkatalog: alle Bausteine und ihre Abbildung</a></li><li><a href="../80-spezial.html">Spezialkomponenten</a></li><li class="nav-group">Architektur-Grundlagen</li><li><a href="../10-architektur.html">Architektur: Pakete, Schichten, Abhängigkeitsregel</a></li><li><a href="../12-tool-modell.html">Das Tool-Modell: Definition, Tool-Arten, Eintrag</a></li><li><a href="../13-feldmodell.html">Das Feldmodell: FieldSpec, Feldarten, zentrale Prüfung</a></li><li><a href="../15-generator.html">Der Generator: aus Ordnern wird die Registrierung</a></li><li><a href="../58-erweiterungen.html">Erweiterungspunkte im Überblick</a></li><li class="nav-group">Querschnittskonzepte</li><li><a href="../30-zustand.html">Zustand: Eingaben, Tabs, Verlauf, Favoriten, Persistenz</a></li><li><a href="../35-navigation.html">Navigation, Deeplinks und Web-Auslieferung</a></li><li><a href="../40-fehler.html">Fehler: melden, zeigen, abfangen</a></li><li><a href="../45-jobs.html">Lang laufende Tools (Jobs)</a></li><li><a href="../50-i18n.html">Texte, Übersetzungen und Suche</a></li><li class="nav-group">HowTos</li><li><a href="../20-neues-tool.html">HowTo: ein neues Tool bauen</a></li><li><a href="../21-familien.html">HowTo: Familien und Zahlenfolgen</a></li><li><a href="../22-symboltabellen.html">HowTo: Symboltabellen und Assets</a></li><li><a href="../23-coord-multitool.html">HowTo: Koordinatenformat und Multitool-Decoder</a></li><li><a href="../24-daten-erweiterungen.html">HowTo: Einheiten, Konstanten, Alphabete</a></li><li class="nav-group">Qualität, Auslieferung, Betrieb</li><li><a href="../60-tests.html">Tests: Logik, UI, Architektur</a></li><li><a href="../65-server.html">Server: derselbe Kern als REST-API</a></li><li><a href="../70-varianten.html">Build-Varianten: Normal, Gold, Nightly</a></li><li><a href="../90-build-pipeline.html">Build-Pipeline und Setup</a></li><li><a href="../75-abhaengigkeiten.html">Abhängigkeiten und Wrapper</a></li><li class="nav-group">Bewertung und Weiterarbeit</li><li><a href="../16-architektur-qualitaet.html">Architekturanalyse: Clean Architecture und SOLID</a></li><li><a href="../85-migration.html">Migration: vom Bestand zum Neubau</a></li><li><a href="../88-ai.html">Arbeiten mit AI-Agents</a></li><li class="nav-group">Referenz</li><li><a href="../95-glossar.html">Glossar</a></li><li><a href="../96-dart-flutter-referenz.html">Dart- und Flutter-Referenz für Einsteiger</a></li></ul>
+    <p class="nav-title">Quellen</p>
+    <ul class="pages">
+      <li><a href="../spec/README.html">Spezifikation</a></li>
+      <li><a href="../adr/README.html">ADR-Überblick</a></li>
+      <li><a href="../adr/index.html">Alle ADRs</a></li>
+      <li><a href="../zielbild.html">Zielbild</a></li>
+      <li><a href="../anforderungen.html">Anforderungen</a></li>
+      <li><a href="../ui-abgleich.html">UI-Abgleich</a></li>
+      <li><a href="../spikes/index.html">Spikes</a></li>
+      <li><a href="../prototype/HOWTO.html">Prototyp-HOWTO</a></li>
+      <li><a href="../ui/00-start.html">UI-/UX-Handbuch</a></li>
+    </ul>
+  </nav>
+  <main id="inhalt" class="content">
+<h1 id="adr-0039-validierender-tool-vertrag-kein-stiller-default">ADR-0039: Validierender Tool-Vertrag (kein stiller Default)</h1>
+<p>Status: Vorschlag · Klasse: C · Datum: 2026-12-01 Betrifft: T2, Q1, P2, TOOL-024</p>
+<h2 id="entscheidung">Entscheidung</h2>
+<p>Jedes Tool validiert seine Eingaben <strong>beim Bau des Modells</strong>. Die eine Klasse <code>Tool&lt;M&gt;</code> liefert <code>definition</code>, <code>parse(values) → Result&lt;M&gt;</code> und <code>execute(model, mode, ctx)</code>. Fehlende oder falsch typisierte Werte ergeben <code>Err(AppException('error_field_type'))</code> und werden nie durch <code>0</code>, <code>''</code> oder einen anderen Default ersetzt (ERR-004). UI und Server behandeln den Fehler wie jeden anderen typisierten Fehler.</p>
+<p>Die frühere Phase 2 (<strong>Zusammenführung der Typen</strong>) ist <strong>umgesetzt</strong>: <code>ToolMeta</code>, <code>ModelFactory</code>, <code>RunnerFn</code>, <code>ToolRunner</code> und <code>JobToolRunner</code> entfallen; die Registrierung hält nur noch einen <code>ToolEntry</code> als gelöschter Adapter um <code>Tool&lt;dynamic&gt;</code>.</p>
+<h2 id="kontext">Kontext</h2>
+<p>Der Prototyp nutzte <code>(values['x'] as num?) ?? 0</code> und <code>as String? ?? ''</code>. Ein Tippfehler im Feldnamen oder ein falscher JSON-Typ wurde damit still zu einem falschen Ergebnis; der Server antwortete im Fehlerfall mit 500 und Exception-Text. Das verletzt Q1 und P2.</p>
+<h2 id="optionen">Optionen</h2>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Deckt Q1/P2</th><th>Aufwand</th><th>Risiko</th></tr></thead><tbody><tr><td>A: Defaults beibehalten</td><td>nein</td><td>null</td><td>falsche Ergebnisse, 500er</td></tr><tr><td><strong>B: validierende Fabrik (<code>Result</code>)</strong></td><td>ja</td><td>klein pro Tool</td><td>Boilerplate je Modell</td></tr><tr><td>C: vollständiges <code>Tool&lt;M&gt;</code>-Refactoring</td><td>ja</td><td>groß, querschnittlich</td><td>Registrierung/Generator</td></tr></tbody></table></div>
+<h2 id="begruendung">Begründung</h2>
+<p>B behebt den Fehler an der Quelle (Modellbau) und lässt Registry, Generator und UI unverändert. Der Server kann dieselbe Validierung nutzen (422 statt 500). C ist wünschenswert, aber für 800 Tools ein eigener Migrationsschritt; B ist Voraussetzung dafür, nicht Ersatz.</p>
+<h2 id="konsequenzen">Konsequenzen</h2>
+<ul><li><code>Tool&lt;M&gt;</code> mit <code>parse</code>/<code>execute</code>; <code>ToolEntry</code> bleibt als gelöschter Adapter für Registry, UI und Server.</li><li><code>ToolEntry.runValues</code> wandelt <code>Err</code> in <code>JobFailed</code> (UI zeigt es, Server 422).</li><li>Jedes Tool hat eine <code>create</code>-Funktion, die Pflichtfelder prüft; Tests decken den Fehlerfall ab.</li><li>Server: <code>_validate</code> prüft zusätzlich Feldtypen aus <code>FieldSpec</code> (400/422, problem+json).</li><li>Kein <code>as XModel</code> mehr nötig, weil die Fabrik typisiert liefert.</li></ul>
+<h2 id="umkehrbarkeit-ueberpruefen-wenn">Umkehrbarkeit / Überprüfen, wenn</h2>
+<p>Wenn die Typen weiter zusammengeführt werden, bleibt die Regel „kein stiller Default“ unverändert.</p>
+<h2 id="annahmen">Annahmen</h2>
+<ul><li><code>AppException('error_field_type')</code> ist als UI-Text vorhanden (L10N).</li><li>Die Schema-Validierung im Server bleibt vorerst bei <code>FieldSpec</code>; OpenAPI folgt später.</li></ul>
+
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="../assets/handbuch.js"></script>
+<script src="../assets/extra.js"></script>
+</body>
+</html>

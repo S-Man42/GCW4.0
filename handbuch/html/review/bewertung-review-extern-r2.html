@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bewertung-review-extern-r2 – GC Wizard 4.0</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="../assets/handbuch.css">
+<link rel="stylesheet" href="../assets/extra.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="../index.html">GC Wizard 4.0 – Handbuch</a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <p class="nav-title">Handbuch</p>
+    <ul class="pages"><li><a href="../00-einstieg.html">Einstieg: Wie dieses Handbuch funktioniert</a></li><li><a href="../01-rundgang.html">Rundgang durch den Prototyp</a></li><li><a href="../02-prototyp.html">Der Prototyp von innen: Dateien, Datenfluss, Start</a></li><li><a href="../03-konzepte.html">Alle Konzepte auf einen Blick</a></li><li><a href="../05-ui-ueberblick.html">UI/UX im Überblick: Quellen, Rahmen, Fensterklassen</a></li><li><a href="../06-ui-start-listen.html">Willkommen, Startseite, Suche, Werkzeuglisten, Favoriten</a></li><li><a href="../07-ui-tool-seite.html">Die Tool-Seite: Eingabe, Ergebnis, Aktionsleiste, Verlauf</a></li><li><a href="../08-ui-tabs-menue.html">Tabs, Menü, Einstellungen, Capabilities</a></li><li><a href="../09-ui-design.html">Design: Tokens, Farben, Typografie, Schriftstufen</a></li><li><a href="../10-architektur.html">Architektur: Pakete, Schichten, Abhängigkeitsregel</a></li><li><a href="../12-tool-modell.html">Das Tool-Modell: Definition, Tool-Arten, Eintrag</a></li><li><a href="../13-feldmodell.html">Das Feldmodell: FieldSpec, Feldarten, zentrale Prüfung</a></li><li><a href="../15-generator.html">Der Generator: aus Ordnern wird die Registrierung</a></li><li><a href="../16-architektur-qualitaet.html">Architekturanalyse: Clean Architecture und SOLID</a></li><li><a href="../20-neues-tool.html">HowTo: ein neues Tool bauen</a></li><li><a href="../21-familien.html">HowTo: Familien und Zahlenfolgen</a></li><li><a href="../22-symboltabellen.html">HowTo: Symboltabellen und Assets</a></li><li><a href="../23-coord-multitool.html">HowTo: Koordinatenformat und Multitool-Decoder</a></li><li><a href="../24-daten-erweiterungen.html">HowTo: Einheiten, Konstanten, Alphabete</a></li><li><a href="../58-erweiterungen.html">Erweiterungspunkte im Überblick</a></li><li><a href="../30-zustand.html">Zustand: Eingaben, Tabs, Verlauf, Favoriten, Persistenz</a></li><li><a href="../35-navigation.html">Navigation, Deeplinks und Web-Auslieferung</a></li><li><a href="../40-fehler.html">Fehler: melden, zeigen, abfangen</a></li><li><a href="../45-jobs.html">Lang laufende Tools (Jobs)</a></li><li><a href="../50-i18n.html">Texte, Übersetzungen und Suche</a></li><li><a href="../55-ui.html">UI-Technik: Objektkatalog, Renderer, Bausteine</a></li><li><a href="../57-ui-und-architektur.html">UI-Handbuch und Architektur: wer regelt was</a></li><li><a href="../60-tests.html">Tests: Logik, UI, Architektur</a></li><li><a href="../65-server.html">Server: derselbe Kern als REST-API</a></li><li><a href="../70-varianten.html">Build-Varianten: Normal, Gold, Nightly</a></li><li><a href="../75-abhaengigkeiten.html">Abhängigkeiten und Wrapper</a></li><li><a href="../80-spezial.html">Spezialkomponenten</a></li><li><a href="../85-migration.html">Migration: vom Bestand zum Neubau</a></li><li><a href="../88-ai.html">Arbeiten mit AI-Agents</a></li><li><a href="../90-build-pipeline.html">Build-Pipeline und Setup</a></li><li><a href="../95-glossar.html">Glossar</a></li><li><a href="../96-dart-flutter-referenz.html">Dart- und Flutter-Referenz für Einsteiger</a></li></ul>
+    <p class="nav-title">Quellen</p>
+    <ul class="pages">
+      <li><a href="../spec/README.html">Spezifikation</a></li>
+      <li><a href="../adr/README.html">ADR-Überblick</a></li>
+      <li><a href="../adr/index.html">Alle ADRs</a></li>
+      <li><a href="../zielbild.html">Zielbild</a></li>
+      <li><a href="../anforderungen.html">Anforderungen</a></li>
+      <li><a href="../ui-abgleich.html">UI-Abgleich</a></li>
+      <li><a href="../spikes/index.html">Spikes</a></li>
+      <li><a href="../prototype/HOWTO.html">Prototyp-HOWTO</a></li>
+      <li><a href="../ui/00-start.html">UI-/UX-Handbuch</a></li>
+    </ul>
+  </nav>
+  <main id="inhalt" class="content">
+<h1 id="bewertung-review-runde-2-review-extern-r2-md">Bewertung Review Runde 2 (<code>review-extern-r2.md</code>)</h1>
+<p>Status: Arbeitsdokument · Datum: 2026-12-01 · Betrifft: alle</p>
+<p>Der R2-Review ist <strong>überwiegend zutreffend</strong>. Die P0-Punkte sind abgearbeitet, die P1-Punkte größtenteils; die P2-Punkte bleiben bewusst offen. Der Reviewer hat außerdem die falsche R1-Behauptung zum fehlenden Smoke-Test korrigiert – das war fair und richtig.</p>
+<h2 id="1-p0-erledigt">1. P0 – erledigt</h2>
+<div class="table-wrap"><table><thead><tr><th>Befund</th><th>Maßnahme</th><th>Beleg</th></tr></thead><tbody><tr><td>N1 Pipeline/Format</td><td>82 Dateien formatiert; <code>dart format --set-exit-if-changed</code> mit expliziten Pfaden; Android-Stage (<code>--flavor normal</code>) ergänzt</td><td><code>.woodpecker.yml</code>, <code>dart format</code> exit 0</td></tr><tr><td>N3 ADR-0040 nicht durchgezogen</td><td>TOOL-010, spec/14, Handbuch 90/15/20/50/58/85/88, HOWTO, ADR-0003/0021/0023 angepasst; Setup-Skript `prototype/tool/setup.ps1</td><td>.sh`; CI erzeugt statt prüft</td><td><code>spec/<em></code>, <code>handbuch/src/</em></code>, <code>tool/setup.*</code></td></tr><tr><td>N5 stille Defaults</td><td>UI sendet bei ungültiger Zahl den Rohwert (Tool.parse → Fehler); <code>runValues</code> lehnt falschen Modus-Typ ab; fehlendes Asset meldet <code>error_symbol_asset</code> statt „nicht gefunden“</td><td><code>tool_page.dart</code>, <code>tool.dart</code>, <code>flag_lookup/run.dart</code></td></tr><tr><td>N4 Definitionen nicht logikfrei</td><td>Multitool-Optionen und Familien-Mitglieder sind reine Daten; Funktionen liegen in <code>members.dart</code>; Architekturtest prüft Importe</td><td><code>definition.dart</code>, <code>architecture_test.dart</code></td></tr></tbody></table></div>
+<h2 id="2-p1-erledigt-oder-begruendet">2. P1 – erledigt oder begründet</h2>
+<div class="table-wrap"><table><thead><tr><th>Befund</th><th>Stand</th></tr></thead><tbody><tr><td>N2 Deprecation</td><td>Befristet dokumentiert <strong>mit Beleg</strong>: <code>package:flutter/material_ui.dart</code> existiert in Flutter 3.50.0 nicht (URI-Test). <code>analysis_options.yaml</code> begründet das Ignorieren; Zielbild bleibt <code>material_ui</code>.</td></tr><tr><td>N6 Tabs</td><td>Sensible Felder werden aus Snapshots entfernt; beim Tippen wird nur der geänderte Tab geschrieben; Vorschau wird als <code>v1/tabs/preview</code> gespeichert und beim Start fortgesetzt, wenn keine Tabs offen sind.</td></tr><tr><td>N7 Server</td><td><code>_validate</code> entfernt; <code>Tool.parse</code> ist die einzige Validierung, Fehler kommen als <code>error_field_type</code> mit 422 problem+json.</td></tr><tr><td>N3 Deferred</td><td><code>inMemory()</code> aus <code>lib/</code> in <code>test/support/test_services.dart</code> verlagert; Produktions-App referenziert die eager Registry nicht mehr. Summary-Registry lädt nur das geöffnete Modul.</td></tr><tr><td>N10 Tests</td><td>Neuer Test „Symboltabelle lädt aus dem Asset“ (UI) und Architekturtest „definition.dart bleibt logikfrei“.</td></tr><tr><td>Dokumentation</td><td>ToolSummary/<code>tool_summaries</code>/<code>loadTool</code> in TOOL-031/TOOL-040/BUILD-017; Zählungen, Testzahlen, Tabs-Aussagen, „(Plan)“-Reste korrigiert; <code>check.py</code> meldet jetzt Hashes, Links und Struktur.</td></tr><tr><td>N1/N8 Assets</td><td>JSON-Tabelle im App-Asset, <code>AssetSource</code>, Server mit <code>GCW_ASSET_ROOT</code>; <code>definition.dart</code>-Daten sind frei von Logik. Ordner mit <code>config.file</code>/ZIP/Logo bleibt Zielbild.</td></tr></tbody></table></div>
+<h2 id="3-p2-erledigt-oder-begruendet">3. P2 – erledigt oder begründet</h2>
+<ul><li><strong>ToolPage/TabHost zerlegen:</strong> erledigt f?r den Tab-Zustand (<code>src/tabs_controller.dart</code>, STATE-032) und die Feldarten (<code>src/fields/field_renderer.dart</code>, UIX-KIT-015); Tests: <code>tabs_controller_test.dart</code> (7), <code>field_renderer_test.dart</code> (2). Die Tool-Seite selbst bleibt eine Datei; ein weiterer Schnitt bringt derzeit keinen Nutzen.</li><li><strong>Mutationsprobe</strong>: nicht eingef?hrt (kein Mutationswerkzeug im Budget); ersetzt durch gezielte Tests f?r Persistenz, Anzeige-Grenzen und Renderer-Abdeckung.</li><li><strong>ADR-Verdichtung</strong>: Index und Kernentscheidungen liegen vor; das Zusammenfalten der 40 ADRs ist Redaktionsarbeit und würde die Entscheidungsgeschichte zerstören.</li><li><strong>iOS-Schemes, Logo je Flavor</strong>: brauchen macOS/Xcode bzw. Asset-Arbeit.</li><li><strong>Server-Schema/OpenAPI:</strong> <code>GET /openapi.json</code> erzeugt Pfade und Feld-Schemas aus den exponierten Definitionen; ein vollständiges Schema je Tool bleibt Ausbau.</li></ul>
+<h2 id="4-pruefstand">4. Prüfstand</h2>
+<details class="code" open><summary><span class="code-lang">Code</span><button type="button" class="code-copy">Kopieren</button></summary><div class="code-body"><pre><code class="hl">Kern 32 Tests · Server 14 · App 40 · flutter analyze sauber
+Generator: 8 Tools, 1 Format, 48 Texte, 0 Symboltabellen (Assets)
+Format: 83 Dateien, 0 Abweichungen
+Handbuch: Build + check.py (Hashes, Links, Struktur) grün</code></pre></div></details>
+<h2 id="5-empfehlung">5. Empfehlung</h2>
+<p>Vor der nächsten Runde: <strong>ToolPage/TabHost zerlegen</strong> und <strong>Server-Schema</strong> entscheiden. Alles andere ist bei Berührung mitzuziehen; die Architektur trägt die 800+ Tools.</p>
+
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="../assets/handbuch.js"></script>
+<script src="../assets/extra.js"></script>
+</body>
+</html>

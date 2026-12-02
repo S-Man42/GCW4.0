@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GC Wizard – Spezifikation der Neuentwicklung · GC Wizard Handbuch</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="assets/handbuch.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="index.html">GC Wizard Handbuch</a>
+  <a class="proto" href="https://s-man42.de/gcwizard/ui/prototyp/gcw-paper-prototype.html" target="_blank" rel="noopener">Prototyp (führend) <span aria-hidden="true">↗</span></a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <p class="nav-switch"><a href="index.html">← Handbuch</a></p><p class="nav-title">Spezifikation (Anforderungen)</p><ul class="pages"><li class="current"><a href="spec-readme.html" aria-current="page">GC Wizard – Spezifikation der Neuentwicklung</a><ul class="subtoc" aria-label="Auf dieser Seite"><li class="l2"><a href="#kapitel">Kapitel</a></li><li class="l2"><a href="#lesereihenfolge">Lesereihenfolge</a></li><li class="l2"><a href="#umsetzungsreihenfolge">Umsetzungsreihenfolge</a></li><li class="l2"><a href="#konventionen">Konventionen</a></li></ul></li><li><a href="spec-01-architektur.html">Architektur</a></li><li><a href="spec-02-theme-schrift-sprache.html">Theme, Schrift, Sprache</a></li><li><a href="spec-03-framework.html">Framework: der Vertrag für Tools</a></li><li><a href="spec-04-ui-kit.html">UI-Kit (lib/uikit/)</a></li><li><a href="spec-04a-ui-kit-abloese.html">04a · UI-Kit: Ablöse der Altklassen</a></li><li><a href="spec-05-app-rahmen.html">App-Rahmen</a></li><li><a href="spec-06-zustand.html">Zustand, Verlauf und Speicher</a></li><li><a href="spec-07-fehler.html">Fehlerbehandlung</a></li><li><a href="spec-08-web-und-plattform.html">Web und Plattform</a></li><li><a href="spec-09-tools.html">Tools</a></li><li><a href="spec-09a-ausnahmen.html">09a · Ausnahme-Tools</a></li><li><a href="spec-09b-familien-und-gruppen.html">09b · Familien und Auswahlgruppen</a></li><li><a href="spec-10-tests.html">Tests</a></li><li><a href="spec-10a-test-rezepte.html">10a · Testrezepte für Ausnahme-Tools</a></li><li><a href="spec-ai-entscheidungen.html">ai/ Entscheidungen (verbindlich)</a></li><li><a href="spec-ai-offen.html">ai/ Offene Punkte und Spike</a></li><li><a href="spec-ai-arbeitsregeln.html">ai/ Arbeitsregeln für AI-Agenten</a></li><li><a href="spec-ai-kapitelvorlage.html">ai/ Vorlage für Kapitel der Spezifikation</a></li><li><a href="spec-ai-daten-und-skripte.html">ai/ Daten und Skripte</a></li></ul>
+  </nav>
+  <main id="inhalt" class="content">
+    
+    <h1 id="gc-wizard-spezifikation-der-neuentwicklung">GC Wizard – Spezifikation der Neuentwicklung</h1>
+<p>Anforderungsdokument für die Neuentwicklung von GC Wizard auf Flutter 3.50 / Dart 3.14 / Material 3 (<code>material_ui</code>).
+Es beschreibt, <strong>was</strong> gebaut wird: Schnittstellen, Regeln, Optionen, Sonderfälle und Abnahme. Erklärungen, Bilder und Hintergründe stehen im Handbuch.</p>
+<blockquote>
+<p><strong>Der Prototyp ist führend.</strong> In jeder Frage zu Design, Farben, Formen, Bildschirmen und Verhalten gilt der klickbare Prototyp:
+<strong>https://s-man42.de/gcwizard/ui/prototyp/gcw-paper-prototype.html</strong>
+(Quelle im Repository: <code>ui/prototyp/gcw-paper-prototype.html</code>). Abweichungen nur, wo <a class="spec" href="spec-ai-entscheidungen.html"><code>ai/ENTSCHEIDUNGEN.md</code></a> sie verlangt (<a class="spec dec" href="spec-ai-entscheidungen.html#d18">D18</a>).</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Dokument</th>
+<th>Inhalt</th>
+<th>Für wen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>diese Spezifikation (<code>ui/doc/spec/</code>)</td>
+<td>verbindliche Anforderungen mit Kennungen</td>
+<td>Entwickler, AI-Agenten</td>
+</tr>
+<tr>
+<td>Handbuch (<code>ui/doc/handbuch/index.html</code>)</td>
+<td>Konzepte, Objektkatalog mit Bildern, Farben und Formen, Flutter-Grundlagen, Codebeispiele</td>
+<td>Team, Einarbeitung, Begleitung beim Programmieren</td>
+</tr>
+<tr>
+<td><code>ai/</code></td>
+<td>Entscheidungen, offene Punkte, Spike, Arbeitsregeln, Daten und Skripte</td>
+<td>AI-Agenten, Pflege der Spezifikation</td>
+</tr>
+<tr>
+<td><code>archiv/</code></td>
+<td>Erstfassung mit Herleitungen und Prüfberichten</td>
+<td>nur bei Bedarf, <strong>nicht maßgeblich</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="kapitel">Kapitel</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Datei</th>
+<th>Kürzel</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td><a class="spec" href="spec-01-architektur.html"><code>01-architektur.md</code></a></td>
+<td>ARC</td>
+<td>Plattform, Pakete, Ordner, Schichten, Importregeln, Startsequenz, Befehle</td>
+</tr>
+<tr>
+<td>02</td>
+<td><a class="spec" href="spec-02-theme-schrift-sprache.html"><code>02-theme-schrift-sprache.md</code></a></td>
+<td>THM</td>
+<td>Farben hell/dunkel, Tokens, Formen, Typografie, Schriften, Internationalisierung</td>
+</tr>
+<tr>
+<td>03</td>
+<td><a class="spec" href="spec-03-framework.html"><code>03-framework.md</code></a></td>
+<td>FW</td>
+<td>Vertrag für Tools: Felder, Modell, Definition, Einträge, Registry, Host, Loader, Link, Router, Fähigkeiten</td>
+</tr>
+<tr>
+<td>04</td>
+<td><a class="spec" href="spec-04-ui-kit.html"><code>04-ui-kit.md</code></a>, <a class="spec" href="spec-04a-ui-kit-abloese.html"><code>04a-ui-kit-abloese.md</code></a></td>
+<td>UI</td>
+<td>alle 61 Bausteine (<code>lib/ui_kit/</code>), Fachwidgets, Ablöse der Altklassen</td>
+</tr>
+<tr>
+<td>05</td>
+<td><a class="spec" href="spec-05-app-rahmen.html"><code>05-app-rahmen.md</code></a></td>
+<td>APP</td>
+<td>Navigation, Seitenleiste, Willkommen, Startseite, Suche, Werkzeuglisten, Tool-Seite, Tabs, Menüs, App-Seiten</td>
+</tr>
+<tr>
+<td>06</td>
+<td><a class="spec" href="spec-06-zustand.html"><code>06-zustand.md</code></a></td>
+<td>ST</td>
+<td>Speicher, Repositories, Verlauf, Tabs, Zwischenablage, Startsequenz, Migration der Altapp, Sichern/Laden</td>
+</tr>
+<tr>
+<td>07</td>
+<td><a class="spec" href="spec-07-fehler.html"><code>07-fehler.md</code></a></td>
+<td>ERR</td>
+<td>Fehlertypen, Result, Darstellung, ErrorBoundary, ErrorCenter, Jobs</td>
+</tr>
+<tr>
+<td>08</td>
+<td><a class="spec" href="spec-08-web-und-plattform.html"><code>08-web-und-plattform.md</code></a></td>
+<td>WEB</td>
+<td>Teilen-Link, App Links, Web-Build, Lazy-Loading, Plattformadapter, Plattformdateien</td>
+</tr>
+<tr>
+<td>09</td>
+<td><a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>, <a class="spec" href="spec-09a-ausnahmen.html"><code>09a-ausnahmen.md</code></a>, <a class="spec" href="spec-09b-familien-und-gruppen.html"><code>09b-familien-und-gruppen.md</code></a></td>
+<td>TL</td>
+<td>Tool-Bestand, Kategorien, Gruppen, Familien, Symboltabellen, Generatoren, <strong>alle Ausnahme-Tools</strong></td>
+</tr>
+<tr>
+<td>10</td>
+<td><a class="spec" href="spec-10-tests.html"><code>10-tests.md</code></a>, <a class="spec" href="spec-10a-test-rezepte.html"><code>10a-test-rezepte.md</code></a></td>
+<td>TST</td>
+<td>Testarten, Harnisch, Schema für alle Tools, Konzepttests, Rezepte, Testkatalog</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="lesereihenfolge">Lesereihenfolge</h2>
+<ol>
+<li><a class="spec" href="spec-ai-entscheidungen.html"><code>ai/ENTSCHEIDUNGEN.md</code></a> (eine Seite, gilt für alles) und den Prototyp ansehen.</li>
+<li><code>01</code> → <code>03</code> → <code>04</code> → <code>05</code>: Aufbau, Tool-Vertrag, Bausteine, Bildschirme.</li>
+<li><code>06</code>, <code>07</code>, <code>08</code>: Querschnitt (Zustand, Fehler, Web).</li>
+<li><code>09</code> für den Tool-Bestand, <code>10</code> für die Tests.</li>
+</ol>
+<h2 id="umsetzungsreihenfolge">Umsetzungsreihenfolge</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stufe</th>
+<th>Inhalt</th>
+<th>Kapitel</th>
+<th>Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Spike: alle Annahmen aus <a class="spec" href="spec-ai-offen.html#3-spike-nur-mit-flutter-sdk-prufbar"><code>ai/OFFEN.md</code> §3</a> prüfen, Projekt anlegen, <code>pubspec.yaml</code>, <code>l10n.yaml</code>, <code>analysis_options.yaml</code></td>
+<td>01, 08</td>
+<td>Annahmen bestätigt oder Rückfall gewählt</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Reiner Kern ohne Flutter: Fehlertypen, <code>Result</code>, <code>JobSink</code>, Speicherschicht, Altdaten-Umwandlung</td>
+<td>07, 06</td>
+<td>Unit-Tests grün</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Tool-Vertrag: Felder, Modell, Definition, Eintrag, Registry, Fähigkeiten</td>
+<td>03</td>
+<td>Vertragstests grün</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Theme, Schrift, Lokalisierung, <code>WindowClass</code>, <code>ToolPage</code></td>
+<td>02, 03</td>
+<td>Überlauftest 360 dp × 3.0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Repositories, Scopes, Migration, Sichern/Laden</td>
+<td>06</td>
+<td>Repository-Tests</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Fehler-UI, <code>ToolHost</code>, <code>ToolLoader</code>, <code>ToolLink</code></td>
+<td>07, 03</td>
+<td>Host-Tests</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>ui_kit</code> nach Abhängigkeit (Struktur → Eingabe/Ausgabe → Datei/Medien → Koordinaten/Zeichnen)</td>
+<td>04</td>
+<td>Widget-Tests je Baustein</td>
+</tr>
+<tr>
+<td>7</td>
+<td>App-Rahmen: Bootstrap, Router, Seitenleiste/Navigation, Seiten, Sheets, Tabs</td>
+<td>05, 08</td>
+<td>App-Tests, Web-Build</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Test-Harnisch und Architekturtests (parallel ab Stufe 5)</td>
+<td>10</td>
+<td>CI-Befehle laufen</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Pilot-Tools: <code>rotation_rot13</code>, <code>atbash</code>, <code>alphabetvalues</code>, <code>image_colorcorrections</code></td>
+<td>09</td>
+<td>Handy, Tablet, Web</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Generatoren unter <code>tool/</code> (Einträge, Gruppen, Familien, Symboltabellen, ARB)</td>
+<td>09, 02</td>
+<td><code>coverage_check.py</code> grün</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Massenmigration: Familien → übrige STANDARD → Gruppen → Symboltabellen → Ausnahmen (<code>09a</code>)</td>
+<td>09, 10</td>
+<td>GUI-Test je Tool/Familie</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Plattformadapter bei Bedarf, Web-Reduktionen</td>
+<td>08</td>
+<td>Fähigkeitstests</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="konventionen">Konventionen</h2>
+<ul>
+<li>Anforderungen tragen Kennungen <code>&lt;Kürzel&gt;-&lt;n&gt;</code> (z. B. <code><a class="spec req" href="spec-03-framework.html#fw-112">FW-112</a></code>), Tests <code>T-&lt;Kürzel&gt;-&lt;n&gt;</code> (Katalog in <a class="spec" href="spec-10-tests.html"><code>10-tests.md</code></a>).</li>
+<li><code>(D&lt;n&gt;)</code>/<code>(A&lt;n&gt;)</code> verweist auf <a class="spec" href="spec-ai-entscheidungen.html"><code>ai/ENTSCHEIDUNGEN.md</code></a>, <code>(Spike S&lt;n&gt;)</code> auf <a class="spec" href="spec-ai-offen.html"><code>ai/OFFEN.md</code></a>.</li>
+<li>Code in den Kapiteln ist Schnittstelle (Entwurf), keine fertige Implementierung.</li>
+<li>Zahlen zum Tool-Bestand stammen aus <code>tools/id_map.csv</code> (1182 Registry-Einträge + 2 neue Symboltabellen + 1 Altroute).</li>
+<li>Änderungen an der Spezifikation: Regeln in <a class="spec" href="spec-ai-arbeitsregeln.html"><code>ai/ARBEITSREGELN.md</code></a>, Format in <a class="spec" href="spec-ai-kapitelvorlage.html"><code>ai/KAPITELVORLAGE.md</code></a>.</li>
+</ul>
+    <nav class="pager" aria-label="Seitenfolge"><span></span><a class="next" href="spec-01-architektur.html" rel="next"><small>Weiter</small><span>Architektur</span></a></nav>
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="assets/handbuch.js"></script>
+</body>
+</html>

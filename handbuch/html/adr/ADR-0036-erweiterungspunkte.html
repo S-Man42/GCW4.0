@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADR-0036-erweiterungspunkte – GC Wizard 4.0</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="../assets/handbuch.css">
+<link rel="stylesheet" href="../assets/extra.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="../index.html">GC Wizard 4.0 – Handbuch</a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <p class="nav-title">Handbuch</p>
+    <ul class="pages"><li class="nav-group">Einstieg</li><li><a href="../00-einstieg.html">Einstieg: Wie dieses Handbuch funktioniert</a></li><li><a href="../03-konzepte.html">Alle Konzepte auf einen Blick</a></li><li><a href="../01-rundgang.html">Rundgang durch den Prototyp</a></li><li><a href="../02-prototyp.html">Der Prototyp von innen: Dateien, Datenfluss, Start</a></li><li class="nav-group">UI/UX: was man sieht</li><li><a href="../05-ui-ueberblick.html">UI/UX im Überblick: Quellen, Rahmen, Fensterklassen</a></li><li><a href="../09-ui-design.html">Design: Tokens, Farben, Typografie, Schriftstufen</a></li><li><a href="../06-ui-start-listen.html">Willkommen, Startseite, Suche, Werkzeuglisten, Favoriten</a></li><li><a href="../07-ui-tool-seite.html">Die Tool-Seite: Eingabe, Ergebnis, Aktionsleiste, Verlauf</a></li><li><a href="../31-zwischenablage.html">Zwischenablage und Kontextmenü</a></li><li><a href="../08-ui-tabs-menue.html">Tabs, Menü, Einstellungen, Capabilities</a></li><li class="nav-group">UI-Technik: wie es gebaut ist</li><li><a href="../57-ui-und-architektur.html">UI-Handbuch und Architektur: wer regelt was</a></li><li><a href="../55-ui.html">UI-Technik: Objektkatalog, Renderer, Bausteine</a></li><li><a href="../56-objektkatalog.html">Objektkatalog: alle Bausteine und ihre Abbildung</a></li><li><a href="../80-spezial.html">Spezialkomponenten</a></li><li class="nav-group">Architektur-Grundlagen</li><li><a href="../10-architektur.html">Architektur: Pakete, Schichten, Abhängigkeitsregel</a></li><li><a href="../12-tool-modell.html">Das Tool-Modell: Definition, Tool-Arten, Eintrag</a></li><li><a href="../13-feldmodell.html">Das Feldmodell: FieldSpec, Feldarten, zentrale Prüfung</a></li><li><a href="../15-generator.html">Der Generator: aus Ordnern wird die Registrierung</a></li><li><a href="../58-erweiterungen.html">Erweiterungspunkte im Überblick</a></li><li class="nav-group">Querschnittskonzepte</li><li><a href="../30-zustand.html">Zustand: Eingaben, Tabs, Verlauf, Favoriten, Persistenz</a></li><li><a href="../35-navigation.html">Navigation, Deeplinks und Web-Auslieferung</a></li><li><a href="../40-fehler.html">Fehler: melden, zeigen, abfangen</a></li><li><a href="../45-jobs.html">Lang laufende Tools (Jobs)</a></li><li><a href="../50-i18n.html">Texte, Übersetzungen und Suche</a></li><li class="nav-group">HowTos</li><li><a href="../20-neues-tool.html">HowTo: ein neues Tool bauen</a></li><li><a href="../21-familien.html">HowTo: Familien und Zahlenfolgen</a></li><li><a href="../22-symboltabellen.html">HowTo: Symboltabellen und Assets</a></li><li><a href="../23-coord-multitool.html">HowTo: Koordinatenformat und Multitool-Decoder</a></li><li><a href="../24-daten-erweiterungen.html">HowTo: Einheiten, Konstanten, Alphabete</a></li><li class="nav-group">Qualität, Auslieferung, Betrieb</li><li><a href="../60-tests.html">Tests: Logik, UI, Architektur</a></li><li><a href="../65-server.html">Server: derselbe Kern als REST-API</a></li><li><a href="../70-varianten.html">Build-Varianten: Normal, Gold, Nightly</a></li><li><a href="../90-build-pipeline.html">Build-Pipeline und Setup</a></li><li><a href="../75-abhaengigkeiten.html">Abhängigkeiten und Wrapper</a></li><li class="nav-group">Bewertung und Weiterarbeit</li><li><a href="../16-architektur-qualitaet.html">Architekturanalyse: Clean Architecture und SOLID</a></li><li><a href="../85-migration.html">Migration: vom Bestand zum Neubau</a></li><li><a href="../88-ai.html">Arbeiten mit AI-Agents</a></li><li class="nav-group">Referenz</li><li><a href="../95-glossar.html">Glossar</a></li><li><a href="../96-dart-flutter-referenz.html">Dart- und Flutter-Referenz für Einsteiger</a></li></ul>
+    <p class="nav-title">Quellen</p>
+    <ul class="pages">
+      <li><a href="../spec/README.html">Spezifikation</a></li>
+      <li><a href="../adr/README.html">ADR-Überblick</a></li>
+      <li><a href="../adr/index.html">Alle ADRs</a></li>
+      <li><a href="../zielbild.html">Zielbild</a></li>
+      <li><a href="../anforderungen.html">Anforderungen</a></li>
+      <li><a href="../ui-abgleich.html">UI-Abgleich</a></li>
+      <li><a href="../spikes/index.html">Spikes</a></li>
+      <li><a href="../prototype/HOWTO.html">Prototyp-HOWTO</a></li>
+      <li><a href="../ui/00-start.html">UI-/UX-Handbuch</a></li>
+    </ul>
+  </nav>
+  <main id="inhalt" class="content">
+<h1 id="adr-0036-erweiterungspunkte-plugin-konzept">ADR-0036: Erweiterungspunkte (Plugin-Konzept)</h1>
+<p>Hinweis: KI-unterstützter Entwurf, nicht reviewt</p>
+<p>Status: Vorschlag   Klasse: C   Datum: 2026-12-01 Teilweise ersetzt durch ADR-0042: Mitgliederdaten als Choice, neue Punkte Einheiten/Konstanten/Alphabete. Betrifft: T1, T2, T3, T4, U1, P2</p>
+<h2 id="entscheidung">Entscheidung</h2>
+<p>Die Architektur hat <strong>Erweiterungspunkte</strong> (Extension Points). Ein Erweiterungspunkt ist eine fachliche Sammlung mit <strong>gleichartiger Interaktion</strong>; die Darstellung wird einmal generisch gebaut. „Gleichartig“ ist die entscheidende Bedingung – deshalb gibt es <strong>Beitragsarten</strong>:</p>
+<div class="table-wrap"><table><thead><tr><th>Beitragsart</th><th>Was der Autor tut</th><th>UI-Aufwand</th></tr></thead><tbody><tr><td><strong>A – Daten</strong></td><td>Eintrag mit Werten/Parametern ergänzen</td><td><strong>keiner</strong></td></tr><tr><td><strong>B – Schema</strong></td><td>Eintrag mit <strong>Teilfeldern</strong> (<code>parts</code>) ergänzen; die UI rendert sie generisch</td><td><strong>keiner</strong> (neue Maske entsteht aus Daten)</td></tr><tr><td><strong>C – Verhalten</strong></td><td>Parser/Formatter/Decoder + Eintrag</td><td><strong>keiner</strong> (UI ruft die Funktion)</td></tr><tr><td><strong>D – Eigene Interaktion</strong></td><td><strong>kein</strong> Erweiterungspunkt: eigenes Tool mit eigener View (EXT-018)</td><td>Code im Tool (App), nicht im Kern</td></tr></tbody></table></div>
+<p>Damit gilt: „keine UI-Änderung“ ist <strong>nicht</strong> absolut. Ein Koordinatenformat mit neuen Teilfeldern ist B (datengetrieben, keine UI-Datei); ein Format mit Karte/Picker ist D (Widget im Eintrag). In <strong>keinem</strong> Fall entsteht ein zentraler Sonderfall in der Tool-Seite.</p>
+<p><strong>Verbindliche Regeln (Kurzfassung, Details in <code>spec/17-erweiterungen.md</code>):</strong></p>
+<ol><li>Jeder Erweiterungspunkt hat <strong>einen Vertragstyp</strong> im Kern (z. B. <code>CoordinateFormatInfo</code>, <code>SequenceMember</code>, <code>MultiToolMember</code>).</li><li>Einträge liegen <strong>im Ordner des Erweiterungspunkts</strong>, nicht in einer zentralen Liste.</li><li>Die Registrierung wird <strong>generiert</strong> (TOOL-031); die UI liest eine <strong>Provider-Funktion</strong> (z. B. <code>coordinateFormats()</code>), nie eine eingebaute Liste.</li><li>Die UI enthält <strong>kein <code>switch</code> über Format-/Mitgliedsschlüssel</strong>; UI-Code gehört nicht in den Kern.</li><li>Schlüssel sind <strong>stabile Strings</strong> (Persistenz, Deeplinks, Server). Ein Enum darf die <strong>Implementierungsart</strong> beschreiben (<code>SequenceKind</code>), nie die Identität.</li><li>Ein Eintrag berührt <strong>nur</strong> seine Datei, Texte und Tests; eigene Interaktion ⇒ eigenes Tool.</li><li>Jeder Erweiterungspunkt testet: Schlüssel eindeutig, jeder Eintrag erreichbar, „Hinzufügen“-Diff.</li></ol>
+<p><strong>Erweiterungspunkt ≠ Domäne.</strong> Wenn zwei Varianten <strong>unterschiedliche Interaktion</strong> brauchen, sind sie zwei Erweiterungspunkte (oder ein eigenes Tool), nicht ein Punkt mit Sonderfällen. Genau deshalb hat die Altapp fünf Zahlenfolgen-Familien (n-te Zahl, Bereich, Prüfen, Ziffern, Suche) statt einer Familie mit fünf Bedienmustern (TL-42).</p>
+<h2 id="die-drei-leitbeispiele">Die drei Leitbeispiele</h2>
+<h3 id="1-koordinatenformate-gcwcoordinateinput">1. Koordinatenformate (<code>GcwCoordinateInput</code>)</h3>
+<p>Heute: ein Dropdown, das je Auswahl eine <strong>andere Eingabemaske</strong> aufbaut – die Formate stecken in UI-Code und einem Enum.</p>
+<p>Künftig: <code>CoordinateFormatInfo</code> (Schlüssel, Titel, <strong><code>parts</code> = Teilfelder</strong>, <code>parse</code>, <code>format</code>, ohne <code>builder</code>). Das Widget rendert die <code>parts</code> <strong>generisch</strong> (Zahl/Text/Richtung, Labels aus dem Vertrag). Drei Fälle:</p>
+<ul><li><strong>Neues Format, bekannte Teilfelder</strong> (z. B. ein weiteres Gitter mit Ost/Nord): Art B – nur Eintrag, keine UI-Datei.</li><li><strong>Neues Format mit Parser/Formatter</strong>: Art C – Eintrag + zwei Funktionen.</li><li><strong>Neues Format mit eigener Interaktion</strong> (Karte, Picker): <strong>eigenes Tool</strong> (EXT-018); ein Format bleibt ein Datensatz mit <code>parts</code>.</li></ul>
+<p>Die Reihenfolge der Liste ist die Auto-Erkennung beim Einfügen (TL-114). Untertypen (z. B. Gauß- Krüger GK1–GK5) sind ein zweites Auswahlfeld aus demselben Vertrag (TL-117).</p>
+<h3 id="2-zahlenfolgen-familie">2. Zahlenfolgen (Familie)</h3>
+<p>Heute: je Folge ein eigenes Tool/eigene View, Registrierung an mehreren Stellen.</p>
+<p>Künftig: <strong>eine Familie je Bedienmuster</strong> (n-te Zahl, Bereich, Prüfen …), jeweils mit <code>SequenceMember</code> (ID, Titel, Parameter, <strong>Werteliste _oder_ Berechnungsfunktion</strong>). Die Mitglieder teilen die Felder der Familie; die Auswahl ist datengetrieben. Primzahlen = Eintrag mit Liste/Generator; Fibonacci = Eintrag mit Funktion. Ein neues <strong>Mitglied</strong> ist Art A/B; eine neue <strong>Bedienung</strong> ist eine neue Familie (Art B/C), kein Sonderfall in der View.</p>
+<h3 id="3-multitool">3. Multitool</h3>
+<p>Heute: Decoder werden an mehreren Stellen registriert; ein neuer Decoder fasst mehrere Dateien an.</p>
+<p>Künftig: <code>MultiToolMember</code> wird <strong>im Decoder-Ordner</strong> deklariert; der Generator sammelt die Einträge (<code>multi_tool_members.g.dart</code>); die Multitool-View listet und startet sie generisch. Ein neuer Decoder = ein Eintrag im eigenen Ordner (+ Logik). Braucht ein Decoder eine <strong>eigene Eingabemaske</strong>, ist er kein Multitool-Eintrag, sondern ein eigenes Tool (EXT-016).</p>
+<h2 id="weitere-erweiterungspunkte-gleiches-muster">Weitere Erweiterungspunkte (gleiches Muster)</h2>
+<div class="table-wrap"><table><thead><tr><th>Erweiterungspunkt</th><th>Vertrag</th><th>Eintrag liegt in</th><th>UI generisch</th></tr></thead><tbody><tr><td>Irrationale Zahlen</td><td><code>IrrationalConstant</code> (Name, Symbol, Wert, Nachkommastellen)</td><td>Familienquelle</td><td>Familien-View</td></tr><tr><td>Symboltabellen</td><td>Ordner + <code>config.file</code></td><td><code>symbol_tables/&lt;key&gt;/</code></td><td><code>SymbolTableView</code></td></tr><tr><td>Prüfziffern-Familien</td><td><code>CheckDigitMember</code> (Parameter)</td><td>Familienquelle</td><td>Familien-View</td></tr><tr><td>Basen-/BCD-Familien</td><td><code>BaseMember</code> (Parameter)</td><td>Familienquelle</td><td>Familien-View</td></tr></tbody></table></div>
+<h2 id="vertraege-aus-dem-codeabgleich-30-formate-37-folgen-50-decoder">Verträge aus dem Codeabgleich (30 Formate, 37 Folgen, 50 Decoder)</h2>
+<p>Die drei Fälle sind <strong>nicht</strong> mit „Werteliste oder Funktion“ erledigt. Die Verträge brauchen:</p>
+<h3 id="koordinaten">Koordinaten</h3>
+<p><code>CoordinateFormatInfo</code> trägt zusätzlich:</p>
+<ul><li><strong>typisierte Teilfelder</strong> (<code>CoordinatePart</code>): Art (<code>hemisphere</code>, <code>integer</code>, <code>decimal</code>, <code>text</code>), Grenzen, Zeichensatz, Nachkommastellen, Fokus-Sprung;</li><li><strong>Untertypen</strong> mit Default (z. B. Gauß-Krüger GK1–GK5, Lambert 14 Varianten);</li><li><strong>zwei Parse-Modi</strong>: aus Teilfeldern und aus freiem Text (Auto-Erkennung);</li><li><strong>Priorität</strong> und <strong>exklusive Standardformate</strong> (Reihenfolge = Erkennung, TL-114);</li><li><strong>Format-Metadaten</strong> (Ellipsoid, Genauigkeit, optionaler API-Schlüssel).</li></ul>
+<p><code>parts</code> + <code>parse</code>/<code>format</code> decken alle 30 Formate; eigene Interaktion ist hier nicht nötig.</p>
+<h3 id="zahlenfolgen">Zahlenfolgen</h3>
+<p><code>SequenceMember.source</code> ist eine von drei Arten:</p>
+<ol><li><strong>Liste</strong> (statisch, ggf. als Asset),</li><li><strong>Formel</strong> (geschlossen berechenbar),</li><li><strong>iterativ</strong> (Startwerte + Schrittfunktion; Fibonacci, Lucas …).</li></ol>
+<p>Dazu: <strong>Index-Basis</strong>, <strong>Grenzen je Bedienmuster</strong>, <strong>Monotonie</strong> (für Bereich/Prüfen). Wertelisten über der Asset-Schwelle (TOOL-021) MÜSSEN als Datei geliefert werden, nicht als Dart-Literal (Beispiel Altbestand: <code>primes</code> allein ~7 MB).</p>
+<h3 id="multitool">Multitool</h3>
+<p><code>MultiToolMember</code> trägt zusätzlich:</p>
+<ul><li><strong>Optionsschema</strong> (Name, Typ, Default, Auswahlliste) – die Maske entsteht daraus;</li><li><strong>Schlüsselmodus</strong> (z. B. Buchstabe/Zahl);</li><li><strong><code>run</code> liefert <code>ToolOutput</code></strong> inklusive Bild/Bytes (ADR-0020);</li><li><strong>Reihenfolge</strong>, <strong>Presets</strong> (Voreinstellungen).</li></ul>
+<p>Getrennt davon steht das <strong>Instanzmodell</strong> <code>MultiToolInstance</code> (Mitglieds-ID + Optionswerte + stabile Instanz-ID). Nutzer dürfen denselben Decoder <strong>mehrfach</strong> konfigurieren; die Instanzen liegen im <code>KeyValueStore</code>, nicht im Erweiterungseintrag.</p>
+<h2 id="kontext">Kontext</h2>
+<p>#130 nennt als eine der größten Schwachstellen, dass neue Varianten (Format, Folge, Decoder) an vielen Stellen registriert und je Variante eigene Oberflächen gebaut werden. Der Bestand zeigt das: Koordinatenformate als Enum + UI-Sonderfälle, Zahlenfolgen als viele Tools, Multitool mit zentraler Liste. T1 („ein Ordner“) und T4 („Plugin im Kleinen“) verlangen dasselbe Prinzip; die bisherige Spec hatte es nur verstreut (TOOL-013, TOOL-020, COMP-016/019/021, UI TL-114–119).</p>
+<h2 id="optionen">Optionen</h2>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>T1/T4</th><th>Wartbarkeit</th><th>Aufwand</th><th>Risiko</th></tr></thead><tbody><tr><td>1. Status quo (Fragmente, je Variante UI)</td><td>nein</td><td>viele Sonderfälle</td><td>–</td><td>genau die heutige Schwachstelle</td></tr><tr><td>2. <strong>Erweiterungspunkte mit Datenvertrag + Provider</strong></td><td>ja</td><td>ein Muster, generierte Registrierung</td><td>mittel (einmalig)</td><td>Abstraktion zu breit</td></tr><tr><td>3. Ein universelles Plugin-System (eine API für alles)</td><td>ja</td><td>sehr generisch</td><td>hoch</td><td>„Magie“, schwere Einstiegshürde</td></tr></tbody></table></div>
+<h2 id="begruendung">Begründung</h2>
+<p>Option 2 ist die kleinste gemeinsame Form: pro Fachgebiet ein <strong>kleiner, typisierter Vertrag</strong> statt einer universalen Plugin-API. Die UI bleibt dumm (liest Liste), die Logik bleibt testbar, die Registrierung ist generiert. Option 3 wäre mächtiger, aber für ein Hobbyprojekt zu abstrakt und würde neue Beiträge schwerer machen – genau das Gegenteil des Ziels.</p>
+<h2 id="konsequenzen-und-risiken">Konsequenzen und Risiken</h2>
+<ul><li><strong>Ein neues Koordinatenformat</strong> berührt: <code>logic/coordinate_formats.dart</code> + Test + ggf. Textschlüssel.</li><li><strong>Eine neue Zahlenfolge</strong> berührt: Familienquelle (Eintrag) + optional eine Funktion + Text.</li><li><strong>Ein neuer Multitool-Decoder</strong> berührt: Decoder-Ordner (Eintrag + Logik) + Test.</li><li><strong>Tests</strong> sichern die Grenze: „Hinzufügen“-Test zählt berührte Dateien; Architekturtests verbieten zentrale Listen und <code>switch</code> über Schlüssel in der UI.</li><li><strong>Risiko:</strong> Ein Erweiterungspunkt wird überladen (zu viele Sonderfelder). Dann ist er kein Erweiterungspunkt mehr, sondern ein eigenes Tool – das ist erlaubt und muss dokumentiert werden.</li><li><strong>Risiko:</strong> Generierte Registrierung wird von Hand geändert → Drift-Test schlägt an (TOOL-010).</li></ul>
+<h2 id="umkehrbarkeit-ueberpruefen-wenn">Umkehrbarkeit / Überprüfen, wenn</h2>
+<p>Mittel: Verträge sind additiv; ein Erweiterungspunkt kann später in eigene Bodies/Tools zerfallen. Überprüfen, wenn ein Eintrag mehr als ~10 Zeilen Konfiguration braucht oder die UI doch verzweigen muss.</p>
+<h2 id="annahmen">Annahmen</h2>
+<p>Die drei Leitbeispiele decken die häufigen Fälle; weitere (Symboltabellen, irrationale Zahlen) folgen demselben Muster. Details und Prüfwege: <code>spec/17-erweiterungen.md</code>, Handbuchkapitel <code>58-erweiterungen.md</code>.</p>
+
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="../assets/handbuch.js"></script>
+<script src="../assets/extra.js"></script>
+</body>
+</html>

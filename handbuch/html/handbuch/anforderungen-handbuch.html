@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>anforderungen-handbuch – GC Wizard 4.0</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="../assets/handbuch.css">
+<link rel="stylesheet" href="../assets/extra.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="../index.html">GC Wizard 4.0 – Handbuch</a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <p class="nav-title">Handbuch</p>
+    <ul class="pages"><li class="nav-group">Einstieg</li><li><a href="../00-einstieg.html">Einstieg: Wie dieses Handbuch funktioniert</a></li><li><a href="../03-konzepte.html">Alle Konzepte auf einen Blick</a></li><li><a href="../01-rundgang.html">Rundgang durch den Prototyp</a></li><li><a href="../02-prototyp.html">Der Prototyp von innen: Dateien, Datenfluss, Start</a></li><li class="nav-group">UI/UX: was man sieht</li><li><a href="../05-ui-ueberblick.html">UI/UX im Überblick: Quellen, Rahmen, Fensterklassen</a></li><li><a href="../09-ui-design.html">Design: Tokens, Farben, Typografie, Schriftstufen</a></li><li><a href="../06-ui-start-listen.html">Willkommen, Startseite, Suche, Werkzeuglisten, Favoriten</a></li><li><a href="../07-ui-tool-seite.html">Die Tool-Seite: Eingabe, Ergebnis, Aktionsleiste, Verlauf</a></li><li><a href="../31-zwischenablage.html">Zwischenablage und Kontextmenü</a></li><li><a href="../08-ui-tabs-menue.html">Tabs, Menü, Einstellungen, Capabilities</a></li><li class="nav-group">UI-Technik: wie es gebaut ist</li><li><a href="../57-ui-und-architektur.html">UI-Handbuch und Architektur: wer regelt was</a></li><li><a href="../55-ui.html">UI-Technik: Objektkatalog, Renderer, Bausteine</a></li><li><a href="../56-objektkatalog.html">Objektkatalog: alle Bausteine und ihre Abbildung</a></li><li><a href="../80-spezial.html">Spezialkomponenten</a></li><li class="nav-group">Architektur-Grundlagen</li><li><a href="../10-architektur.html">Architektur: Pakete, Schichten, Abhängigkeitsregel</a></li><li><a href="../12-tool-modell.html">Das Tool-Modell: Definition, Tool-Arten, Eintrag</a></li><li><a href="../13-feldmodell.html">Das Feldmodell: FieldSpec, Feldarten, zentrale Prüfung</a></li><li><a href="../15-generator.html">Der Generator: aus Ordnern wird die Registrierung</a></li><li><a href="../58-erweiterungen.html">Erweiterungspunkte im Überblick</a></li><li class="nav-group">Querschnittskonzepte</li><li><a href="../30-zustand.html">Zustand: Eingaben, Tabs, Verlauf, Favoriten, Persistenz</a></li><li><a href="../35-navigation.html">Navigation, Deeplinks und Web-Auslieferung</a></li><li><a href="../40-fehler.html">Fehler: melden, zeigen, abfangen</a></li><li><a href="../45-jobs.html">Lang laufende Tools (Jobs)</a></li><li><a href="../50-i18n.html">Texte, Übersetzungen und Suche</a></li><li class="nav-group">HowTos</li><li><a href="../20-neues-tool.html">HowTo: ein neues Tool bauen</a></li><li><a href="../21-familien.html">HowTo: Familien und Zahlenfolgen</a></li><li><a href="../22-symboltabellen.html">HowTo: Symboltabellen und Assets</a></li><li><a href="../23-coord-multitool.html">HowTo: Koordinatenformat und Multitool-Decoder</a></li><li><a href="../24-daten-erweiterungen.html">HowTo: Einheiten, Konstanten, Alphabete</a></li><li class="nav-group">Qualität, Auslieferung, Betrieb</li><li><a href="../60-tests.html">Tests: Logik, UI, Architektur</a></li><li><a href="../65-server.html">Server: derselbe Kern als REST-API</a></li><li><a href="../70-varianten.html">Build-Varianten: Normal, Gold, Nightly</a></li><li><a href="../90-build-pipeline.html">Build-Pipeline und Setup</a></li><li><a href="../75-abhaengigkeiten.html">Abhängigkeiten und Wrapper</a></li><li class="nav-group">Bewertung und Weiterarbeit</li><li><a href="../16-architektur-qualitaet.html">Architekturanalyse: Clean Architecture und SOLID</a></li><li><a href="../85-migration.html">Migration: vom Bestand zum Neubau</a></li><li><a href="../88-ai.html">Arbeiten mit AI-Agents</a></li><li class="nav-group">Referenz</li><li><a href="../95-glossar.html">Glossar</a></li><li><a href="../96-dart-flutter-referenz.html">Dart- und Flutter-Referenz für Einsteiger</a></li></ul>
+    <p class="nav-title">Quellen</p>
+    <ul class="pages">
+      <li><a href="../spec/README.html">Spezifikation</a></li>
+      <li><a href="../adr/README.html">ADR-Überblick</a></li>
+      <li><a href="../adr/index.html">Alle ADRs</a></li>
+      <li><a href="../zielbild.html">Zielbild</a></li>
+      <li><a href="../anforderungen.html">Anforderungen</a></li>
+      <li><a href="../ui-abgleich.html">UI-Abgleich</a></li>
+      <li><a href="../spikes/index.html">Spikes</a></li>
+      <li><a href="../prototype/HOWTO.html">Prototyp-HOWTO</a></li>
+      <li><a href="../ui/00-start.html">UI-/UX-Handbuch</a></li>
+    </ul>
+  </nav>
+  <main id="inhalt" class="content">
+<h1 id="anforderungen-an-das-begleithandbuch">Anforderungen an das Begleithandbuch</h1>
+<p>Hinweis: KI-unterstützter Entwurf, nicht reviewt</p>
+<p>Status: Vorschlag · Datum: 2026-12-02 · Betrifft: alle (AGENTS.md 7.3, 7.4)</p>
+<p>Festgehalten nach der Rückmeldung des Maintainers zu Review R4. Jede Anforderung hat eine ID, damit Reviews darauf verweisen können. Die <strong>Spezifikation</strong> bleibt knapp, präzise und vollständig; das <strong>Handbuch</strong> darf und soll ausführlich sein.</p>
+<h2 id="1-zielgruppe-und-ton">1. Zielgruppe und Ton</h2>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Anforderung</th></tr></thead><tbody><tr><td>HB-01</td><td>Zielgruppe sind auch <strong>Programmiereinsteiger</strong>. Jedes Kapitel erklärt in ganzen, zusammenhängenden Sätzen, <em>was</em> ein Konzept ist, <em>warum</em> es so gebaut ist und <em>was genau zu tun ist</em>. Stichpunktlisten ergänzen den Text, ersetzen ihn nicht.</td></tr><tr><td>HB-02</td><td>So ausführlich wie nötig, ohne Füllsätze: Jeder Absatz beantwortet eine Frage, die ein Einsteiger hätte. Wiederholungen nur als Verweis.</td></tr><tr><td>HB-03</td><td>Fachbegriffe (Dart, Flutter, Architektur) werden beim ersten Auftreten erklärt oder auf Glossar/Referenz verlinkt.</td></tr><tr><td>HB-05</td><td>Es gibt <strong>keine Längenbegrenzung</strong> für Kapitel oder Abschnitte. Eine Erklärung ist so lang, wie das Konzept es verlangt. Ein ausführlicher Text, der ein Konzept verständlich erklärt, hat Vorrang vor einer knappen Stichwortsammlung. Unnötiger Text bleibt verboten (HB-02); komplexe Konzepte dürfen und sollen entsprechend lang erklärt werden.</td></tr><tr><td>HB-04</td><td>Das Handbuch enthält <strong>keine neuen Regeln</strong>. Pflichten verweisen auf Spezifikations-IDs (<code>TOOL-024</code> …) mit Link; bei Widerspruch gilt die Spezifikation.</td></tr></tbody></table></div>
+<h2 id="2-inhalt-und-abdeckung">2. Inhalt und Abdeckung</h2>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Anforderung</th></tr></thead><tbody><tr><td>HB-10</td><td>Eine <strong>zentrale Konzepttabelle</strong> (Kapitel 03) listet alle Konzepte (Architektur und UI/UX) mit Kurzbeschreibung, Handbuchkapitel, Spezifikations-IDs, UI-Spezifikation/UI-Handbuch, Prototyp-Datei und Anforderungs-IDs – jeweils verlinkt.</td></tr><tr><td>HB-11</td><td>Das Handbuch deckt die <strong>UI/UX-Spezifikation</strong> (<code>refactoring/ui/doc/spec/</code>) und das <strong>UI-Handbuch</strong> ab: Willkommen/Profile, Startseite, Suche, Werkzeuglisten, Favoriten, Tool-Seite mit Aktionsleiste, Verlauf, Zwischenablage, Teilen/QR, Sichern/Laden, Tabs, Menü, Einstellungen, Capabilities, Design-Tokens, Typografie, Fensterklassen, Objektkatalog/Bausteine, Fehler-UI, UI-Tests. Für jedes Thema: was die Nutzerin sieht, wie es architektonisch umgesetzt wird, was der Prototyp zeigt, wo die UI-Quelle steht.</td></tr><tr><td>HB-12</td><td>Jedes Architekturkonzept hat: Erklärung, mindestens ein <strong>Diagramm</strong>, ein <strong>Codebeispiel</strong> aus dem Prototyp (mit Dateipfad) und eine Anleitung „so setzt du es um“.</td></tr><tr><td>HB-13</td><td>Die HowTos (neues Tool, Familie/Zahlenfolge, Symboltabelle, Koordinatenformat, Multitool, Einheit, Konstante, Alphabet, Fehler melden, UI-Test) sind Schritt-für-Schritt-Anleitungen mit vollständigem Code und der Liste der angefassten Dateien.</td></tr><tr><td>HB-14</td><td>Die <strong>Dart-/Flutter-Referenz</strong> erklärt jedes verwendete Schlüsselwort und Konzept mit Zweck („wozu ist das gut?“) in 2–4 Sätzen und vergleicht Alternativen (z. B. Konstruktor vs. benannter vs. <code>const</code> vs. <code>factory</code> vs. Builder; <code>final</code> vs. <code>const</code>; <code>sealed</code> vs. <code>abstract</code> vs. <code>interface</code>; <code>ChangeNotifier</code> vs. <code>ValueNotifier</code> vs. <code>InheritedWidget</code>).</td></tr><tr><td>HB-15</td><td>Anforderungs-IDs (T1 … P5) werden auf <code>anforderungen.md</code> verlinkt.</td></tr></tbody></table></div>
+<h2 id="3-bilder-und-diagramme">3. Bilder und Diagramme</h2>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Anforderung</th></tr></thead><tbody><tr><td>HB-20</td><td>Screenshots stammen aus dem laufenden Prototyp, je <strong>hell und dunkel</strong>, und passen inhaltlich zum Text (das Bild zeigt genau das Erklärte). Bilder sind anklickbar (Lightbox).</td></tr><tr><td>HB-21</td><td>Diagramme sind <strong>Mermaid</strong>, eine Aussage pro Diagramm, höchstens ca. 15 Knoten; breite Abläufe als <code>flowchart TB</code>. In der Lightbox füllen sie den Bildschirm (nicht winzig).</td></tr><tr><td>HB-22</td><td>Viele Diagramme sind erwünscht: Schichten, Klassen, Sequenzen (Tool öffnen, Wert prüfen, Fehler, Deeplink, Tab-Wechsel, REST), Zustände (Tab-Lebenszyklus), Abläufe (Generator).</td></tr></tbody></table></div>
+<h2 id="4-code">4. Code</h2>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Anforderung</th></tr></thead><tbody><tr><td>HB-30</td><td>Code steht in Blöcken mit Sprachangabe (<code>dart</code>, <code>powershell</code>, <code>json</code>, <code>yaml</code>) und <strong>Syntax-Highlighting</strong>.</td></tr><tr><td>HB-31</td><td>Codebeispiele sind aus dem Prototyp kopiert oder an ihm geprüft (gleiche Namen wie im Code); jedes nennt seine Datei.</td></tr><tr><td>HB-32</td><td>Wo sinnvoll: „richtig / falsch“-Paare, die typische Einsteigerfehler zeigen.</td></tr></tbody></table></div>
+<h2 id="5-technik-und-pruefung">5. Technik und Prüfung</h2>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Anforderung</th></tr></thead><tbody><tr><td>HB-40</td><td>Quellen in <code>handbuch/src/*.md</code>, Reihenfolge in <code>nav.json</code>, Bau mit <code>python handbuch/tool/build.py</code>, Prüfung mit <code>python handbuch/tool/check.py</code> (Fences, Links, Struktur).</td></tr><tr><td>HB-41</td><td>Offline lesbar, relative Links; das UI-Handbuch ist unter <code>html/ui/</code> eingebettet und wird verlinkt statt kopiert.</td></tr></tbody></table></div>
+
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="../assets/handbuch.js"></script>
+<script src="../assets/extra.js"></script>
+</body>
+</html>

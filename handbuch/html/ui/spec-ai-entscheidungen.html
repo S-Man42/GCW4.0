@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ai/ Entscheidungen (verbindlich) · GC Wizard Handbuch</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="assets/handbuch.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="index.html">GC Wizard Handbuch</a>
+  <a class="proto" href="https://s-man42.de/gcwizard/ui/prototyp/gcw-paper-prototype.html" target="_blank" rel="noopener">Prototyp (führend) <span aria-hidden="true">↗</span></a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <p class="nav-switch"><a href="index.html">← Handbuch</a></p><p class="nav-title">Spezifikation (Anforderungen)</p><ul class="pages"><li><a href="spec-readme.html">GC Wizard – Spezifikation der Neuentwicklung</a></li><li><a href="spec-01-architektur.html">Architektur</a></li><li><a href="spec-02-theme-schrift-sprache.html">Theme, Schrift, Sprache</a></li><li><a href="spec-03-framework.html">Framework: der Vertrag für Tools</a></li><li><a href="spec-04-ui-kit.html">UI-Kit (lib/uikit/)</a></li><li><a href="spec-04a-ui-kit-abloese.html">04a · UI-Kit: Ablöse der Altklassen</a></li><li><a href="spec-05-app-rahmen.html">App-Rahmen</a></li><li><a href="spec-06-zustand.html">Zustand, Verlauf und Speicher</a></li><li><a href="spec-07-fehler.html">Fehlerbehandlung</a></li><li><a href="spec-08-web-und-plattform.html">Web und Plattform</a></li><li><a href="spec-09-tools.html">Tools</a></li><li><a href="spec-09a-ausnahmen.html">09a · Ausnahme-Tools</a></li><li><a href="spec-09b-familien-und-gruppen.html">09b · Familien und Auswahlgruppen</a></li><li><a href="spec-10-tests.html">Tests</a></li><li><a href="spec-10a-test-rezepte.html">10a · Testrezepte für Ausnahme-Tools</a></li><li class="current"><a href="spec-ai-entscheidungen.html" aria-current="page">ai/ Entscheidungen (verbindlich)</a><ul class="subtoc" aria-label="Auf dieser Seite"><li class="l2"><a href="#1-rahmen">1. Rahmen</a></li><li class="l2"><a href="#2-maintainer-entscheidungen">2. Maintainer-Entscheidungen</a></li><li class="l2"><a href="#3-vom-agenten-festgelegt-bestatigt">3. Vom Agenten festgelegt (bestätigt)</a></li><li class="l2"><a href="#4-kanonische-namen-fur-alle-kapitel">4. Kanonische Namen (für alle Kapitel)</a></li></ul></li><li><a href="spec-ai-offen.html">ai/ Offene Punkte und Spike</a></li><li><a href="spec-ai-arbeitsregeln.html">ai/ Arbeitsregeln für AI-Agenten</a></li><li><a href="spec-ai-kapitelvorlage.html">ai/ Vorlage für Kapitel der Spezifikation</a></li><li><a href="spec-ai-daten-und-skripte.html">ai/ Daten und Skripte</a></li></ul>
+  </nav>
+  <main id="inhalt" class="content">
+    
+    <h1 id="entscheidungen-verbindlich">Entscheidungen (verbindlich)</h1>
+<p>Quelle aller Kapitel. Bei Widerspruch zwischen einem Kapitel und dieser Datei gilt diese Datei.
+Kennung <code>D</code> = Maintainer, <code>A</code> = vom Agenten festgelegt und vom Maintainer bestätigt (änderbar nur durch den Maintainer).
+Historie und Begründungen der Erstfassung: <code>../archiv/</code> (nur bei Bedarf lesen, nicht maßgeblich).</p>
+<h2 id="1-rahmen">1. Rahmen</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Entscheidung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="r1">
+<td>R1</td>
+<td>Neuentwicklung auf Flutter 3.50 / Dart 3.14 / Material 3 über <code>package:material_ui</code> (nicht <code>flutter/material.dart</code>). Bestehender Code in <code>lib/</code>, <code>test/</code> bleibt unverändert und dient nur als Quelle.</td>
+</tr>
+<tr id="r2">
+<td>R2</td>
+<td>Mobile first (Android, iOS), Web aus <strong>derselben</strong> UI. Eine View je Tool; nur der Rahmen (Fensterbreite) entscheidet über Spalten und Navigation. Plattformunterschiede nur über <code>platform/</code>-Adapter und Fähigkeiten.</td>
+</tr>
+<tr id="r3">
+<td>R3</td>
+<td>Bordmittel zuerst. Pakete nur von flutter.dev/dart.dev/Google oder großen Anbietern; bestehende Pakete mit Vermerk <code>// EXCEPTION(pkg): &lt;Grund&gt;</code> bleiben (D2).</td>
+</tr>
+<tr id="r4">
+<td>R4</td>
+<td>Texte: Spezifikation und Handbuch Deutsch; Code, Bezeichner, Kommentare Englisch. UI-Texte nur über ARB (Quelle <code>app_en.arb</code>, Übersetzung über Crowdin).</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-maintainer-entscheidungen">2. Maintainer-Entscheidungen</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Thema</th>
+<th>Entscheidung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="d1">
+<td>D1</td>
+<td>Sprachen</td>
+<td>Beliebig viele, datengetrieben aus den ARB-Dateien (heute 17 aktive Locales). Fehlender Schlüssel fällt je Schlüssel auf Englisch zurück.</td>
+</tr>
+<tr id="d2">
+<td>D2</td>
+<td>Pakete</td>
+<td>Pakete mit Vermerk bleiben. Gestrichen wird nur, was Bordmittel ersetzen (<code>provider</code>, <code>prefs</code>, <code>universal_html</code>, <code>flutter/material.dart</code>) oder ungenutzt ist (<code>cached_network_image</code>, <code>http_parser</code>, <code>shelf</code>).</td>
+</tr>
+<tr id="d3">
+<td>D3</td>
+<td>Anwendungs-ID</td>
+<td>Gleich wie die Altapp (Update). Build-Nummer &gt; 369. Alte Einstellungen werden migriert.</td>
+</tr>
+<tr id="d4">
+<td>D4</td>
+<td>Altnutzer</td>
+<td>Daten werden migriert; die Willkommensseite mit Profilwahl erscheint nach dem Update <strong>neu</strong>. Kein automatisches Profil "Erfahren".</td>
+</tr>
+<tr id="d5">
+<td>D5</td>
+<td>Mapbox-Token im Web, Funktionsverluste je Paket</td>
+<td><strong>Vertagt.</strong> Nur als offen führen.</td>
+</tr>
+<tr id="d6">
+<td>D6</td>
+<td>Schriften</td>
+<td>Mitliefern: Noto Sans (UI, Unicode-Rückfall), Courier Prime (Ergebnisse, Festbreite). Roboto entfällt.</td>
+</tr>
+<tr id="d7">
+<td>D7</td>
+<td>App-Zwischenablage</td>
+<td>Zentrales Feature, auch im Web. Ergänzt das System-Einfügen: sichtbarer Knopf im Feld, Langdruck/Rechtsklick-Eintrag "Zwischenablage…", Sheet mit Einträgen, eigene Editor-Seite.</td>
+</tr>
+<tr id="d8">
+<td>D8</td>
+<td>SQLite</td>
+<td><strong>Vertagt.</strong> Speicher: <code>SharedPreferencesWithCache</code> hinter <code>KeyValueStore</code>.</td>
+</tr>
+<tr id="d9">
+<td>D9</td>
+<td>Importregel</td>
+<td><code>logic/</code> darf reine Dart-Pakete importieren (z. B. <code>latlong2</code>, <code>image</code>, <code>archive</code>), nie Flutter. Alles mit Flutter-Abhängigkeit hinter <code>platform/</code>.</td>
+</tr>
+<tr id="d10">
+<td>D10</td>
+<td>Teilen-Link</td>
+<td>Ein https-Link <code>https://gcwizard.net/tool/&lt;id&gt;?&lt;feld&gt;=&lt;wert&gt;…</code> öffnet im Web das Tool mit vorausgefüllten Eingaben, auf Geräten mit installierter App die App an dieser Stelle (App Links / Universal Links).</td>
+</tr>
+<tr id="d11">
+<td>D11</td>
+<td>Lazy-Loading</td>
+<td>Web lädt nur Kern, Rahmen, Tool-Einträge und Lokalisierung; jedes Tool-Modul wird beim Öffnen nachgeladen (<code>deferred as</code>).</td>
+</tr>
+<tr id="d12">
+<td>D12</td>
+<td>Test-Harnisch</td>
+<td>Ein Aufruf <code>pumpTool(tester, tool, start: {...})</code> (gesetztes <code>start</code> = wie Link); erwartete Fehler nur über <code>h.errors.take&lt;T&gt;()</code>.</td>
+</tr>
+<tr id="d13">
+<td>D13</td>
+<td>Zwischenablage-Editor</td>
+<td>Eigene Seite <code>clipboard_editor</code>, <code>placement: linkOnly</code>, Altroute ohne Registry-Eintrag der Altapp.</td>
+</tr>
+<tr id="d14">
+<td>D14</td>
+<td><code>PlatformScope</code></td>
+<td>Wird nicht eingeführt; <code>AppServicesScope</code> trägt Dienste und Adapter.</td>
+</tr>
+<tr id="d15">
+<td>D15</td>
+<td>Nicht-GUI-Themen</td>
+<td>Ersatz von Kleinpaketen, <code>gcw_server</code>, Sicherheit der Netzdienste: nicht Teil dieser Spezifikation. Netzdienste bleiben wie heute.</td>
+</tr>
+<tr id="d16">
+<td>D16</td>
+<td>Tabs</td>
+<td>Nur auf Wunsch. Tippen auf ein Tool öffnet es <strong>leer ohne Tab</strong>; "Fortsetzen" lädt den letzten Stand ohne Tab; Tabs entstehen nur über "In neuem Tab öffnen" / "Tab kopieren" und verschwinden nur durch Schließen.</td>
+</tr>
+<tr id="d17">
+<td>D17</td>
+<td>Favoriten</td>
+<td>Normale Werkzeugliste (<code>GcwToolList</code>), gefiltert auf Favoriten. Keine eigene Reihenfolge.</td>
+</tr>
+<tr id="d18">
+<td>D18</td>
+<td>Prototyp</td>
+<td>Der Prototyp ist <strong>führend</strong> in jeder Frage zu Design, Farben, Formen, Bildschirmen und Verhalten. Online: https://s-man42.de/gcwizard/ui/prototyp/gcw-paper-prototype.html (Quelle im Repository: <code>ui/prototyp/gcw-paper-prototype.html</code>). Dokumente, die online gehen, verlinken die Online-Adresse. Bildschirme, Sheets, Leisten, Willkommensseite und Web-Ansicht (Seitenleiste) folgen dem Prototyp. Abweichungen nur dort, wo eine Entscheidung dieser Datei sie verlangt (48-dp-Tippziele, Linkformat D10, Tabs D16, Sortierung "Zuletzt").</td>
+</tr>
+<tr id="d19">
+<td>D19</td>
+<td>Startseite</td>
+<td>"Neu hier": feste Startseite (Tipp, Beliebte Einstiege, Kategorien). "Erfahren": konfigurierbare Blöcke (Aus/Liste/Kacheln, Reihenfolge, eine Länge 3/5 für alle), Knopf "Startseite anpassen".</td>
+</tr>
+<tr id="d20">
+<td>D20</td>
+<td>Suchtexte</td>
+<td>Suchbegriffe werden Teil der normalen Übersetzungen (ARB, Crowdin), nicht mehr eigene Dateien.</td>
+</tr>
+<tr id="d21">
+<td>D21</td>
+<td>Datenbeschriftungen</td>
+<td>Texte aus Datenlisten (Elemente, Farben, Wetter, UIC, Alphabete …, heute ~560 dynamische Schlüssel) bleiben in ARB. Ein Generator erzeugt je Datenbereich eine typisierte Zuordnung Schlüssel → Text.</td>
+</tr>
+<tr id="d22">
+<td>D22</td>
+<td>Symboltabellen</td>
+<td><code>birkenbihl</code> und <code>ita1_1929</code> (Assets vorhanden, bisher nicht registriert) werden als Symboltabellen aufgenommen (<code>symboltables_birkenbihl</code>, <code>symboltables_ita1_1929</code>).</td>
+</tr>
+<tr id="d23">
+<td>D23</td>
+<td>Ausnahme-Tools</td>
+<td>Alle Tools, die nicht dem Standardschema folgen, werden in der Spezifikation einzeln aufgelistet (ID, Art, Grund, Lösung, Testrezept).</td>
+</tr>
+<tr id="d24">
+<td>D24</td>
+<td>Web-Ansicht</td>
+<td>Wie im Prototyp: Seitenleiste mit Logo, vier Zielen, Tabs-Zähler, Liste "Offene Tools", unten "Menü"; bleibt im Tool sichtbar.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-vom-agenten-festgelegt-bestatigt">3. Vom Agenten festgelegt (bestätigt)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Thema</th>
+<th>Festlegung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="a1">
+<td>A1</td>
+<td>Zwischenablage-Vertrag</td>
+<td>Einzige Fassung: <code>ClipboardService</code> (<code>core/clipboard/</code>, reines Dart) mit <code>ClipboardEntry(id, text, created)</code>, <code>ClipboardAdapter</code> (<code>platform/clipboard/</code>), <code>ClipboardScope</code>, Sheet <code>showGcwClipboardSheet</code>.</td>
+</tr>
+<tr id="a2">
+<td>A2</td>
+<td>Migration Zwischenablage</td>
+<td>Alteinträge <code>{text, created}</code> bekommen beim Import eine ID, Reihenfolge neueste zuerst, Text auf 20 KB gekürzt.</td>
+</tr>
+<tr id="a3">
+<td>A3</td>
+<td>Kontextmenü</td>
+<td>"Zwischenablage…" steht hinter "Einfügen"; fehlt der System-Eintrag "Einfügen", wird es am Ende angehängt.</td>
+</tr>
+<tr id="a4">
+<td>A4</td>
+<td>Fähigkeiten</td>
+<td>Zwei Stufen: <code>requires</code> (Tool zeigt Hinweis statt Inhalt) und <code>optional</code> (Aktion deaktiviert mit Erklärung). Umgesetzt im Rahmen/<code>ui_kit</code>, nie im Tool selbst.</td>
+</tr>
+<tr id="a5">
+<td>A5</td>
+<td>Testeingaben</td>
+<td>Der Harnisch hat je Feldart einen Eingabehelfer (Text, Zahl, Schalter, Auswahl, Datenliste, Datum, Liste, Schlüssel/Wert, Koordinate).</td>
+</tr>
+<tr id="a6">
+<td>A6</td>
+<td>Architekturtests</td>
+<td>Zusätzlich: <code>kIsWeb</code>/<code>defaultTargetPlatform</code>/<code>Platform.is*</code> nur in <code>lib/platform/**</code>; jedes <code>style:</code> ≠ <code>auto</code> braucht <code>// GCW-STYLE: &lt;Grund&gt;</code> in der Vorzeile.</td>
+</tr>
+<tr id="a7">
+<td>A7</td>
+<td>Tool im Rahmen</td>
+<td>Tool-Seiten liegen im Rahmen (Seitenleiste im Web bleibt sichtbar, D24).</td>
+</tr>
+<tr id="a8">
+<td>A8</td>
+<td>Lizenzen</td>
+<td>Die Quellenangaben behalten ihre unterschiedlichen Typen (heute 11). Anzeige: eine Liste, je Eintrag Typ, Titel, Autor, Datum, Quelle, Genehmigung; fehlende Felder entfallen.</td>
+</tr>
+<tr id="a9">
+<td>A9</td>
+<td>Tool-eigene Menüeinträge</td>
+<td>Werden in der Tool-Definition deklariert (<code>menuItems</code>), nicht in der View.</td>
+</tr>
+<tr id="a10">
+<td>A10</td>
+<td>Gruppen mit einem Mitglied</td>
+<td>Werden übersprungen; der Eintrag öffnet direkt das Tool.</td>
+</tr>
+<tr id="a11">
+<td>A11</td>
+<td>Tools ohne Kategorie</td>
+<td>Die Zuordnungsvorschläge der Erstfassung werden übernommen.</td>
+</tr>
+<tr id="a12">
+<td>A12</td>
+<td>Lazy-Loading-Schnitt</td>
+<td>Ein nachladbares Modul je Tool-Modul, Familie und Symboltabellen-Datensatz; Bündelung je Kategorie bleibt als Schalter des Generators.</td>
+</tr>
+<tr id="a13">
+<td>A13</td>
+<td>Datenfarben</td>
+<td>Feste Farbwerte nur für Daten (Farbtabellen, Spielfelder, Karten), markiert mit <code>// GCW-DATA-COLOR</code>. Alles andere aus Theme und Tokens.</td>
+</tr>
+<tr id="a14">
+<td>A14</td>
+<td>Standardwerte</td>
+<td>Verlauf automatisch löschen: aus (einstellbar). Sensible Felder im Verlauf: Schalter, Standard aus. Sicherung: unverschlüsselt. Alte Tabs: nie automatisch schließen. Profilwechsel setzt die Startseite zurück, mit Rückfrage nur, wenn sie angepasst war.</td>
+</tr>
+<tr id="a15">
+<td>A15</td>
+<td>Alias</td>
+<td>Alte Links <code>pi_irrationalnumbers_decimalrange</code> öffnen das Pi-Tool.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-kanonische-namen-fur-alle-kapitel">4. Kanonische Namen (für alle Kapitel)</h2>
+<p>Tool-Beschreibung: <code>ToolField&lt;T&gt;</code>, <code>ToolModel</code>, <code>ToolDefinition&lt;M&gt;</code>, <code>ToolEntry</code>, <code>ToolRegistry</code>, <code>ToolHost</code>, <code>ToolLoader</code>, <code>ToolLink</code>, <code>FormBody</code>/<code>CustomBody</code>, <code>ToolPage</code>, <code>ToolScaffold</code>, <code>ToolCategory</code>, <code>ToolPlacement { catalog, appMenu, linkOnly }</code>, <code>ToolFamily</code>, <code>SelectionGroup</code>, <code>SymbolTableDefinition</code>, <code>Capability</code>.
+Zustand: <code>KeyValueStore</code>, <code>SettingsRepository</code>, <code>ToolStateRepository</code>, <code>HistoryRepository</code>, <code>FavoritesRepository</code>, <code>RecentsRepository</code>, <code>TabsController</code>, <code>ToolDataRepository</code>, <code>AppMetaRepository</code>, <code>*Scope</code>.
+Fehler: <code>AppException</code> (sealed), <code>Result&lt;T&gt;</code> (<code>Ok</code>/<code>Err</code>), <code>ErrorBoundary</code>, <code>ErrorCenter</code>, <code>AppLog</code>, <code>ToolJobController</code>, <code>JobSink</code>.
+Fensterklassen: <code>WindowClass { compact (&lt; 600 dp), medium (&lt; 1100 dp, Vorschlag), expanded }</code>.
+Lokale Routenparameter: <code>_tab</code>, <code>_resume</code> (Präfix <code>_</code> für Feld-IDs verboten).
+Widgets: Präfix <code>Gcw</code>, Funktionen <code>showGcw…</code>, Ablage <code>lib/ui_kit/&lt;kategorie&gt;/gcw_&lt;name&gt;.dart</code>.</p>
+    <nav class="pager" aria-label="Seitenfolge"><a class="prev" href="spec-10a-test-rezepte.html" rel="prev"><small>Zurück</small><span>10a · Testrezepte für Ausnahme-Tools</span></a><a class="next" href="spec-ai-offen.html" rel="next"><small>Weiter</small><span>ai/ Offene Punkte und Spike</span></a></nav>
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="assets/handbuch.js"></script>
+</body>
+</html>

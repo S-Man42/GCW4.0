@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web und Plattform · GC Wizard Handbuch</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="assets/handbuch.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="index.html">GC Wizard Handbuch</a>
+  <a class="proto" href="https://s-man42.de/gcwizard/ui/prototyp/gcw-paper-prototype.html" target="_blank" rel="noopener">Prototyp (führend) <span aria-hidden="true">↗</span></a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <p class="nav-switch"><a href="index.html">← Handbuch</a></p><p class="nav-title">Spezifikation (Anforderungen)</p><ul class="pages"><li><a href="spec-readme.html">GC Wizard – Spezifikation der Neuentwicklung</a></li><li><a href="spec-01-architektur.html">Architektur</a></li><li><a href="spec-02-theme-schrift-sprache.html">Theme, Schrift, Sprache</a></li><li><a href="spec-03-framework.html">Framework: der Vertrag für Tools</a></li><li><a href="spec-04-ui-kit.html">UI-Kit (lib/uikit/)</a></li><li><a href="spec-04a-ui-kit-abloese.html">04a · UI-Kit: Ablöse der Altklassen</a></li><li><a href="spec-05-app-rahmen.html">App-Rahmen</a></li><li><a href="spec-06-zustand.html">Zustand, Verlauf und Speicher</a></li><li><a href="spec-07-fehler.html">Fehlerbehandlung</a></li><li class="current"><a href="spec-08-web-und-plattform.html" aria-current="page">Web und Plattform</a><ul class="subtoc" aria-label="Auf dieser Seite"><li class="l2"><a href="#1-teilen-link-d10">1. Teilen-Link (D10)</a></li><li class="l2"><a href="#2-app-links-android-und-universal-links-ios">2. App Links (Android) und Universal Links (iOS)</a></li><li class="l3"><a href="#21-android">2.1 Android</a></li><li class="l3"><a href="#22-ios">2.2 iOS</a></li><li class="l3"><a href="#23-test">2.3 Test</a></li><li class="l2"><a href="#3-web-build">3. Web-Build</a></li><li class="l3"><a href="#31-url-strategie-und-server">3.1 URL-Strategie und Server</a></li><li class="l3"><a href="#32-build-befehle">3.2 Build-Befehle</a></li><li class="l3"><a href="#33-indexhtml-umschreibung-alter-hash-links-manifestjson">3.3 index.html, Umschreibung alter Hash-Links, manifest.json</a></li><li class="l2"><a href="#4-lazy-loading-build-und-messung-d11">4. Lazy-Loading: Build und Messung (D11)</a></li><li class="l2"><a href="#5-plattformadapter">5. Plattformadapter</a></li><li class="l2"><a href="#6-plattformdateien">6. Plattformdateien</a></li><li class="l3"><a href="#61-android">6.1 Android</a></li><li class="l3"><a href="#62-ios">6.2 iOS</a></li><li class="l3"><a href="#63-lokalisierungen-und-icons">6.3 Lokalisierungen und Icons</a></li><li class="l3"><a href="#64-netz">6.4 Netz</a></li><li class="l2"><a href="#7-web-unterschiede-je-fahigkeit">7. Web-Unterschiede je Fähigkeit</a></li><li class="l2"><a href="#8-kontextmenu-sperre-und-zwischenablage-im-web">8. Kontextmenü-Sperre und Zwischenablage im Web</a></li><li class="l2"><a href="#9-sonderfalle">9. Sonderfälle</a></li><li class="l2"><a href="#10-abnahme">10. Abnahme</a></li></ul></li><li><a href="spec-09-tools.html">Tools</a></li><li><a href="spec-09a-ausnahmen.html">09a · Ausnahme-Tools</a></li><li><a href="spec-09b-familien-und-gruppen.html">09b · Familien und Auswahlgruppen</a></li><li><a href="spec-10-tests.html">Tests</a></li><li><a href="spec-10a-test-rezepte.html">10a · Testrezepte für Ausnahme-Tools</a></li><li><a href="spec-ai-entscheidungen.html">ai/ Entscheidungen (verbindlich)</a></li><li><a href="spec-ai-offen.html">ai/ Offene Punkte und Spike</a></li><li><a href="spec-ai-arbeitsregeln.html">ai/ Arbeitsregeln für AI-Agenten</a></li><li><a href="spec-ai-kapitelvorlage.html">ai/ Vorlage für Kapitel der Spezifikation</a></li><li><a href="spec-ai-daten-und-skripte.html">ai/ Daten und Skripte</a></li></ul>
+  </nav>
+  <main id="inhalt" class="content">
+    <div class="page-tools" role="group" aria-label="Codebeispiele"><button type="button" id="code-open">Code aufklappen</button><button type="button" id="code-close">Code einklappen</button></div>
+    <h1 id="08-web-und-plattform">Web und Plattform</h1>
+<p>Dieses Kapitel legt fest, wie dieselbe UI als Web-Seite und als App (Android, iOS) läuft: Teilen-Link, App Links, Web-Build, Lazy-Loading im Build, Plattformadapter, Plattformdateien und die Unterschiede des Webs je Fähigkeit.
+Gilt für: <code>web/</code>, <code>android/</code>, <code>ios/</code>, <code>lib/platform/</code>, Build- und Hosting-Konfiguration.
+Hängt ab von: <a class="spec" href="spec-03-framework.html"><code>03-framework.md</code></a> (<code>ToolLink</code>, Router, <code>ToolEntry</code>, <code>Capability</code>), <a class="spec" href="spec-06-zustand.html"><code>06-zustand.md</code></a> (<code>ClipboardService</code>, Speicher), <a class="spec" href="spec-07-fehler.html"><code>07-fehler.md</code></a> (<code>AppException</code>, Jobs), <a class="spec" href="spec-02-theme-schrift-sprache.html"><code>02-theme-schrift-sprache.md</code></a> (Sprachliste D1).</p>
+<h2 id="1-teilen-link-d10">1. Teilen-Link (D10)</h2>
+<p>Ein Link <code>https://gcwizard.net/tool/&lt;id&gt;?&lt;feld&gt;=&lt;wert&gt;&amp;…</code> öffnet im Web das Tool mit vorausgefüllten Eingaben. Ist die App installiert, öffnet derselbe Link die App an dieser Stelle.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WEB-1</td>
+<td>Es gibt ein Linkformat für alles: <code>https://gcwizard.net/tool/&lt;id&gt;?&lt;feld-id&gt;=&lt;wert&gt;&amp;…</code>. Die Adresse entsteht als <code>AppLinks.webBase</code> (<code>https://gcwizard.net</code>) plus <code>ToolLink.encode</code> (<a class="spec" href="spec-03-framework.html#11-toollink"><code>03-framework.md §11</a></code>).</td>
+</tr>
+<tr>
+<td>WEB-2</td>
+<td>"Teilen" (<code>ToolScaffold</code>) und "Link kopieren" (Tool-Menü) erzeugen in App <strong>und</strong> Web immer diese https-Adresse. Es gibt kein eigenes Schema (<code>gcwizard://</code>), weil nur https-Links ohne App im Browser weiterfunktionieren.</td>
+</tr>
+<tr>
+<td>WEB-3</td>
+<td>Im Link stehen nur Felder mit <code>shareable &amp;&amp; !sensitive &amp;&amp; !isDefault</code>. Ungültige Werte fallen beim Öffnen auf den Standardwert, ein unbekannter Parameter ändert nichts.</td>
+</tr>
+<tr>
+<td>WEB-4</td>
+<td>Lokale Parameter (<code>_tab</code>, <code>_resume</code>) kommen nie in einen geteilten Link.</td>
+</tr>
+<tr>
+<td>WEB-5</td>
+<td>Tools mit abgeleitetem Ergebnis (Getter, der Regelfall) zeigen das Ergebnis beim Öffnen sofort.</td>
+</tr>
+<tr>
+<td>WEB-6</td>
+<td>Job-Tools (<code>ToolJobController</code>, lange Läufe wie Brute-Force) starten beim Öffnen per Link <strong>nicht</strong> automatisch. Die Eingaben sind gefüllt, der Startknopf hat den Fokus. Ein Link löst keine minutenlange Rechnung auf fremden Geräten aus.</td>
+</tr>
+<tr>
+<td>WEB-7</td>
+<td><code>ToolLink.encode</code> kürzt nie. Ist die Adresse länger als 8 000 Zeichen, bietet das Teilen-Sheet zusätzlich "Link ohne Eingaben" (<code>encode(withInputs: false)</code>) mit einem Hinweis an.</td>
+</tr>
+<tr>
+<td>WEB-8</td>
+<td>App Links und Universal Links gelten nur für den Pfad <code>/tool/*</code>. Pfade ohne <code>/tool</code> (<code>/&lt;alias&gt;</code>) und Hash-Links öffnen die Web-Version, die umleitet.</td>
+</tr>
+<tr>
+<td>WEB-9</td>
+<td>Wo die Plattform keine Teilen-Funktion hat (Web ohne Web Share API; Capability <code>share</code>), kopiert "Teilen" den Link.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Verhalten je Situation:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Was passiert</th>
+<th>Mechanismus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Web, Link aufgerufen</td>
+<td>Seite lädt, Router öffnet <code>/tool/&lt;id&gt;</code>, das Tool-Modul wird nachgeladen, Felder werden aus der Query gefüllt, berechnete Ergebnisse erscheinen sofort. Ohne Willkommensseite; "Zurück" führt nach <code>/</code>.</td>
+<td>Pfad-URL-Strategie, SPA-Rewrite auf <code>index.html</code>, <code>ToolLoader</code> → <code>ToolHost(initial: query)</code></td>
+</tr>
+<tr>
+<td>Android, App installiert</td>
+<td>Die App öffnet direkt das Tool mit Eingaben.</td>
+<td>Android App Links (§2.1)</td>
+</tr>
+<tr>
+<td>iOS/iPadOS, App installiert</td>
+<td>Wie Android.</td>
+<td>Universal Links (§2.2)</td>
+</tr>
+<tr>
+<td>App läuft schon</td>
+<td>Der Link öffnet das Tool. Die bisherige Ansicht speichert vorher ihren Stand (<code>ToolHost.dispose</code>, nur wenn geändert; ein Tab committet dabei nichts). Der Link öffnet <strong>keinen Tab</strong> und überschreibt <code>last</code> erst nach der ersten Änderung.</td>
+<td>Der Router ersetzt die Seiten bei neuem Deep Link (Spike <a class="spec dec" href="spec-ai-offen.html#s6">S6</a>)</td>
+</tr>
+<tr>
+<td>App nicht installiert</td>
+<td>Der Browser öffnet die Web-Version.</td>
+<td>Standardverhalten von https-Links</td>
+</tr>
+<tr>
+<td>Alter Hash-Link <code>https://gcwizard.net/#/&lt;id&gt;?…</code></td>
+<td>Öffnet <strong>immer</strong> die Web-Version (der Teil nach <code>#</code> geht nicht an App Links/Universal Links). <code>index.html</code> schreibt auf <code>/tool/&lt;id&gt;?…</code> bzw. <code>/&lt;id&gt;?…</code> um, der Router leitet weiter.</td>
+<td>§3.3</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="web-10">
+<td>WEB-10</td>
+<td>Bei laufender App ist der Link kein Tab und kein "Fortsetzen". Er öffnet einen Host ohne Tab mit <code>initial</code>. Offene Tabs bleiben unverändert in der Liste; <code>last</code> des Tools bleibt, bis der Nutzer im verlinkten Stand etwas ändert.</td>
+</tr>
+<tr id="web-11">
+<td>WEB-11</td>
+<td>Öffnen aus In-App-Browsern (Messenger), das Verhalten bei laufender App auf iOS im Detail und die Linklänge in Messengern werden auf Geräten geprüft (Spike <a class="spec dec" href="spec-ai-offen.html#s6">S6</a>). Rückfall: der Link öffnet das Web; App-Banner.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-app-links-android-und-universal-links-ios">2. App Links (Android) und Universal Links (iOS)</h2>
+<p>Die Domain <code>gcwizard.net</code> muss zwei Dateien ausliefern, die App trägt Intent-Filter bzw. Entitlements. Bis dahin öffnen Teilen-Links in der App nichts (heute ohne Intent-Filter und ohne Associated Domains).</p>
+<h3 id="21-android">2.1 Android</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="web-12">
+<td>WEB-12</td>
+<td><code>AndroidManifest.xml</code> enthält in der Haupt-<code>&lt;activity&gt;</code> einen <code>intent-filter</code> mit <code>android:autoVerify="true"</code>, Action <code>android.intent.action.VIEW</code>, Kategorien <code>DEFAULT</code> und <code>BROWSABLE</code> und <code>data</code> mit <code>scheme="https"</code>, <code>host="gcwizard.net"</code>, <code>pathPrefix="/tool/"</code>. Die bestehenden Filter <code>MAIN</code>/<code>LAUNCHER</code> und <code>PROCESS_TEXT</code> und <code>launchMode="singleTop"</code> bleiben.</td>
+</tr>
+<tr id="web-13">
+<td>WEB-13</td>
+<td>Die Activity trägt <code>&lt;meta-data android:name="flutter_deeplinking_enabled" android:value="true"/&gt;</code> (Spike <a class="spec dec" href="spec-ai-offen.html#s6">S6</a>: ob nötig).</td>
+</tr>
+<tr id="web-14">
+<td>WEB-14</td>
+<td><code>https://gcwizard.net/.well-known/assetlinks.json</code> enthält ein Array mit einem Objekt: <code>relation</code> <code>["delegate_permission/common.handle_all_urls"]</code> und <code>target</code> mit <code>namespace</code> <code>android_app</code>, <code>package_name</code> und <code>sha256_cert_fingerprints</code>.</td>
+</tr>
+<tr id="web-15">
+<td>WEB-15</td>
+<td><code>package_name</code> ist die Anwendungs-ID <code>de.sman42.gc_wizard</code> (<a class="spec dec" href="spec-ai-entscheidungen.html#d3">D3</a>). Der Fingerabdruck ist der des <strong>App-Signaturschlüssels</strong> der Play-Console (Google signiert die App; der Upload-Schlüssel ist nicht der Signaturschlüssel), alternativ per <code>keytool</code>.</td>
+</tr>
+<tr id="web-16">
+<td>WEB-16</td>
+<td>Release-Builds ignorieren Intent-Extras wie <code>route</code>. Normales Deep-Linking über die URL bleibt unberührt.</td>
+</tr>
+</tbody>
+</table></div>
+<details class="code" open><summary><span class="code-lang">Code (xml)</span> <span class="code-sep">·</span> <span class="code-hint">android/app/src/main/AndroidManifest.xml, inside &lt;activity&gt; — Entwurf</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-xml hl"><span class="cm">&lt;!-- android/app/src/main/AndroidManifest.xml, inside &lt;activity&gt; — Entwurf --&gt;</span>
+<span class="nt">&lt;meta-data</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"flutter_deeplinking_enabled"</span><span class="w"> </span><span class="na">android:value=</span><span class="s">"true"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;intent-filter</span><span class="w"> </span><span class="na">android:autoVerify=</span><span class="s">"true"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;action</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.intent.action.VIEW"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;category</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.intent.category.DEFAULT"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;category</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.intent.category.BROWSABLE"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;data</span><span class="w"> </span><span class="na">android:scheme=</span><span class="s">"https"</span><span class="w"> </span><span class="na">android:host=</span><span class="s">"gcwizard.net"</span><span class="w"> </span><span class="na">android:pathPrefix=</span><span class="s">"/tool/"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/intent-filter&gt;</span></code></pre></div></details>
+<details class="code" open><summary><span class="code-lang">Code (json)</span> <span class="code-sep">·</span> <span class="code-hint">https://gcwizard.net/.well-known/assetlinks.json — Entwurf, Platzhalter in spitzen Klammer…</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-json hl"><span class="c1">// https://gcwizard.net/.well-known/assetlinks.json — Entwurf, Platzhalter in spitzen Klammern ersetzen</span>
+<span class="p">[</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"relation"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"delegate_permission/common.handle_all_urls"</span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"target"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"namespace"</span><span class="p">:</span><span class="w"> </span><span class="s2">"android_app"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"package_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;package_name&gt;"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"sha256_cert_fingerprints"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"&lt;sha256-fingerprint-of-the-signing-key&gt;"</span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">]</span></code></pre></div></details>
+<h3 id="22-ios">2.2 iOS</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="web-17">
+<td>WEB-17</td>
+<td><code>ios/Runner/Runner.entitlements</code> enthält <code>com.apple.developer.associated-domains</code> mit <code>applinks:gcwizard.net</code>.</td>
+</tr>
+<tr id="web-18">
+<td>WEB-18</td>
+<td><code>https://gcwizard.net/.well-known/apple-app-site-association</code> (<strong>ohne</strong> Endung <code>.json</code>) enthält <code>applinks.details[]</code> mit <code>appIDs</code> (<code>["&lt;teamid&gt;.&lt;bundleid&gt;"]</code>) und <code>components</code> (<code>[{"/": "/tool/*"}]</code>).</td>
+</tr>
+<tr id="web-19">
+<td>WEB-19</td>
+<td><code>&lt;bundleid&gt;</code> ist die Bundle-ID der App (D3, unverändert). <code>&lt;teamid&gt;</code> und der Fingerabdruck aus WEB-15 liegen beim Maintainer (Apple-Developer-Konto, Play-Console).</td>
+</tr>
+<tr id="web-20">
+<td>WEB-20</td>
+<td>Content-Type und Kopfzeilen der beiden Server-Dateien werden beim Hosting geprüft (Spike <a class="spec dec" href="spec-ai-offen.html#s6">S6</a>).</td>
+</tr>
+</tbody>
+</table></div>
+<details class="code" open><summary><span class="code-lang">Code (xml)</span> <span class="code-sep">·</span> <span class="code-hint">ios/Runner/Runner.entitlements — Entwurf</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-xml hl"><span class="cm">&lt;!-- ios/Runner/Runner.entitlements — Entwurf --&gt;</span>
+<span class="nt">&lt;key&gt;</span>com.apple.developer.associated-domains<span class="nt">&lt;/key&gt;</span>
+<span class="nt">&lt;array&gt;</span>
+<span class="w">  </span><span class="nt">&lt;string&gt;</span>applinks:gcwizard.net<span class="nt">&lt;/string&gt;</span>
+<span class="nt">&lt;/array&gt;</span></code></pre></div></details>
+<details class="code" open><summary><span class="code-lang">Code (json)</span> <span class="code-sep">·</span> <span class="code-hint">https://gcwizard.net/.well-known/apple-app-site-association — Entwurf, Platzhalter ersetze…</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-json hl"><span class="c1">// https://gcwizard.net/.well-known/apple-app-site-association — Entwurf, Platzhalter ersetzen</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="nt">"applinks"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"details"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="nt">"appIDs"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"&lt;teamid&gt;.&lt;bundleid&gt;"</span><span class="p">],</span><span class="w"> </span><span class="nt">"components"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"/"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/tool/*"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div></details>
+<h3 id="23-test">2.3 Test</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="web-21">
+<td>WEB-21</td>
+<td>Android-Test: <code>adb shell am start -a android.intent.action.VIEW -d "https://gcwizard.net/tool/rotation_rot13?input=abc"</code>. Erwartung: Die App öffnet das Tool, das Feld <code>input</code> enthält <code>abc</code>.</td>
+</tr>
+<tr id="web-22">
+<td>WEB-22</td>
+<td>iOS-Test (Simulator): <code>xcrun simctl openurl booted "https://gcwizard.net/tool/rotation_rot13?input=abc"</code>. Erwartung wie Android.</td>
+</tr>
+<tr id="web-23">
+<td>WEB-23</td>
+<td>Die Funktion auf einem echten Gerät mit der echten Domain wird vor der Freigabe geprüft (Spike <a class="spec dec" href="spec-ai-offen.html#s6">S6</a>).</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-web-build">3. Web-Build</h2>
+<h3 id="31-url-strategie-und-server">3.1 URL-Strategie und Server</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="web-24">
+<td>WEB-24</td>
+<td>Die App nutzt die Pfad-URL-Strategie (<code>usePathUrlStrategy()</code> aus <code>flutter_web_plugins</code>), damit <code>/tool/&lt;id&gt;?…</code> funktioniert. Der Aufruf liegt hinter einem bedingten Export (<code>url_strategy_stub.dart</code> leer, <code>url_strategy_web.dart</code> mit <code>if (dart.library.js_interop)</code>) in <code>lib/platform/url_strategy.dart</code> als <code>configureUrlStrategy()</code>.</td>
+</tr>
+<tr id="web-25">
+<td>WEB-25</td>
+<td>Der Server liefert für jede Adresse, die keine Datei ist, <code>index.html</code> (SPA-Rewrite), sonst scheitert <code>/tool/…</code> beim Neuladen. Beispiel nginx: <code>location / { try_files $uri $uri/ /index.html; }</code>. <code>flutter run -d chrome</code> erledigt das selbst.</td>
+</tr>
+<tr id="web-26">
+<td>WEB-26</td>
+<td>Ein Betrieb in einem Unterpfad baut mit <code>--base-href /unterpfad/</code>.</td>
+</tr>
+<tr id="web-27">
+<td>WEB-27</td>
+<td><code>web/</code> wird versioniert. Die Zeile <code>web</code> verschwindet aus <code>.gitignore</code>. Anlegen: <code>flutter create --platforms=web .</code> in einer Kopie, dann <code>index.html</code>, <code>manifest.json</code> und optional <code>flutter_bootstrap.js</code> darüberlegen. Icons liegen in <code>web/icons/</code> und stammen aus <code>assets/logo/</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="32-build-befehle">3.2 Build-Befehle</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="web-28">
+<td>WEB-28</td>
+<td>Web (Wasm mit JS-Rückfall): <code>flutter build web --wasm --no-deprecated-js-interop --web-content-hash --source-maps</code> (Spike <a class="spec dec" href="spec-ai-offen.html#s5">S5</a>: alle Pakete im Wasm-Build).</td>
+</tr>
+<tr id="web-29">
+<td>WEB-29</td>
+<td>Web nur JS: <code>flutter build web --no-wasm-dry-run</code>.</td>
+</tr>
+<tr id="web-30">
+<td>WEB-30</td>
+<td>Dev-Server: <code>flutter run -d chrome --no-deprecated-js-interop</code>. Web-Tests: <code>flutter test --platform chrome --no-deprecated-js-interop</code> (Spike <a class="spec dec" href="spec-ai-offen.html#s4">S4</a>).</td>
+</tr>
+<tr id="web-31">
+<td>WEB-31</td>
+<td><code>--no-deprecated-js-interop</code> lässt den Build früh scheitern, wenn ein Paket <code>dart:html</code>, <code>dart:js</code>, <code>dart:js_util</code> oder <code>package:js</code> nutzt. <code>universal_html</code> ist entfernt (<a class="spec dec" href="spec-ai-entscheidungen.html#d2">D2</a>); stattdessen <code>package:web</code> mit bedingten Importen.</td>
+</tr>
+<tr id="web-32">
+<td>WEB-32</td>
+<td><code>--web-content-hash</code> hängt Hashes an Dateinamen; nach Updates bleibt kein Alt-Cache. Das ganze Verzeichnis <code>build/web</code> wird hochgeladen, auch die Teildateien der verzögerten Bibliotheken. <code>--source-maps</code> liefert lesbare Fehler.</td>
+</tr>
+<tr id="web-33">
+<td>WEB-33</td>
+<td><code>flutter build web --wasm</code> baut Wasm und JS in einem Lauf; JS ist der Rückfall. Chrome und Edge ab Version 137 nutzen Wasm standardmäßig. Safari und Firefox laufen nur mit Opt-in per <code>wasmAllowList</code> in <code>flutter_bootstrap.js</code> (Form der Angabe: Spike <a class="spec dec" href="spec-ai-offen.html#s5">S5</a>).</td>
+</tr>
+<tr id="web-34">
+<td>WEB-34</td>
+<td>Ob Wasm zusätzliche Kopfzeilen (<code>Cross-Origin-Opener-Policy</code>, <code>Cross-Origin-Embedder-Policy</code>) braucht, wird beim Hosting geprüft (Spike <a class="spec dec" href="spec-ai-offen.html#s5">S5</a>).</td>
+</tr>
+<tr id="web-35">
+<td>WEB-35</td>
+<td><code>web/flutter_bootstrap.js</code> ist optional. Ohne Datei erzeugt <code>flutter build web</code> die Standarddatei (JS-Rückfall bei fehlendem WasmGC).</td>
+</tr>
+</tbody>
+</table></div>
+<details class="code" open><summary><span class="code-lang">Code (js)</span> <span class="code-sep">·</span> <span class="code-hint">web/flutter_bootstrap.js — Entwurf, nur nötig für Opt-in von Safari/Firefox (Spike <a class="spec dec" href="spec-ai-offen.html#s5">S5</a>)</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-js hl"><span class="c1">// web/flutter_bootstrap.js — Entwurf, nur nötig für Opt-in von Safari/Firefox (Spike S5)</span>
+<span class="p">{{</span><span class="nx">flutter_js</span><span class="p">}}</span>
+<span class="p">{{</span><span class="nx">flutter_build_config</span><span class="p">}}</span>
+<span class="nx">_flutter</span><span class="p">.</span><span class="nx">loader</span><span class="p">.</span><span class="nx">load</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">config</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// wasmAllowList: { safari: true, firefox: true },</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="p">});</span></code></pre></div></details>
+<h3 id="33-indexhtml-umschreibung-alter-hash-links-manifestjson">3.3 <code>index.html</code>, Umschreibung alter Hash-Links, <code>manifest.json</code></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="web-36">
+<td>WEB-36</td>
+<td><code>web/index.html</code> hat <code>&lt;html lang="en"&gt;</code>, <code>&lt;base href="$FLUTTER_BASE_HREF"&gt;</code>, <code>viewport</code>, <code>description</code> ("GC Wizard: tools for geocaching puzzles, ciphers, coordinates and symbol tables."), <code>theme-color</code> <code>#FF9800</code>, Favicon <code>favicon.png</code>, <code>apple-touch-icon</code> <code>icons/Icon-192.png</code>, <code>manifest.json</code>, Titel <code>GC Wizard</code> und <code>&lt;script src="flutter_bootstrap.js" async&gt;</code>.</td>
+</tr>
+<tr id="web-37">
+<td>WEB-37</td>
+<td>Ein Skript in <code>index.html</code> schreibt <strong>vor dem Start</strong> Hash-Links <code>https://gcwizard.net/#/&lt;id&gt;?&lt;query&gt;</code> per <code>history.replaceState</code> auf die Pfad-URL <code>&lt;base&gt;/&lt;id&gt;?&lt;query&gt;</code> um. Der Router leitet <code>/&lt;id&gt;</code> danach auf <code>/tool/&lt;id&gt;</code> weiter (<a class="spec" href="spec-03-framework.html#122-pfade"><code>03-framework.md §12.2</a></code>).</td>
+</tr>
+<tr id="web-38">
+<td>WEB-38</td>
+<td><code>web/manifest.json</code> hat <code>name</code> und <code>short_name</code> <code>GC Wizard</code>, <code>start_url</code> und <code>scope</code> <code>.</code>, <code>display</code> <code>standalone</code>, <code>background_color</code> <code>#2A2B33</code>, <code>theme_color</code> <code>#FF9800</code>, <code>description</code> "Tools for geocaching puzzles", <code>orientation</code> <code>any</code> und die Icons <code>icons/Icon-192.png</code> (192×192), <code>icons/Icon-512.png</code> (512×512), <code>icons/Icon-maskable-512.png</code> (512×512, <code>purpose: maskable</code>).</td>
+</tr>
+</tbody>
+</table></div>
+<details class="code" open><summary><span class="code-lang">Code (html)</span> <span class="code-sep">·</span> <span class="code-hint">web/index.html — Entwurf</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-html hl"><span class="cm">&lt;!-- web/index.html — Entwurf --&gt;</span>
+<span class="cp">&lt;!DOCTYPE html&gt;</span>
+<span class="p">&lt;</span><span class="nt">html</span> <span class="na">lang</span><span class="o">=</span><span class="s">"en"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">base</span> <span class="na">href</span><span class="o">=</span><span class="s">"$FLUTTER_BASE_HREF"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">"UTF-8"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">name</span><span class="o">=</span><span class="s">"viewport"</span> <span class="na">content</span><span class="o">=</span><span class="s">"width=device-width, initial-scale=1.0"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">name</span><span class="o">=</span><span class="s">"description"</span> <span class="na">content</span><span class="o">=</span><span class="s">"GC Wizard: tools for geocaching puzzles, ciphers, coordinates and symbol tables."</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">name</span><span class="o">=</span><span class="s">"theme-color"</span> <span class="na">content</span><span class="o">=</span><span class="s">"#FF9800"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"icon"</span> <span class="na">type</span><span class="o">=</span><span class="s">"image/png"</span> <span class="na">href</span><span class="o">=</span><span class="s">"favicon.png"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"apple-touch-icon"</span> <span class="na">href</span><span class="o">=</span><span class="s">"icons/Icon-192.png"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"manifest"</span> <span class="na">href</span><span class="o">=</span><span class="s">"manifest.json"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>GC Wizard<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="w">    </span><span class="c1">// Old links: https://gcwizard.net/#/&lt;id&gt;?&lt;query&gt;. Rewrite to a path URL before the app starts.</span>
+<span class="w">    </span><span class="p">(</span><span class="kd">function</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="kd">var</span><span class="w"> </span><span class="nx">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">window</span><span class="p">.</span><span class="nx">location</span><span class="p">.</span><span class="nx">hash</span><span class="p">;</span>
+<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">h</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">h</span><span class="p">.</span><span class="nx">indexOf</span><span class="p">(</span><span class="s1">'#/'</span><span class="p">)</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">var</span><span class="w"> </span><span class="nx">base</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'base'</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">{}).</span><span class="nx">href</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">window</span><span class="p">.</span><span class="nx">location</span><span class="p">.</span><span class="nx">origin</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s1">'/'</span><span class="p">;</span>
+<span class="w">        </span><span class="nb">window</span><span class="p">.</span><span class="nx">history</span><span class="p">.</span><span class="nx">replaceState</span><span class="p">(</span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="s1">''</span><span class="p">,</span><span class="w"> </span><span class="nx">base</span><span class="p">.</span><span class="nx">replace</span><span class="p">(</span><span class="sr">/\/$/</span><span class="p">,</span><span class="w"> </span><span class="s1">''</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">h</span><span class="p">.</span><span class="nx">substring</span><span class="p">(</span><span class="mf">1</span><span class="p">));</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">})();</span>
+<span class="w">  </span><span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">"flutter_bootstrap.js"</span> <span class="na">async</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span></code></pre></div></details>
+<details class="code" open><summary><span class="code-lang">Code (json)</span> <span class="code-sep">·</span> <span class="code-hint">web/manifest.json — Entwurf</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-json hl"><span class="c1">// web/manifest.json — Entwurf</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"GC Wizard"</span><span class="p">,</span><span class="w"> </span><span class="nt">"short_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"GC Wizard"</span><span class="p">,</span><span class="w"> </span><span class="nt">"start_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"."</span><span class="p">,</span><span class="w"> </span><span class="nt">"scope"</span><span class="p">:</span><span class="w"> </span><span class="s2">"."</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"display"</span><span class="p">:</span><span class="w"> </span><span class="s2">"standalone"</span><span class="p">,</span><span class="w"> </span><span class="nt">"background_color"</span><span class="p">:</span><span class="w"> </span><span class="s2">"#2A2B33"</span><span class="p">,</span><span class="w"> </span><span class="nt">"theme_color"</span><span class="p">:</span><span class="w"> </span><span class="s2">"#FF9800"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Tools for geocaching puzzles"</span><span class="p">,</span><span class="w"> </span><span class="nt">"orientation"</span><span class="p">:</span><span class="w"> </span><span class="s2">"any"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"icons"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"src"</span><span class="p">:</span><span class="w"> </span><span class="s2">"icons/Icon-192.png"</span><span class="p">,</span><span class="w"> </span><span class="nt">"sizes"</span><span class="p">:</span><span class="w"> </span><span class="s2">"192x192"</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"image/png"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"src"</span><span class="p">:</span><span class="w"> </span><span class="s2">"icons/Icon-512.png"</span><span class="p">,</span><span class="w"> </span><span class="nt">"sizes"</span><span class="p">:</span><span class="w"> </span><span class="s2">"512x512"</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"image/png"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"src"</span><span class="p">:</span><span class="w"> </span><span class="s2">"icons/Icon-maskable-512.png"</span><span class="p">,</span><span class="w"> </span><span class="nt">"sizes"</span><span class="p">:</span><span class="w"> </span><span class="s2">"512x512"</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"image/png"</span><span class="p">,</span><span class="w"> </span><span class="nt">"purpose"</span><span class="p">:</span><span class="w"> </span><span class="s2">"maskable"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span></code></pre></div></details>
+<h2 id="4-lazy-loading-build-und-messung-d11">4. Lazy-Loading: Build und Messung (D11)</h2>
+<p>Der Vertrag (Kern eager, Tool-Module nachgeladen, <code>ToolEntry</code>, <code>ToolRegistry.load</code>, <code>ToolLoader</code>) steht in <a class="spec" href="spec-03-framework.html#5-toolentry-und-lazy-loading"><code>03-framework.md §5</a></code>. Hier stehen Build und Messung.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="web-39">
+<td>WEB-39</td>
+<td>Der JS-Build liefert <code>main.dart.js</code> plus Teildateien der verzögerten Bibliotheken (<code>deferred as</code> + <code>loadLibrary()</code>). Dateinamen und Anzahl der Teile sind nicht festgelegt.</td>
+</tr>
+<tr id="web-40">
+<td>WEB-40</td>
+<td>Der Wasm-Build teilt mit dem Dart-Schalter <code>--enable-deferred-loading</code> in <code>*_module&lt;id&gt;.wasm</code> (Standard: aus). Ob <code>flutter build web --wasm</code> den Schalter setzt oder durchreicht, wird geprüft (Spike <a class="spec dec" href="spec-ai-offen.html#s5">S5</a>). Rückfall: Web-Build als JS mit Aufteilung, Wasm ohne.</td>
+</tr>
+<tr id="web-41">
+<td>WEB-41</td>
+<td>Android-Release baut verzögerte Bibliotheken ohne Play-Feature-Module im Basismodul (Spike <a class="spec dec" href="spec-ai-offen.html#s9">S9</a>). Rückfall: der Generator erzeugt für Android normale Importe. iOS kennt kein verzögertes Laden; <code>loadLibrary</code> endet sofort.</td>
+</tr>
+<tr id="web-42">
+<td>WEB-42</td>
+<td><code>l10n.yaml</code> setzt <code>use-deferred-loading: true</code> (nur Web, Sprachen werden einzeln geladen). Wirkung bei ~8 000 Schlüsseln je Sprache: Spike <a class="spec dec" href="spec-ai-offen.html#s3">S3</a>.</td>
+</tr>
+<tr id="web-43">
+<td>WEB-43</td>
+<td>Die Teildateien liegen im selben Ordner wie <code>main.dart.js</code> und werden mit hochgeladen (WEB-32). Fehlt eine Teildatei, liefert der SPA-Rewrite (WEB-25) <code>index.html</code> statt JavaScript. Das darf kein Absturz sein, sondern erscheint als Ladefehler im Toolbereich (<a class="spec" href="spec-03-framework.html#10-toolloader"><code>03-framework.md §10</a></code> <a class="spec req" href="spec-03-framework.html#fw-154">FW-154</a>). Geprüft wird das mit gelöschter Teildatei (Spike <a class="spec dec" href="spec-ai-offen.html#s5">S5</a>).</td>
+</tr>
+<tr id="web-44">
+<td>WEB-44</td>
+<td>Vor der Freigabe der Aufteilung wird je Variante gemessen: (a) eine Datei ohne <code>deferred</code>, (b) eine verzögerte Bibliothek je Tool/Familie/Symboltabellen-Datensatz, (c) je Kategorie gebündelt (Spike <a class="spec dec" href="spec-ai-offen.html#s8">S8</a>).</td>
+</tr>
+<tr id="web-45">
+<td>WEB-45</td>
+<td>Messwerte: Größe <code>build/web/main.dart.js</code> (und Summe aller Teile, Anzahl der Teile); Zeit bis zum ersten Bild, kalt (leerer Cache) für <code>/</code> und für <code>/tool/rotation_rot13?input=abc</code> (zusätzlich: Zeit, bis das Feld gefüllt und das Ergebnis sichtbar ist); Zeit bis zum ersten Bild, warm.</td>
+</tr>
+<tr id="web-46">
+<td>WEB-46</td>
+<td>Ziel und Budget legt der Spike fest. Das CI-Skript <code>tool/bundle_report.dart</code> protokolliert die Größen und vergleicht danach gegen das Budget.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Messtabelle (Ergebnisse trägt der Spike ein):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Messwert</th>
+<th>Wie</th>
+<th>Variante a</th>
+<th>Variante b</th>
+<th>Variante c</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>main.dart.js</code> und Summe der Teile</td>
+<td>Dateigröße nach dem Build</td>
+<td>offen</td>
+<td>offen</td>
+<td>offen</td>
+</tr>
+<tr>
+<td>Erstes Bild kalt, <code>/</code></td>
+<td>Chrome DevTools Performance oder Lighthouse</td>
+<td>offen</td>
+<td>offen</td>
+<td>offen</td>
+</tr>
+<tr>
+<td>Erstes Bild kalt, <code>/tool/rotation_rot13?input=abc</code></td>
+<td>wie oben</td>
+<td>offen</td>
+<td>offen</td>
+<td>offen</td>
+</tr>
+<tr>
+<td>Erstes Bild warm</td>
+<td>wie oben</td>
+<td>offen</td>
+<td>offen</td>
+<td>offen</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-plattformadapter">5. Plattformadapter</h2>
+<p>Tools und <code>ui_kit</code> sehen nur Schnittstellen aus <code>lib/platform/adapters/</code>. Plattformpakete (Klasse a, <a class="spec" href="spec-01-architektur.html#22-paketliste"><code>01-architektur.md §2.2</a></code>) werden nur in den Implementierungen importiert.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="web-47">
+<td>WEB-47</td>
+<td>Adapter erreicht man über <code>AppServicesScope.of(context).adapters</code> (D14: kein <code>PlatformScope</code>).</td>
+</tr>
+<tr id="web-48">
+<td>WEB-48</td>
+<td><code>PlatformAdapters</code> bündelt <code>files</code>, <code>audio</code>, <code>clipboard</code>, <code>share</code>, <code>urls</code>, <code>location</code>, <code>map</code>. <code>PlatformAdapters.unsupported()</code> ist der Standard von <code>AppServices.forTest</code>: jeder Aufruf wirft <code>UnsupportedError('adapter not faked')</code>, damit ein Test, der einen Adapter ohne Fake erreicht, laut scheitert.</td>
+</tr>
+<tr id="web-49">
+<td>WEB-49</td>
+<td><code>PlatformAdapters.fake(...)</code> und die <code>Fake*</code>-Klassen liegen in <code>test/adapters/</code> (<a class="spec" href="spec-10-tests.html#47-fakes-der-adapter"><code>10-tests.md §4.7</a></code>) und bauen genau auf diesen Signaturen auf; es gibt keine zweite Definition.</td>
+</tr>
+<tr id="web-50">
+<td>WEB-50</td>
+<td>Der Adapter-Bündel wird über einen bedingten Export gewählt: <code>lib/platform/adapters/adapters_factory.dart</code> exportiert <code>adapters_io.dart</code> und, mit <code>if (dart.library.js_interop)</code>, <code>adapters_web.dart</code>. Beide definieren <code>PlatformAdapters createPlatformAdapters()</code>. Dasselbe Muster gilt für <code>capabilities_factory.dart</code> mit <code>PlatformCapabilities createPlatformCapabilities()</code>.</td>
+</tr>
+<tr id="web-51">
+<td>WEB-51</td>
+<td><code>PlatformCapabilities</code> (<a class="spec" href="spec-03-framework.html#13-capability-und-fahigkeitsstufen"><code>03-framework.md §13</a></code>) ist die Auskunft, die Adapter sind die Ausführung. Jede Fähigkeit hat einen Adapter-Eintrag.</td>
+</tr>
+<tr id="web-52">
+<td>WEB-52</td>
+<td><code>kIsWeb</code>, <code>defaultTargetPlatform</code> und <code>Platform.is*</code> stehen nur in <code>lib/platform/**</code> (<a class="spec dec" href="spec-ai-entscheidungen.html#a6">A6</a>). Der Web-Zweig des Starts (z. B. <code>BrowserContextMenu.disableContextMenu()</code>) liegt hinter einer bedingt importierten Funktion in <code>lib/platform/</code>.</td>
+</tr>
+<tr id="web-53">
+<td>WEB-53</td>
+<td><code>files</code>: <code>pick({extensions})</code> liefert <code>null</code> bei Abbruch; <code>pickMany</code>; <code>save(name, bytes, {mime})</code> liefert <code>true</code> bei Speichern (App) bzw. gestartetem Download (Web). Fehler: <code>AppIoException(IoKind.permission/file)</code>. <code>PickedFile</code> trägt <code>name</code>, <code>bytes</code>, <code>mime</code>, nie einen Pfad. Pakete: <code>file_picker</code>, <code>file_picker_writable</code> (nur App).</td>
+</tr>
+<tr id="web-54">
+<td>WEB-54</td>
+<td><code>audio</code>: <code>play(bytes, {mime})</code>, <code>stop()</code>, <code>position</code> (Stream), <code>duration</code>. Pakete: <code>audioplayers</code>, <code>flutter_midi_engine</code>, <code>flutter_dtmf</code>, <code>audio_decoder</code>. Im Web entfallen <code>file_picker_writable</code>; MIDI und DTMF werden per WebAudio-Synthese in <code>logic/</code> erzeugt (kein Paket).</td>
+</tr>
+<tr id="web-55">
+<td>WEB-55</td>
+<td><code>clipboard</code> (<code>ClipboardAdapter</code>, <code>platform/clipboard/</code>): <code>write(text)</code> und <code>read()</code>. Im Web liest <code>read()</code> nur nach einer Nutzergeste. Das Kopieren aus <code>GcwResult</code> schreibt über diesen Adapter und fügt den Text dem Zwischenablage-Verlauf hinzu (<code>ClipboardService</code>, <a class="spec" href="spec-06-zustand.html#103-zwischenablage-d7-a1-a2"><code>06-zustand.md §10.3</a></code>).</td>
+</tr>
+<tr id="web-56">
+<td>WEB-56</td>
+<td><code>share</code>: <code>shareText(text, {subject})</code>. Web: <code>navigator.share</code> (nur Mobilgeräte), sonst Link kopieren (WEB-9).</td>
+</tr>
+<tr id="web-57">
+<td>WEB-57</td>
+<td><code>urls</code>: <code>open(Uri)</code> über <code>url_launcher</code>; liefert <code>false</code>, wenn nichts geöffnet wurde.</td>
+</tr>
+<tr id="web-58">
+<td>WEB-58</td>
+<td><code>location</code>: <code>current()</code> liefert <code>({double lat, double lon})?</code> (<code>null</code> = nicht verfügbar) und wirft <code>AppIoException(IoKind.permission)</code> bei Ablehnung. Pakete: <code>location</code>, <code>permission_handler</code>. Im Web über die Browser-API.</td>
+</tr>
+<tr id="web-59">
+<td>WEB-59</td>
+<td><code>map</code>: <code>build(context, MapSurfaceController)</code> liefert das Kartenwidget. Das Tool besitzt die Daten (<code>MapRequest</code> in <code>logic/</code>), der Adapter zeichnet und meldet Gesten. Pakete: <code>flutter_map</code>, <code>latlong2</code>, <code>proj4dart</code>, <code>flutter_map_marker_popup</code>.</td>
+</tr>
+<tr id="web-60">
+<td>WEB-60</td>
+<td><code>info</code>: <code>AppInfo</code> (<code>lib/platform/info/app_info.dart</code>, <code>package_info_plus</code>) trägt <code>appName</code>, <code>packageName</code>, <code>version</code>, <code>buildNumber</code>, <code>platform</code> (<code>android</code>, <code>ios</code>, <code>web-js</code> oder <code>web-wasm</code>), <code>showSupportHints</code> und <code>localeTag</code>. <code>AppInfo.load</code> liefert bei Fehler <code>AppInfo.unknown</code> und meldet den Fehler. Im Web ist <code>appName</code> fest <code>GC Wizard</code>; <code>showSupportHints</code> ist <code>!web &amp;&amp; !gold</code>. <code>AppInfo</code> gehört zu <code>AppServices</code>, nicht zu <code>PlatformAdapters</code>.</td>
+</tr>
+<tr id="web-61">
+<td>WEB-61</td>
+<td><code>compute</code>: Rechenläufe, die länger als eine Bildzeit dauern können, laufen über <code>startJob&lt;I, O&gt;(JobTask&lt;I, O&gt;, I, {Duration? timeout, required onProgress})</code> mit <code>RunningJob&lt;O&gt;{Future&lt;Result&lt;O&gt;&gt; result; void cancel()}</code> (<a class="spec" href="spec-07-fehler.html#11-jobs"><code>07-fehler.md §11</a></code>). Auswahl per bedingtem Import (<code>job_runner_io.dart</code> / <code>job_runner_web.dart</code>). App: <code>Isolate.spawn</code>, Abbruch hart (Isolate beenden). Web: kein Isolate, kooperativ auf der Event-Loop; die Logik ruft <code>await sink.checkpoint()</code> mindestens alle 1024 Iterationen, der Läufer gibt nach einer Arbeitsscheibe von etwa 8 ms die Kontrolle ab (Spike <a class="spec dec" href="spec-ai-offen.html#s15">S15</a>). Flutters <code>compute()</code> wird nicht verwendet. <code>compute</code> gehört nicht zu <code>PlatformAdapters</code>.</td>
+</tr>
+<tr id="web-62">
+<td>WEB-62</td>
+<td><code>r_scan</code> (QR aus Bild, kein Kamerascan) liegt hinter <code>platform/scan/</code>, <code>unrar_file</code> hinter <code>platform/archive/</code>. <code>device_info_plus</code> und <code>package_info_plus</code> liegen in <code>platform/info/</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<details class="code" open><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">lib/platform/adapters/adapters.dart — Entwurf</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// lib/platform/adapters/adapters.dart — Entwurf</span>
+<span class="kd">final</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">PickedFile</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">PickedFile</span><span class="p">({</span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">bytes</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">mime</span><span class="p">});</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">Uint8List</span><span class="w"> </span><span class="n">bytes</span><span class="p">;</span><span class="w">        </span><span class="c1">// never a path: the web build has none</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="kt">String</span><span class="o">?</span><span class="w"> </span><span class="n">mime</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kd">abstract</span><span class="w"> </span><span class="n">interface</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">FileAdapter</span><span class="w"> </span><span class="p">{</span><span class="w">                       </span><span class="c1">// platform/files/</span>
+<span class="w">  </span><span class="n">Future</span><span class="o">&lt;</span><span class="n">PickedFile</span><span class="o">?&gt;</span><span class="w"> </span><span class="n">pick</span><span class="p">({</span><span class="n">List</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">extensions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">[]});</span><span class="w">          </span><span class="c1">// null = cancelled</span>
+<span class="w">  </span><span class="n">Future</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&lt;</span><span class="n">PickedFile</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">pickMany</span><span class="p">({</span><span class="n">List</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">extensions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">[]});</span>
+<span class="w">  </span><span class="n">Future</span><span class="o">&lt;</span><span class="kt">bool</span><span class="o">&gt;</span><span class="w"> </span><span class="n">save</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">Uint8List</span><span class="w"> </span><span class="n">bytes</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="kt">String</span><span class="o">?</span><span class="w"> </span><span class="n">mime</span><span class="p">});</span><span class="w">         </span><span class="c1">// true = saved (app) / download started (web)</span>
+<span class="p">}</span>
+<span class="kd">abstract</span><span class="w"> </span><span class="n">interface</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">AudioAdapter</span><span class="w"> </span><span class="p">{</span><span class="w">                      </span><span class="c1">// platform/audio/</span>
+<span class="w">  </span><span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">play</span><span class="p">(</span><span class="n">Uint8List</span><span class="w"> </span><span class="n">bytes</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="kt">String</span><span class="o">?</span><span class="w"> </span><span class="n">mime</span><span class="p">});</span>
+<span class="w">  </span><span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">stop</span><span class="p">();</span>
+<span class="w">  </span><span class="n">Stream</span><span class="o">&lt;</span><span class="n">Duration</span><span class="o">&gt;</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">position</span><span class="p">;</span>
+<span class="w">  </span><span class="n">Duration</span><span class="o">?</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">duration</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="kd">abstract</span><span class="w"> </span><span class="n">interface</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">ClipboardAdapter</span><span class="w"> </span><span class="p">{</span><span class="w">                  </span><span class="c1">// platform/clipboard/; web: read only after a user gesture</span>
+<span class="w">  </span><span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">write</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">text</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Future</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">?&gt;</span><span class="w"> </span><span class="n">read</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="kd">abstract</span><span class="w"> </span><span class="n">interface</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">ShareAdapter</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">shareText</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="kt">String</span><span class="o">?</span><span class="w"> </span><span class="n">subject</span><span class="p">});</span>
+<span class="p">}</span>
+<span class="kd">abstract</span><span class="w"> </span><span class="n">interface</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">UrlAdapter</span><span class="w"> </span><span class="p">{</span><span class="w">                        </span><span class="c1">// url_launcher</span>
+<span class="w">  </span><span class="n">Future</span><span class="o">&lt;</span><span class="kt">bool</span><span class="o">&gt;</span><span class="w"> </span><span class="n">open</span><span class="p">(</span><span class="n">Uri</span><span class="w"> </span><span class="n">uri</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="kd">abstract</span><span class="w"> </span><span class="n">interface</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">LocationAdapter</span><span class="w"> </span><span class="p">{</span><span class="w">                   </span><span class="c1">// platform/location/</span>
+<span class="w">  </span><span class="n">Future</span><span class="o">&lt;</span><span class="p">({</span><span class="kt">double</span><span class="w"> </span><span class="n">lat</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">lon</span><span class="p">})</span><span class="o">?&gt;</span><span class="w"> </span><span class="n">current</span><span class="p">();</span><span class="w">             </span><span class="c1">// null = unavailable; throws AppIoException(permission) when denied</span>
+<span class="p">}</span>
+<span class="kd">abstract</span><span class="w"> </span><span class="n">interface</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">MapAdapter</span><span class="w"> </span><span class="p">{</span><span class="w">                        </span><span class="c1">// platform/map/</span>
+<span class="w">  </span><span class="n">Widget</span><span class="w"> </span><span class="n">build</span><span class="p">(</span><span class="n">BuildContext</span><span class="w"> </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">MapSurfaceController</span><span class="w"> </span><span class="n">controller</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kd">final</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">PlatformAdapters</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">PlatformAdapters</span><span class="p">({</span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">files</span><span class="p">,</span><span class="w"> </span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">audio</span><span class="p">,</span><span class="w"> </span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">clipboard</span><span class="p">,</span><span class="w"> </span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">share</span><span class="p">,</span>
+<span class="w">      </span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">urls</span><span class="p">,</span><span class="w"> </span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">location</span><span class="p">,</span><span class="w"> </span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">map</span><span class="p">});</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">FileAdapter</span><span class="w"> </span><span class="n">files</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">AudioAdapter</span><span class="w"> </span><span class="n">audio</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">ClipboardAdapter</span><span class="w"> </span><span class="n">clipboard</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">ShareAdapter</span><span class="w"> </span><span class="n">share</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">UrlAdapter</span><span class="w"> </span><span class="n">urls</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">LocationAdapter</span><span class="w"> </span><span class="n">location</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">MapAdapter</span><span class="w"> </span><span class="n">map</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">factory</span><span class="w"> </span><span class="n">PlatformAdapters</span><span class="p">.</span><span class="n">unsupported</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="c1">// lib/platform/adapters/adapters_factory.dart</span>
+<span class="c1">// export 'adapters_io.dart' if (dart.library.js_interop) 'adapters_web.dart';   // PlatformAdapters createPlatformAdapters()</span>
+
+<span class="c1">// lib/platform/capabilities.dart</span>
+<span class="kd">final</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">SetCapabilities</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">PlatformCapabilities</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">SetCapabilities</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="n">_supported</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">Set</span><span class="o">&lt;</span><span class="n">Capability</span><span class="o">&gt;</span><span class="w"> </span><span class="n">_supported</span><span class="p">;</span>
+<span class="w">  </span><span class="nd">@override</span>
+<span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="n">supports</span><span class="p">(</span><span class="n">Capability</span><span class="w"> </span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_supported</span><span class="p">.</span><span class="n">contains</span><span class="p">(</span><span class="n">c</span><span class="p">);</span>
+<span class="p">}</span></code></pre></div></details>
+<h2 id="6-plattformdateien">6. Plattformdateien</h2>
+<h3 id="61-android">6.1 Android</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="web-63">
+<td>WEB-63</td>
+<td><code>applicationId</code> bleibt <code>de.sman42.gc_wizard</code> (<a class="spec dec" href="spec-ai-entscheidungen.html#d3">D3</a>). <code>versionCode</code> kommt aus <code>pubspec.yaml</code> (<code>+400</code>, Build-Nummer &gt; 369). <code>isMinifyEnabled = true</code> (R8) bleibt. Die Regeln in <code>proguard-rules.pro</code> für <code>flutter_midi_engine</code>, <code>location</code> und <code>r_scan</code> werden geprüft.</td>
+</tr>
+<tr id="web-64">
+<td>WEB-64</td>
+<td>Berechtigungen stehen vollständig innerhalb der <code>uses-permission</code>-Elemente: <code>WRITE_EXTERNAL_STORAGE</code> mit <code>maxSdkVersion="28"</code> und <code>READ_EXTERNAL_STORAGE</code> mit <code>maxSdkVersion="32"</code>. <code>READ_INTERNAL_STORAGE</code> entfällt (kein gültiger Name). <code>READ_MEDIA_AUDIO</code>, <code>READ_MEDIA_VISUAL_USER_SELECTED</code>, <code>INTERNET</code>, <code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code> bleiben.</td>
+</tr>
+<tr id="web-65">
+<td>WEB-65</td>
+<td>Option: <code>READ_MEDIA_IMAGES</code> nur, wenn <code>image_picker</code> es auf API 33+ braucht (prüfen). <code>CAMERA</code> und unter iOS <code>NSCameraUsageDescription</code> nur, wenn ein Kamerascan gebaut wird (heute keiner).</td>
+</tr>
+<tr id="web-66">
+<td>WEB-66</td>
+<td><code>res/xml/network_security_config.xml</code> mit <code>cleartextTrafficPermitted="true"</code> nur für <code>geo.crox.net</code> und <code>android:networkSecurityConfig</code> im Manifest, solange der Dienst nur über <code>http://</code> erreichbar ist.</td>
+</tr>
+<tr id="web-67">
+<td>WEB-67</td>
+<td>Die Android-<code>resConfigs</code> werden aus derselben Sprachliste erzeugt wie <code>CFBundleLocalizations</code> (§6.3).</td>
+</tr>
+</tbody>
+</table></div>
+<details class="code" open><summary><span class="code-lang">Code (xml)</span> <span class="code-sep">·</span> <span class="code-hint">AndroidManifest.xml — Entwurf; maxSdkVersion INSIDE the tag</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-xml hl"><span class="cm">&lt;!-- AndroidManifest.xml — Entwurf; maxSdkVersion INSIDE the tag --&gt;</span>
+<span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.permission.WRITE_EXTERNAL_STORAGE"</span><span class="w"> </span><span class="na">android:maxSdkVersion=</span><span class="s">"28"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.permission.READ_EXTERNAL_STORAGE"</span><span class="w"> </span><span class="na">android:maxSdkVersion=</span><span class="s">"32"</span><span class="w"> </span><span class="nt">/&gt;</span></code></pre></div></details>
+<h3 id="62-ios">6.2 iOS</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="web-68">
+<td>WEB-68</td>
+<td><code>Runner.entitlements</code> enthält die Associated Domains (WEB-17).</td>
+</tr>
+<tr id="web-69">
+<td>WEB-69</td>
+<td><code>Info.plist</code> enthält für die Klartext-URL von <code>geo.crox.net</code> <code>NSAppTransportSecurity</code> → <code>NSExceptionDomains</code> für diese Domain, solange der Dienst nur <code>http://</code> bietet.</td>
+</tr>
+<tr id="web-70">
+<td>WEB-70</td>
+<td>Die Bundle-ID bleibt unverändert (<a class="spec dec" href="spec-ai-entscheidungen.html#d3">D3</a>).</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="63-lokalisierungen-und-icons">6.3 Lokalisierungen und Icons</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="web-71">
+<td>WEB-71</td>
+<td>Die App-Sprachen sind Daten: die Dateien <code>lib/core/l10n/arb/app_&lt;locale&gt;.arb</code> (D1, heute 17 aktive Locales). Das Skript <code>tool/gen_locale_names.dart</code> liest die ARB-Dateinamen und schreibt <code>ios/Runner/locales.txt</code>; <code>CFBundleLocalizations</code> der <code>Info.plist</code> und die Android-<code>resConfigs</code> werden aus dieser Liste erzeugt, nie von Hand gepflegt.</td>
+</tr>
+<tr id="web-72">
+<td>WEB-72</td>
+<td>Die Store-Texte (<code>fastlane/metadata/android/</code>, 3 Sprachen; <code>doc/gold/</code>, 23 Sprachen) bleiben unverändert und sind nicht die App-Sprachen.</td>
+</tr>
+<tr id="web-73">
+<td>WEB-73</td>
+<td>Der Abschnitt <code>flutter_launcher_icons</code> verweist auf <code>assets/logo/circle_border_1024.png</code>. Die Web-Icons <code>favicon.png</code>, <code>Icon-192.png</code>, <code>Icon-512.png</code>, <code>Icon-maskable-512.png</code> stammen aus <code>assets/logo/</code> (z. B. <code>circle_border_512.png</code>).</td>
+</tr>
+<tr id="web-74">
+<td>WEB-74</td>
+<td>Option (Varianten): Für <code>gold</code> und <code>nightly</code> stehen <code>assets/logo/circle_border_1024_gold.png</code> und <code>assets/logo/circle_border_512_nightly.png</code> bereit. Je Variante entsteht ein eigener Icon-Satz in <code>android/app/src/&lt;flavor&gt;/res</code> und <code>ios/…/AppIcon-&lt;flavor&gt;</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="64-netz">6.4 Netz</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="web-75">
+<td>WEB-75</td>
+<td>Klartext-HTTP kommt heute an genau einer Stelle vor (<code>http://geo.crox.net/…</code>). Option 1: auf <code>https://</code> umstellen, wenn der Anbieter es kann. Option 2 (Übergang): Ausnahme nur für diese Domain (WEB-66, WEB-69). Im Web blockiert der Browser Klartext aus einer https-Seite (Mixed Content).</td>
+</tr>
+<tr id="web-76">
+<td>WEB-76</td>
+<td>Der Drittproxy <code>corsproxy.io</code> für Web-Downloads per URL wird nicht übernommen. Im Web ist die Funktion "Datei aus URL laden" mit einem Hinweis "nicht verfügbar" markiert, solange kein eigener Proxy entschieden ist.</td>
+</tr>
+<tr id="web-77">
+<td>WEB-77</td>
+<td>Dienste ohne CORS-Header sind aus dem Browser nicht erreichbar. Netzdienste bleiben ansonsten wie heute (<a class="spec dec" href="spec-ai-entscheidungen.html#d15">D15</a>); der Mapbox-Token im Web-Bundle ist vertagt (<a class="spec dec" href="spec-ai-entscheidungen.html#d5">D5</a>), und nichts wird umgesetzt, was diese Entscheidung vorwegnimmt.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="7-web-unterschiede-je-fahigkeit">7. Web-Unterschiede je Fähigkeit</h2>
+<p>Eine Ausnahme-UI für das Web ist nur dort erlaubt, wo eine Fähigkeit fehlt (<a class="spec" href="spec-03-framework.html#13-capability-und-fahigkeitsstufen"><code>03-framework.md §13</a></code> <a class="spec req" href="spec-03-framework.html#fw-180">FW-180</a>). Kein Tool wird ausgeblendet.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="web-78">
+<td>WEB-78</td>
+<td><code>createPlatformCapabilities()</code> liefert auf Android und iOS alle sieben <code>Capability</code>-Werte. Im Web liefert es <code>fileSystem</code>, <code>audioOutput</code>, <code>geolocation</code> und <code>clipboardRead</code>; <code>share</code> nur, wenn die Web Share API vorhanden ist; nicht <code>camera</code>, nicht <code>midi</code>. Die Werte werden im Browser je Fähigkeit geprüft (Spike <a class="spec dec" href="spec-ai-offen.html#s7">S7</a> für <code>clipboardRead</code>).</td>
+</tr>
+<tr id="web-79">
+<td>WEB-79</td>
+<td>Alle Aussagen der folgenden Tabelle zum Browserverhalten werden im Browser geprüft (Spike <a class="spec dec" href="spec-ai-offen.html#s7">S7</a>, <a class="spec dec" href="spec-ai-offen.html#s15">S15</a>).</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fähigkeit</th>
+<th>Web</th>
+<th>Verhalten der UI, wenn nicht verfügbar</th>
+<th>Betroffene Tools (Auszug)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fileSystem</code> (Datei wählen)</td>
+<td>ja: Browser-Dateiauswahl liefert Bytes, keine Pfade</td>
+<td>Quellen "Galerie" und "Kamera" in <code>GcwFileInput.sources</code> ausgeblendet; keine Pfadanzeige</td>
+<td>alle Dateitools</td>
+</tr>
+<tr>
+<td><code>fileSystem</code> (Datei speichern)</td>
+<td>als Download (<code>Blob</code>); kein Ordner wählbar</td>
+<td>Dialog "Datei gespeichert" entfällt, stattdessen Browser-Download</td>
+<td>Export in <code>GcwExportPanel</code></td>
+</tr>
+<tr>
+<td><code>geolocation</code></td>
+<td>ja, mit Berechtigung und HTTPS</td>
+<td>Knopf "eigene Position" entfällt, wenn die Berechtigung fehlt</td>
+<td><code>coords_openmap</code>, <code>wherigo</code> (Karte)</td>
+</tr>
+<tr>
+<td><code>audioOutput</code></td>
+<td>ja, Wiedergabe nur nach Nutzeraktion (Autoplay-Sperre)</td>
+<td>Player zeigt Wiedergabeknopf, kein Autostart; Beeper startet erst nach dem Ausführen-Tipp</td>
+<td><code>midi_coding</code>, <code>waveform</code>, <code>hexstring2file</code>, <code>gcwizard_script</code></td>
+</tr>
+<tr>
+<td><code>midi</code></td>
+<td>nein (<code>flutter_midi_engine</code> ohne Web; das Paket bleibt, D2)</td>
+<td>Wiedergabeknopf ausgeblendet; Erzeugen und Speichern der Datei bleibt</td>
+<td><code>midi_coding</code></td>
+</tr>
+<tr>
+<td><code>camera</code></td>
+<td>eingeschränkt (<code>getUserMedia</code>; <code>r_scan</code> ohne Web)</td>
+<td>QR-Lesen nur aus Bilddatei (im Web wie in der App), kein Kamera-Scan</td>
+<td><code>qr_code</code></td>
+</tr>
+<tr>
+<td><code>clipboardRead</code></td>
+<td>nur nach Nutzergeste und Berechtigung</td>
+<td><code>GcwPasteButton</code> bietet ein Einfügefeld an (Strg+V)</td>
+<td>alle mit Einfügen, <code>coords_openmap</code></td>
+</tr>
+<tr>
+<td><code>share</code></td>
+<td>Web Share API nur auf Mobilgeräten</td>
+<td>"Teilen" kopiert den Link</td>
+<td>alle</td>
+</tr>
+<tr>
+<td>Hintergrundausführung (kein <code>Capability</code>-Wert)</td>
+<td>kein Isolate: Aufgaben laufen kooperativ auf dem UI-Thread</td>
+<td><code>GcwTask</code> zeigt Fortschritt und Abbruch (Abbruch greift zwischen Arbeitsscheiben); bei großen Eingaben Hinweis</td>
+<td><code>wherigo</code>, <code>symbol_replacer</code>, <code>image_colorcorrections</code>, <code>gcwizard_script</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="web-80">
+<td>WEB-80</td>
+<td>Die Zeile "Hintergrundausführung" ist die einzige ohne <code>Capability</code>, weil sie die Funktion nicht verbietet, sondern verlangsamt. Ob Jobs im Web mit <code>checkpoint</code> die UI bedienbar halten, prüft Spike <a class="spec dec" href="spec-ai-offen.html#s15">S15</a> (Rückfall: Hinweis bei großen Eingaben, kleinere Grenzen).</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-kontextmenu-sperre-und-zwischenablage-im-web">8. Kontextmenü-Sperre und Zwischenablage im Web</h2>
+<p>Die App-Zwischenablage (<a class="spec dec" href="spec-ai-entscheidungen.html#d7">D7</a>) ergänzt das System-Einfügen. Im Web braucht der Rechtsklick im Textfeld unser Menü statt des Browsermenüs.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="web-81">
+<td>WEB-81</td>
+<td>Der Web-Zweig des Starts ruft <code>BrowserContextMenu.disableContextMenu()</code> auf, damit der Rechtsklick den <code>contextMenuBuilder</code> der Textfelder auslöst und nicht das Browsermenü (Spike <a class="spec dec" href="spec-ai-offen.html#s7">S7</a>).</td>
+</tr>
+<tr id="web-82">
+<td>WEB-82</td>
+<td>Das Menü enthält die Standardeinträge der Plattform und, nach "Einfügen", den Eintrag "Zwischenablage…". Fehlt der System-Eintrag "Einfügen", wird "Zwischenablage…" am Ende angehängt (<a class="spec dec" href="spec-ai-entscheidungen.html#a3">A3</a>).</td>
+</tr>
+<tr id="web-83">
+<td>WEB-83</td>
+<td>Der sichtbare Knopf im Feld (48 dp, Schlüssel <code>field:&lt;id&gt;:clipboard</code>) öffnet dasselbe Sheet und bleibt die Bedienung ohne rechte Maustaste, auch wenn das Browsermenü erscheint.</td>
+</tr>
+<tr id="web-84">
+<td>WEB-84</td>
+<td>System-Einfügen im Web (<code>Clipboard.getData</code>) geschieht nur auf eine Nutzergeste (Capability <code>clipboardRead</code>). Fehlt die Berechtigung, bietet <code>GcwPasteButton</code> ein Einfügefeld an (Strg+V). Browserunterschiede werden geprüft (Spike <a class="spec dec" href="spec-ai-offen.html#s7">S7</a>).</td>
+</tr>
+<tr id="web-85">
+<td>WEB-85</td>
+<td>Rückfall, falls das globale Sperren des Browsermenüs nicht trägt (Spike <a class="spec dec" href="spec-ai-offen.html#s7">S7</a>): Das Menü wird nur gesperrt, solange ein Textfeld fokussiert ist; zusätzlich erscheint der Hinweis "Strg+V".</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-sonderfalle">9. Sonderfälle</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Fall</th>
+<th>Verhalten</th>
+</tr>
+</thead>
+<tbody>
+<tr id="web-86">
+<td>WEB-86</td>
+<td>Alter Hash-Link</td>
+<td>Öffnet immer das Web (WEB-37), nie die App.</td>
+</tr>
+<tr id="web-87">
+<td>WEB-87</td>
+<td>App nicht installiert</td>
+<td>Der Browser öffnet die Web-Version; kein Fehler.</td>
+</tr>
+<tr id="web-88">
+<td>WEB-88</td>
+<td>Link mit Job-Tool</td>
+<td>Eingaben gefüllt, kein Autostart (WEB-6).</td>
+</tr>
+<tr id="web-89">
+<td>WEB-89</td>
+<td>Link länger als 8 000 Zeichen</td>
+<td>Teilen-Sheet bietet zusätzlich "Link ohne Eingaben" (WEB-7).</td>
+</tr>
+<tr id="web-90">
+<td>WEB-90</td>
+<td>Teildatei des Web-Builds fehlt</td>
+<td>Ladefehler mit "Erneut versuchen" (WEB-43).</td>
+</tr>
+<tr id="web-91">
+<td>WEB-91</td>
+<td>Web ohne Web Share API</td>
+<td>"Teilen" kopiert den Link (WEB-9).</td>
+</tr>
+<tr id="web-92">
+<td>WEB-92</td>
+<td>Start per <code>/tool/&lt;id&gt;?…</code> als Erstaufruf</td>
+<td>Keine Willkommensseite; "Zurück" führt nach <code>/</code>.</td>
+</tr>
+<tr id="web-93">
+<td>WEB-93</td>
+<td>Safari/Firefox ohne <code>wasmAllowList</code></td>
+<td>Läuft mit JS-Rückfall (WEB-33).</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-abnahme">10. Abnahme</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prüfung</th>
+<th>Nachweis</th>
+</tr>
+</thead>
+<tbody>
+<tr id="web-a1">
+<td>WEB-A1</td>
+<td>Link-Rundlauf: <code>encode</code> erzeugt <code>https://gcwizard.net/tool/&lt;id&gt;?…</code> ohne <code>_tab</code>/<code>_resume</code>; Web-Aufruf füllt die Felder (WEB-1 bis WEB-5).</td>
+<td><a class="spec" href="spec-10-tests.html#11-suiten"><code>10-tests.md §1.1</a></code> (Link-Suite, GUI mit <code>start:</code>)</td>
+</tr>
+<tr id="web-a2">
+<td>WEB-A2</td>
+<td>Job-Tool per Link: Eingaben gefüllt, kein Lauf gestartet (WEB-6).</td>
+<td><a class="spec" href="spec-10-tests.html#11-suiten"><code>10-tests.md §1.1</a></code> (Link-Suite)</td>
+</tr>
+<tr id="web-a3">
+<td>WEB-A3</td>
+<td><code>encode</code> kürzt nie; über 8 000 Zeichen bietet das Teilen-Sheet "Link ohne Eingaben" an (WEB-7).</td>
+<td><a class="spec" href="spec-10-tests.html#11-suiten"><code>10-tests.md §1.1</a></code> (Link-Suite)</td>
+</tr>
+<tr id="web-a4">
+<td>WEB-A4</td>
+<td>Geräte-Test Android mit <code>adb</code> (WEB-21) und iOS mit <code>simctl</code> (WEB-22); Test bei laufender App; Test aus einem Messenger-Browser; <code>assetlinks.json</code> und <code>apple-app-site-association</code> abrufbar (Spike <a class="spec dec" href="spec-ai-offen.html#s6">S6</a>).</td>
+<td>manuelle Prüfliste Spike <a class="spec dec" href="spec-ai-offen.html#s6">S6</a></td>
+</tr>
+<tr id="web-a5">
+<td>WEB-A5</td>
+<td>Hash-Altlink <code>/#/rotation_rot13?input=abc</code> öffnet das Tool mit Eingabe (WEB-37).</td>
+<td><a class="spec" href="spec-10-tests.html#11-suiten"><code>10-tests.md §1.1</a></code> (Web-Suite, Chrome)</td>
+</tr>
+<tr id="web-a6">
+<td>WEB-A6</td>
+<td>Neuladen (F5) auf <code>/tool/&lt;id&gt;?…</code> liefert das Tool, nicht 404 (WEB-25).</td>
+<td>manuelle Prüfung auf dem Zielserver</td>
+</tr>
+<tr id="web-a7">
+<td>WEB-A7</td>
+<td><code>flutter build web</code> mit den Flags aus WEB-28 läuft durch; <code>--no-deprecated-js-interop</code> meldet keine Treffer (Spike <a class="spec dec" href="spec-ai-offen.html#s5">S5</a>).</td>
+<td>CI-Build</td>
+</tr>
+<tr id="web-a8">
+<td>WEB-A8</td>
+<td>Messung nach WEB-44/WEB-45 liegt vor, Budget festgelegt; <code>tool/bundle_report.dart</code> läuft in der CI (WEB-46; Spike <a class="spec dec" href="spec-ai-offen.html#s8">S8</a>).</td>
+<td><code>tool/bundle_report.dart</code></td>
+</tr>
+<tr id="web-a9">
+<td>WEB-A9</td>
+<td>Android-Release mit <code>deferred as</code> ohne Feature-Module läuft (Spike <a class="spec dec" href="spec-ai-offen.html#s9">S9</a>).</td>
+<td>Release-Build Android</td>
+</tr>
+<tr id="web-a10">
+<td>WEB-A10</td>
+<td>Gelöschte Teildatei erzeugt Ladefehler statt Absturz (WEB-43).</td>
+<td><a class="spec" href="spec-10-tests.html#11-suiten"><code>10-tests.md §1.1</a></code> (Loader-Suite), manuell im Build</td>
+</tr>
+<tr id="web-a11">
+<td>WEB-A11</td>
+<td>Drift-Test: jede <code>Capability</code> hat einen Adapter-Eintrag; <code>unsupported()</code> wirft beim Zugriff ohne Fake (WEB-48, WEB-51).</td>
+<td><a class="spec" href="spec-10-tests.html#11-suiten"><code>10-tests.md §1.1</a></code> (Adapter-Suite)</td>
+</tr>
+<tr id="web-a12">
+<td>WEB-A12</td>
+<td>Architekturtest: <code>kIsWeb</code>, <code>defaultTargetPlatform</code>, <code>Platform.is*</code> nur in <code>lib/platform/**</code> (WEB-52).</td>
+<td><a class="spec" href="spec-10-tests.html#8-architekturtests"><code>10-tests.md §8</a></code> (Architekturtest)</td>
+</tr>
+<tr id="web-a13">
+<td>WEB-A13</td>
+<td>Plattformdateien: Manifest-Berechtigungen gültig (WEB-64), Intent-Filter vorhanden (WEB-12), <code>Runner.entitlements</code> (WEB-17), <code>Info.plist</code>-Sprachliste und <code>resConfigs</code> entsprechen den ARB-Dateien (WEB-71).</td>
+<td>Prüfskript über <code>lib/core/l10n/arb/</code>, <code>ios/Runner/locales.txt</code>, Manifest</td>
+</tr>
+<tr id="web-a14">
+<td>WEB-A14</td>
+<td>Rechtsklick im Textfeld im Web zeigt das App-Menü mit "Zwischenablage…" hinter "Einfügen"; Knopf <code>field:&lt;id&gt;:clipboard</code> öffnet das Sheet; Browser Chrome, Firefox, Safari (Spike <a class="spec dec" href="spec-ai-offen.html#s7">S7</a>).</td>
+<td>GUI-Test Chrome (<a class="spec" href="spec-10-tests.html#11-suiten"><code>10-tests.md §1.1</a></code>), manuelle Prüfung Firefox/Safari</td>
+</tr>
+<tr id="web-a15">
+<td>WEB-A15</td>
+<td>Web-Fähigkeiten: <code>createPlatformCapabilities()</code> im Web entspricht WEB-78; Tools mit <code>midi</code>, <code>camera</code>, <code>clipboardRead</code> zeigen die Hinweise der Tabelle in §7.</td>
+<td><a class="spec" href="spec-10-tests.html#11-suiten"><code>10-tests.md §1.1</a></code> (Web-Suite)</td>
+</tr>
+<tr id="web-a16">
+<td>WEB-A16</td>
+<td>Jobs im Web: UI bleibt bei großer Eingabe bedienbar, Abbruch wirkt (Spike <a class="spec dec" href="spec-ai-offen.html#s15">S15</a>).</td>
+<td><a class="spec" href="spec-10-tests.html#11-suiten"><code>10-tests.md §1.1</a></code> (Job-Suite, Chrome-Profil)</td>
+</tr>
+</tbody>
+</table></div>
+    <nav class="pager" aria-label="Seitenfolge"><a class="prev" href="spec-07-fehler.html" rel="prev"><small>Zurück</small><span>Fehlerbehandlung</span></a><a class="next" href="spec-09-tools.html" rel="next"><small>Weiter</small><span>Tools</span></a></nav>
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="assets/handbuch.js"></script>
+</body>
+</html>

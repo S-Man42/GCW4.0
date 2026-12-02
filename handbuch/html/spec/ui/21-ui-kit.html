@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>21-ui-kit – GC Wizard 4.0</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="../../assets/handbuch.css">
+<link rel="stylesheet" href="../../assets/extra.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="../../index.html">GC Wizard 4.0 – Handbuch</a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <p class="nav-title">Handbuch</p>
+    <ul class="pages"><li class="nav-group">Einstieg</li><li><a href="../../00-einstieg.html">Einstieg: Wie dieses Handbuch funktioniert</a></li><li><a href="../../03-konzepte.html">Alle Konzepte auf einen Blick</a></li><li><a href="../../01-rundgang.html">Rundgang durch den Prototyp</a></li><li><a href="../../02-prototyp.html">Der Prototyp von innen: Dateien, Datenfluss, Start</a></li><li class="nav-group">UI/UX: was man sieht</li><li><a href="../../05-ui-ueberblick.html">UI/UX im Überblick: Quellen, Rahmen, Fensterklassen</a></li><li><a href="../../09-ui-design.html">Design: Tokens, Farben, Typografie, Schriftstufen</a></li><li><a href="../../06-ui-start-listen.html">Willkommen, Startseite, Suche, Werkzeuglisten, Favoriten</a></li><li><a href="../../07-ui-tool-seite.html">Die Tool-Seite: Eingabe, Ergebnis, Aktionsleiste, Verlauf</a></li><li><a href="../../31-zwischenablage.html">Zwischenablage und Kontextmenü</a></li><li><a href="../../08-ui-tabs-menue.html">Tabs, Menü, Einstellungen, Capabilities</a></li><li class="nav-group">UI-Technik: wie es gebaut ist</li><li><a href="../../57-ui-und-architektur.html">UI-Handbuch und Architektur: wer regelt was</a></li><li><a href="../../55-ui.html">UI-Technik: Objektkatalog, Renderer, Bausteine</a></li><li><a href="../../56-objektkatalog.html">Objektkatalog: alle Bausteine und ihre Abbildung</a></li><li><a href="../../80-spezial.html">Spezialkomponenten</a></li><li class="nav-group">Architektur-Grundlagen</li><li><a href="../../10-architektur.html">Architektur: Pakete, Schichten, Abhängigkeitsregel</a></li><li><a href="../../12-tool-modell.html">Das Tool-Modell: Definition, Tool-Arten, Eintrag</a></li><li><a href="../../13-feldmodell.html">Das Feldmodell: FieldSpec, Feldarten, zentrale Prüfung</a></li><li><a href="../../15-generator.html">Der Generator: aus Ordnern wird die Registrierung</a></li><li><a href="../../58-erweiterungen.html">Erweiterungspunkte im Überblick</a></li><li class="nav-group">Querschnittskonzepte</li><li><a href="../../30-zustand.html">Zustand: Eingaben, Tabs, Verlauf, Favoriten, Persistenz</a></li><li><a href="../../35-navigation.html">Navigation, Deeplinks und Web-Auslieferung</a></li><li><a href="../../40-fehler.html">Fehler: melden, zeigen, abfangen</a></li><li><a href="../../45-jobs.html">Lang laufende Tools (Jobs)</a></li><li><a href="../../50-i18n.html">Texte, Übersetzungen und Suche</a></li><li class="nav-group">HowTos</li><li><a href="../../20-neues-tool.html">HowTo: ein neues Tool bauen</a></li><li><a href="../../21-familien.html">HowTo: Familien und Zahlenfolgen</a></li><li><a href="../../22-symboltabellen.html">HowTo: Symboltabellen und Assets</a></li><li><a href="../../23-coord-multitool.html">HowTo: Koordinatenformat und Multitool-Decoder</a></li><li><a href="../../24-daten-erweiterungen.html">HowTo: Einheiten, Konstanten, Alphabete</a></li><li class="nav-group">Qualität, Auslieferung, Betrieb</li><li><a href="../../60-tests.html">Tests: Logik, UI, Architektur</a></li><li><a href="../../65-server.html">Server: derselbe Kern als REST-API</a></li><li><a href="../../70-varianten.html">Build-Varianten: Normal, Gold, Nightly</a></li><li><a href="../../90-build-pipeline.html">Build-Pipeline und Setup</a></li><li><a href="../../75-abhaengigkeiten.html">Abhängigkeiten und Wrapper</a></li><li class="nav-group">Bewertung und Weiterarbeit</li><li><a href="../../16-architektur-qualitaet.html">Architekturanalyse: Clean Architecture und SOLID</a></li><li><a href="../../85-migration.html">Migration: vom Bestand zum Neubau</a></li><li><a href="../../88-ai.html">Arbeiten mit AI-Agents</a></li><li class="nav-group">Referenz</li><li><a href="../../95-glossar.html">Glossar</a></li><li><a href="../../96-dart-flutter-referenz.html">Dart- und Flutter-Referenz für Einsteiger</a></li></ul>
+    <p class="nav-title">Quellen</p>
+    <ul class="pages">
+      <li><a href="../../spec/README.html">Spezifikation</a></li>
+      <li><a href="../../adr/README.html">ADR-Überblick</a></li>
+      <li><a href="../../adr/index.html">Alle ADRs</a></li>
+      <li><a href="../../zielbild.html">Zielbild</a></li>
+      <li><a href="../../anforderungen.html">Anforderungen</a></li>
+      <li><a href="../../ui-abgleich.html">UI-Abgleich</a></li>
+      <li><a href="../../spikes/index.html">Spikes</a></li>
+      <li><a href="../../prototype/HOWTO.html">Prototyp-HOWTO</a></li>
+      <li><a href="../../ui/00-start.html">UI-/UX-Handbuch</a></li>
+    </ul>
+  </nav>
+  <main id="inhalt" class="content">
+<h1 id="21-ui-kit">21 · UI-Kit</h1>
+<p>Status: Entwurf (Runde 5.0) · Datum: 2026-12-01 · Betrifft: U1, U6, Q2</p>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Regel</th><th>UI-Quelle</th><th>Prüfweg</th></tr></thead><tbody><tr><td>UIX-KIT-001</td><td>Tool-Views MÜSSEN ausschließlich <code>ui_kit</code>-Widgets (<code>Gcw*</code>) verwenden; direkte Material-Widgets sind unzulässig.</td><td>04 §1, UI-006</td><td><code>imports_test.dart</code></td></tr><tr><td>UIX-KIT-002</td><td>Jedes öffentliche Widget liegt in einer Datei, heißt <code>Gcw…</code>, liegt unter <code>lib/ui_kit/&lt;kategorie&gt;/</code> und wird im Barrel exportiert.</td><td>04 §1.1, ARC-30</td><td><code>ui_kit_test.dart</code></td></tr><tr><td>UIX-KIT-003</td><td>Eingabebausteine MÜSSEN an <code>ToolField</code> gebunden sein; der Zustand liegt im Modell, nicht im Widget.</td><td>04 §1.2, STATE-002</td><td><code>widget_test.dart</code></td></tr><tr><td>UIX-KIT-004</td><td>Standardparameter (Titel, Wert, <code>onChanged</code>, <code>notitle</code>) MÜSSEN eingehalten werden; Layout kommt aus <code>GcwLayout</code>-Tokens, nicht aus <code>Expanded(flex:)</code> im Tool.</td><td>04 §1.3, UI-010</td><td>Review</td></tr><tr><td>UIX-KIT-005</td><td>Tippziele MÜSSEN mindestens 48 dp groß sein; Semantik-Labels sind Pflicht.</td><td>04 §1.4/1.7, UI-015</td><td><code>a11y_test.dart</code></td></tr><tr><td>UIX-KIT-006</td><td>Schrift/Farbe/Abstände kommen aus Theme/Tokens, nicht aus dem Widget.</td><td>04 §1.5, UIX-THM</td><td>Review</td></tr><tr><td>UIX-KIT-007</td><td>Web-Verhalten (Fokus, Hover, Tastatur) MUSS dem Desktop-Standard folgen.</td><td>04 §1.6</td><td><code>web_test.dart</code></td></tr><tr><td>UIX-KIT-008</td><td>Zustände (leer, laden, Fehler, deaktiviert) MÜSSEN sichtbar und konsistent sein.</td><td>04 §1.8, ERR-006</td><td><code>widget_test.dart</code></td></tr><tr><td>UIX-KIT-009</td><td><code>style: auto</code> MUSS die Steuerelement-Art nach Konfiguration wählen; Abweichungen brauchen <code>// GCW-STYLE</code>.</td><td>04 §1.9, A6</td><td>Review</td></tr><tr><td>UIX-KIT-010</td><td>Eingabe-/Ausgabewidgets MÜSSEN die App-Zwischenablage anbieten.</td><td>04 §1.12, D7</td><td><code>widget_test.dart</code></td></tr><tr><td>UIX-KIT-011</td><td>Jeder Baustein MUSS einen Widget-Test haben; kritische Bausteine zusätzlich einen Golden-Test.</td><td>04 §1.13, TEST-012</td><td><code>flutter test</code></td></tr><tr><td>UIX-KIT-012</td><td>Fähigkeitsstufen (<code>requires</code>/<code>optional</code>) MÜSSEN im <code>ui_kit</code>/Rahmen behandelt werden, nie im Tool.</td><td>04 §1.11, A4</td><td><code>capability_test.dart</code></td></tr><tr><td>UIX-KIT-013</td><td>Die 61 Bausteine und ihre Ablösungen sind im UI-Katalog dokumentiert; neue Bausteine brauchen einen Eintrag.</td><td>04 §2, 04a</td><td>Review</td></tr><tr><td>UIX-KIT-014</td><td>Im Web MÜSSEN Kontextmenü-Sperre und der Eintrag „Zwischenablage …“ über den Plattformadapter (<code>*_web.dart</code>) laufen; Tool-Views enthalten keine Web-Sonderfälle.</td><td>08 WEB-81–83, ARC-013</td><td><code>web_test.dart</code></td></tr><tr><td>UIX-KIT-015</td><td>Jede Feldart (<code>FieldKind</code>, sealed) MUSS genau einen Renderer haben; die Auswahl MUSS ein <code>switch</code> ohne <code>default</code> in <code>buildField</code> sein, damit der Compiler fehlende Zweige meldet (präzisiert durch ADR-0041). Die Tool-Seite DARF Feld-Widgets nicht selbst kennen. Ein Test MUSS jeden Zweig bauen.</td><td>04 ?1.2, UI-023</td><td><code>field_renderer_test.dart</code></td></tr></tbody></table></div>
+
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="../../assets/handbuch.js"></script>
+<script src="../../assets/extra.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ai/ Arbeitsregeln für AI-Agenten · GC Wizard Handbuch</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="assets/handbuch.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="index.html">GC Wizard Handbuch</a>
+  <a class="proto" href="https://s-man42.de/gcwizard/ui/prototyp/gcw-paper-prototype.html" target="_blank" rel="noopener">Prototyp (führend) <span aria-hidden="true">↗</span></a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <p class="nav-switch"><a href="index.html">← Handbuch</a></p><p class="nav-title">Spezifikation (Anforderungen)</p><ul class="pages"><li><a href="spec-readme.html">GC Wizard – Spezifikation der Neuentwicklung</a></li><li><a href="spec-01-architektur.html">Architektur</a></li><li><a href="spec-02-theme-schrift-sprache.html">Theme, Schrift, Sprache</a></li><li><a href="spec-03-framework.html">Framework: der Vertrag für Tools</a></li><li><a href="spec-04-ui-kit.html">UI-Kit (lib/uikit/)</a></li><li><a href="spec-04a-ui-kit-abloese.html">04a · UI-Kit: Ablöse der Altklassen</a></li><li><a href="spec-05-app-rahmen.html">App-Rahmen</a></li><li><a href="spec-06-zustand.html">Zustand, Verlauf und Speicher</a></li><li><a href="spec-07-fehler.html">Fehlerbehandlung</a></li><li><a href="spec-08-web-und-plattform.html">Web und Plattform</a></li><li><a href="spec-09-tools.html">Tools</a></li><li><a href="spec-09a-ausnahmen.html">09a · Ausnahme-Tools</a></li><li><a href="spec-09b-familien-und-gruppen.html">09b · Familien und Auswahlgruppen</a></li><li><a href="spec-10-tests.html">Tests</a></li><li><a href="spec-10a-test-rezepte.html">10a · Testrezepte für Ausnahme-Tools</a></li><li><a href="spec-ai-entscheidungen.html">ai/ Entscheidungen (verbindlich)</a></li><li><a href="spec-ai-offen.html">ai/ Offene Punkte und Spike</a></li><li class="current"><a href="spec-ai-arbeitsregeln.html" aria-current="page">ai/ Arbeitsregeln für AI-Agenten</a><ul class="subtoc" aria-label="Auf dieser Seite"><li class="l2"><a href="#1-vor-jeder-aufgabe">1. Vor jeder Aufgabe</a></li><li class="l2"><a href="#2-beim-programmieren">2. Beim Programmieren</a></li><li class="l2"><a href="#3-verboten-ohne-ausdruckliche-freigabe">3. Verboten ohne ausdrückliche Freigabe</a></li><li class="l2"><a href="#4-beim-pflegen-der-spezifikation">4. Beim Pflegen der Spezifikation</a></li></ul></li><li><a href="spec-ai-kapitelvorlage.html">ai/ Vorlage für Kapitel der Spezifikation</a></li><li><a href="spec-ai-daten-und-skripte.html">ai/ Daten und Skripte</a></li></ul>
+  </nav>
+  <main id="inhalt" class="content">
+    
+    <h1 id="arbeitsregeln-fur-ai-agenten">Arbeitsregeln für AI-Agenten</h1>
+<p>Gilt für jeden Agenten, der nach dieser Spezifikation programmiert oder sie pflegt. Ergänzt <code>AGENTS.md</code> im Repository.</p>
+<h2 id="1-vor-jeder-aufgabe">1. Vor jeder Aufgabe</h2>
+<ol>
+<li><a class="spec" href="spec-ai-entscheidungen.html"><code>ai/ENTSCHEIDUNGEN.md</code></a> lesen. Sie gewinnt gegen jedes Kapitel.</li>
+<li>Den Prototyp als Referenz nehmen: https://s-man42.de/gcwizard/ui/prototyp/gcw-paper-prototype.html (lokal <code>ui/prototyp/gcw-paper-prototype.html</code>). Er ist führend für Design, Farben, Formen und Verhalten (<a class="spec dec" href="spec-ai-entscheidungen.html#d18">D18</a>).</li>
+<li>Nur die Kapitel lesen, die die Aufgabe betrifft (<a class="spec" href="spec-readme.html"><code>README.md</code></a> §Kapitel). <code>archiv/</code> nur, wenn ein Kapitel ausdrücklich darauf verweist.</li>
+<li>Hängt die Aufgabe an einer Annahme mit <code>(Spike S&lt;n&gt;)</code>, zuerst prüfen, ob der Spike erledigt ist; sonst den Rückfall aus <a class="spec" href="spec-ai-offen.html"><code>ai/OFFEN.md</code></a> kennen.</li>
+</ol>
+<h2 id="2-beim-programmieren">2. Beim Programmieren</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sprache</td>
+<td>Antworten an den Maintainer Deutsch; Code, Bezeichner, Kommentare Englisch</td>
+</tr>
+<tr>
+<td>Bausteine</td>
+<td>Tool-Views nutzen nur <code>ui_kit</code> und <code>core/</code> (<a class="spec" href="spec-04-ui-kit.html"><code>04-ui-kit.md</code></a>, <a class="spec" href="spec-01-architektur.html"><code>01-architektur.md</code></a> Importregeln). Kein <code>TextField</code>, <code>DropdownButton</code>, <code>Row</code>+<code>Expanded(flex:)</code> in Tool-Views</td>
+</tr>
+<tr>
+<td>Darstellung</td>
+<td>Kein <code>style:</code> ≠ <code>auto</code> ohne <code>// GCW-STYLE: &lt;Grund&gt;</code> (<a class="spec dec" href="spec-ai-entscheidungen.html#a6">A6</a>). Feste Farben nur für Daten mit <code>// GCW-DATA-COLOR</code> (<a class="spec dec" href="spec-ai-entscheidungen.html#a13">A13</a>)</td>
+</tr>
+<tr>
+<td>Plattform</td>
+<td><code>kIsWeb</code>, <code>defaultTargetPlatform</code>, <code>Platform.is*</code>, <code>dart:io</code>, <code>dart:html</code> nur in <code>lib/platform/**</code> (<a class="spec dec" href="spec-ai-entscheidungen.html#a6">A6</a>, <a class="spec dec" href="spec-ai-entscheidungen.html#d9">D9</a>)</td>
+</tr>
+<tr>
+<td>Pakete</td>
+<td>Nur Pakete aus <a class="spec" href="spec-01-architektur.html#2-pakete"><code>01-architektur.md</code> §2</a>; neue Pakete nur nach Freigabe</td>
+</tr>
+<tr>
+<td>Texte</td>
+<td>Keine festen UI-Texte; neue Schlüssel nur in <code>app_en.arb</code> (lowerCamelCase); übersetzte Dateien nie von Hand ändern</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>Jedes Tool und jeder Baustein bekommt seine Tests nach <a class="spec" href="spec-10-tests.html"><code>10-tests.md</code></a>; Überlauf 360 dp × Schrift 1.25 × Faktor 3.0</td>
+</tr>
+<tr>
+<td>Ausnahmen</td>
+<td>Tools aus <a class="spec" href="spec-09a-ausnahmen.html"><code>09a-ausnahmen.md</code></a>: vor dem Umbau die Altquelle lesen (<a class="spec dec" href="spec-ai-offen.html#w3">W3</a>), Lösung und Rezept aus der Zeile umsetzen; bei Abweichung stoppen und fragen</td>
+</tr>
+<tr>
+<td>Umfang</td>
+<td>Kleine, prüfbare Schritte; keine Umbauten außerhalb der Aufgabe</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-verboten-ohne-ausdruckliche-freigabe">3. Verboten ohne ausdrückliche Freigabe</h2>
+<ul>
+<li>Änderungen an <code>lib/</code> und <code>test/</code> der Altapp, <code>pubspec.yaml</code> der Altapp.</li>
+<li><code>git commit</code>/<code>git push</code>, Release-Builds, <code>crowdin upload/download</code>.</li>
+<li>Entscheidungen aus <a class="spec" href="spec-ai-entscheidungen.html"><code>ai/ENTSCHEIDUNGEN.md</code></a> ändern oder vertagte Punkte (<a class="spec dec" href="spec-ai-entscheidungen.html#d5">D5</a>, <a class="spec dec" href="spec-ai-entscheidungen.html#d8">D8</a>) vorwegnehmen.</li>
+</ul>
+<h2 id="4-beim-pflegen-der-spezifikation">4. Beim Pflegen der Spezifikation</h2>
+<ol>
+<li>Format nach <a class="spec" href="spec-ai-kapitelvorlage.html"><code>ai/KAPITELVORLAGE.md</code></a>. Keine Historie, keine Arbeitsprotokolle, keine durchgestrichenen Altstände in den Kapiteln.</li>
+<li>Neue Entscheidung → zuerst <a class="spec" href="spec-ai-entscheidungen.html"><code>ai/ENTSCHEIDUNGEN.md</code></a> (neue Kennung), dann alle betroffenen Kapitel anpassen.</li>
+<li>Offene Arbeit oder ungeprüfte Annahme → <a class="spec" href="spec-ai-offen.html"><code>ai/OFFEN.md</code></a> (W- bzw. S-Kennung), im Kapitel nur der Verweis.</li>
+<li>Nach Änderungen die Prüfskripte laufen lassen (<a class="spec" href="spec-ai-daten-und-skripte.html"><code>ai/DATEN-UND-SKRIPTE.md</code></a>).</li>
+<li>Das Handbuch (<code>ui/doc/handbuch/</code>) nachziehen, wenn sich Konzepte, Bausteine, Farben oder Formen ändern.</li>
+</ol>
+    <nav class="pager" aria-label="Seitenfolge"><a class="prev" href="spec-ai-offen.html" rel="prev"><small>Zurück</small><span>ai/ Offene Punkte und Spike</span></a><a class="next" href="spec-ai-kapitelvorlage.html" rel="next"><small>Weiter</small><span>ai/ Vorlage für Kapitel der Spezifikation</span></a></nav>
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="assets/handbuch.js"></script>
+</body>
+</html>

@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flutter-Grundlagen für dieses Projekt · GC Wizard Handbuch</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="assets/handbuch.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="index.html">GC Wizard Handbuch</a>
+  <a class="proto" href="https://s-man42.de/gcwizard/ui/prototyp/gcw-paper-prototype.html" target="_blank" rel="noopener">Prototyp (führend) <span aria-hidden="true">↗</span></a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <ul class="pages"><li><a href="index.html">GC Wizard: Handbuch zur Flutter-Neuentwicklung</a></li><li><a href="10-konzepte.html">Konzepte: Aufbau, Lebenszyklus, Teilen</a></li><li><a href="11-konzepte-rahmen.html">Konzepte: Rahmen und Betrieb</a></li><li><a href="12-tool-modell.html">Das Tool-Modell im Detail</a></li><li><a href="20-design.html">Design: Farben, Formen, Schrift</a></li><li class="current"><a href="30-flutter-grundlagen.html" aria-current="page">Flutter-Grundlagen für dieses Projekt</a><ul class="subtoc" aria-label="Auf dieser Seite"><li class="l2"><a href="#1-widgets-und-state">1. Widgets und State</a></li><li class="l3"><a href="#statelesswidget-anzeige-ohne-eigenen-zustand">StatelessWidget: Anzeige ohne eigenen Zustand</a></li><li class="l3"><a href="#statefulwidget-anzeige-mit-eigenem-zustand">StatefulWidget: Anzeige mit eigenem Zustand</a></li><li class="l3"><a href="#buildcontext-die-position-im-baum">BuildContext: die Position im Baum</a></li><li class="l2"><a href="#2-zustand-teilen-changenotifier-valuenotifier-inheritednotifier">2. Zustand teilen: ChangeNotifier, ValueNotifier, InheritedNotifier</a></li><li class="l3"><a href="#changenotifier-horer-benachrichtigen">ChangeNotifier: Hörer benachrichtigen</a></li><li class="l3"><a href="#valuenotifier-ein-wert-der-sich-beobachten-lasst">ValueNotifier: ein Wert, der sich beobachten lässt</a></li><li class="l3"><a href="#inheritednotifier-notifier-im-baum-bereitstellen">InheritedNotifier: Notifier im Baum bereitstellen</a></li><li class="l2"><a href="#3-material-3-material_ui-theme">3. Material 3, material_ui, Theme</a></li><li class="l3"><a href="#colorscheme-farbrollen-von-material-3">ColorScheme: Farbrollen von Material 3</a></li><li class="l3"><a href="#themedata-das-ganze-theme">ThemeData: das ganze Theme</a></li><li class="l3"><a href="#themeextension-eigene-theme-daten">ThemeExtension: eigene Theme-Daten</a></li><li class="l2"><a href="#4-die-wichtigsten-material-widgets-und-wo-sie-im-projekt-stecken">4. Die wichtigsten Material-Widgets und wo sie im Projekt stecken</a></li><li class="l3"><a href="#textfield-texteingabe">TextField: Texteingabe</a></li><li class="l3"><a href="#segmentedbutton-wenige-gleichwertige-optionen">SegmentedButton: wenige gleichwertige Optionen</a></li><li class="l3"><a href="#dropdownmenu-auswahlfeld-mit-menu">DropdownMenu: Auswahlfeld mit Menü</a></li><li class="l3"><a href="#switch-schalter-an-und-aus">Switch: Schalter an und aus</a></li><li class="l3"><a href="#card-flache-mit-rand">Card: Fläche mit Rand</a></li><li class="l3"><a href="#searchbar-suchfeld">SearchBar: Suchfeld</a></li><li class="l3"><a href="#showmodalbottomsheet-sheet-von-unten">showModalBottomSheet: Sheet von unten</a></li><li class="l3"><a href="#showdialog-dialog">showDialog: Dialog</a></li><li class="l3"><a href="#snackbar-kurze-meldung">SnackBar: kurze Meldung</a></li><li class="l3"><a href="#navigationbar-untere-leiste">NavigationBar: untere Leiste</a></li><li class="l3"><a href="#listview-scrollende-listen-und-slivers">ListView: scrollende Listen und Slivers</a></li><li class="l3"><a href="#reorderablelistview-eintrage-verschieben">ReorderableListView: Einträge verschieben</a></li><li class="l3"><a href="#interactiveviewer-zoomen-und-verschieben">InteractiveViewer: zoomen und verschieben</a></li><li class="l3"><a href="#custompaint-zeichnen-auf-einer-flache">CustomPaint: Zeichnen auf einer Fläche</a></li><li class="l3"><a href="#so-bindet-ein-gcw-baustein-ein-feld">So bindet ein Gcw-Baustein ein Feld</a></li><li class="l2"><a href="#5-routing-mit-go_router">5. Routing mit go_router</a></li><li class="l3"><a href="#gorouter-routen-und-weiterleitungen">GoRouter: Routen und Weiterleitungen</a></li><li class="l2"><a href="#6-texte-gen-l10n-und-arb">6. Texte: gen-l10n und ARB</a></li><li class="l2"><a href="#7-deferred-imports">7. Deferred imports</a></li><li class="l2"><a href="#8-isolates-und-compute">8. Isolates und compute</a></li><li class="l2"><a href="#9-tests-testwidgets-und-widgettester">9. Tests: testWidgets und WidgetTester</a></li><li class="l2"><a href="#10-weitere-begriffe-die-im-code-vorkommen">10. Weitere Begriffe, die im Code vorkommen</a></li></ul></li><li><a href="40-objektkatalog.html">Objektkatalog</a></li><li><a href="41-katalog-eingabe.html">Katalog: Eingabe</a></li><li><a href="42-katalog-ausgabe.html">Katalog: Ausgabe</a></li><li><a href="43-katalog-struktur.html">Katalog: Struktur</a></li><li><a href="44-katalog-dialoge.html">Katalog: Dialoge, Sheets, Meldungen</a></li><li><a href="45-katalog-aktionen.html">Katalog: Aktionen</a></li><li><a href="46-katalog-listen.html">Katalog: Listen und Navigation</a></li><li><a href="47-katalog-medien.html">Katalog: Medien</a></li><li><a href="48-katalog-fachwidgets.html">Katalog: Fachwidgets</a></li><li><a href="49-katalog-abloese.html">Katalog: Ablöse der Altklassen</a></li><li><a href="50-bildschirme.html">Bildschirme</a></li><li><a href="60-tools-bauen.html">Tools bauen</a></li><li><a href="61-ausnahmen-liste.html">Ausnahme-Tools: vollständige Liste</a></li><li><a href="70-testen.html">Testen</a></li><li><a href="80-mit-ai-arbeiten.html">Mit AI arbeiten</a></li><li><a href="90-referenz.html">Kurzreferenz</a></li></ul><p class="nav-title">Spezifikation</p><ul class="pages"><li><a href="spec-readme.html">Anforderungen (alle Kapitel) →</a></li><li><a href="spec-ai-entscheidungen.html">Entscheidungen →</a></li></ul>
+  </nav>
+  <main id="inhalt" class="content">
+    <div class="page-tools" role="group" aria-label="Codebeispiele"><button type="button" id="code-open">Code aufklappen</button><button type="button" id="code-close">Code einklappen</button></div>
+    <h1 id="flutter-grundlagen-fur-dieses-projekt">Flutter-Grundlagen für dieses Projekt</h1>
+<p>Diese Seite erklärt, was Teammitglieder ohne Flutter- oder Material-3-Erfahrung brauchen, um den Code zu lesen. Sie nennt nur, was GC Wizard tatsächlich verwendet. Zu jedem Baustein steht ein kurzes Beispiel und <strong>in welchem Gcw-Baustein</strong> er steckt. Tool-Autoren benutzen fast nie die Flutter-Widgets direkt, sondern die <code>Gcw*</code>-Bausteine aus <code>lib/ui_kit/</code> (Katalog: <a href="40-objektkatalog.html">Objektkatalog</a>). Zum Nachlesen führen Links auf die offizielle Dokumentation: <a href="https://docs.flutter.dev/">Flutter-Dokumentation</a>, <a href="https://api.flutter.dev/">API-Referenz</a>, <a href="https://dart.dev/language">Dart-Sprachtour</a>, <a href="https://m3.material.io/">Material 3</a>.</p>
+<blockquote class="note note-warn">
+<p><strong>Achtung:</strong> Material-Widgets kommen aus <code>package:material_ui/material_ui.dart</code>, nicht aus <code>package:flutter/material.dart</code>. Der Import <code>flutter/material.dart</code> und die Option <code>useMaterial3: false</code> sind verboten (ARC-3).</p>
+</blockquote>
+<p>Die Seite hat zehn Abschnitte:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Thema</th>
+<th>Wofür im Projekt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#1-widgets-und-state">1</a></td>
+<td>Widgets, <a class="term" href="30-flutter-grundlagen.html#buildcontext-die-position-im-baum" title="Erklärung: BuildContext"><code>BuildContext</code></a>, State</td>
+<td>jede View</td>
+</tr>
+<tr>
+<td><a href="#2-zustand-teilen-changenotifier-valuenotifier-inheritednotifier">2</a></td>
+<td><a class="term" href="30-flutter-grundlagen.html#changenotifier-horer-benachrichtigen" title="Erklärung: ChangeNotifier"><code>ChangeNotifier</code></a>, <a class="term" href="30-flutter-grundlagen.html#valuenotifier-ein-wert-der-sich-beobachten-lasst" title="Erklärung: ValueNotifier"><code>ValueNotifier</code></a>, <a class="term" href="30-flutter-grundlagen.html#inheritednotifier-notifier-im-baum-bereitstellen" title="Erklärung: InheritedNotifier"><code>InheritedNotifier</code></a></td>
+<td>Felder, Modelle, Repositories, Scopes</td>
+</tr>
+<tr>
+<td><a href="#3-material-3-material_ui-theme">3</a></td>
+<td>Material 3, Theme, <a class="term" href="30-flutter-grundlagen.html#colorscheme-farbrollen-von-material-3" title="Erklärung: ColorScheme"><code>ColorScheme</code></a></td>
+<td>Farben und Formen (<a href="20-design.html">Design</a>)</td>
+</tr>
+<tr>
+<td><a href="#4-die-wichtigsten-material-widgets-und-wo-sie-im-projekt-stecken">4</a></td>
+<td>Material-Widgets und ihre Gcw-Bausteine</td>
+<td>Eingabe, Listen, Sheets</td>
+</tr>
+<tr>
+<td><a href="#5-routing-mit-go_router">5</a></td>
+<td><a class="term" href="30-flutter-grundlagen.html#gorouter-routen-und-weiterleitungen" title="Erklärung: GoRouter"><code>GoRouter</code></a></td>
+<td>Links und Navigation</td>
+</tr>
+<tr>
+<td><a href="#6-texte-gen-l10n-und-arb">6</a></td>
+<td>gen-l10n und ARB</td>
+<td>Texte, Sprachen</td>
+</tr>
+<tr>
+<td><a href="#7-deferred-imports">7</a></td>
+<td><code>deferred as</code></td>
+<td>Lazy-Loading im Web</td>
+</tr>
+<tr>
+<td><a href="#8-isolates-und-compute">8</a></td>
+<td>Isolates</td>
+<td>lange Rechnungen</td>
+</tr>
+<tr>
+<td><a href="#9-tests-testwidgets-und-widgettester">9</a></td>
+<td><code>testWidgets</code></td>
+<td>Tests</td>
+</tr>
+<tr>
+<td><a href="#10-weitere-begriffe-die-im-code-vorkommen">10</a></td>
+<td><code>Key</code>, <code>sealed class</code>, Record und mehr</td>
+<td>Code lesen</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-widgets-und-state">1. Widgets und State</h2>
+<p>Alles in Flutter ist ein <strong>Widget</strong>: eine unveränderliche Beschreibung eines Stücks Oberfläche. Flutter baut daraus einen Baum und zeichnet ihn. Ändert sich etwas, baut Flutter die betroffenen Widgets neu auf. Das ist billig, solange <code>build</code> keine Nebenwirkungen hat. Offizielle Einführung: <a href="https://docs.flutter.dev/ui/widgets-intro">Introduction to widgets</a>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Art</th>
+<th>Wann</th>
+<th>Beispiel im Projekt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="term" href="30-flutter-grundlagen.html#statelesswidget-anzeige-ohne-eigenen-zustand" title="Erklärung: StatelessWidget"><code>StatelessWidget</code></a></td>
+<td>Anzeige hängt nur von den Parametern ab</td>
+<td><a class="term" href="42-katalog-ausgabe.html#gcwtext" title="Erklärung: GcwText"><code>GcwText</code></a>, <a class="term" href="41-katalog-eingabe.html#gcwchoice" title="Erklärung: GcwChoice"><code>GcwChoice</code></a></td>
+</tr>
+<tr>
+<td><a class="term" href="30-flutter-grundlagen.html#statefulwidget-anzeige-mit-eigenem-zustand" title="Erklärung: StatefulWidget"><code>StatefulWidget</code></a> + <code>State</code></td>
+<td>das Widget hält Zustand, der sich ändert (Controller, Fokus, Timer)</td>
+<td><a class="term" href="41-katalog-eingabe.html#gcwtextinput" title="Erklärung: GcwTextInput"><code>GcwTextInput</code></a> (Textcontroller), <a class="term" href="12-tool-modell.html#toolhost" title="Erklärung: ToolHost"><code>ToolHost</code></a></td>
+</tr>
+<tr>
+<td><code>build(BuildContext)</code></td>
+<td>beschreibt den Teilbaum; läuft oft, muss billig und frei von Nebenwirkungen sein</td>
+<td>jede View</td>
+</tr>
+<tr>
+<td><code>setState</code></td>
+<td>zeichnet ein <code>StatefulWidget</code> neu</td>
+<td><strong>nicht in Tool-Views</strong>: Eingabezustand liegt im Modell</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="statelesswidget-anzeige-ohne-eigenen-zustand"><code>StatelessWidget</code>: Anzeige ohne eigenen Zustand</h3>
+<p>Ein <code>StatelessWidget</code> ist eine reine Funktion seiner Parameter. Gleiche Eingabe, gleiche Anzeige. Es hat keinen eigenen Zustand, den es ändern könnte. Die meisten Teile einer Tool-View sind so gebaut. Nachlesen: <a href="https://api.flutter.dev/flutter/widgets/StatelessWidget-class.html">StatelessWidget</a>.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">A tool view is a plain build function over the model. No setState, no controllers.</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// A tool view is a plain build function over the model. No setState, no controllers.</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">Rot13Input</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">StatelessWidget</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">Rot13Input</span><span class="p">({</span><span class="k">super</span><span class="p">.</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">model</span><span class="p">});</span><span class="w">    </span><span class="c1">// const: Flutter can skip rebuilding it</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">Rot13Model</span><span class="w"> </span><span class="n">model</span><span class="p">;</span>
+
+<span class="w">  </span><span class="nd">@override</span>
+<span class="w">  </span><span class="n">Widget</span><span class="w"> </span><span class="n">build</span><span class="p">(</span><span class="n">BuildContext</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// The Gcw block binds the field itself. This widget owns nothing.</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">GcwTextInput</span><span class="p">(</span><span class="nl">field:</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">input</span><span class="p">,</span><span class="w"> </span><span class="nl">label:</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">l10n</span><span class="p">.</span><span class="n">commonInput</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div></details>
+<p>Gcw-Bausteine dieser Art: <a href="42-katalog-ausgabe.html#gcwtext"><code>GcwText</code></a>, <a href="41-katalog-eingabe.html#gcwchoice"><code>GcwChoice</code></a>, <a href="43-katalog-struktur.html#gcwcard"><code>GcwCard</code></a>.</p>
+<h3 id="statefulwidget-anzeige-mit-eigenem-zustand"><code>StatefulWidget</code>: Anzeige mit eigenem Zustand</h3>
+<p>Ein <code>StatefulWidget</code> hat ein zweites Objekt, den <code>State</code>. Der <code>State</code> überlebt Neubauten und besitzt Dinge mit Lebensdauer: Textcontroller, Fokusknoten, Timer, ein <code>Future</code>. Er muss sie in <code>dispose</code> freigeben. Nachlesen: <a href="https://api.flutter.dev/flutter/widgets/StatefulWidget-class.html">StatefulWidget</a> und der <a href="https://api.flutter.dev/flutter/widgets/State-class.html">Lebenszyklus des State</a>.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">A Gcw block that owns a TextEditingController (simplified from GcwTextInput)</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// A Gcw block that owns a TextEditingController (simplified from GcwTextInput)</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">FieldTextInput</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">StatefulWidget</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">FieldTextInput</span><span class="p">({</span><span class="k">super</span><span class="p">.</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">field</span><span class="p">});</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">ToolField</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">field</span><span class="p">;</span>
+<span class="w">  </span><span class="nd">@override</span>
+<span class="w">  </span><span class="n">State</span><span class="o">&lt;</span><span class="n">FieldTextInput</span><span class="o">&gt;</span><span class="w"> </span><span class="n">createState</span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_FieldTextInputState</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">_FieldTextInputState</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">State</span><span class="o">&lt;</span><span class="n">FieldTextInput</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">late</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">TextEditingController</span><span class="w"> </span><span class="n">_controller</span><span class="p">;</span>
+
+<span class="w">  </span><span class="nd">@override</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">initState</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">super</span><span class="p">.</span><span class="n">initState</span><span class="p">();</span>
+<span class="w">    </span><span class="n">_controller</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TextEditingController</span><span class="p">(</span><span class="nl">text:</span><span class="w"> </span><span class="n">widget</span><span class="p">.</span><span class="n">field</span><span class="p">.</span><span class="n">value</span><span class="p">);</span>
+<span class="w">    </span><span class="n">widget</span><span class="p">.</span><span class="n">field</span><span class="p">.</span><span class="n">addListener</span><span class="p">(</span><span class="n">_fieldChanged</span><span class="p">);</span><span class="w">                </span><span class="c1">// model -&gt; text field (e.g. after "reset")</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">_fieldChanged</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// Only write when the text differs, otherwise the cursor jumps to the start.</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">_controller</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">widget</span><span class="p">.</span><span class="n">field</span><span class="p">.</span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="n">_controller</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">widget</span><span class="p">.</span><span class="n">field</span><span class="p">.</span><span class="n">value</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="nd">@override</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">dispose</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">widget</span><span class="p">.</span><span class="n">field</span><span class="p">.</span><span class="n">removeListener</span><span class="p">(</span><span class="n">_fieldChanged</span><span class="p">);</span><span class="w">              </span><span class="c1">// always undo what initState did</span>
+<span class="w">    </span><span class="n">_controller</span><span class="p">.</span><span class="n">dispose</span><span class="p">();</span>
+<span class="w">    </span><span class="k">super</span><span class="p">.</span><span class="n">dispose</span><span class="p">();</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="nd">@override</span>
+<span class="w">  </span><span class="n">Widget</span><span class="w"> </span><span class="n">build</span><span class="p">(</span><span class="n">BuildContext</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">TextField</span><span class="p">(</span>
+<span class="w">        </span><span class="nl">controller:</span><span class="w"> </span><span class="n">_controller</span><span class="p">,</span>
+<span class="w">        </span><span class="nl">onChanged:</span><span class="w"> </span><span class="p">(</span><span class="n">text</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">widget</span><span class="p">.</span><span class="n">field</span><span class="p">.</span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">text</span><span class="p">,</span><span class="w">      </span><span class="c1">// text field -&gt; model</span>
+<span class="w">      </span><span class="p">);</span>
+<span class="p">}</span></code></pre></div></details>
+<p>Gcw-Bausteine mit State: <a href="41-katalog-eingabe.html#gcwtextinput"><code>GcwTextInput</code></a> (Textcontroller), <a href="42-katalog-ausgabe.html#gcwtask"><code>GcwTask</code></a> (laufende Aufgabe).</p>
+<h3 id="buildcontext-die-position-im-baum"><code>BuildContext</code>: die Position im Baum</h3>
+<p><code>BuildContext</code> ist die Position eines Widgets im Baum. Über ihn findet man Theme, Lokalisierung und Scopes (<code>Theme.of(context)</code>, <code>context.l10n</code>, <code>SettingsScope.of(context)</code>). Der Kontext gehört zu einem Widget, das nach einem <code>await</code> schon aus dem Baum entfernt sein kann. Darum gilt: erst <code>if (!context.mounted) return;</code>, dann benutzen. Der Lint <code>use_build_context_synchronously</code> ist aktiv.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">Future&lt;void&gt; onCopyPressed(BuildContext context, String text) async {</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">onCopyPressed</span><span class="p">(</span><span class="n">BuildContext</span><span class="w"> </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">text</span><span class="p">)</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">ClipboardScope</span><span class="p">.</span><span class="n">of</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="nl">listen:</span><span class="w"> </span><span class="kc">false</span><span class="p">).</span><span class="n">copy</span><span class="p">(</span><span class="n">text</span><span class="p">);</span><span class="w">   </span><span class="c1">// the await can take a while</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">context</span><span class="p">.</span><span class="n">mounted</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span><span class="w">                                  </span><span class="c1">// the page may have been closed meanwhile</span>
+<span class="w">  </span><span class="n">showGcwSnack</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">l10n</span><span class="p">.</span><span class="n">commonCopied</span><span class="p">);</span><span class="w">              </span><span class="c1">// now it is safe to use the context</span>
+<span class="p">}</span></code></pre></div></details>
+<h2 id="2-zustand-teilen-changenotifier-valuenotifier-inheritednotifier">2. Zustand teilen: ChangeNotifier, ValueNotifier, InheritedNotifier</h2>
+<p>Flutter hat kein eingebautes "Datenbank-Objekt für die Oberfläche". Es gibt drei kleine Bausteine, aus denen dieses Projekt seinen Zustand baut. Das Paket <code>provider</code> ist gestrichen (<a class="spec dec" href="spec-ai-entscheidungen.html#d2">D2</a>).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Begriff</th>
+<th>Bedeutung</th>
+<th>Im Projekt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Listenable</code></td>
+<td>Objekt, das Hörer benachrichtigen kann</td>
+<td>Oberbegriff</td>
+</tr>
+<tr>
+<td><a class="term" href="30-flutter-grundlagen.html#changenotifier-horer-benachrichtigen" title="Erklärung: ChangeNotifier"><code>ChangeNotifier</code></a></td>
+<td>hat <code>notifyListeners()</code></td>
+<td><a class="term" href="12-tool-modell.html#toolmodel" title="Erklärung: ToolModel"><code>ToolModel</code></a>, alle Repositories, <a class="term" href="10-konzepte.html#tabscontroller-tabs-verwalten" title="Erklärung: TabsController"><code>TabsController</code></a></td>
+</tr>
+<tr>
+<td><a class="term" href="30-flutter-grundlagen.html#valuenotifier-ein-wert-der-sich-beobachten-lasst" title="Erklärung: ValueNotifier"><code>ValueNotifier&lt;T&gt;</code></a></td>
+<td><code>ChangeNotifier</code> mit einem Wert <code>value</code></td>
+<td><a class="term" href="12-tool-modell.html#toolfield" title="Erklärung: ToolField"><code>ToolField&lt;T&gt;</code></a>, <a class="term" href="12-tool-modell.html#toolassetslot" title="Erklärung: ToolAssetSlot"><code>ToolAssetSlot</code></a></td>
+</tr>
+<tr>
+<td><code>ListenableBuilder</code>, <code>ValueListenableBuilder</code></td>
+<td>bauen einen Teilbaum neu, wenn sich der Notifier ändert</td>
+<td>Bausteine binden so ihr Feld</td>
+</tr>
+<tr>
+<td><code>InheritedWidget</code></td>
+<td>reicht Daten im Baum nach unten; Nachfahren holen sie per <code>of(context)</code></td>
+<td><a class="term" href="10-konzepte.html#appservicesscope-dienste-und-adapter-im-baum" title="Erklärung: AppServicesScope"><code>AppServicesScope</code></a></td>
+</tr>
+<tr>
+<td><a class="term" href="30-flutter-grundlagen.html#inheritednotifier-notifier-im-baum-bereitstellen" title="Erklärung: InheritedNotifier"><code>InheritedNotifier&lt;T&gt;</code></a></td>
+<td><code>InheritedWidget</code>, das zusätzlich auf einen Notifier hört und Abhängige neu baut</td>
+<td><code>SettingsScope</code>, <code>HistoryScope</code>, <code>TabsScope</code> …</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="changenotifier-horer-benachrichtigen"><code>ChangeNotifier</code>: Hörer benachrichtigen</h3>
+<p>Ein <code>ChangeNotifier</code> führt eine Liste von Hörern. Ändert sich sein Zustand, ruft er <code>notifyListeners()</code>, und jeder Hörer läuft. Im Projekt sind alle Modelle und Repositories solche Notifier. Nachlesen: <a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier-class.html">ChangeNotifier</a>, <a href="https://docs.flutter.dev/data-and-backend/state-mgmt/simple">Zustandsverwaltung</a>.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">A tiny repository: state + notifyListeners. This is the shape of all repositories.</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// A tiny repository: state + notifyListeners. This is the shape of all repositories.</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">FavoritesRepository</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">ChangeNotifier</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">_ids</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="p">{};</span>
+
+<span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="n">isFavorite</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">toolId</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_ids</span><span class="p">.</span><span class="n">contains</span><span class="p">(</span><span class="n">toolId</span><span class="p">);</span>
+
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">toggle</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">toolId</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">_ids</span><span class="p">.</span><span class="n">remove</span><span class="p">(</span><span class="n">toolId</span><span class="p">))</span><span class="w"> </span><span class="n">_ids</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">toolId</span><span class="p">);</span>
+<span class="w">    </span><span class="n">notifyListeners</span><span class="p">();</span><span class="w">                      </span><span class="c1">// everyone who listens rebuilds: the star, the list, the home block</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div></details>
+<p>Im Projekt: <a href="12-tool-modell.html#toolmodel"><code>ToolModel</code></a> (benachrichtigt bei jeder Feldänderung), <a href="10-konzepte.html#tabscontroller-tabs-verwalten"><code>TabsController</code></a>, <a class="term" href="11-konzepte-rahmen.html#settingsrepository-einstellungen-und-profil" title="Erklärung: SettingsRepository"><code>SettingsRepository</code></a> (siehe <a href="11-konzepte-rahmen.html#13-speicherschicht-repositories-und-scopes">Speicherschicht</a>).</p>
+<h3 id="valuenotifier-ein-wert-der-sich-beobachten-lasst"><code>ValueNotifier</code>: ein Wert, der sich beobachten lässt</h3>
+<p>Ein <code>ValueNotifier&lt;T&gt;</code> ist ein <code>ChangeNotifier</code> mit genau einem Wert. Zuweisen an <code>value</code> benachrichtigt die Hörer, aber nur, wenn sich der Wert ändert. Ein <a href="12-tool-modell.html#toolfield"><code>ToolField&lt;T&gt;</code></a> ist ein <code>ValueNotifier&lt;T&gt;</code> mit zusätzlicher ID, Standardwert und Grenzen. Nachlesen: <a href="https://api.flutter.dev/flutter/foundation/ValueNotifier-class.html">ValueNotifier</a>, <a href="https://api.flutter.dev/flutter/widgets/ValueListenableBuilder-class.html">ValueListenableBuilder</a>.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">Pure view state that is NOT stored (page of a pager, filter text): a plain ValueNotifier</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// Pure view state that is NOT stored (page of a pager, filter text): a plain ValueNotifier</span>
+<span class="kd">final</span><span class="w"> </span><span class="n">page</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ValueNotifier</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="m">1</span><span class="p">);</span>
+
+<span class="c1">// The builder rebuilds only this subtree when page.value changes.</span>
+<span class="n">ValueListenableBuilder</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span>
+<span class="w">  </span><span class="nl">valueListenable:</span><span class="w"> </span><span class="n">page</span><span class="p">,</span>
+<span class="w">  </span><span class="nl">builder:</span><span class="w"> </span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s1">'Page </span><span class="si">$</span><span class="n">value</span><span class="s1">'</span><span class="p">),</span>
+<span class="p">);</span>
+
+<span class="n">page</span><span class="p">.</span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">;</span><span class="w">        </span><span class="c1">// listeners run</span>
+<span class="n">page</span><span class="p">.</span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">;</span><span class="w">        </span><span class="c1">// same value: nothing happens</span>
+
+<span class="c1">// A tool field works the same way, plus id, default and limits:</span>
+<span class="kd">final</span><span class="w"> </span><span class="n">shift</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">shift</span><span class="p">;</span><span class="w">                 </span><span class="c1">// ToolField&lt;int&gt;</span>
+<span class="n">shift</span><span class="p">.</span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">7</span><span class="p">;</span><span class="w">                           </span><span class="c1">// the model notifies, the view rebuilds, the host saves</span></code></pre></div></details>
+<p>Bausteine mit <code>ValueNotifier</code>: <a href="41-katalog-eingabe.html#gcwpager"><code>GcwPager</code></a> (Seite), <a href="41-katalog-eingabe.html#gcwswitch"><code>GcwSwitch</code></a> und jedes andere Eingabe-Widget (über sein Feld).</p>
+<h3 id="inheritednotifier-notifier-im-baum-bereitstellen"><code>InheritedNotifier</code>: Notifier im Baum bereitstellen</h3>
+<p>Ein <code>InheritedNotifier&lt;T&gt;</code> ist ein <code>InheritedWidget</code>, das einen Notifier trägt. Jedes Widget darunter findet ihn mit <code>XScope.of(context)</code>. Es baut neu, wenn der Notifier <code>notifyListeners</code> ruft, aber nur diese Widgets, nicht der ganze Baum. Das Muster im Projekt: Ein <strong>Repository</strong> ist ein <code>ChangeNotifier</code>. Ein <strong>Scope</strong> ist ein <code>InheritedNotifier</code>, der es bereitstellt. Für reine Schreibzugriffe gilt <code>of(context, listen: false)</code>, damit nichts unnötig neu gebaut wird. Nachlesen: <a href="https://api.flutter.dev/flutter/widgets/InheritedNotifier-class.html">InheritedNotifier</a>.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">core/storage: the scope pattern in short</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// core/storage: the scope pattern in short</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">SettingsScope</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">InheritedNotifier</span><span class="o">&lt;</span><span class="n">SettingsRepository</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">SettingsScope</span><span class="p">({</span><span class="k">super</span><span class="p">.</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="kd">required</span><span class="w"> </span><span class="n">SettingsRepository</span><span class="w"> </span><span class="n">repository</span><span class="p">,</span><span class="w"> </span><span class="kd">required</span><span class="w"> </span><span class="k">super</span><span class="p">.</span><span class="n">child</span><span class="p">})</span>
+<span class="w">      </span><span class="o">:</span><span class="w"> </span><span class="k">super</span><span class="p">(</span><span class="nl">notifier:</span><span class="w"> </span><span class="n">repository</span><span class="p">);</span>
+
+<span class="w">  </span><span class="kd">static</span><span class="w"> </span><span class="n">SettingsRepository</span><span class="w"> </span><span class="n">of</span><span class="p">(</span><span class="n">BuildContext</span><span class="w"> </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="kt">bool</span><span class="w"> </span><span class="n">listen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// dependOn... registers a dependency: the caller rebuilds when the notifier fires.</span>
+<span class="w">    </span><span class="c1">// getInherited... only looks up: use it in event handlers.</span>
+<span class="w">    </span><span class="kd">final</span><span class="w"> </span><span class="n">scope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listen</span>
+<span class="w">        </span><span class="o">?</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">dependOnInheritedWidgetOfExactType</span><span class="o">&lt;</span><span class="n">SettingsScope</span><span class="o">&gt;</span><span class="p">()</span>
+<span class="w">        </span><span class="o">:</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">getInheritedWidgetOfExactType</span><span class="o">&lt;</span><span class="n">SettingsScope</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="w">    </span><span class="k">assert</span><span class="p">(</span><span class="n">scope</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="s1">'SettingsScope missing above this widget'</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">scope</span><span class="o">!</span><span class="p">.</span><span class="n">notifier</span><span class="o">!</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// In a view: read and listen</span>
+<span class="kd">final</span><span class="w"> </span><span class="n">level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SettingsScope</span><span class="p">.</span><span class="n">of</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="kd">get</span><span class="p">(</span><span class="n">fontLevel</span><span class="p">);</span>
+<span class="c1">// In a handler: write only</span>
+<span class="n">SettingsScope</span><span class="p">.</span><span class="n">of</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="nl">listen:</span><span class="w"> </span><span class="kc">false</span><span class="p">).</span><span class="kd">set</span><span class="p">(</span><span class="n">fontLevel</span><span class="p">,</span><span class="w"> </span><span class="s1">'large'</span><span class="p">);</span></code></pre></div></details>
+<p><strong>Ablauf: Was passiert, wenn ein Nutzer einen Favoriten setzt?</strong></p>
+<ol>
+<li>Der Stern ruft <code>FavoritesScope.of(context, listen: false).toggle(id)</code>.</li>
+<li><code>toggle</code> ändert die Menge und ruft <code>notifyListeners()</code>.</li>
+<li>Der <code>InheritedNotifier</code> gibt das weiter. Alle Widgets, die <code>FavoritesScope.of(context)</code> mit <code>listen: true</code> benutzt haben, bauen neu: der Stern, die Liste "Favoriten", der Startseitenblock.</li>
+<li>Widgets ohne Abhängigkeit bleiben unberührt.</li>
+</ol>
+<h2 id="3-material-3-material_ui-theme">3. Material 3, <code>material_ui</code>, Theme</h2>
+<p><strong>Material 3</strong> ist das Designsystem von Google. Das Projekt nutzt es über das Paket <code>material_ui</code> (Version exakt gepinnt, weil es wöchentlich erscheint). Das Aussehen steuert ein <a class="term" href="30-flutter-grundlagen.html#themedata-das-ganze-theme" title="Erklärung: ThemeData"><code>ThemeData</code></a>. Das Design selbst (Farben, Formen, Schrift) beschreibt die Seite <a href="20-design.html">Design</a>, hier stehen die Flutter-Begriffe.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Begriff</th>
+<th>Was es ist</th>
+<th>Im Projekt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="term" href="30-flutter-grundlagen.html#colorscheme-farbrollen-von-material-3" title="Erklärung: ColorScheme"><code>ColorScheme</code></a></td>
+<td>Satz benannter Farbrollen (<code>primary</code>, <code>onPrimary</code>, <code>surface</code>, <code>onSurface</code>, <code>outline</code>, <code>error</code> …)</td>
+<td>entsteht aus <code>ColorScheme.fromSeed(seedColor: #FF9800)</code>, danach überschreibt <code>copyWith</code> jede Rolle mit dem Palettenwert</td>
+</tr>
+<tr>
+<td><code>ThemeData</code></td>
+<td>Farben, Schrift, Component-Themes</td>
+<td><code>buildTheme(Brightness)</code> in <code>core/theme/gcw_theme.dart</code>, immer hell <strong>und</strong> dunkel</td>
+</tr>
+<tr>
+<td><code>TextTheme</code></td>
+<td>Schriftstufen (<code>titleLarge</code>, <code>bodyMedium</code>, <code>labelMedium</code> …)</td>
+<td>Rollen <code>title</code>, <code>headline</code>, <code>body</code>, <code>label</code>, <code>caption</code></td>
+</tr>
+<tr>
+<td><a class="term" href="30-flutter-grundlagen.html#themeextension-eigene-theme-daten" title="Erklärung: ThemeExtension"><code>ThemeExtension&lt;T&gt;</code></a></td>
+<td>eigene Theme-Daten neben den Standardwerten</td>
+<td><a class="term" href="20-design.html#gcwtokens-eigene-farben-neben-dem-colorscheme" title="Erklärung: GcwTokens"><code>GcwTokens</code></a> (zum Beispiel <code>accentText</code>, <code>fieldFill</code>, <code>hairline</code>)</td>
+</tr>
+<tr>
+<td>Component-Themes</td>
+<td>Standard-Aussehen je Widget-Art (<code>inputDecorationTheme</code>, <code>segmentedButtonTheme</code>, <code>snackBarTheme</code>, <code>switchTheme</code> …)</td>
+<td>setzen Farben, Radien und Linien aus der Palette</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="colorscheme-farbrollen-von-material-3"><code>ColorScheme</code>: Farbrollen von Material 3</h3>
+<p>Ein <code>ColorScheme</code> ist eine Tabelle von <strong>Rollen</strong>: <code>primary</code> (Hauptfarbe), <code>onPrimary</code> (Schrift darauf), <code>surface</code> (Flächen), <code>onSurface</code> (Schrift darauf), <code>outline</code> (Rahmen), <code>error</code> und weitere. Widgets fragen nach der Rolle, nicht nach einem Wert. Dadurch wechselt die ganze App zwischen hell und dunkel, ohne dass ein Widget davon weiß. Nachlesen: <a href="https://api.flutter.dev/flutter/material/ColorScheme-class.html">ColorScheme</a>, <a href="https://m3.material.io/styles/color/roles">Color system (Material 3)</a>.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">Reading roles in a widget. Never write a colour value here.</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// Reading roles in a widget. Never write a colour value here.</span>
+<span class="n">Widget</span><span class="w"> </span><span class="n">buildHint</span><span class="p">(</span><span class="n">BuildContext</span><span class="w"> </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">text</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">scheme</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Theme</span><span class="p">.</span><span class="n">of</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="n">colorScheme</span><span class="p">;</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">DecoratedBox</span><span class="p">(</span>
+<span class="w">    </span><span class="nl">decoration:</span><span class="w"> </span><span class="n">BoxDecoration</span><span class="p">(</span>
+<span class="w">      </span><span class="nl">color:</span><span class="w"> </span><span class="n">scheme</span><span class="p">.</span><span class="n">surface</span><span class="p">,</span><span class="w">                              </span><span class="c1">// card colour: white (light) / dark grey (dark)</span>
+<span class="w">      </span><span class="nl">border:</span><span class="w"> </span><span class="n">Border</span><span class="p">.</span><span class="n">all</span><span class="p">(</span><span class="nl">color:</span><span class="w"> </span><span class="n">scheme</span><span class="p">.</span><span class="n">outline</span><span class="p">),</span><span class="w">          </span><span class="c1">// border of interactive elements</span>
+<span class="w">    </span><span class="p">),</span>
+<span class="w">    </span><span class="nl">child:</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="nl">style:</span><span class="w"> </span><span class="n">TextStyle</span><span class="p">(</span><span class="nl">color:</span><span class="w"> </span><span class="n">scheme</span><span class="p">.</span><span class="n">onSurface</span><span class="p">)),</span><span class="w">   </span><span class="c1">// text on that surface</span>
+<span class="w">  </span><span class="p">);</span>
+<span class="p">}</span></code></pre></div></details>
+<p>Die Zuordnung Palette → Rolle steht in der Tabelle der Seite <a href="20-design.html#11-palette-und-zuordnung">Design, 1.1</a>. Eigene Rollen, die das <code>ColorScheme</code> nicht kennt, stehen in <a href="20-design.html#gcwtokens-eigene-farben-neben-dem-colorscheme"><code>GcwTokens</code></a>.</p>
+<h3 id="themedata-das-ganze-theme"><code>ThemeData</code>: das ganze Theme</h3>
+<p><code>ThemeData</code> bündelt <code>colorScheme</code>, <code>textTheme</code>, <code>extensions</code> und die Component-Themes. <code>buildTheme</code> erzeugt es. Die App-Hülle bekommt zwei Stück (<code>theme</code>, <code>darkTheme</code>) und wählt nach Einstellung. Der Code steht in <a href="20-design.html#14-buildtheme-das-ganze-theme-an-einer-stelle">Design, 1.4</a>. Nachlesen: <a href="https://api.flutter.dev/flutter/material/ThemeData-class.html">ThemeData</a>, <a href="https://docs.flutter.dev/cookbook/design/themes">Themes in Flutter</a>.</p>
+<h3 id="themeextension-eigene-theme-daten"><code>ThemeExtension</code>: eigene Theme-Daten</h3>
+<p>Eine <code>ThemeExtension&lt;T&gt;</code> hängt eigene Daten an das <code>ThemeData</code>. Sie braucht <code>copyWith</code> und <code>lerp</code> (für das weiche Umschalten hell/dunkel). Zugriff: <code>Theme.of(context).extension&lt;GcwTokens&gt;()!</code>. Nachlesen: <a href="https://api.flutter.dev/flutter/material/ThemeExtension-class.html">ThemeExtension</a>.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">Reading our own tokens next to the standard roles</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// Reading our own tokens next to the standard roles</span>
+<span class="kd">final</span><span class="w"> </span><span class="n">tokens</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Theme</span><span class="p">.</span><span class="n">of</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="n">extension</span><span class="o">&lt;</span><span class="n">GcwTokens</span><span class="o">&gt;</span><span class="p">()</span><span class="o">!</span><span class="p">;</span>
+<span class="kd">final</span><span class="w"> </span><span class="n">border</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BorderSide</span><span class="p">(</span><span class="nl">color:</span><span class="w"> </span><span class="n">tokens</span><span class="p">.</span><span class="n">hairline</span><span class="p">);</span><span class="w">                 </span><span class="c1">// decorative 1 dp border</span>
+<span class="kd">final</span><span class="w"> </span><span class="n">linkStyle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TextStyle</span><span class="p">(</span><span class="nl">color:</span><span class="w"> </span><span class="n">tokens</span><span class="p">.</span><span class="n">accentText</span><span class="p">,</span><span class="w"> </span><span class="nl">decoration:</span><span class="w"> </span><span class="n">TextDecoration</span><span class="p">.</span><span class="n">underline</span><span class="p">);</span></code></pre></div></details>
+<p>Zugriff: <code>Theme.of(context).colorScheme.primary</code>, <code>Theme.of(context).textTheme.bodyMedium</code>, <code>Theme.of(context).extension&lt;GcwTokens&gt;()!</code>. Farben und Maße werden nie fest eingetragen.</p>
+<h2 id="4-die-wichtigsten-material-widgets-und-wo-sie-im-projekt-stecken">4. Die wichtigsten Material-Widgets und wo sie im Projekt stecken</h2>
+<p>Die Tabelle gibt den Überblick. Darunter steht zu jedem Widget ein kurzes Beispiel. Das Beispiel zeigt das Flutter-Widget <strong>pur</strong>. In einer Tool-View steht stattdessen der verlinkte Gcw-Baustein.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Flutter-Widget</th>
+<th>Gcw-Baustein</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="term" href="30-flutter-grundlagen.html#textfield-texteingabe" title="Erklärung: TextField"><code>TextField</code></a></td>
+<td><a href="41-katalog-eingabe.html#gcwtextinput"><code>GcwTextInput</code></a></td>
+</tr>
+<tr>
+<td><a class="term" href="30-flutter-grundlagen.html#segmentedbutton-wenige-gleichwertige-optionen" title="Erklärung: SegmentedButton"><code>SegmentedButton</code></a></td>
+<td><a href="41-katalog-eingabe.html#gcwchoice"><code>GcwChoice</code></a> bei <code>style: auto</code></td>
+</tr>
+<tr>
+<td><a class="term" href="30-flutter-grundlagen.html#dropdownmenu-auswahlfeld-mit-menu" title="Erklärung: DropdownMenu"><code>DropdownMenu</code></a></td>
+<td><a href="41-katalog-eingabe.html#gcwchoice"><code>GcwChoice</code></a> als Auswahlfeld</td>
+</tr>
+<tr>
+<td><a class="term" href="30-flutter-grundlagen.html#switch-schalter-an-und-aus" title="Erklärung: Switch"><code>Switch</code></a></td>
+<td><a href="41-katalog-eingabe.html#gcwswitch"><code>GcwSwitch</code></a></td>
+</tr>
+<tr>
+<td><a class="term" href="30-flutter-grundlagen.html#card-flache-mit-rand" title="Erklärung: Card"><code>Card</code></a></td>
+<td><a href="43-katalog-struktur.html#gcwcard"><code>GcwCard</code></a></td>
+</tr>
+<tr>
+<td><a class="term" href="30-flutter-grundlagen.html#searchbar-suchfeld" title="Erklärung: SearchBar"><code>SearchBar</code></a></td>
+<td><a href="46-katalog-listen.html#gcwsearchfield"><code>GcwSearchField</code></a></td>
+</tr>
+<tr>
+<td><a class="term" href="30-flutter-grundlagen.html#showmodalbottomsheet-sheet-von-unten" title="Erklärung: showModalBottomSheet"><code>showModalBottomSheet</code></a>, <a class="term" href="30-flutter-grundlagen.html#showdialog-dialog" title="Erklärung: showDialog"><code>showDialog</code></a></td>
+<td><a href="44-katalog-dialoge.html#showgcwsheet"><code>showGcwSheet</code></a>, <a href="44-katalog-dialoge.html#showgcwconfirm"><code>showGcwConfirm</code></a>, <a href="44-katalog-dialoge.html#showgcwmessage"><code>showGcwMessage</code></a></td>
+</tr>
+<tr>
+<td><a class="term" href="30-flutter-grundlagen.html#snackbar-kurze-meldung" title="Erklärung: SnackBar"><code>SnackBar</code></a></td>
+<td><a href="44-katalog-dialoge.html#showgcwsnack"><code>showGcwSnack</code></a>, <a href="44-katalog-dialoge.html#showgcwerrorsnack"><code>showGcwErrorSnack</code></a></td>
+</tr>
+<tr>
+<td><a class="term" href="30-flutter-grundlagen.html#navigationbar-untere-leiste" title="Erklärung: NavigationBar"><code>NavigationBar</code></a></td>
+<td>Rahmen, siehe <a href="50-bildschirme.html#11-handy-untere-leiste">Navigation</a></td>
+</tr>
+<tr>
+<td><a class="term" href="30-flutter-grundlagen.html#listview-scrollende-listen-und-slivers" title="Erklärung: ListView"><code>ListView</code></a>, Slivers</td>
+<td><a href="46-katalog-listen.html#gcwtoollist"><code>GcwToolList</code></a>, <a href="46-katalog-listen.html#gcwgroupedlist"><code>GcwGroupedList</code></a>, <a href="42-katalog-ausgabe.html#gcwtable"><code>GcwTable</code></a></td>
+</tr>
+<tr>
+<td><a class="term" href="30-flutter-grundlagen.html#reorderablelistview-eintrage-verschieben" title="Erklärung: ReorderableListView"><code>ReorderableListView</code></a></td>
+<td><a href="46-katalog-listen.html#gcwreorderablelist"><code>GcwReorderableList</code></a>, <a href="41-katalog-eingabe.html#gcwlisteditor"><code>GcwListEditor</code></a></td>
+</tr>
+<tr>
+<td><a class="term" href="30-flutter-grundlagen.html#interactiveviewer-zoomen-und-verschieben" title="Erklärung: InteractiveViewer"><code>InteractiveViewer</code></a></td>
+<td><a href="47-katalog-medien.html#gcwzoompanel"><code>GcwZoomPanel</code></a>, <a href="42-katalog-ausgabe.html#gcwimageview"><code>GcwImageView</code></a>, <a href="48-katalog-fachwidgets.html#gcwelementgrid"><code>GcwElementGrid</code></a></td>
+</tr>
+<tr>
+<td><a class="term" href="30-flutter-grundlagen.html#custompaint-zeichnen-auf-einer-flache" title="Erklärung: CustomPaint"><code>CustomPaint</code></a> + <code>CustomPainter</code></td>
+<td><a href="48-katalog-fachwidgets.html#gcwpainterview"><code>GcwPainterView</code></a>, <a href="47-katalog-medien.html#gcwtouchcanvas"><code>GcwTouchCanvas</code></a>, <a href="48-katalog-fachwidgets.html#gcwpixelgrid"><code>GcwPixelGrid</code></a>, <a href="48-katalog-fachwidgets.html#gcwboardeditor"><code>GcwBoardEditor</code></a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="textfield-texteingabe"><code>TextField</code>: Texteingabe</h3>
+<p>Ein <code>TextField</code> zeigt ein Eingabefeld. Er braucht einen <code>TextEditingController</code> (Text und Cursor), optional einen <code>FocusNode</code> und eine <code>InputDecoration</code> (Rahmen, Label, Fehlertext). Mehrzeilig über <code>minLines</code> und <code>maxLines</code>. Nachlesen: <a href="https://api.flutter.dev/flutter/material/TextField-class.html">TextField</a>.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">A plain TextField with error text. In a tool view use GcwTextInput instead.</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// A plain TextField with error text. In a tool view use GcwTextInput instead.</span>
+<span class="n">TextField</span><span class="p">(</span>
+<span class="w">  </span><span class="nl">controller:</span><span class="w"> </span><span class="n">controller</span><span class="p">,</span><span class="w">                      </span><span class="c1">// owns the text; created in initState, disposed in dispose</span>
+<span class="w">  </span><span class="nl">minLines:</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="nl">maxLines:</span><span class="w"> </span><span class="m">10</span><span class="p">,</span><span class="w">                   </span><span class="c1">// grows, then scrolls</span>
+<span class="w">  </span><span class="nl">autocorrect:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">                          </span><span class="c1">// ciphers are not prose</span>
+<span class="w">  </span><span class="nl">decoration:</span><span class="w"> </span><span class="n">InputDecoration</span><span class="p">(</span>
+<span class="w">    </span><span class="nl">labelText:</span><span class="w"> </span><span class="s1">'Input'</span><span class="p">,</span>
+<span class="w">    </span><span class="nl">errorText:</span><span class="w"> </span><span class="n">error</span><span class="p">,</span><span class="w">                          </span><span class="c1">// shown below the field when not null</span>
+<span class="w">  </span><span class="p">),</span>
+<span class="w">  </span><span class="nl">onChanged:</span><span class="w"> </span><span class="p">(</span><span class="n">text</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">field</span><span class="p">.</span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">text</span><span class="p">,</span>
+<span class="p">);</span></code></pre></div></details>
+<p>Im Projekt: <a href="41-katalog-eingabe.html#gcwtextinput"><code>GcwTextInput</code></a> bindet ein <a class="term" href="12-tool-modell.html#toolfield" title="Erklärung: ToolField"><code>ToolField&lt;String&gt;</code></a>, zeigt Einfügen- und Löschknopf und den Fehlertext unter dem Feld. Nie <code>TextField</code> in einer Tool-View.</p>
+<h3 id="segmentedbutton-wenige-gleichwertige-optionen"><code>SegmentedButton</code>: wenige gleichwertige Optionen</h3>
+<p>Eine Leiste mit 2 bis 4 Optionen, eine ist gewählt. Sie bricht nie um. Nachlesen: <a href="https://api.flutter.dev/flutter/material/SegmentedButton-class.html">SegmentedButton</a>.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">SegmentedButton&lt;CaesarMode&gt;(</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="n">SegmentedButton</span><span class="o">&lt;</span><span class="n">CaesarMode</span><span class="o">&gt;</span><span class="p">(</span>
+<span class="w">  </span><span class="nl">segments:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="n">ButtonSegment</span><span class="p">(</span><span class="nl">value:</span><span class="w"> </span><span class="n">CaesarMode</span><span class="p">.</span><span class="n">encrypt</span><span class="p">,</span><span class="w"> </span><span class="nl">label:</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s1">'Encrypt'</span><span class="p">)),</span>
+<span class="w">    </span><span class="n">ButtonSegment</span><span class="p">(</span><span class="nl">value:</span><span class="w"> </span><span class="n">CaesarMode</span><span class="p">.</span><span class="n">decrypt</span><span class="p">,</span><span class="w"> </span><span class="nl">label:</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s1">'Decrypt'</span><span class="p">)),</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nl">selected:</span><span class="w"> </span><span class="p">{</span><span class="n">mode</span><span class="p">},</span><span class="w">                            </span><span class="c1">// a Set: could hold several with multiSelectionEnabled</span>
+<span class="w">  </span><span class="nl">onSelectionChanged:</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">field</span><span class="p">.</span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">first</span><span class="p">,</span>
+<span class="p">);</span></code></pre></div></details>
+<p>Im Projekt: <a href="41-katalog-eingabe.html#gcwchoice"><code>GcwChoice</code></a> wählt bei <code>style: auto</code> Segmente, wenn alle Labels passen (Regel "Label passt", siehe <a href="20-design.html#4-regel-style-auto">Design 4</a>).</p>
+<h3 id="dropdownmenu-auswahlfeld-mit-menu"><code>DropdownMenu</code>: Auswahlfeld mit Menü</h3>
+<p>Ein Feld, das beim Tippen ein Menü öffnet, auf Wunsch mit Suche. Nachlesen: <a href="https://api.flutter.dev/flutter/material/DropdownMenu-class.html">DropdownMenu</a>.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">DropdownMenu&lt;String&gt;(</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="n">DropdownMenu</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="p">(</span>
+<span class="w">  </span><span class="nl">initialSelection:</span><span class="w"> </span><span class="n">alphabetKey</span><span class="p">,</span>
+<span class="w">  </span><span class="nl">enableFilter:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">                          </span><span class="c1">// type to filter: used from 13 options on</span>
+<span class="w">  </span><span class="nl">dropdownMenuEntries:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">final</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">alphabets</span><span class="p">)</span><span class="w"> </span><span class="n">DropdownMenuEntry</span><span class="p">(</span><span class="nl">value:</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="nl">label:</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">name</span><span class="p">),</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nl">onSelected:</span><span class="w"> </span><span class="p">(</span><span class="n">key</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">key</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="n">field</span><span class="p">.</span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">key</span><span class="p">;</span><span class="w"> </span><span class="p">},</span>
+<span class="p">);</span></code></pre></div></details>
+<p>Im Projekt: <a href="41-katalog-eingabe.html#gcwchoice"><code>GcwChoice</code></a> als Auswahlfeld (Sheet auf kompakt, Menü auf weit; ab 13 Optionen mit Suche) und <a href="41-katalog-eingabe.html#gcwalphabetchoice"><code>GcwAlphabetChoice</code></a>.</p>
+<h3 id="switch-schalter-an-und-aus"><code>Switch</code>: Schalter an und aus</h3>
+<p>Ein Schalter für zwei Zustände. Nachlesen: <a href="https://api.flutter.dev/flutter/material/Switch-class.html">Switch</a>, <a href="https://api.flutter.dev/flutter/material/SwitchListTile-class.html">SwitchListTile</a>.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">SwitchListTile(</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="n">SwitchListTile</span><span class="p">(</span>
+<span class="w">  </span><span class="nl">title:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s1">'Case sensitive'</span><span class="p">),</span><span class="w">         </span><span class="c1">// the whole row is the tap target</span>
+<span class="w">  </span><span class="nl">value:</span><span class="w"> </span><span class="n">flag</span><span class="p">.</span><span class="n">value</span><span class="p">,</span>
+<span class="w">  </span><span class="nl">onChanged:</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">flag</span><span class="p">.</span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="p">,</span>
+<span class="p">);</span></code></pre></div></details>
+<p>Im Projekt: <a href="41-katalog-eingabe.html#gcwswitch"><code>GcwSwitch</code></a>, ganze Zeile mit Beschriftung, 48 dp hoch. Das vollständige Beispiel, wie ein Gcw-Baustein ein Feld bindet, steht weiter unten.</p>
+<h3 id="card-flache-mit-rand"><code>Card</code>: Fläche mit Rand</h3>
+<p>Eine <code>Card</code> ist eine Fläche mit Radius, Rand und (normalerweise) Schatten. Nachlesen: <a href="https://api.flutter.dev/flutter/material/Card-class.html">Card</a>.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">Card(</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="n">Card</span><span class="p">(</span>
+<span class="w">  </span><span class="nl">elevation:</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w">                                </span><span class="c1">// no shadows in this design</span>
+<span class="w">  </span><span class="nl">shape:</span><span class="w"> </span><span class="n">RoundedRectangleBorder</span><span class="p">(</span>
+<span class="w">    </span><span class="nl">borderRadius:</span><span class="w"> </span><span class="n">BorderRadius</span><span class="p">.</span><span class="n">circular</span><span class="p">(</span><span class="m">16</span><span class="p">),</span><span class="w">   </span><span class="c1">// card radius</span>
+<span class="w">    </span><span class="nl">side:</span><span class="w"> </span><span class="n">BorderSide</span><span class="p">(</span><span class="nl">color:</span><span class="w"> </span><span class="n">tokens</span><span class="p">.</span><span class="n">hairline</span><span class="p">),</span><span class="w">  </span><span class="c1">// decorative border</span>
+<span class="w">  </span><span class="p">),</span>
+<span class="w">  </span><span class="nl">child:</span><span class="w"> </span><span class="n">Padding</span><span class="p">(</span><span class="nl">padding:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">EdgeInsets</span><span class="p">.</span><span class="n">all</span><span class="p">(</span><span class="m">16</span><span class="p">),</span><span class="w"> </span><span class="nl">child:</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="n">text</span><span class="p">)),</span>
+<span class="p">);</span></code></pre></div></details>
+<p>Im Projekt: <a href="43-katalog-struktur.html#gcwcard"><code>GcwCard</code></a>, Karten der Listen und Ergebnisse (Radius 16, Rand <code>hairline</code>, kein Schatten).</p>
+<h3 id="searchbar-suchfeld"><code>SearchBar</code>: Suchfeld</h3>
+<p>Ein Suchfeld mit Lupe und Löschen. Nachlesen: <a href="https://api.flutter.dev/flutter/material/SearchBar-class.html">SearchBar</a>.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">SearchBar(</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="n">SearchBar</span><span class="p">(</span>
+<span class="w">  </span><span class="nl">controller:</span><span class="w"> </span><span class="n">controller</span><span class="p">,</span>
+<span class="w">  </span><span class="nl">hintText:</span><span class="w"> </span><span class="s1">'Search tools'</span><span class="p">,</span>
+<span class="w">  </span><span class="nl">leading:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Icon</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="n">search</span><span class="p">),</span>
+<span class="w">  </span><span class="nl">onChanged:</span><span class="w"> </span><span class="p">(</span><span class="n">q</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">debouncer</span><span class="p">.</span><span class="n">run</span><span class="p">(()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">setQuery</span><span class="p">(</span><span class="n">q</span><span class="p">)),</span><span class="w">     </span><span class="c1">// the project waits 150 ms before it searches</span>
+<span class="p">);</span></code></pre></div></details>
+<p>Im Projekt: <a href="46-katalog-listen.html#gcwsearchfield"><code>GcwSearchField</code></a> (Suche und Filter in Listen).</p>
+<h3 id="showmodalbottomsheet-sheet-von-unten"><code>showModalBottomSheet</code>: Sheet von unten</h3>
+<p>Blockierende Ebene über der Seite, die von unten hochfährt und ein Ergebnis zurückgibt. Nachlesen: <a href="https://api.flutter.dev/flutter/material/showModalBottomSheet.html">showModalBottomSheet</a>.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">final choice = await showModalBottomSheet&lt;String&gt;(</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="kd">final</span><span class="w"> </span><span class="n">choice</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">showModalBottomSheet</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="p">(</span>
+<span class="w">  </span><span class="nl">context:</span><span class="w"> </span><span class="n">context</span><span class="p">,</span>
+<span class="w">  </span><span class="nl">isScrollControlled:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">                    </span><span class="c1">// allows a tall sheet</span>
+<span class="w">  </span><span class="nl">builder:</span><span class="w"> </span><span class="p">(</span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">ListTile</span><span class="p">(</span>
+<span class="w">    </span><span class="nl">title:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s1">'Copy'</span><span class="p">),</span>
+<span class="w">    </span><span class="nl">onTap:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Navigator</span><span class="p">.</span><span class="n">pop</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="s1">'copy'</span><span class="p">),</span><span class="w">   </span><span class="c1">// the value is the result of the await</span>
+<span class="w">  </span><span class="p">),</span>
+<span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">context</span><span class="p">.</span><span class="n">mounted</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span><span class="w">                  </span><span class="c1">// the page may be gone after the await</span></code></pre></div></details>
+<p>Im Projekt: <a href="44-katalog-dialoge.html#showgcwsheet"><code>showGcwSheet</code></a> (Bottom Sheet auf <code>compact</code>, zentrierter Dialog darüber). Nie direkt aufrufen.</p>
+<h3 id="showdialog-dialog"><code>showDialog</code>: Dialog</h3>
+<p>Ein zentrierter Dialog für Entscheidungen. Nachlesen: <a href="https://api.flutter.dev/flutter/material/showDialog.html">showDialog</a>.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">final ok = await showDialog&lt;bool&gt;(</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="kd">final</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">showDialog</span><span class="o">&lt;</span><span class="kt">bool</span><span class="o">&gt;</span><span class="p">(</span>
+<span class="w">  </span><span class="nl">context:</span><span class="w"> </span><span class="n">context</span><span class="p">,</span>
+<span class="w">  </span><span class="nl">builder:</span><span class="w"> </span><span class="p">(</span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">AlertDialog</span><span class="p">(</span>
+<span class="w">    </span><span class="nl">title:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s1">'Delete history?'</span><span class="p">),</span>
+<span class="w">    </span><span class="nl">actions:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="n">TextButton</span><span class="p">(</span><span class="nl">onPressed:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Navigator</span><span class="p">.</span><span class="n">pop</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">),</span><span class="w"> </span><span class="nl">child:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s1">'Cancel'</span><span class="p">)),</span>
+<span class="w">      </span><span class="n">FilledButton</span><span class="p">(</span><span class="nl">onPressed:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Navigator</span><span class="p">.</span><span class="n">pop</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">),</span><span class="w"> </span><span class="nl">child:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s1">'Delete'</span><span class="p">)),</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">  </span><span class="p">),</span>
+<span class="p">);</span></code></pre></div></details>
+<p>Im Projekt: <a href="44-katalog-dialoge.html#showgcwconfirm"><code>showGcwConfirm</code></a> (Ja/Nein mit <code>destructive</code>) und <a href="44-katalog-dialoge.html#showgcwmessage"><code>showGcwMessage</code></a> (Hinweis). Ein Dialog dient nur Entscheidungen, nie bloßer Information.</p>
+<h3 id="snackbar-kurze-meldung"><code>SnackBar</code>: kurze Meldung</h3>
+<p>Eine Meldung unten, die von selbst verschwindet. Nachlesen: <a href="https://api.flutter.dev/flutter/material/SnackBar-class.html">SnackBar</a>.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">ScaffoldMessenger.of(context)</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="n">ScaffoldMessenger</span><span class="p">.</span><span class="n">of</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+<span class="w">  </span><span class="p">..</span><span class="n">hideCurrentSnackBar</span><span class="p">()</span><span class="w">                      </span><span class="c1">// one at a time</span>
+<span class="w">  </span><span class="p">..</span><span class="n">showSnackBar</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SnackBar</span><span class="p">(</span><span class="nl">content:</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s1">'Copied'</span><span class="p">),</span><span class="w"> </span><span class="nl">duration:</span><span class="w"> </span><span class="n">Duration</span><span class="p">(</span><span class="nl">seconds:</span><span class="w"> </span><span class="m">4</span><span class="p">)));</span></code></pre></div></details>
+<p>Im Projekt: <a href="44-katalog-dialoge.html#showgcwsnack"><code>showGcwSnack</code></a> und <a href="44-katalog-dialoge.html#showgcwerrorsnack"><code>showGcwErrorSnack</code></a> (eine zur Zeit, Text bis 300 Zeichen).</p>
+<h3 id="navigationbar-untere-leiste"><code>NavigationBar</code>: untere Leiste</h3>
+<p>Eine Leiste mit Zielen am unteren Rand. Nachlesen: <a href="https://api.flutter.dev/flutter/material/NavigationBar-class.html">NavigationBar</a>.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">NavigationBar(</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="n">NavigationBar</span><span class="p">(</span>
+<span class="w">  </span><span class="nl">selectedIndex:</span><span class="w"> </span><span class="n">index</span><span class="p">,</span>
+<span class="w">  </span><span class="nl">onDestinationSelected:</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">go</span><span class="p">(</span><span class="n">paths</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span><span class="w">      </span><span class="c1">// go_router changes the page</span>
+<span class="w">  </span><span class="nl">destinations:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="n">NavigationDestination</span><span class="p">(</span><span class="nl">icon:</span><span class="w"> </span><span class="n">Icon</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="n">home</span><span class="p">),</span><span class="w"> </span><span class="nl">label:</span><span class="w"> </span><span class="s1">'Start'</span><span class="p">),</span>
+<span class="w">    </span><span class="n">NavigationDestination</span><span class="p">(</span><span class="nl">icon:</span><span class="w"> </span><span class="n">Icon</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="n">build</span><span class="p">),</span><span class="w"> </span><span class="nl">label:</span><span class="w"> </span><span class="s1">'Tools'</span><span class="p">),</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="p">);</span></code></pre></div></details>
+<p>Im Projekt: Der Rahmen zeigt sie auf <code>compact</code> mit Start, Tools, Favoriten und Tabs. Auf weiten Fenstern ersetzt die Seitenleiste sie (<a href="50-bildschirme.html#1-navigation">Navigation im Prototyp-Abbild</a>).</p>
+<h3 id="listview-scrollende-listen-und-slivers"><code>ListView</code>: scrollende Listen und Slivers</h3>
+<p><code>ListView.builder</code> baut nur die sichtbaren Zeilen. Slivers (<code>CustomScrollView</code>, <code>SliverList</code>, <code>SliverPersistentHeader</code>) erlauben angeheftete Köpfe und gemischte Inhalte. Nachlesen: <a href="https://api.flutter.dev/flutter/widgets/ListView-class.html">ListView</a>, <a href="https://docs.flutter.dev/ui/layout/scrolling/slivers">Slivers</a>.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">Lazy list: only visible rows are built, even for 1,000 entries</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// Lazy list: only visible rows are built, even for 1,000 entries</span>
+<span class="n">ListView</span><span class="p">.</span><span class="n">builder</span><span class="p">(</span>
+<span class="w">  </span><span class="nl">itemCount:</span><span class="w"> </span><span class="n">entries</span><span class="p">.</span><span class="n">length</span><span class="p">,</span>
+<span class="w">  </span><span class="nl">itemBuilder:</span><span class="w"> </span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">ListTile</span><span class="p">(</span><span class="nl">title:</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="n">entries</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">title</span><span class="p">)),</span>
+<span class="p">);</span>
+
+<span class="c1">// Pinned letter headers with slivers (the idea behind GcwGroupedList)</span>
+<span class="n">CustomScrollView</span><span class="p">(</span><span class="nl">slivers:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">final</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">groups</span><span class="p">)</span><span class="w"> </span><span class="p">...[</span>
+<span class="w">    </span><span class="n">SliverPersistentHeader</span><span class="p">(</span><span class="nl">pinned:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nl">delegate:</span><span class="w"> </span><span class="n">LetterHeader</span><span class="p">(</span><span class="n">group</span><span class="p">.</span><span class="n">letter</span><span class="p">)),</span><span class="w">   </span><span class="c1">// stays at the top while its rows scroll</span>
+<span class="w">    </span><span class="n">SliverList</span><span class="p">.</span><span class="n">builder</span><span class="p">(</span><span class="nl">itemCount:</span><span class="w"> </span><span class="n">group</span><span class="p">.</span><span class="n">rows</span><span class="p">.</span><span class="n">length</span><span class="p">,</span><span class="w"> </span><span class="nl">itemBuilder:</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">RowTile</span><span class="p">(</span><span class="n">group</span><span class="p">.</span><span class="n">rows</span><span class="p">[</span><span class="n">i</span><span class="p">])),</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="p">]);</span></code></pre></div></details>
+<p>Im Projekt: <a href="12-tool-modell.html#toolpage"><code>ToolPage</code></a> (Spalten), <a href="46-katalog-listen.html#gcwgroupedlist"><code>GcwGroupedList</code></a> (Buchstabenköpfe angeheftet), <a href="46-katalog-listen.html#gcwtoollist"><code>GcwToolList</code></a>, <a href="42-katalog-ausgabe.html#gcwtable"><code>GcwTable</code></a> (angeheftete Kopfzeile).</p>
+<h3 id="reorderablelistview-eintrage-verschieben"><code>ReorderableListView</code>: Einträge verschieben</h3>
+<p>Eine Liste, deren Einträge man am Griff verschiebt. Nachlesen: <a href="https://api.flutter.dev/flutter/material/ReorderableListView-class.html">ReorderableListView</a>.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">ReorderableListView(</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="n">ReorderableListView</span><span class="p">(</span>
+<span class="w">  </span><span class="nl">onReorder:</span><span class="w"> </span><span class="p">(</span><span class="n">oldIndex</span><span class="p">,</span><span class="w"> </span><span class="n">newIndex</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">newIndex</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">oldIndex</span><span class="p">)</span><span class="w"> </span><span class="n">newIndex</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w">                 </span><span class="c1">// Flutter reports the index BEFORE removal</span>
+<span class="w">    </span><span class="kd">final</span><span class="w"> </span><span class="n">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">items</span><span class="p">.</span><span class="n">removeAt</span><span class="p">(</span><span class="n">oldIndex</span><span class="p">);</span>
+<span class="w">    </span><span class="n">items</span><span class="p">.</span><span class="n">insert</span><span class="p">(</span><span class="n">newIndex</span><span class="p">,</span><span class="w"> </span><span class="n">item</span><span class="p">);</span>
+<span class="w">    </span><span class="n">settings</span><span class="p">.</span><span class="n">setHomeBlocks</span><span class="p">(</span><span class="n">items</span><span class="p">);</span><span class="w">                          </span><span class="c1">// same method as the arrow keys</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nl">children:</span><span class="w"> </span><span class="p">[</span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">final</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">items</span><span class="p">)</span><span class="w"> </span><span class="n">ListTile</span><span class="p">(</span><span class="nl">key:</span><span class="w"> </span><span class="n">ValueKey</span><span class="p">(</span><span class="n">b</span><span class="p">.</span><span class="n">id</span><span class="p">),</span><span class="w"> </span><span class="nl">title:</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="n">b</span><span class="p">.</span><span class="n">id</span><span class="p">))],</span><span class="w">   </span><span class="c1">// every child needs a key</span>
+<span class="p">);</span></code></pre></div></details>
+<p>Im Projekt: <a href="46-katalog-listen.html#gcwreorderablelist"><code>GcwReorderableList</code></a> ("Startseite anpassen") und <a href="41-katalog-eingabe.html#gcwlisteditor"><code>GcwListEditor</code></a>. Alternative per Pfeiltasten am Griff.</p>
+<h3 id="interactiveviewer-zoomen-und-verschieben"><code>InteractiveViewer</code>: zoomen und verschieben</h3>
+<p>Pinch-Zoom und Verschieben (Touch oder Maus) für beliebigen Inhalt. Nachlesen: <a href="https://api.flutter.dev/flutter/widgets/InteractiveViewer-class.html">InteractiveViewer</a>.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">InteractiveViewer(</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="n">InteractiveViewer</span><span class="p">(</span>
+<span class="w">  </span><span class="nl">minScale:</span><span class="w"> </span><span class="m">0.5</span><span class="p">,</span>
+<span class="w">  </span><span class="nl">maxScale:</span><span class="w"> </span><span class="m">8</span><span class="p">,</span><span class="w">                                 </span><span class="c1">// up to 8 times</span>
+<span class="w">  </span><span class="nl">boundaryMargin:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">EdgeInsets</span><span class="p">.</span><span class="n">all</span><span class="p">(</span><span class="m">48</span><span class="p">),</span>
+<span class="w">  </span><span class="nl">child:</span><span class="w"> </span><span class="n">Image</span><span class="p">.</span><span class="n">memory</span><span class="p">(</span><span class="n">png</span><span class="p">),</span><span class="w">                    </span><span class="c1">// any widget</span>
+<span class="p">);</span></code></pre></div></details>
+<p>Im Projekt: <a href="47-katalog-medien.html#gcwzoompanel"><code>GcwZoomPanel</code></a>, <a href="42-katalog-ausgabe.html#gcwimageview"><code>GcwImageView</code></a>, <a href="48-katalog-fachwidgets.html#gcwelementgrid"><code>GcwElementGrid</code></a> (Periodensystem).</p>
+<h3 id="custompaint-zeichnen-auf-einer-flache"><code>CustomPaint</code>: Zeichnen auf einer Fläche</h3>
+<p><code>CustomPaint</code> stellt eine Fläche bereit, auf die ein <code>CustomPainter</code> mit <code>paint(canvas, size)</code> zeichnet. Berührungen kommen über <code>GestureDetector</code> oder einen Treffer-Test. Nachlesen: <a href="https://api.flutter.dev/flutter/widgets/CustomPaint-class.html">CustomPaint</a>, <a href="https://api.flutter.dev/flutter/rendering/CustomPainter-class.html">CustomPainter</a>.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">class DotsPainter extends CustomPainter {</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="kd">class</span><span class="w"> </span><span class="nc">DotsPainter</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">CustomPainter</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">DotsPainter</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="n">points</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">color</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Offset</span><span class="o">&gt;</span><span class="w"> </span><span class="n">points</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">Color</span><span class="w"> </span><span class="n">color</span><span class="p">;</span><span class="w">                           </span><span class="c1">// handed in from the theme: the painter never reads colours itself</span>
+
+<span class="w">  </span><span class="nd">@override</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">paint</span><span class="p">(</span><span class="n">Canvas</span><span class="w"> </span><span class="n">canvas</span><span class="p">,</span><span class="w"> </span><span class="n">Size</span><span class="w"> </span><span class="n">size</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">final</span><span class="w"> </span><span class="n">paint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Paint</span><span class="p">()..</span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">color</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">final</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">points</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="n">canvas</span><span class="p">.</span><span class="n">drawCircle</span><span class="p">(</span><span class="n">Offset</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">dx</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">size</span><span class="p">.</span><span class="n">width</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">dy</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">size</span><span class="p">.</span><span class="n">height</span><span class="p">),</span><span class="w"> </span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="n">paint</span><span class="p">);</span><span class="w">   </span><span class="c1">// positions are 0..1</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="nd">@override</span>
+<span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="n">shouldRepaint</span><span class="p">(</span><span class="n">DotsPainter</span><span class="w"> </span><span class="n">old</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">old</span><span class="p">.</span><span class="n">points</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">points</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">old</span><span class="p">.</span><span class="n">color</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">color</span><span class="p">;</span><span class="w">   </span><span class="c1">// only repaint on change</span>
+<span class="p">}</span>
+
+<span class="n">CustomPaint</span><span class="p">(</span><span class="nl">painter:</span><span class="w"> </span><span class="n">DotsPainter</span><span class="p">(</span><span class="n">points</span><span class="p">,</span><span class="w"> </span><span class="n">scheme</span><span class="p">.</span><span class="n">primary</span><span class="p">),</span><span class="w"> </span><span class="nl">size:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Size</span><span class="p">.</span><span class="n">square</span><span class="p">(</span><span class="m">200</span><span class="p">));</span></code></pre></div></details>
+<p>Im Projekt: <a href="48-katalog-fachwidgets.html#gcwpainterview"><code>GcwPainterView</code></a> (Ausgabe als Zeichnung), <a href="47-katalog-medien.html#gcwtouchcanvas"><code>GcwTouchCanvas</code></a>, <a href="48-katalog-fachwidgets.html#gcwpixelgrid"><code>GcwPixelGrid</code></a>, <a href="48-katalog-fachwidgets.html#gcwboardeditor"><code>GcwBoardEditor</code></a> und die Symboltabellen-Painter.</p>
+<h3 id="so-bindet-ein-gcw-baustein-ein-feld">So bindet ein Gcw-Baustein ein Feld</h3>
+<p>Das folgende Beispiel zeigt das Prinzip aller Eingabe-Bausteine:</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">Simplified illustration (not the real source): a Gcw block binds a field,</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// Simplified illustration (not the real source): a Gcw block binds a field,</span>
+<span class="c1">// reacts to it and never keeps its own value.</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">GcwSwitch</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">StatelessWidget</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">GcwSwitch</span><span class="p">({</span><span class="k">super</span><span class="p">.</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">field</span><span class="p">,</span><span class="w"> </span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">label</span><span class="p">});</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">ToolField</span><span class="o">&lt;</span><span class="kt">bool</span><span class="o">&gt;</span><span class="w"> </span><span class="n">field</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">label</span><span class="p">;</span>
+
+<span class="w">  </span><span class="nd">@override</span>
+<span class="w">  </span><span class="n">Widget</span><span class="w"> </span><span class="n">build</span><span class="p">(</span><span class="n">BuildContext</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">ValueListenableBuilder</span><span class="o">&lt;</span><span class="kt">bool</span><span class="o">&gt;</span><span class="p">(</span>
+<span class="w">      </span><span class="nl">valueListenable:</span><span class="w"> </span><span class="n">field</span><span class="p">,</span><span class="w">                    </span><span class="c1">// rebuilds when the field changes (e.g. after "reset")</span>
+<span class="w">      </span><span class="nl">builder:</span><span class="w"> </span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">SwitchListTile</span><span class="p">(</span>
+<span class="w">        </span><span class="nl">title:</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="n">label</span><span class="p">),</span>
+<span class="w">        </span><span class="nl">value:</span><span class="w"> </span><span class="n">value</span><span class="p">,</span>
+<span class="w">        </span><span class="nl">onChanged:</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">field</span><span class="p">.</span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w">       </span><span class="c1">// writes back: the model notifies the host</span>
+<span class="w">      </span><span class="p">),</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div></details>
+<blockquote class="note note-tip">
+<p><strong>Tipp:</strong> Wer ein Flutter-Widget in einer Tool-View braucht, das nicht in dieser Tabelle steht, schaut zuerst im Objektkatalog (Seiten 40 bis 50) nach. Fehlt der Baustein, ist das ein Auftrag für <code>ui_kit/</code>, nicht für das Tool. Eine Übersicht aller Bausteine: <a href="40-objektkatalog.html#ubersicht-aller-61-bausteine">Übersicht aller Bausteine</a>.</p>
+</blockquote>
+<h2 id="5-routing-mit-go_router">5. Routing mit go_router</h2>
+<p>Das Paket <a href="https://pub.dev/packages/go_router"><code>go_router</code></a> beschreibt Navigation als Liste von <strong>Routen</strong> mit Pfaden und liest sie aus der Adresse. Das ist die Grundlage für Links im Web und in der App. Nachlesen: <a href="https://docs.flutter.dev/ui/navigation">Navigation und Routing</a>.</p>
+<h3 id="gorouter-routen-und-weiterleitungen"><code>GoRouter</code>: Routen und Weiterleitungen</h3>
+<p><code>GoRouter</code> hält die Routentabelle und die Weiterleitungen. Die App-Hülle bekommt ihn als <code>routerConfig</code>.</p>
+<ul>
+<li><code>context.push('/tool/caesar')</code> legt eine Seite auf den Stapel. <code>context.go(...)</code> ersetzt den Stapel. <code>context.pushReplacement(...)</code> ersetzt die oberste Seite.</li>
+<li><code>state.uri</code> enthält Pfad und Query (<code>?input=abc</code>). <code>state.extra</code> trägt ein Objekt im Speicher (nicht in der Adresse, nach F5 weg).</li>
+<li>Eine <code>redirect</code>-Funktion leitet um. Im Projekt: Alias auf kanonische ID, Gruppen-ID auf <code>/group/&lt;id&gt;</code>, nackte Adresse auf die Startseite.</li>
+<li>Der Router liegt im <strong>Rahmen</strong>. Tool-Views rufen <code>go_router</code> nie auf (<a class="spec req" href="spec-01-architektur.html#arc-62">ARC-62</a>). Übergaben zwischen Tools laufen über <a class="term" href="12-tool-modell.html#toollink" title="Erklärung: ToolLink"><code>ToolLink</code></a> oder <code>extra</code>.</li>
+</ul>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">app/router.dart (shortened): the tool route keys the loader by the full uri,</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// app/router.dart (shortened): the tool route keys the loader by the full uri,</span>
+<span class="c1">// so a different link or tab creates a fresh host</span>
+<span class="kd">final</span><span class="w"> </span><span class="n">router</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GoRouter</span><span class="p">(</span>
+<span class="w">  </span><span class="nl">initialLocation:</span><span class="w"> </span><span class="s1">'/'</span><span class="p">,</span>
+<span class="w">  </span><span class="c1">// Redirects are a pure function: easy to test without any widgets</span>
+<span class="w">  </span><span class="nl">redirect:</span><span class="w"> </span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">state</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">resolveRedirect</span><span class="p">(</span><span class="n">services</span><span class="p">,</span><span class="w"> </span><span class="n">state</span><span class="p">.</span><span class="n">uri</span><span class="p">,</span><span class="w"> </span><span class="n">state</span><span class="p">.</span><span class="n">matchedLocation</span><span class="p">),</span>
+<span class="w">  </span><span class="nl">routes:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="n">GoRoute</span><span class="p">(</span>
+<span class="w">      </span><span class="nl">path:</span><span class="w"> </span><span class="s1">'/tool/:id'</span><span class="p">,</span>
+<span class="w">      </span><span class="nl">builder:</span><span class="w"> </span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">state</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">ToolLoader</span><span class="p">(</span>
+<span class="w">        </span><span class="nl">key:</span><span class="w"> </span><span class="n">ValueKey</span><span class="p">(</span><span class="n">state</span><span class="p">.</span><span class="n">uri</span><span class="p">.</span><span class="n">toString</span><span class="p">()),</span><span class="w">                 </span><span class="c1">// new uri = new loader = new host</span>
+<span class="w">        </span><span class="nl">entry:</span><span class="w"> </span><span class="n">registry</span><span class="p">.</span><span class="n">byIdOrAlias</span><span class="p">(</span><span class="n">state</span><span class="p">.</span><span class="n">pathParameters</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]</span><span class="o">!</span><span class="p">)</span><span class="o">!</span><span class="p">,</span>
+<span class="w">        </span><span class="nl">load:</span><span class="w"> </span><span class="n">registry</span><span class="p">.</span><span class="n">load</span><span class="p">,</span>
+<span class="w">        </span><span class="nl">initial:</span><span class="w"> </span><span class="n">queryWithoutLocalParams</span><span class="p">(</span><span class="n">state</span><span class="p">.</span><span class="n">uri</span><span class="p">),</span><span class="w">         </span><span class="c1">// _tab and _resume removed</span>
+<span class="w">        </span><span class="nl">tabId:</span><span class="w"> </span><span class="n">state</span><span class="p">.</span><span class="n">uri</span><span class="p">.</span><span class="n">queryParameters</span><span class="p">[</span><span class="s1">'_tab'</span><span class="p">],</span>
+<span class="w">        </span><span class="nl">extra:</span><span class="w"> </span><span class="n">state</span><span class="p">.</span><span class="n">extra</span><span class="p">,</span><span class="w">                                  </span><span class="c1">// in-memory handover, gone after F5</span>
+<span class="w">      </span><span class="p">),</span>
+<span class="w">    </span><span class="p">),</span>
+<span class="w">    </span><span class="n">GoRoute</span><span class="p">(</span><span class="nl">path:</span><span class="w"> </span><span class="s1">'/group/:id'</span><span class="p">,</span><span class="w"> </span><span class="nl">builder:</span><span class="w"> </span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">state</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">GroupPage</span><span class="p">(</span><span class="nl">id:</span><span class="w"> </span><span class="n">state</span><span class="p">.</span><span class="n">pathParameters</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]</span><span class="o">!</span><span class="p">)),</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="p">);</span>
+
+<span class="c1">// In the frame (not in a tool view):</span>
+<span class="n">context</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="s1">'/tool/caesar?input=Hello'</span><span class="p">);</span><span class="w">          </span><span class="c1">// opens on top, "back" returns</span>
+<span class="n">context</span><span class="p">.</span><span class="n">go</span><span class="p">(</span><span class="s1">'/favorites'</span><span class="p">);</span><span class="w">                          </span><span class="c1">// replaces the stack: a bottom-bar destination</span></code></pre></div></details>
+<p>Siehe auch: <a href="10-konzepte.html#6-teilen-link-und-deeplinks">Teilen-Link und Deeplinks</a>, <a href="10-konzepte.html#4-tabs-nur-auf-wunsch">Tabs</a>.</p>
+<h2 id="6-texte-gen-l10n-und-arb">6. Texte: gen-l10n und ARB</h2>
+<p>Flutter erzeugt aus <strong>ARB</strong>-Dateien (JSON mit Texten) Dart-Code (<code>flutter gen-l10n</code>, ausgelöst durch <code>flutter pub get</code>, weil <code>generate: true</code> gesetzt ist). Aus dem Schlüssel <code>toolCaesarTitle</code> wird ein Getter <code>l.toolCaesarTitle</code>. Platzhalter werden Methoden-Parameter (<code>l.tabsLimitReached(20)</code>), Plural geht über ICU-Syntax. Die Quelle ist <code>app_en.arb</code>. Der erzeugte Ordner <code>lib/core/l10n/generated/</code> ist nicht eingecheckt. Nachlesen: <a href="https://docs.flutter.dev/ui/accessibility-and-internationalization/internationalization">Internationalisierung in Flutter</a>. Beispiele, Schlüsselregeln und Datenbeschriftungen auf Seite <a href="11-konzepte-rahmen.html#11-sprachen-und-texte">Rahmen und Betrieb</a>.</p>
+<details class="code"><summary><span class="code-lang">Code (yaml)</span> <span class="code-sep">·</span> <span class="code-hint">l10n.yaml: the generator configuration</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-yaml hl"><span class="c1"># l10n.yaml: the generator configuration</span>
+<span class="nt">arb-dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lib/core/l10n/arb</span>
+<span class="nt">template-arb-file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">app_en.arb</span><span class="w">          </span><span class="c1"># the source language; new keys only here</span>
+<span class="nt">output-class</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AppLocalizations</span>
+<span class="nt">output-dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lib/core/l10n/generated</span>
+<span class="nt">use-deferred-loading</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">             </span><span class="c1"># web: each language is its own part file</span></code></pre></div></details>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">What the generator produces, in short: one typed getter or method per key</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// What the generator produces, in short: one typed getter or method per key</span>
+<span class="c1">//   String get toolCaesarTitle;                  // "toolCaesarTitle": "Caesar cipher"</span>
+<span class="c1">//   String tabsLimitReached(int max);            // "tabsLimitReached": "Maximum {max} tabs ..."</span>
+<span class="c1">//   String commonEntriesCount(int count);        // plural message</span>
+<span class="kd">final</span><span class="w"> </span><span class="n">l</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AppLocalizations</span><span class="p">.</span><span class="n">of</span><span class="p">(</span><span class="n">context</span><span class="p">);</span><span class="w">            </span><span class="c1">// or the project shortcut: context.l10n</span>
+<span class="n">Text</span><span class="p">(</span><span class="n">l</span><span class="p">.</span><span class="n">tabsLimitReached</span><span class="p">(</span><span class="m">20</span><span class="p">));</span><span class="w">                      </span><span class="c1">// a typo in the key is a compile error, not a blank screen</span></code></pre></div></details>
+<h2 id="7-deferred-imports">7. Deferred imports</h2>
+<p>Ein Import mit <code>deferred as</code> lädt eine Bibliothek erst bei <code>await lib.loadLibrary()</code>. Im Web macht der Build daraus eigene Teildateien. Das Projekt nutzt das, um jedes Tool beim Öffnen nachzuladen. Auf Android, iOS und in Tests liefert <code>loadLibrary</code> sofort. Nachlesen: <a href="https://dart.dev/language/libraries#lazily-loading-a-library">Lazily loading a library</a>. Siehe <a href="10-konzepte.html#7-lazy-loading">Lazy-Loading</a>.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">import &#x27;package:gc_wizard/tools/cryptography/caesar/definition.dart&#x27; deferred as t_caesar;</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="k">import</span><span class="w"> </span><span class="s1">'package:gc_wizard/tools/cryptography/caesar/definition.dart'</span><span class="w"> </span><span class="k">deferred</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">t_caesar</span><span class="p">;</span>
+
+<span class="n">Future</span><span class="o">&lt;</span><span class="n">ToolDefinition</span><span class="o">&lt;</span><span class="n">ToolModel</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">load</span><span class="p">()</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">t_caesar</span><span class="p">.</span><span class="n">loadLibrary</span><span class="p">();</span><span class="w">   </span><span class="c1">// web: fetches the part file; app and tests: returns at once</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">t_caesar</span><span class="p">.</span><span class="n">caesarTool</span><span class="p">;</span><span class="w">     </span><span class="c1">// using t_caesar BEFORE loadLibrary is a compile-time warning</span>
+<span class="p">}</span>
+
+<span class="c1">// Errors: offline or a missing part file make loadLibrary throw. The registry turns that into</span>
+<span class="c1">// AppIoException(network, retryable: true) and does NOT cache the failure.</span></code></pre></div></details>
+<p>Zwei Einschränkungen eines <code>deferred</code>-Imports: Man kann seine Typen nicht in Signaturen außerhalb verwenden (darum liefert <code>load</code> einen allgemeinen <a class="term" href="12-tool-modell.html#tooldefinition" title="Erklärung: ToolDefinition"><code>ToolDefinition&lt;ToolModel&gt;</code></a>), und man muss <code>loadLibrary</code> abwarten, bevor man etwas daraus benutzt.</p>
+<h2 id="8-isolates-und-compute">8. Isolates und <code>compute</code></h2>
+<p>Dart führt Code in einem Thread je <strong>Isolate</strong> aus. Isolates teilen keinen Speicher und senden einander Nachrichten. Lange Rechnungen im Haupt-Isolate lassen die Oberfläche ruckeln. <code>compute(fn, arg)</code> und <code>Isolate.run</code> starten ein Hilfs-Isolate und geben das Ergebnis zurück. Sie bieten aber weder Fortschritt noch Abbruch. Das Projekt verwendet sie darum <strong>nicht</strong>, sondern <code>startJob</code> hinter dem <a class="term" href="11-konzepte-rahmen.html#tooljobcontroller-lange-rechnungen" title="Erklärung: ToolJobController"><code>ToolJobController</code></a> (Isolate mit Port, hartes Beenden bei Abbruch oder Zeitlimit). Im Web gibt es keine Isolates. Dort läuft die Aufgabe in kurzen Scheiben auf der Event-Loop und ruft <code>await sink.checkpoint()</code>. Nachlesen: <a href="https://dart.dev/language/concurrency">Concurrency in Dart</a>. Siehe <a href="11-konzepte-rahmen.html#8-fehlerbehandlung">Fehlerbehandlung und Jobs</a>.</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">What NOT to use here: compute() works, but offers no progress and no cancel.</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// What NOT to use here: compute() works, but offers no progress and no cancel.</span>
+<span class="kd">final</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">compute</span><span class="p">(</span><span class="n">heavyWork</span><span class="p">,</span><span class="w"> </span><span class="n">input</span><span class="p">);</span><span class="w">        </span><span class="c1">// the user can only wait</span>
+
+<span class="c1">// What the project uses: a job with progress and cancel. The task is a top-level function,</span>
+<span class="c1">// so it can run in another isolate and captures no model, no BuildContext, no ChangeNotifier.</span>
+<span class="n">Future</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">heavyWork</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">input</span><span class="p">,</span><span class="w"> </span><span class="n">JobSink</span><span class="w"> </span><span class="n">sink</span><span class="p">)</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">StringBuffer</span><span class="p">();</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">var</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">input</span><span class="p">.</span><span class="n">length</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="m">1024</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="n">sink</span><span class="p">.</span><span class="n">progress</span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">input</span><span class="p">.</span><span class="n">length</span><span class="p">);</span>
+<span class="w">      </span><span class="kd">await</span><span class="w"> </span><span class="n">sink</span><span class="p">.</span><span class="n">checkpoint</span><span class="p">();</span><span class="w">       </span><span class="c1">// web: gives the event loop back; throws on cancel or timeout</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">out</span><span class="p">.</span><span class="n">write</span><span class="p">(</span><span class="n">transform</span><span class="p">(</span><span class="n">input</span><span class="p">[</span><span class="n">i</span><span class="p">]));</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">out</span><span class="p">.</span><span class="n">toString</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="kd">final</span><span class="w"> </span><span class="n">job</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ToolJobController</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">String</span><span class="o">&gt;</span><span class="p">(</span><span class="n">heavyWork</span><span class="p">);</span>
+<span class="n">job</span><span class="p">.</span><span class="n">run</span><span class="p">(</span><span class="n">inputText</span><span class="p">);</span><span class="w">                  </span><span class="c1">// job.cancel() ends it: in the app the isolate is killed</span></code></pre></div></details>
+<blockquote class="note note-warn">
+<p><strong>Achtung:</strong> Eine Aufgabe, die in ein Isolate geht, darf kein Modell, keinen <a class="term" href="30-flutter-grundlagen.html#buildcontext-die-position-im-baum" title="Erklärung: BuildContext"><code>BuildContext</code></a> und keinen <a class="term" href="30-flutter-grundlagen.html#changenotifier-horer-benachrichtigen" title="Erklärung: ChangeNotifier"><code>ChangeNotifier</code></a> einfangen. Ein- und Ausgabe sind einfache, sendbare Daten. Darum ist <code>JobTask</code> eine Top-Level- oder <code>static</code>-Funktion.</p>
+</blockquote>
+<h2 id="9-tests-testwidgets-und-widgettester">9. Tests: <code>testWidgets</code> und <code>WidgetTester</code></h2>
+<p>Flutter kennt drei Testarten: Tests für reine Logik, Tests für Widgets und Tests für die ganze App auf einem Gerät. Das Projekt nutzt die ersten beiden. Nachlesen: <a href="https://docs.flutter.dev/testing/overview">Testing Flutter apps</a>, <a href="https://docs.flutter.dev/cookbook/testing/widget/introduction">Widget-Tests</a>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Begriff</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test(...)</code></td>
+<td>reiner Dart-Test ohne Oberfläche (Logik)</td>
+</tr>
+<tr>
+<td><code>testWidgets(name, (tester) async {...})</code></td>
+<td>Test mit gebauter Oberfläche in einer simulierten Umgebung</td>
+</tr>
+<tr>
+<td><code>WidgetTester</code></td>
+<td>steuert den Test: <code>pumpWidget</code> baut, <code>pump</code> zeichnet einen Frame, <code>enterText</code>, <code>tap</code>, <code>drag</code> bedienen</td>
+</tr>
+<tr>
+<td><code>find.text(...)</code>, <code>find.byKey(...)</code>, <code>find.byType(...)</code></td>
+<td>suchen Widgets im Baum</td>
+</tr>
+<tr>
+<td><code>expect(finder, findsOneWidget)</code></td>
+<td>prüft das Ergebnis</td>
+</tr>
+<tr>
+<td><code>pumpAndSettle</code></td>
+<td>wartet, bis nichts mehr animiert. Im Projekt <strong>nicht</strong> benutzt, weil Fortschrittsanzeigen es nie zur Ruhe kommen lassen. Statt dessen <code>settle(tester)</code> des Harnischs.</td>
+</tr>
+</tbody>
+</table></div>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">1. Pure logic test: fast, no UI. Most cases belong here.</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// 1. Pure logic test: fast, no UI. Most cases belong here.</span>
+<span class="n">test</span><span class="p">(</span><span class="s1">'rot13 keeps digits'</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">expect</span><span class="p">(</span><span class="n">rot13</span><span class="p">(</span><span class="s1">'Hello 123'</span><span class="p">),</span><span class="w"> </span><span class="s1">'Uryyb 123'</span><span class="p">);</span>
+<span class="p">});</span>
+
+<span class="c1">// 2. The same Flutter API without the project harness (to show what the harness hides)</span>
+<span class="n">testWidgets</span><span class="p">(</span><span class="s1">'text field writes into the field'</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">tester</span><span class="p">)</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">field</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Rot13Model</span><span class="p">().</span><span class="n">input</span><span class="p">;</span><span class="w">                           </span><span class="c1">// any model field will do</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">tester</span><span class="p">.</span><span class="n">pumpWidget</span><span class="p">(</span>
+<span class="w">    </span><span class="n">MaterialApp</span><span class="p">(</span><span class="nl">home:</span><span class="w"> </span><span class="n">Scaffold</span><span class="p">(</span><span class="nl">body:</span><span class="w"> </span><span class="n">GcwTextInput</span><span class="p">(</span><span class="nl">field:</span><span class="w"> </span><span class="n">field</span><span class="p">,</span><span class="w"> </span><span class="nl">label:</span><span class="w"> </span><span class="s1">'Input'</span><span class="p">))),</span><span class="w">   </span><span class="c1">// minimal host</span>
+<span class="w">  </span><span class="p">);</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">tester</span><span class="p">.</span><span class="n">enterText</span><span class="p">(</span><span class="n">find</span><span class="p">.</span><span class="n">byType</span><span class="p">(</span><span class="n">TextField</span><span class="p">),</span><span class="w"> </span><span class="s1">'Hello'</span><span class="p">);</span><span class="w">   </span><span class="c1">// types into the text field</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">tester</span><span class="p">.</span><span class="n">pump</span><span class="p">();</span><span class="w">                                        </span><span class="c1">// one frame: the listeners run</span>
+<span class="w">  </span><span class="n">expect</span><span class="p">(</span><span class="n">field</span><span class="p">.</span><span class="n">value</span><span class="p">,</span><span class="w"> </span><span class="s1">'Hello'</span><span class="p">);</span><span class="w">                               </span><span class="c1">// the model got the text</span>
+<span class="p">});</span>
+
+<span class="c1">// 3. A widget test with the project harness</span>
+<span class="n">testWidgets</span><span class="p">(</span><span class="s1">'rot13 rotates letters'</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">tester</span><span class="p">)</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">pumpTool</span><span class="p">(</span><span class="n">tester</span><span class="p">,</span><span class="w"> </span><span class="n">rot13Tool</span><span class="p">);</span><span class="w">       </span><span class="c1">// builds the tool with scopes, fakes and theme</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">enterText</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="s1">'input'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Hello'</span><span class="p">);</span><span class="w">              </span><span class="c1">// helper per field kind, addressed by field id</span>
+<span class="w">  </span><span class="n">expect</span><span class="p">(</span><span class="n">readResultTexts</span><span class="p">(</span><span class="n">tester</span><span class="p">),</span><span class="w"> </span><span class="n">contains</span><span class="p">(</span><span class="s1">'Uryyb'</span><span class="p">));</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">endTool</span><span class="p">(</span><span class="n">tester</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="p">);</span><span class="w">                           </span><span class="c1">// always the last line: disposes and checks for stray errors</span>
+<span class="p">});</span></code></pre></div></details>
+<p>Im Projekt bauen Tests Tools nicht von Hand zusammen (Beispiel 2), sondern rufen <code>pumpTool(tester, tool, ...)</code> aus dem Harnisch auf (Beispiel 3). Siehe Seite <a href="70-testen.html">Testen</a>.</p>
+<h2 id="10-weitere-begriffe-die-im-code-vorkommen">10. Weitere Begriffe, die im Code vorkommen</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Begriff</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Key</code>, <code>ValueKey</code></td>
+<td>Kennzeichen eines Widgets; Tests suchen damit (<code>field:&lt;id&gt;</code>), der Router erzwingt damit einen Neuaufbau</td>
+</tr>
+<tr>
+<td><code>Semantics</code></td>
+<td>Beschriftung für Screenreader. Jedes Tippziel hat ein Label</td>
+</tr>
+<tr>
+<td><code>MediaQuery</code></td>
+<td>Fenstergröße, Textskalierung, Tastatur (<code>viewInsets</code>)</td>
+</tr>
+<tr>
+<td><code>LayoutBuilder</code></td>
+<td>baut je nach verfügbarer Breite, zum Beispiel für die Regel "Label passt"</td>
+</tr>
+<tr>
+<td><code>sealed class</code></td>
+<td>Klasse mit festen Untertypen; ein <code>switch</code> muss alle Fälle behandeln (<a class="term" href="11-konzepte-rahmen.html#appexception-erwartete-fehler-als-typ" title="Erklärung: AppException"><code>AppException</code></a>, <a class="term" href="11-konzepte-rahmen.html#result-fehler-als-wert" title="Erklärung: Result"><code>Result</code></a>, <code>ToolBody</code>)</td>
+</tr>
+<tr>
+<td>Record <code>(String, String)</code></td>
+<td>namenloses Wertepaar; Feldart <code>keyValues</code></td>
+</tr>
+<tr>
+<td><code>late final</code></td>
+<td>Feld, das erst im Konstruktor gesetzt wird (Felder im Modell)</td>
+</tr>
+<tr>
+<td><code>@immutable</code>, <code>const</code></td>
+<td>unveränderliche Objekte; vermeiden unnötiges Neubauen</td>
+</tr>
+<tr>
+<td><code>Future</code>, <code>async</code>/<code>await</code>, <code>Stream</code></td>
+<td>asynchrone Abläufe</td>
+</tr>
+</tbody>
+</table></div>
+<p>Kurze Beispiele zu den Begriffen, die in diesem Projekt am häufigsten vorkommen:</p>
+<details class="code"><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">sealed class + exhaustive switch: the compiler lists every case you forgot</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// sealed class + exhaustive switch: the compiler lists every case you forgot</span>
+<span class="n">sealed</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Shape</span><span class="w"> </span><span class="p">{}</span>
+<span class="kd">final</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Circle</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Shape</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Circle</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="n">r</span><span class="p">);</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">r</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="kd">final</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Square</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Shape</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Square</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="n">a</span><span class="p">);</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">a</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="kt">double</span><span class="w"> </span><span class="n">area</span><span class="p">(</span><span class="n">Shape</span><span class="w"> </span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="n">Circle</span><span class="p">(</span><span class="o">:</span><span class="kd">final</span><span class="w"> </span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="m">3.14159</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">r</span><span class="p">,</span>
+<span class="w">      </span><span class="n">Square</span><span class="p">(</span><span class="o">:</span><span class="kd">final</span><span class="w"> </span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span>
+<span class="w">      </span><span class="c1">// no default needed: adding "Triangle" would make this switch a compile error</span>
+<span class="w">    </span><span class="p">};</span>
+
+<span class="c1">// Record: a nameless pair, compared by value</span>
+<span class="kd">final</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="p">(</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="n">pairs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[(</span><span class="s1">'a'</span><span class="p">,</span><span class="w"> </span><span class="s1">'1'</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="s1">'b'</span><span class="p">,</span><span class="w"> </span><span class="s1">'2'</span><span class="p">)];</span>
+<span class="kd">final</span><span class="w"> </span><span class="p">(</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pairs</span><span class="p">.</span><span class="n">first</span><span class="p">;</span><span class="w">                  </span><span class="c1">// destructuring</span>
+
+<span class="c1">// late final: assigned once, later than the declaration (the model constructor does this)</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">Model</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">Model</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'x'</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="kd">late</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// Key: tests find a widget by key; the router forces a rebuild by changing a key</span>
+<span class="n">GcwTextInput</span><span class="p">(</span><span class="nl">key:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">ValueKey</span><span class="p">(</span><span class="s1">'field:input'</span><span class="p">),</span><span class="w"> </span><span class="nl">field:</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="n">input</span><span class="p">,</span><span class="w"> </span><span class="nl">label:</span><span class="w"> </span><span class="s1">'Input'</span><span class="p">);</span>
+
+<span class="c1">// Semantics: what a screen reader says for an icon button</span>
+<span class="n">Semantics</span><span class="p">(</span><span class="nl">button:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nl">label:</span><span class="w"> </span><span class="s1">'Copy result'</span><span class="p">,</span><span class="w"> </span><span class="nl">child:</span><span class="w"> </span><span class="n">Icon</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="n">copy</span><span class="p">));</span>
+
+<span class="c1">// MediaQuery and LayoutBuilder: size of the window vs. size available to this widget</span>
+<span class="kd">final</span><span class="w"> </span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MediaQuery</span><span class="p">.</span><span class="n">sizeOf</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="n">width</span><span class="p">;</span><span class="w">            </span><span class="c1">// whole window</span>
+<span class="n">LayoutBuilder</span><span class="p">(</span><span class="nl">builder:</span><span class="w"> </span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">constraints</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s1">'</span><span class="si">${</span><span class="n">constraints</span><span class="p">.</span><span class="n">maxWidth</span><span class="si">}</span><span class="s1"> dp for this widget'</span><span class="p">));</span>
+
+<span class="c1">// async/await and Future: nothing may use a BuildContext after an await without context.mounted</span>
+<span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">load</span><span class="p">()</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">fetch</span><span class="p">();</span><span class="w">                              </span><span class="c1">// suspends here, the UI stays responsive</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">mounted</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">  </span><span class="n">setState</span><span class="p">(()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">data</span><span class="p">);</span>
+<span class="p">}</span></code></pre></div></details>
+    <nav class="pager" aria-label="Seitenfolge"><a class="prev" href="20-design.html" rel="prev"><small>Zurück</small><span>Design: Farben, Formen, Schrift</span></a><a class="next" href="40-objektkatalog.html" rel="next"><small>Weiter</small><span>Objektkatalog</span></a></nav>
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="assets/handbuch.js"></script>
+</body>
+</html>

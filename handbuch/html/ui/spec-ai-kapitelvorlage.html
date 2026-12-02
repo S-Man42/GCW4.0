@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ai/ Vorlage für Kapitel der Spezifikation · GC Wizard Handbuch</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="assets/handbuch.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="index.html">GC Wizard Handbuch</a>
+  <a class="proto" href="https://s-man42.de/gcwizard/ui/prototyp/gcw-paper-prototype.html" target="_blank" rel="noopener">Prototyp (führend) <span aria-hidden="true">↗</span></a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <p class="nav-switch"><a href="index.html">← Handbuch</a></p><p class="nav-title">Spezifikation (Anforderungen)</p><ul class="pages"><li><a href="spec-readme.html">GC Wizard – Spezifikation der Neuentwicklung</a></li><li><a href="spec-01-architektur.html">Architektur</a></li><li><a href="spec-02-theme-schrift-sprache.html">Theme, Schrift, Sprache</a></li><li><a href="spec-03-framework.html">Framework: der Vertrag für Tools</a></li><li><a href="spec-04-ui-kit.html">UI-Kit (lib/uikit/)</a></li><li><a href="spec-04a-ui-kit-abloese.html">04a · UI-Kit: Ablöse der Altklassen</a></li><li><a href="spec-05-app-rahmen.html">App-Rahmen</a></li><li><a href="spec-06-zustand.html">Zustand, Verlauf und Speicher</a></li><li><a href="spec-07-fehler.html">Fehlerbehandlung</a></li><li><a href="spec-08-web-und-plattform.html">Web und Plattform</a></li><li><a href="spec-09-tools.html">Tools</a></li><li><a href="spec-09a-ausnahmen.html">09a · Ausnahme-Tools</a></li><li><a href="spec-09b-familien-und-gruppen.html">09b · Familien und Auswahlgruppen</a></li><li><a href="spec-10-tests.html">Tests</a></li><li><a href="spec-10a-test-rezepte.html">10a · Testrezepte für Ausnahme-Tools</a></li><li><a href="spec-ai-entscheidungen.html">ai/ Entscheidungen (verbindlich)</a></li><li><a href="spec-ai-offen.html">ai/ Offene Punkte und Spike</a></li><li><a href="spec-ai-arbeitsregeln.html">ai/ Arbeitsregeln für AI-Agenten</a></li><li class="current"><a href="spec-ai-kapitelvorlage.html" aria-current="page">ai/ Vorlage für Kapitel der Spezifikation</a><ul class="subtoc" aria-label="Auf dieser Seite"><li class="l2"><a href="#regeln">Regeln</a></li><li class="l2"><a href="#aufbau-eines-kapitels">Aufbau eines Kapitels</a></li></ul></li><li><a href="spec-ai-daten-und-skripte.html">ai/ Daten und Skripte</a></li></ul>
+  </nav>
+  <main id="inhalt" class="content">
+    <div class="page-tools" role="group" aria-label="Codebeispiele"><button type="button" id="code-open">Code aufklappen</button><button type="button" id="code-close">Code einklappen</button></div>
+    <h1 id="vorlage-fur-kapitel-der-spezifikation">Vorlage für Kapitel der Spezifikation</h1>
+<p>Die Spezifikation ist ein <strong>Anforderungsdokument</strong>. Sie sagt, was gebaut wird, nicht wie es entstanden ist.</p>
+<h2 id="regeln">Regeln</h2>
+<ol>
+<li>Deutsch, knapp, im Präsens und verbindlich ("Das Feld zeigt …", "<code>open</code> liefert <code>null</code>, wenn …"). Keine Ich-Form, keine Historie, keine Arbeitsprotokolle, keine Kennungen früherer Läufe (<code>[C3]</code>, <code>[X05]</code>, <code>V7</code>), keine durchgestrichenen Altstände, keine Bilder.</li>
+<li>Jede Anforderung hat eine Kennung <code>&lt;Kürzel&gt;-&lt;Nummer&gt;</code> (Kürzel je Kapitel, siehe README) und steht in einer Tabelle oder nummerierten Liste. Eine Anforderung = ein prüfbarer Satz.</li>
+<li>Optionen und Sonderfälle werden ausdrücklich benannt (eigene Zeile "Option" / "Sonderfall"), nie in Nebensätzen versteckt.</li>
+<li>Code nur als Schnittstelle (Signaturen, Felder, Enums), englisch kommentiert, mit Kopfzeile <code>// &lt;pfad&gt; — Entwurf</code>. Keine langen Beispielimplementierungen; ein kurzes Nutzungsbeispiel ist erlaubt, wenn es die Regel klarer macht.</li>
+<li>Ungeprüfte Annahmen: nur ein Verweis <code>(Spike S&lt;n&gt;)</code> auf <a class="spec" href="spec-ai-offen.html"><code>ai/OFFEN.md</code></a>. Keine Formulierungen wie "nicht verifiziert", "aus der Erinnerung".</li>
+<li>Entscheidungen werden nicht begründet wiederholt; Verweis <code>(D&lt;n&gt;)</code> bzw. <code>(A&lt;n&gt;)</code> auf <a class="spec" href="spec-ai-entscheidungen.html"><code>ai/ENTSCHEIDUNGEN.md</code></a> genügt, wenn es dem Leser hilft.</li>
+<li>Verweise auf andere Kapitel als <a class="spec" href="spec-03-framework.html#4-tooldefinition-und-korper"><code>03-framework.md §4</a></code> (Datei + Abschnitt). Altkapitel in <code>archiv/</code> werden nicht zitiert.</li>
+<li>Zahlen, die sich aus Daten ergeben (Anzahl Tools, Ausnahmen), mit Quelle: <code>tools/id_map.csv</code> u. ä.</li>
+<li>Jedes Kapitel endet mit "Abnahme": Liste der Prüfungen, die zeigen, dass das Kapitel umgesetzt ist (Test-ID aus <a class="spec" href="spec-10-tests.html"><code>10-tests.md</code></a> oder Prüfskript).</li>
+</ol>
+<h2 id="aufbau-eines-kapitels">Aufbau eines Kapitels</h2>
+<details class="code" open><summary><span class="code-lang">Code</span> <span class="code-sep">·</span> <span class="code-hint">&lt;Nr&gt; · &lt;Titel&gt;</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="hl"># &lt;Nr&gt; · &lt;Titel&gt;
+Zweck in 1–3 Sätzen. Gilt für: …  Hängt ab von: …
+
+## 1. &lt;Baustein&gt;
+| ID | Anforderung |
+|---|---|
+| XX-1 | … |
+Schnittstelle (Code, Entwurf)
+Optionen: …   Sonderfälle: …
+
+## n. Abnahme
+</code></pre></div></details>
+    <nav class="pager" aria-label="Seitenfolge"><a class="prev" href="spec-ai-arbeitsregeln.html" rel="prev"><small>Zurück</small><span>ai/ Arbeitsregeln für AI-Agenten</span></a><a class="next" href="spec-ai-daten-und-skripte.html" rel="next"><small>Weiter</small><span>ai/ Daten und Skripte</span></a></nav>
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="assets/handbuch.js"></script>
+</body>
+</html>

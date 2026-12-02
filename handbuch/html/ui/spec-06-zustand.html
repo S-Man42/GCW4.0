@@ -1,0 +1,2324 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zustand, Verlauf und Speicher · GC Wizard Handbuch</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="assets/handbuch.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="index.html">GC Wizard Handbuch</a>
+  <a class="proto" href="https://s-man42.de/gcwizard/ui/prototyp/gcw-paper-prototype.html" target="_blank" rel="noopener">Prototyp (führend) <span aria-hidden="true">↗</span></a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <p class="nav-switch"><a href="index.html">← Handbuch</a></p><p class="nav-title">Spezifikation (Anforderungen)</p><ul class="pages"><li><a href="spec-readme.html">GC Wizard – Spezifikation der Neuentwicklung</a></li><li><a href="spec-01-architektur.html">Architektur</a></li><li><a href="spec-02-theme-schrift-sprache.html">Theme, Schrift, Sprache</a></li><li><a href="spec-03-framework.html">Framework: der Vertrag für Tools</a></li><li><a href="spec-04-ui-kit.html">UI-Kit (lib/uikit/)</a></li><li><a href="spec-04a-ui-kit-abloese.html">04a · UI-Kit: Ablöse der Altklassen</a></li><li><a href="spec-05-app-rahmen.html">App-Rahmen</a></li><li class="current"><a href="spec-06-zustand.html" aria-current="page">Zustand, Verlauf und Speicher</a><ul class="subtoc" aria-label="Auf dieser Seite"><li class="l2"><a href="#1-speicherschicht">1. Speicherschicht</a></li><li class="l2"><a href="#2-schlusselschema-und-record-format">2. Schlüsselschema und Record-Format</a></li><li class="l2"><a href="#3-groengrenzen-und-pruning">3. Größengrenzen und Pruning</a></li><li class="l2"><a href="#4-fehler-im-speicher">4. Fehler im Speicher</a></li><li class="l2"><a href="#5-repositories-und-scopes">5. Repositories und Scopes</a></li><li class="l2"><a href="#6-einstellungen-settingsrepository">6. Einstellungen (SettingsRepository)</a></li><li class="l3"><a href="#61-standardwerte">6.1 Standardwerte</a></li><li class="l2"><a href="#7-letzter-stand-toolstaterepository-fortsetzen">7. Letzter Stand (ToolStateRepository, &quot;Fortsetzen&quot;)</a></li><li class="l2"><a href="#8-verlauf-historyrepository">8. Verlauf (HistoryRepository)</a></li><li class="l3"><a href="#81-wann-ein-verlaufseintrag-entsteht">8.1 Wann ein Verlaufseintrag entsteht</a></li><li class="l3"><a href="#82-sensible-felder-a14">8.2 Sensible Felder (A14)</a></li><li class="l3"><a href="#83-aktionen-und-ihre-datenquelle">8.3 Aktionen und ihre Datenquelle</a></li><li class="l2"><a href="#9-tabs-tabscontroller-d16">9. Tabs (TabsController, D16)</a></li><li class="l3"><a href="#91-api">9.1 API</a></li><li class="l3"><a href="#92-semantik">9.2 Semantik</a></li><li class="l2"><a href="#10-favoriten-zuletzt-tool-eigene-daten-zwischenablage">10. Favoriten, Zuletzt, tool-eigene Daten, Zwischenablage</a></li><li class="l3"><a href="#101-favoriten-und-zuletzt">10.1 Favoriten und Zuletzt</a></li><li class="l3"><a href="#102-tooldatarepository-tool-eigene-sammlungen">10.2 ToolDataRepository (tool-eigene Sammlungen)</a></li><li class="l3"><a href="#103-zwischenablage-d7-a1-a2">10.3 Zwischenablage (D7, A1, A2)</a></li><li class="l2"><a href="#11-app-meta-und-sitzung">11. App-Meta und Sitzung</a></li><li class="l2"><a href="#12-startsequenz-und-safe-mode">12. Startsequenz und Safe-Mode</a></li><li class="l3"><a href="#121-reihenfolge">12.1 Reihenfolge</a></li><li class="l3"><a href="#122-safe-mode">12.2 Safe-Mode</a></li><li class="l3"><a href="#123-schema-migration">12.3 Schema-Migration</a></li><li class="l2"><a href="#13-migration-der-altapp">13. Migration der Altapp</a></li><li class="l3"><a href="#131-allgemein-und-anwendung">13.1 Allgemein und Anwendung</a></li><li class="l3"><a href="#132-koordinaten">13.2 Koordinaten</a></li><li class="l3"><a href="#133-werkzeug-einstellungen">13.3 Werkzeug-Einstellungen</a></li><li class="l3"><a href="#134-tool-eigene-daten">13.4 Tool-eigene Daten</a></li><li class="l2"><a href="#14-sichern-und-laden">14. Sichern und Laden</a></li><li class="l3"><a href="#141-format">14.1 Format</a></li><li class="l3"><a href="#142-export">14.2 Export</a></li><li class="l3"><a href="#143-laden">14.3 Laden</a></li><li class="l2"><a href="#15-lebenszyklus-und-loschen">15. Lebenszyklus und Löschen</a></li><li class="l2"><a href="#16-sonderfalle">16. Sonderfälle</a></li><li class="l2"><a href="#17-abnahme">17. Abnahme</a></li></ul></li><li><a href="spec-07-fehler.html">Fehlerbehandlung</a></li><li><a href="spec-08-web-und-plattform.html">Web und Plattform</a></li><li><a href="spec-09-tools.html">Tools</a></li><li><a href="spec-09a-ausnahmen.html">09a · Ausnahme-Tools</a></li><li><a href="spec-09b-familien-und-gruppen.html">09b · Familien und Auswahlgruppen</a></li><li><a href="spec-10-tests.html">Tests</a></li><li><a href="spec-10a-test-rezepte.html">10a · Testrezepte für Ausnahme-Tools</a></li><li><a href="spec-ai-entscheidungen.html">ai/ Entscheidungen (verbindlich)</a></li><li><a href="spec-ai-offen.html">ai/ Offene Punkte und Spike</a></li><li><a href="spec-ai-arbeitsregeln.html">ai/ Arbeitsregeln für AI-Agenten</a></li><li><a href="spec-ai-kapitelvorlage.html">ai/ Vorlage für Kapitel der Spezifikation</a></li><li><a href="spec-ai-daten-und-skripte.html">ai/ Daten und Skripte</a></li></ul>
+  </nav>
+  <main id="inhalt" class="content">
+    <div class="page-tools" role="group" aria-label="Codebeispiele"><button type="button" id="code-open">Code aufklappen</button><button type="button" id="code-close">Code einklappen</button></div>
+    <h1 id="06-zustand-verlauf-und-speicher">Zustand, Verlauf und Speicher</h1>
+<p>Zweck: Legt fest, was die App lokal speichert, wie (Speicherschicht, Record-Format, Grenzen), welche Repositories es gibt, wann ein Verlaufseintrag entsteht, wie Tabs funktionieren (<a class="spec dec" href="spec-ai-entscheidungen.html#d16">D16</a>), wie der Start mit Migration und Safe-Mode abläuft und wie Sichern und Laden arbeitet.
+Gilt für: <code>lib/core/storage/</code>, <code>lib/core/clipboard/</code> (nur Persistenz), <code>lib/app/storage_providers.dart</code>, Einstellungen › Daten.
+Hängt ab von: <a class="spec" href="spec-01-architektur.html"><code>01-architektur.md</code></a> (Ordner, Importregeln), <a class="spec" href="spec-03-framework.html"><code>03-framework.md</code></a> (<code>ToolModel.snapshot()/restore()</code>, <code>isPristine</code>, <code>preview</code>, <code>ToolHost</code>, <code>ToolStateScope</code>), <a class="spec" href="spec-07-fehler.html"><code>07-fehler.md</code></a> (Meldung von Speicherproblemen), <a class="spec" href="spec-04-ui-kit.html"><code>04-ui-kit.md</code></a> (Zwischenablage-Sheet, <code>GcwToolList</code>), <a class="spec" href="spec-05-app-rahmen.html"><code>05-app-rahmen.md</code></a> (Routen, Willkommensseite, Rückfragen).</p>
+<p>Alles bleibt lokal auf dem Gerät bzw. im Browser (Origin). Kein Konto, kein Server, keine Synchronisation. Speicher: <code>SharedPreferencesWithCache</code> hinter <code>KeyValueStore</code> (D8, SQLite vertagt, <a class="spec" href="spec-ai-offen.html#1-vom-maintainer-vertagt"><code>ai/OFFEN.md</code> §1</a>).</p>
+<h2 id="1-speicherschicht">1. Speicherschicht</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ST-1</td>
+<td><code>KeyValueStore</code> kennt nur <code>String</code>-Werte (JSON). <code>read</code> ist synchron (Cache) und wirft nie; fehlender oder nicht lesbarer Wert liefert <code>null</code>.</td>
+</tr>
+<tr>
+<td>ST-2</td>
+<td><code>write</code>, <code>delete</code> und <code>flush</code> sind asynchron. <code>flush</code> vollendet erst, wenn alle ausstehenden Schreibvorgänge beendet sind.</td>
+</tr>
+<tr>
+<td>ST-3</td>
+<td><code>keys(prefix)</code> liefert alle Schlüssel, die mit <code>prefix</code> beginnen.</td>
+</tr>
+<tr>
+<td>ST-4</td>
+<td><code>PrefsKeyValueStore</code> implementiert <code>KeyValueStore</code> mit <code>SharedPreferencesWithCache</code> ohne <code>allowList</code> (Schlüssel sind dynamisch, ein Schlüssel je Tool). Schreibfehler gehen an <code>StorageErrorSink</code>, nie an den Aufrufer.</td>
+</tr>
+<tr>
+<td>ST-5</td>
+<td><code>PrefsKeyValueStore.fromPrefs</code> übernimmt eine bereits erzeugte <code>SharedPreferencesWithCache</code>. Der Start erzeugt genau <strong>eine</strong> Instanz und teilt sie mit <code>LegacySource</code> (Abschnitt 13), damit Migration und Speicher nie zwei verschiedene Caches sehen.</td>
+</tr>
+<tr>
+<td>ST-6</td>
+<td><code>MemoryKeyValueStore</code> implementiert <code>KeyValueStore</code> im Arbeitsspeicher. Er dient Tests und dem Safe-Mode (Abschnitt 12). Für Tests zählt er physische Schreibvorgänge (<code>writes</code>) und kann den nächsten Schreibvorgang einmal fehlschlagen lassen (<code>failWith</code>).</td>
+</tr>
+<tr>
+<td>ST-7</td>
+<td><code>WriteScheduler.schedule(key, encode)</code> hält höchstens einen ausstehenden Schreibvorgang je Schlüssel; <code>encode</code> läuft erst beim Schreiben (der letzte Stand gewinnt). Entprellzeit 400 ms.</td>
+</tr>
+<tr>
+<td>ST-8</td>
+<td><code>WriteScheduler.writeNow</code> schreibt ohne Entprellung. Es wird für Verlaufs-Commits verwendet.</td>
+</tr>
+<tr>
+<td>ST-9</td>
+<td><code>WriteScheduler.remove(key)</code> bricht einen ausstehenden Schreibvorgang ab und löscht den Schlüssel.</td>
+</tr>
+<tr id="st-10">
+<td>ST-10</td>
+<td><code>WriteScheduler.flush()</code> schreibt alle ausstehenden Datensätze sofort und ruft danach <code>store.flush()</code>. Ein Schreibfehler wird als <code>StorageProblem(writeFailed)</code> gemeldet und wirft nicht.</td>
+</tr>
+<tr id="st-11">
+<td>ST-11</td>
+<td>Es gibt nur einen Isolate-Zugriff auf den Speicher (Hauptisolate). Hintergrund-Isolates lesen und schreiben nie im <code>KeyValueStore</code>.</td>
+</tr>
+<tr id="st-12">
+<td>ST-12</td>
+<td>Ein Datensatz liegt in genau einem Schlüssel und wird immer ganz ersetzt (kein Teilschreiben). Kein Datensatz hängt von einem anderen ab. Einzige Ausnahme ist <code>BackupService.apply</code> (Abschnitt 14).</td>
+</tr>
+<tr id="st-13">
+<td>ST-13</td>
+<td>Alle Repositories erhalten <code>RecordIo</code>, <code>WriteScheduler</code> und eine <code>now()</code>-Funktion injiziert (<code>int</code> ms UTC; Tests: feste Uhr).</td>
+</tr>
+</tbody>
+</table></div>
+<details class="code" open><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">lib/core/storage/key_value_store.dart — Entwurf</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// lib/core/storage/key_value_store.dart — Entwurf</span>
+<span class="kd">abstract</span><span class="w"> </span><span class="n">interface</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">KeyValueStore</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">String</span><span class="o">?</span><span class="w"> </span><span class="n">read</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">key</span><span class="p">);</span><span class="w">                 </span><span class="c1">// never throws; null if missing or unreadable</span>
+<span class="w">  </span><span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">write</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">value</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">delete</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">key</span><span class="p">);</span>
+<span class="w">  </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">keys</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">prefix</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">flush</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="kd">typedef</span><span class="w"> </span><span class="n">StorageErrorSink</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="kt">Function</span><span class="p">(</span><span class="kt">Object</span><span class="w"> </span><span class="n">error</span><span class="p">,</span><span class="w"> </span><span class="n">StackTrace</span><span class="w"> </span><span class="n">stack</span><span class="p">,</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">key</span><span class="p">);</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">PrefsKeyValueStore</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">KeyValueStore</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">static</span><span class="w"> </span><span class="n">Future</span><span class="o">&lt;</span><span class="n">PrefsKeyValueStore</span><span class="o">&gt;</span><span class="w"> </span><span class="n">open</span><span class="p">({</span><span class="n">StorageErrorSink</span><span class="o">?</span><span class="w"> </span><span class="n">onError</span><span class="p">});</span>
+<span class="w">  </span><span class="kd">static</span><span class="w"> </span><span class="n">PrefsKeyValueStore</span><span class="w"> </span><span class="n">fromPrefs</span><span class="p">(</span><span class="n">SharedPreferencesWithCache</span><span class="w"> </span><span class="n">prefs</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="n">StorageErrorSink</span><span class="o">?</span><span class="w"> </span><span class="n">onError</span><span class="p">});</span>
+<span class="p">}</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">MemoryKeyValueStore</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">KeyValueStore</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">MemoryKeyValueStore</span><span class="p">([</span><span class="n">Map</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">String</span><span class="o">&gt;?</span><span class="w"> </span><span class="n">seed</span><span class="p">]);</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">data</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">writes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">;</span><span class="w">                           </span><span class="c1">// tests: physical writes</span>
+<span class="w">  </span><span class="kt">Object</span><span class="o">?</span><span class="w"> </span><span class="n">failWith</span><span class="p">;</span><span class="w">                         </span><span class="c1">// tests: next write throws once</span>
+<span class="p">}</span>
+
+<span class="c1">// lib/core/storage/records.dart — Entwurf</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">Record</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Record</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="n">version</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">updatedAt</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">data</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">version</span><span class="p">;</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">updatedAt</span><span class="p">;</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">Object</span><span class="o">?&gt;</span><span class="w"> </span><span class="n">data</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="n">enum</span><span class="w"> </span><span class="n">ProblemKind</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">corrupt</span><span class="p">,</span><span class="w"> </span><span class="n">tooLarge</span><span class="p">,</span><span class="w"> </span><span class="n">futureSchema</span><span class="p">,</span><span class="w"> </span><span class="n">writeFailed</span><span class="p">,</span><span class="w"> </span><span class="n">quota</span><span class="w"> </span><span class="p">}</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">StorageProblem</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">StorageProblem</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">kind</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">detail</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="k">this</span><span class="p">.</span><span class="n">bytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">]);</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">detail</span><span class="p">;</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">ProblemKind</span><span class="w"> </span><span class="n">kind</span><span class="p">;</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">bytes</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">RecordIo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">RecordIo</span><span class="p">(</span><span class="n">KeyValueStore</span><span class="w"> </span><span class="n">store</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="kd">required</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="kt">Function</span><span class="p">()</span><span class="w"> </span><span class="n">now</span><span class="p">,</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="kt">Function</span><span class="p">(</span><span class="n">StorageProblem</span><span class="p">)</span><span class="o">?</span><span class="w"> </span><span class="n">onProblem</span><span class="p">});</span>
+<span class="w">  </span><span class="n">Record</span><span class="o">?</span><span class="w"> </span><span class="n">read</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">key</span><span class="p">);</span><span class="w">                 </span><span class="c1">// never throws; corrupt -&gt; problem, delete this key, null</span>
+<span class="w">  </span><span class="kt">String</span><span class="w"> </span><span class="n">encode</span><span class="p">(</span><span class="n">Map</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">Object</span><span class="o">?&gt;</span><span class="w"> </span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="kt">int</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">});</span>
+<span class="w">  </span><span class="kd">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">sizeOf</span><span class="p">(</span><span class="kt">Object</span><span class="o">?</span><span class="w"> </span><span class="n">json</span><span class="p">);</span><span class="w">          </span><span class="c1">// UTF-8 bytes of jsonEncode</span>
+<span class="p">}</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">WriteScheduler</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">WriteScheduler</span><span class="p">(</span><span class="n">KeyValueStore</span><span class="w"> </span><span class="n">store</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="n">Duration</span><span class="w"> </span><span class="n">delay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Duration</span><span class="p">(</span><span class="nl">milliseconds:</span><span class="w"> </span><span class="m">400</span><span class="p">),</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="kt">Function</span><span class="p">(</span><span class="n">StorageProblem</span><span class="p">)</span><span class="o">?</span><span class="w"> </span><span class="n">onProblem</span><span class="p">});</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">schedule</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="kt">Function</span><span class="p">()</span><span class="w"> </span><span class="n">encode</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">writeNow</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="kt">Function</span><span class="p">()</span><span class="w"> </span><span class="n">encode</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">remove</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">key</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">flush</span><span class="p">();</span>
+<span class="p">}</span></code></pre></div></details>
+<h2 id="2-schlusselschema-und-record-format">2. Schlüsselschema und Record-Format</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="st-14">
+<td>ST-14</td>
+<td>Schlüssel haben die Form <code>gcw.v1.&lt;bereich&gt;.&lt;id&gt;</code>. <code>v1</code> ist die Layout-Generation und ändert sich nur, wenn ein Migrationsschritt Schlüssel umbenennt oder aufteilt.</td>
+</tr>
+<tr id="st-15">
+<td>ST-15</td>
+<td>Tool-IDs in Schlüsseln entsprechen <code>^[a-z][a-z0-9_]*$</code> (kein Punkt). <code>Keys</code> prüft das mit <code>assert</code>.</td>
+</tr>
+<tr id="st-16">
+<td>ST-16</td>
+<td>Fremde Schlüssel ohne Präfix <code>gcw.</code> werden nie gelesen (außer durch <code>LegacySource</code>), nie geändert und nie gelöscht.</td>
+</tr>
+<tr id="st-17">
+<td>ST-17</td>
+<td>Jeder Datensatz ist der Umschlag <code>{"v":&lt;int&gt;,"t":&lt;ms UTC&gt;,"d":{…}}</code>. <code>v</code> ist die Datensatz-Version innerhalb einer Layout-Generation, <code>t</code> der Schreibzeitpunkt.</td>
+</tr>
+<tr id="st-18">
+<td>ST-18</td>
+<td>Datensatz-Versionen werden lazy beim Lesen hochgezogen und beim nächsten Schreiben mit der neuen Version gespeichert.</td>
+</tr>
+<tr id="st-19">
+<td>ST-19</td>
+<td>Werte in <code>d</code> sind JSON-primitiv. Enums werden per <code>name</code> gespeichert, nie per Index. Zeiten sind <code>int</code> (ms UTC), nie Strings.</td>
+</tr>
+<tr id="st-20">
+<td>ST-20</td>
+<td>Feld-IDs in Stand-Datensätzen (<code>s</code>) sind die Feld-IDs des Modells. Unbekannte Felder bleiben beim Lesen erhalten; <code>restore()</code> ignoriert sie.</td>
+</tr>
+<tr id="st-21">
+<td>ST-21</td>
+<td>Nicht skalare Feldwerte werden so gespeichert: <code>pick</code> als Schlüssel (mit <code>legacyNames</code> beim Lesen), <code>dateTime</code> als ISO-8601-String in UTC, <code>stringList</code> als Array von Strings, <code>keyValues</code> als Array von Zweier-Arrays. Ungültiger Wert ergibt den Standardwert des Feldes.</td>
+</tr>
+<tr id="st-22">
+<td>ST-22</td>
+<td><code>gcw.meta.schema</code> ist der einzige Schlüssel ohne <code>v1</code> und enthält die Nummer des letzten angewendeten Migrationsschritts als Integer-String.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Schlüssel (nach <code>gcw.v1.</code>)</th>
+<th>Datensatz</th>
+<th>Inhalt <code>d</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>settings.general</code>, <code>settings.coords</code>, <code>settings.tools</code></td>
+<td>Einstellungen je Bereich</td>
+<td>Feldname → Wert</td>
+</tr>
+<tr>
+<td><code>home.layout</code></td>
+<td>Startseitenblöcke</td>
+<td><code>blocks:[{id,mode}]</code>, <code>len</code> (3 oder 5)</td>
+</tr>
+<tr>
+<td><code>favorites</code></td>
+<td>Favoriten</td>
+<td><code>ids:[toolId]</code></td>
+</tr>
+<tr>
+<td><code>usage.counts</code></td>
+<td>Nutzungszähler</td>
+<td><code>c:{toolId:int}</code></td>
+</tr>
+<tr>
+<td><code>usage.recents</code></td>
+<td>Zuletzt benutzt</td>
+<td><code>items:[{tool,t}]</code></td>
+</tr>
+<tr>
+<td><code>usage.searches</code></td>
+<td>Zuletzt gesucht</td>
+<td><code>items:[String]</code></td>
+</tr>
+<tr>
+<td><code>last.&lt;toolId&gt;</code></td>
+<td>letzter Stand eines Tools</td>
+<td><code>s:{Feld-ID:Wert}</code></td>
+</tr>
+<tr>
+<td><code>hist.&lt;toolId&gt;</code></td>
+<td>Verlauf eines Tools</td>
+<td><code>entries:[{id,t,r,p,s,a?,x?}]</code>, neueste zuerst</td>
+</tr>
+<tr>
+<td><code>session.tabs</code></td>
+<td>offene Tabs</td>
+<td><code>tabs:[{id,tool,o,ta,p,pv,rv,u,as?,sv?,tr?,s}]</code></td>
+</tr>
+<tr>
+<td><code>session.nav</code></td>
+<td>zuletzt besuchtes Ziel</td>
+<td><code>destination</code></td>
+</tr>
+<tr>
+<td><code>data.&lt;toolId&gt;.&lt;name&gt;</code></td>
+<td>tool-eigene Sammlung</td>
+<td><code>items:[{id,…}]</code></td>
+</tr>
+<tr>
+<td><code>data.clipboard.items</code></td>
+<td>Zwischenablage</td>
+<td><code>items:[{id,text,created}]</code> (Abschnitt 10)</td>
+</tr>
+<tr>
+<td><code>meta.app</code></td>
+<td>App-Zähler</td>
+<td><code>opened, first_start, changelog_seen, onboarded, support_shown_at</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Kurzbezeichnungen in <code>hist</code>: <code>id</code> Eintrags-ID, <code>t</code> Zeit, <code>r</code> Grund (<code>HistoryReason.name</code>), <code>p</code> Vorschau, <code>s</code> Stand, <code>a</code> Asset-Hinweise, <code>x</code> enthält sensible Werte. In <code>session.tabs</code>: <code>id</code> Tab-ID, <code>tool</code>, <code>o</code> openedAt, <code>ta</code> touchedAt, <code>p</code> pristine, <code>pv</code> Eingabevorschau, <code>rv</code> Ergebnisvorschau, <code>u</code> Feld-IDs mit <code>shareable: false</code>, <code>as</code> Asset-Hinweise, <code>sv</code> es gab sensible Werte (nur Kennzeichen), <code>tr</code> Stand zu groß (<code>s</code> ist <code>{}</code>), <code>s</code> Stand.</p>
+<h2 id="3-groengrenzen-und-pruning">3. Größengrenzen und Pruning</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="st-23">
+<td>ST-23</td>
+<td>Grenzen stehen in <code>StorageLimits</code> (Standardwerte in der Tabelle unten) und sind nirgends hartkodiert.</td>
+</tr>
+<tr id="st-24">
+<td>ST-24</td>
+<td>Dateien, Bilder und Audio werden nie in den <code>KeyValueStore</code> geschrieben. Sie leben nur in <code>ToolAssetSlot</code>s im Arbeitsspeicher; Verlauf, <code>last</code> und Tabs speichern nur <code>AssetHint {slot,name,mime,size}</code>, nie Bytes und nie Pfade.</td>
+</tr>
+<tr id="st-25">
+<td>ST-25</td>
+<td>Ergebnisse, Scrollposition, Aufklappzustand und die Systemzwischenablage werden nicht gespeichert.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Grenze</th>
+<th>Standard</th>
+<th>Wirkung beim Überschreiten</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>maxLastBytes</code></td>
+<td>16 KiB je Tool</td>
+<td>kein <code>last</code> für dieses Tool (statt eines veralteten)</td>
+</tr>
+<tr>
+<td><code>maxLastTools</code></td>
+<td>60</td>
+<td>ältester Stand (kleinstes <code>t</code>) fällt heraus</td>
+</tr>
+<tr>
+<td><code>maxHistoryEntryBytes</code></td>
+<td>16 KiB</td>
+<td>kein Verlaufseintrag</td>
+</tr>
+<tr>
+<td><code>maxHistoryPerTool</code></td>
+<td>8, einstellbar 3 bis 20 (<code>history_max_per_tool</code>)</td>
+<td>ältester Eintrag fällt heraus</td>
+</tr>
+<tr>
+<td><code>maxHistoryEntriesTotal</code> / <code>maxHistoryBytesTotal</code></td>
+<td>200 / 512 KiB</td>
+<td>global ältester Eintrag zuerst</td>
+</tr>
+<tr>
+<td><code>maxTabs</code></td>
+<td>20</td>
+<td><code>open</code>/<code>copy</code> liefern <code>null</code>, nichts wird verdrängt (Abschnitt 9)</td>
+</tr>
+<tr>
+<td><code>maxTabBytes</code></td>
+<td>16 KiB je Tab</td>
+<td>Tab bleibt vollständig im RAM, Datei enthält <code>tr</code> und <code>{}</code></td>
+</tr>
+<tr>
+<td><code>maxCollectionBytes</code></td>
+<td>512 KiB</td>
+<td><code>put</code> liefert <code>false</code>; Ausnahme Zwischenablage (Abschnitt 10)</td>
+</tr>
+<tr>
+<td><code>usage.recents</code> / <code>usage.searches</code></td>
+<td>20 / 10</td>
+<td>ältester Eintrag fällt heraus</td>
+</tr>
+<tr>
+<td>Zwischenablage</td>
+<td>20 KB je Eintrag, <code>clipboard_max_items</code> 10 (1 bis 50), <code>clipboard_keep_days</code> 7 (1 bis 365)</td>
+<td>Beschneiden beim Start und beim Einfügen</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-fehler-im-speicher">4. Fehler im Speicher</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="st-26">
+<td>ST-26</td>
+<td>Aus dem Speicher dringt keine Ausnahme bis in die UI. Probleme gehen als <code>StorageProblem</code> an <code>onProblem</code>; der Start verbindet es mit <code>ErrorCenter</code> (<a class="spec" href="spec-07-fehler.html#8-errorcenter"><code>07-fehler.md</code> §8</a>). Gemeldet werden nur Schlüssel, Art und Größe, nie Inhalte.</td>
+</tr>
+<tr id="st-27">
+<td>ST-27</td>
+<td>Ungültiges JSON oder fehlender Umschlag: <code>RecordIo.read</code> meldet <code>corrupt</code>, löscht <strong>nur diesen Schlüssel</strong> und liefert <code>null</code> (der Standard greift).</td>
+</tr>
+<tr id="st-28">
+<td>ST-28</td>
+<td>Falscher Typ eines Feldes: <code>SettingsRepository.get</code> liefert den Standardwert; <code>ToolField.fromJson</code> fällt auf den Standardwert zurück. Ein <code>int</code> für ein <code>double</code>-Feld wird umgewandelt.</td>
+</tr>
+<tr id="st-29">
+<td>ST-29</td>
+<td>Ungültige Listenelemente werden übersprungen, der Rest bleibt.</td>
+</tr>
+<tr id="st-30">
+<td>ST-30</td>
+<td>Unbekannte Tool-IDs (Tool entfernt, kein Alias) werden beim Lesen ignoriert und beim nächsten Schreiben entfernt. Aliase werden auf die kanonische ID abgebildet.</td>
+</tr>
+<tr id="st-31">
+<td>ST-31</td>
+<td>Schreibfehler (<code>writeFailed</code>): Daten bleiben im Speicher, der nächste Schreibversuch erfolgt bei der nächsten Änderung.</td>
+</tr>
+<tr id="st-32">
+<td>ST-32</td>
+<td><code>quota</code> (Speicher voll): <code>HistoryRepository</code> kürzt auf die Hälfte der Einträge und versucht es einmal erneut; danach zeigt die UI den Hinweis "Speicher voll". Der Ausnahmetyp im Web ist ungeprüft (Spike <a class="spec dec" href="spec-ai-offen.html#s18">S18</a>).</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-repositories-und-scopes">5. Repositories und Scopes</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="st-33">
+<td>ST-33</td>
+<td>Es gibt diese Repositories mit je einem <code>InheritedNotifier</code>-Scope: <code>SettingsRepository</code>/<code>SettingsScope</code>, <code>ToolStateRepository</code>/<code>ToolStateScope</code>, <code>HistoryRepository</code>/<code>HistoryScope</code>, <code>FavoritesRepository</code>/<code>FavoritesScope</code>, <code>RecentsRepository</code>/<code>RecentsScope</code>, <code>TabsController</code>/<code>TabsScope</code>, <code>ToolDataRepository</code>/<code>ToolDataScope</code>, <code>AppMetaRepository</code>/<code>AppMetaScope</code>. Kein <code>provider</code>-Paket (<a class="spec dec" href="spec-ai-entscheidungen.html#d2">D2</a>).</td>
+</tr>
+<tr id="st-34">
+<td>ST-34</td>
+<td>Jeder Scope hat den Konstruktorparameter <code>repository:</code> und die Methode <code>static T of(BuildContext, {bool listen = true})</code>. <code>listen: false</code> ist für <code>ToolHost</code> und Schreibzugriffe vorgesehen. Fehlt der Scope, schlägt ein <code>assert</code> fehl.</td>
+</tr>
+<tr id="st-35">
+<td>ST-35</td>
+<td><code>StorageProviders</code> setzt die Scopes in dieser Reihenfolge von außen nach innen unter <code>AppServicesScope</code>: Settings, ToolState, History, Favorites, Recents, Tabs, ToolData, AppMeta.</td>
+</tr>
+<tr id="st-36">
+<td>ST-36</td>
+<td>Eine Änderung eines Repositories baut nur Widgets neu auf, die von diesem Scope abhängen.</td>
+</tr>
+<tr id="st-37">
+<td>ST-37</td>
+<td><code>BackupService</code> hat keinen Scope; Einstellungen › Daten ruft ihn direkt auf.</td>
+</tr>
+<tr id="st-38">
+<td>ST-38</td>
+<td>Nach einem Import (<code>BackupService.apply</code>) erhalten <code>StorageProviders</code> einen neuen <code>ValueKey</code>; alle Repositories werden neu aus dem Speicher aufgebaut.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-einstellungen-settingsrepository">6. Einstellungen (<code>SettingsRepository</code>)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="st-39">
+<td>ST-39</td>
+<td>Einstellungen sind typisierte <code>SettingKey&lt;T&gt;(area, name, defaultValue, {sensitive})</code> in den Bereichen <code>general</code>, <code>coords</code>, <code>tools</code>. <code>get&lt;T&gt;</code> liefert bei fehlendem oder falsch typisiertem Wert den Standardwert und wirft nie.</td>
+</tr>
+<tr id="st-40">
+<td>ST-40</td>
+<td><code>set&lt;T&gt;</code> ist ein No-op bei gleichem Wert, sonst Eintrag im Bereichs-Datensatz, <code>WriteScheduler.schedule</code> und <code>notifyListeners</code>.</td>
+</tr>
+<tr id="st-41">
+<td>ST-41</td>
+<td><code>resetArea(area)</code> setzt einen Bereich auf Standard zurück und löscht den Datensatz.</td>
+</tr>
+<tr id="st-42">
+<td>ST-42</td>
+<td><code>SettingKey.sensitive == true</code> (heute <code>ean_opengtin_api_key</code>) schließt den Wert aus Sicherung (Abschnitt 14) und Verlauf aus.</td>
+</tr>
+<tr id="st-43">
+<td>ST-43</td>
+<td>Das Profil ist <code>Profile { newcomer, expert }</code> (Anzeige "Neu hier" / "Erfahren"). Ein fehlender oder ungültiger Wert ergibt <code>newcomer</code> (D4: Die Migration setzt das Profil nie).</td>
+</tr>
+<tr id="st-44">
+<td>ST-44</td>
+<td>Startseiten-Blöcke sind <code>HomeBlock(id, mode)</code> mit <code>id ∈ {intents, recent, favs, freq, cats}</code> und <code>BlockMode { off, list, tiles }</code> (Anzeige Aus/Liste/Kacheln). Die Reihenfolge der Liste ist die Anzeigereihenfolge.</td>
+</tr>
+<tr id="st-45">
+<td>ST-45</td>
+<td>Es gibt <strong>eine</strong> Länge für alle Blöcke: <code>blockLength ∈ {3, 5}</code> (Standard 3), gespeichert als <code>len</code> auf Datensatzebene von <code>home.layout</code>. Jeder andere Wert ergibt 3. <code>setBlockLength</code> ignoriert ungültige Werte.</td>
+</tr>
+<tr id="st-46">
+<td>ST-46</td>
+<td>Profil "Neu hier" hat eine feste Startseite (Tipp, Beliebte Einstiege, Kategorien); <code>hasFixedHome</code> ist <code>true</code>, <code>homeBlocks</code> wird dann nicht gelesen. (<a class="spec dec" href="spec-ai-entscheidungen.html#d19">D19</a>)</td>
+</tr>
+<tr id="st-47">
+<td>ST-47</td>
+<td>Profil "Erfahren" hat konfigurierbare Blöcke. Standard: <code>recent</code> Liste, <code>favs</code> Kacheln, <code>freq</code> Kacheln, <code>intents</code> aus, <code>cats</code> aus. (<a class="spec dec" href="spec-ai-entscheidungen.html#d19">D19</a>)</td>
+</tr>
+<tr id="st-48">
+<td>ST-48</td>
+<td>Beim Lesen von <code>home.layout</code> gilt: unbekannte oder doppelte Block-IDs werden verworfen; fehlende Block-IDs (spätere App-Version) erscheinen am Ende mit <code>off</code>; fehlt der Datensatz, gelten die Standardblöcke.</td>
+</tr>
+<tr id="st-49">
+<td>ST-49</td>
+<td><code>setProfile(p)</code> setzt die Startseite zurück: bei <code>expert</code> auf die Standardblöcke und Länge 3, bei <code>newcomer</code> wird <code>home.layout</code> gelöscht. (<a class="spec dec" href="spec-ai-entscheidungen.html#a14">A14</a>)</td>
+</tr>
+<tr id="st-50">
+<td>ST-50</td>
+<td><code>homeCustomized</code> ist <code>true</code>, wenn das gespeicherte Layout (Reihenfolge, Modi oder Länge) von den Standardblöcken abweicht. Die Rückfrage vor dem Zurücksetzen (<a class="spec" href="spec-05-app-rahmen.html#35-anpassen-sheet-profilwechsel-a14"><code>05-app-rahmen.md §3.5</a></code>) erscheint nur dann; ohne Anpassung wird ohne Rückfrage zurückgesetzt. (<a class="spec dec" href="spec-ai-entscheidungen.html#a14">A14</a>)</td>
+</tr>
+<tr id="st-51">
+<td>ST-51</td>
+<td>Das Wählen desselben Profils ändert nichts und löst weder Rückfrage noch Zurücksetzen aus.</td>
+</tr>
+<tr id="st-52">
+<td>ST-52</td>
+<td>Das Ziehen der Blockreihenfolge ruft nur <code>setHomeBlocks</code>; die Alternative per Tastatur (Pfeiltasten am Griff) ruft dieselbe Methode.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sonderfall: Ein migrierter Altnutzer hat kein <code>profile</code> und kein <code>onboarded</code> (ST-159). Die Willkommensseite ruft danach <code>setProfile</code>; migrierte Einstellungen anderer Bereiche bleiben dabei unberührt.</p>
+<h3 id="61-standardwerte">6.1 Standardwerte</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="st-53">
+<td>ST-53</td>
+<td>Standardwerte der Einstellungen sind die der Tabelle unten. Neuinstallation und fehlender Schlüssel verhalten sich gleich.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Schlüssel (<code>general</code>)</th>
+<th>Typ</th>
+<th>Standard</th>
+<th>Hinweis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>theme_mode</code></td>
+<td><code>system\|light\|dark</code></td>
+<td><code>system</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>font_level</code></td>
+<td><code>small\|medium\|large</code></td>
+<td><code>medium</code></td>
+<td>Schriftstufe (<a class="spec" href="spec-02-theme-schrift-sprache.html#31-schriftstufen"><code>02-theme-schrift-sprache.md §3.1</a></code>)</td>
+</tr>
+<tr>
+<td><code>locale</code></td>
+<td>String</td>
+<td><code>''</code></td>
+<td>leer = System, Rückfall <code>en</code></td>
+</tr>
+<tr>
+<td><code>profile</code></td>
+<td><code>newcomer\|expert</code></td>
+<td><code>newcomer</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>start_behavior</code></td>
+<td><code>home\|last_destination\|fixed_destination</code></td>
+<td><code>home</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>start_destination</code></td>
+<td><code>tools\|favorites</code></td>
+<td><code>tools</code></td>
+<td>nur bei <code>fixed_destination</code></td>
+</tr>
+<tr>
+<td><code>toollist_sort</code></td>
+<td><code>az\|usage\|recent</code></td>
+<td><code>az</code></td>
+<td>gilt auch für Favoriten (ST-87)</td>
+</tr>
+<tr>
+<td><code>toollist_show_descriptions</code>, <code>toollist_show_examples</code></td>
+<td><code>bool?</code></td>
+<td><code>null</code></td>
+<td><code>null</code> = Voreinstellung des Profils; ein gesetzter Wert überschreibt sie</td>
+</tr>
+<tr>
+<td><code>history_enabled</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>history_include_sensitive</code></td>
+<td>bool</td>
+<td><code>false</code></td>
+<td>A14</td>
+</tr>
+<tr>
+<td><code>history_auto_delete_days</code></td>
+<td>int</td>
+<td><code>0</code></td>
+<td>0 = aus, sonst 1 bis 365 (<a class="spec dec" href="spec-ai-entscheidungen.html#a14">A14</a>)</td>
+</tr>
+<tr>
+<td><code>history_max_per_tool</code></td>
+<td>int</td>
+<td><code>8</code></td>
+<td>3 bis 20</td>
+</tr>
+<tr>
+<td><code>restore_tabs</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>clipboard_max_items</code></td>
+<td>int</td>
+<td><code>10</code></td>
+<td>1 bis 50</td>
+</tr>
+<tr>
+<td><code>clipboard_keep_days</code></td>
+<td>int</td>
+<td><code>7</code></td>
+<td>1 bis 365</td>
+</tr>
+<tr>
+<td><code>share_include_inputs</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td>letzte Wahl im Teilen-Dialog</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Schlüssel (<code>coords</code>)</th>
+<th>Typ</th>
+<th>Standard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>default_format</code>, <code>default_format_subtype</code></td>
+<td>String</td>
+<td>Schlüssel des Standardformats (<a class="spec" href="spec-09-tools.html#122-koordinatenformate-w1"><code>09-tools.md §12.2</a></code>, W1)</td>
+</tr>
+<tr>
+<td><code>hemisphere_lat</code>, <code>hemisphere_lon</code></td>
+<td><code>north\|south</code>, <code>east\|west</code></td>
+<td><code>north</code>, <code>east</code></td>
+</tr>
+<tr>
+<td><code>ellipsoid_type</code>, <code>ellipsoid_name</code>, <code>ellipsoid_a</code>, <code>ellipsoid_invf</code></td>
+<td>String, String, double, double</td>
+<td><code>standard</code>, <code>WGS84</code>, 0.0, 0.0</td>
+</tr>
+<tr>
+<td><code>map_precision</code></td>
+<td><code>low\|…</code></td>
+<td><code>low</code></td>
+</tr>
+<tr>
+<td><code>precision_dmm_copy</code></td>
+<td>int 0 bis 8</td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Schlüssel (<code>tools</code>)</th>
+<th>Typ</th>
+<th>Standard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>default_alphabet</code></td>
+<td>String</td>
+<td><code>alphabetAZ</code></td>
+</tr>
+<tr>
+<td><code>default_length_unit</code></td>
+<td>String</td>
+<td><code>m</code></td>
+</tr>
+<tr>
+<td><code>formula_colored</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>imagecolor_preview_height</code></td>
+<td>int 100 bis 2000</td>
+<td>250</td>
+</tr>
+<tr>
+<td><code>map_marker_icon</code></td>
+<td><code>location\|crosslines</code></td>
+<td><code>location</code></td>
+</tr>
+<tr>
+<td><code>maya_correlation</code></td>
+<td>String</td>
+<td><code>THOMPSON</code></td>
+</tr>
+<tr>
+<td><code>wherigo_expert</code></td>
+<td>bool</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>ean_opengtin_api_key</code></td>
+<td>String, <strong>sensibel</strong></td>
+<td><code>''</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Weitere Standards nach A14: Verlauf automatisch löschen aus; sensible Felder im Verlauf aus; Sicherung unverschlüsselt (ST-212); alte Tabs werden nie automatisch geschlossen (ST-79).</p>
+<details class="code" open><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">lib/core/storage/settings_repository.dart — Entwurf</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// lib/core/storage/settings_repository.dart — Entwurf</span>
+<span class="n">enum</span><span class="w"> </span><span class="n">Profile</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">newcomer</span><span class="p">,</span><span class="w"> </span><span class="n">expert</span><span class="w"> </span><span class="p">}</span>
+<span class="n">enum</span><span class="w"> </span><span class="n">BlockMode</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">off</span><span class="p">,</span><span class="w"> </span><span class="n">list</span><span class="p">,</span><span class="w"> </span><span class="n">tiles</span><span class="w"> </span><span class="p">}</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">HomeBlock</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">HomeBlock</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">mode</span><span class="p">);</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">id</span><span class="p">;</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">BlockMode</span><span class="w"> </span><span class="n">mode</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="k">const</span><span class="w"> </span><span class="n">kBlockLengths</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="p">];</span>
+<span class="k">const</span><span class="w"> </span><span class="n">kDefaultBlockLength</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3</span><span class="p">;</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">SettingKey</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">SettingKey</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="n">area</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">defaultValue</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="k">this</span><span class="p">.</span><span class="n">sensitive</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">});</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">area</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">;</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">defaultValue</span><span class="p">;</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">sensitive</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">SettingsRepository</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">ChangeNotifier</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">T</span><span class="w"> </span><span class="kd">get</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">(</span><span class="n">SettingKey</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">k</span><span class="p">);</span><span class="w">                 </span><span class="c1">// never throws</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="kd">set</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">(</span><span class="n">SettingKey</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">value</span><span class="p">);</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">resetArea</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">area</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Profile</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">profile</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">hasFixedHome</span><span class="p">;</span><span class="w">                     </span><span class="c1">// profile == newcomer</span>
+<span class="w">  </span><span class="n">List</span><span class="o">&lt;</span><span class="n">HomeBlock</span><span class="o">&gt;</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">homeBlocks</span><span class="p">;</span><span class="w">            </span><span class="c1">// read only if !hasFixedHome</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">blockLength</span><span class="p">;</span><span class="w">                       </span><span class="c1">// 3 | 5</span>
+<span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">homeCustomized</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">setHomeBlocks</span><span class="p">(</span><span class="n">List</span><span class="o">&lt;</span><span class="n">HomeBlock</span><span class="o">&gt;</span><span class="w"> </span><span class="n">blocks</span><span class="p">);</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">setBlockLength</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">);</span><span class="w">                </span><span class="c1">// ignores values outside kBlockLengths</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">setProfile</span><span class="p">(</span><span class="n">Profile</span><span class="w"> </span><span class="n">p</span><span class="p">);</span><span class="w">                </span><span class="c1">// resets the start page (ST-49)</span>
+<span class="w">  </span><span class="kd">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">defaultBlocks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;</span><span class="n">HomeBlock</span><span class="o">&gt;</span><span class="p">[</span>
+<span class="w">    </span><span class="n">HomeBlock</span><span class="p">(</span><span class="s1">'recent'</span><span class="p">,</span><span class="w"> </span><span class="n">BlockMode</span><span class="p">.</span><span class="n">list</span><span class="p">),</span><span class="w"> </span><span class="n">HomeBlock</span><span class="p">(</span><span class="s1">'favs'</span><span class="p">,</span><span class="w"> </span><span class="n">BlockMode</span><span class="p">.</span><span class="n">tiles</span><span class="p">),</span><span class="w"> </span><span class="n">HomeBlock</span><span class="p">(</span><span class="s1">'freq'</span><span class="p">,</span><span class="w"> </span><span class="n">BlockMode</span><span class="p">.</span><span class="n">tiles</span><span class="p">),</span>
+<span class="w">    </span><span class="n">HomeBlock</span><span class="p">(</span><span class="s1">'intents'</span><span class="p">,</span><span class="w"> </span><span class="n">BlockMode</span><span class="p">.</span><span class="n">off</span><span class="p">),</span><span class="w"> </span><span class="n">HomeBlock</span><span class="p">(</span><span class="s1">'cats'</span><span class="p">,</span><span class="w"> </span><span class="n">BlockMode</span><span class="p">.</span><span class="n">off</span><span class="p">),</span>
+<span class="w">  </span><span class="p">];</span>
+<span class="p">}</span></code></pre></div></details>
+<h2 id="7-letzter-stand-toolstaterepository-fortsetzen">7. Letzter Stand (<code>ToolStateRepository</code>, "Fortsetzen")</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="st-54">
+<td>ST-54</td>
+<td><code>ToolStateRepository</code> hält je Tool höchstens einen Stand (<code>last</code>). Er treibt "Fortsetzen". Die Signaturen <code>Map&lt;String,Object?&gt;? lastState(String toolId)</code> und <code>void saveLast(String toolId, Map&lt;String,Object?&gt; snapshot)</code> sind Teil des Vertrags mit <code>ToolHost</code> (<a class="spec" href="spec-03-framework.html#9-toolhost"><code>03-framework.md §9</a></code>).</td>
+</tr>
+<tr id="st-55">
+<td>ST-55</td>
+<td><code>lastState</code> liefert eine Kopie, nie die interne Referenz, und wirft nie.</td>
+</tr>
+<tr id="st-56">
+<td>ST-56</td>
+<td><code>saveLast</code> ist entprellt (ST-7). Ist der Stand größer als <code>maxLastBytes</code>, wird <code>last</code> des Tools gelöscht statt veraltet gelassen.</td>
+</tr>
+<tr id="st-57">
+<td>ST-57</td>
+<td><code>saveLast</code> benachrichtigt Hörer nur beim ersten Speichern eines Tools (die Pille "Fortsetzen" erscheint), nie bei jeder Änderung.</td>
+</tr>
+<tr id="st-58">
+<td>ST-58</td>
+<td><code>hasLast(toolId)</code> und <code>lastSavedAt(toolId)</code> liefern, ob und wann <code>last</code> existiert.</td>
+</tr>
+<tr id="st-59">
+<td>ST-59</td>
+<td>Über <code>maxLastTools</code> hinaus fällt der Stand mit dem kleinsten Zeitstempel heraus.</td>
+</tr>
+<tr id="st-60">
+<td>ST-60</td>
+<td><code>clearLast(toolId)</code> und <code>clearAll()</code> löschen Stand und Datensatz. Tabs rufen nie <code>clearLast</code> auf. <code>clearLast</code> ruft nur der Host ohne Tab, der mit <code>_resume</code> gestartet wurde, nachdem der Nutzer das Modell auf Standard zurückgesetzt hat.</td>
+</tr>
+<tr id="st-61">
+<td>ST-61</td>
+<td>Ein unverändertes Tool (leer geöffnet, Link, "Fortsetzen") schreibt weder <code>last</code> noch Verlauf.</td>
+</tr>
+<tr id="st-62">
+<td>ST-62</td>
+<td>"Fortsetzen" stellt alle <code>ToolField</code>s außer <code>sensitive</code> her. Ergebnis, Scrollposition, Aufklappzustand, Assets (nur Hinweis) und Kartenausschnitt werden nicht wiederhergestellt.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-verlauf-historyrepository">8. Verlauf (<code>HistoryRepository</code>)</h2>
+<p>Begriffe: <strong>last</strong> ist ein Stand je Tool ("Fortsetzen"). <strong>Verlauf</strong> ist die Liste älterer Stände je Tool. Ein <strong>Stand</strong> ist immer <code>ToolModel.snapshot()</code> (nur Felder).</p>
+<h3 id="81-wann-ein-verlaufseintrag-entsteht">8.1 Wann ein Verlaufseintrag entsteht</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Auslöser</th>
+<th><code>HistoryReason</code></th>
+<th>Bedingung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="st-63">
+<td>ST-63</td>
+<td>Tool verlassen (Zurück, anderes Ziel, Seite entladen)</td>
+<td><code>leave</code></td>
+<td>Host <strong>ohne Tab</strong>, <code>isPristine == false</code> und Modell wurde seit dem Start geändert. Ein Tab-Host committet beim Verlassen oder Wechseln nichts.</td>
+</tr>
+<tr id="st-64">
+<td>ST-64</td>
+<td>Tab schließen, "Alle schließen"</td>
+<td><code>tabClosed</code></td>
+<td><code>!pristine</code>. Das ist der einzige Commit eines Tabs.</td>
+</tr>
+<tr id="st-65">
+<td>ST-65</td>
+<td>Aktion "Speichern" (Aktionsleiste/Mehr-Menü)</td>
+<td><code>explicit</code></td>
+<td>immer, auch bei kurzen Eingaben</td>
+</tr>
+<tr id="st-66">
+<td>ST-66</td>
+<td>"Eingaben zurücksetzen"</td>
+<td><code>beforeReset</code></td>
+<td>vor dem Löschen</td>
+</tr>
+<tr id="st-67">
+<td>ST-67</td>
+<td>Verlaufseintrag wählen (ersetzt die Eingaben)</td>
+<td><code>beforeRestore</code></td>
+<td>der aktuelle Stand wird zuerst gesichert</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="st-68">
+<td>ST-68</td>
+<td>Es entsteht nie ein Eintrag pro Tastendruck, beim bloßen Öffnen, bei App-Pause oder bei Tools ohne Felder (<code>ToolKind.selection</code>, reine Galerien).</td>
+</tr>
+<tr id="st-69">
+<td>ST-69</td>
+<td><code>commit</code> liefert <code>null</code>, wenn <code>history_enabled</code> aus ist, der Stand leer ist oder <code>maxHistoryEntryBytes</code> überschritten wird.</td>
+</tr>
+<tr id="st-70">
+<td>ST-70</td>
+<td>Der Aufrufer committet kein pristine-Modell (<code>ToolModel.isPristine</code>, alle Felder auf Modell-Standard).</td>
+</tr>
+<tr id="st-71">
+<td>ST-71</td>
+<td><strong>Duplikat:</strong> Der Fingerabdruck eines Stands ist sein JSON mit sortierten Schlüsseln. Ist er bei einem vorhandenen Eintrag gleich, wandert dieser nach vorn (neue Zeit, gleiche ID); es entsteht kein zweiter Eintrag.</td>
+</tr>
+<tr id="st-72">
+<td>ST-72</td>
+<td>Ein Tab-Schließen nach einem <code>leave</code> desselben Stands erzeugt wegen ST-71 keinen zweiten Eintrag.</td>
+</tr>
+<tr id="st-73">
+<td>ST-73</td>
+<td><strong>Vorschau:</strong> <code>preview</code> stammt vom Modell (<code>ToolModel.preview</code>), ist höchstens 80 Zeichen lang und enthält nie den Text sensibler Felder. <code>TabState.resultPreview</code> stammt aus <code>FormBody.resultSummary</code> (<a class="spec" href="spec-03-framework.html#8-adaptives-layout"><code>03-framework.md</code> §8</a>), bei <code>CustomBody</code> oder <code>null</code> ist er leer.</td>
+</tr>
+<tr id="st-74">
+<td>ST-74</td>
+<td><code>hasSensitive</code> (<code>x</code>) ist <code>true</code>, wenn der Eintrag bei eingeschaltetem <code>history_include_sensitive</code> entstand.</td>
+</tr>
+<tr id="st-75">
+<td>ST-75</td>
+<td>Der Eintrag trägt Asset-Hinweise (<code>a</code>), nie Bytes; beim Wiederherstellen zeigt die UI "Datei erneut wählen: <Name> (<Größe>)". Ein Eintrag ohne Datei ist erlaubt.</td>
+</tr>
+<tr id="st-76">
+<td>ST-76</td>
+<td>Pro Tool bleiben höchstens <code>history_max_per_tool</code> Einträge (neueste zuerst). Global gelten <code>maxHistoryEntriesTotal</code> und <code>maxHistoryBytesTotal</code>; der global älteste Eintrag fällt zuerst heraus.</td>
+</tr>
+<tr id="st-77">
+<td>ST-77</td>
+<td>Verlaufs-Commits werden mit <code>writeNow</code> geschrieben.</td>
+</tr>
+<tr id="st-78">
+<td>ST-78</td>
+<td><code>history_auto_delete_days &gt; 0</code>: Der Start löscht Einträge, die älter als diese Tage sind. Bei <code>0</code> (Standard) wird nie automatisch gelöscht. (<a class="spec dec" href="spec-ai-entscheidungen.html#a14">A14</a>)</td>
+</tr>
+<tr id="st-79">
+<td>ST-79</td>
+<td>Alte Tabs werden nie automatisch geschlossen. (<a class="spec dec" href="spec-ai-entscheidungen.html#a14">A14</a>)</td>
+</tr>
+<tr id="st-80">
+<td>ST-80</td>
+<td>Bei <code>history_enabled = false</code> entstehen keine neuen Einträge; vorhandene bleiben bis zum Löschen. Beim Ausschalten fragt die UI "Vorhandenen Verlauf löschen?".</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="82-sensible-felder-a14">8.2 Sensible Felder (A14)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="st-81">
+<td>ST-81</td>
+<td>Felder mit <code>sensitive: true</code> stehen nie in <code>last</code>, Link, Sicherung oder <code>session.tabs</code>. Sie stehen im Verlauf nur, wenn <code>history_include_sensitive</code> an ist (Standard aus).</td>
+</tr>
+<tr id="st-82">
+<td>ST-82</td>
+<td>Ist der Schalter an, ruft der Host beim Commit <code>snapshot(includeSensitive: true, shareableOnly: true)</code> auf; der Eintrag trägt <code>x: true</code>.</td>
+</tr>
+<tr id="st-83">
+<td>ST-83</td>
+<td>Felder mit <code>shareable: false</code> stehen nie im Verlauf (<code>shareableOnly: true</code>). <code>last</code> und Tabs behalten sie.</td>
+</tr>
+<tr id="st-84">
+<td>ST-84</td>
+<td>Nach einem App-Neustart fehlen die sensiblen Werte eines Tabs; ein späterer <code>tabClosed</code>-Eintrag enthält sie auch bei eingeschaltetem Schalter nicht.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="83-aktionen-und-ihre-datenquelle">8.3 Aktionen und ihre Datenquelle</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Aktion</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="st-85">
+<td>ST-85</td>
+<td>Tippen auf ein Tool (Liste, Suche, Startseite, Favoriten, "Zuletzt")</td>
+<td>Route <code>/tool/&lt;id&gt;</code>: leer, <strong>ohne Tab</strong>; <code>TabsController</code> wird nicht berührt; ein vorhandener Tab desselben Tools bleibt unverändert. (<a class="spec dec" href="spec-ai-entscheidungen.html#d16">D16</a>)</td>
+</tr>
+<tr id="st-86">
+<td>ST-86</td>
+<td>"Fortsetzen · vor 2 Std." (nur wenn <code>hasLast</code>)</td>
+<td>Route <code>/tool/&lt;id&gt;?_resume=1</code>: Stand <code>lastState</code>, <strong>ohne Tab</strong>. Ohne <code>last</code> gibt es keine Pille.</td>
+</tr>
+<tr id="st-87">
+<td>ST-87</td>
+<td>Favoriten</td>
+<td><code>GcwToolList</code> gefiltert auf <code>FavoritesRepository.ids</code>, Sortierung wie "Tools" (<code>toollist_sort</code>), kein Umsortieren. Der Block <code>favs</code> nimmt die ersten Einträge dieser Sortierung. (<a class="spec dec" href="spec-ai-entscheidungen.html#d17">D17</a>)</td>
+</tr>
+<tr id="st-88">
+<td>ST-88</td>
+<td>Verlaufseintrag wählen</td>
+<td><code>beforeRestore</code>-Commit, dann <code>model.restore(snapshot)</code> im selben Host.</td>
+</tr>
+<tr id="st-89">
+<td>ST-89</td>
+<td>Einzelnen Eintrag löschen / Verlauf eines Tools löschen / gesamten Verlauf löschen</td>
+<td><code>deleteEntry</code>, <code>clearTool</code>, <code>clearAll</code>. <code>clearTool</code> lässt <code>last</code> unberührt.</td>
+</tr>
+<tr id="st-90">
+<td>ST-90</td>
+<td>"Eingaben zurücksetzen"</td>
+<td><code>beforeReset</code>-Commit, dann <code>model.reset()</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ablauf je Weg in ein Tool:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Weg</th>
+<th>Host</th>
+<th>Tab-Liste</th>
+<th><code>last</code></th>
+<th>Verlauf</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ST-91 Tippen (leer)</td>
+<td>ohne Tab, Standardwerte</td>
+<td>unverändert</td>
+<td>unverändert bis zur ersten Änderung</td>
+<td><code>leave</code> beim Verlassen, nur wenn geändert</td>
+</tr>
+<tr>
+<td>ST-92 Fortsetzen</td>
+<td>ohne Tab, <code>last</code> geladen</td>
+<td>unverändert</td>
+<td>unverändert bis zur Änderung; leert der Nutzer das Modell, <code>clearLast</code></td>
+<td>wie oben</td>
+</tr>
+<tr>
+<td>ST-93 Link (<code>https://gcwizard.net/tool/&lt;id&gt;?…</code>, D10)</td>
+<td>ohne Tab, <code>initial</code></td>
+<td>unverändert</td>
+<td>unverändert bis zur Änderung</td>
+<td>wie oben</td>
+</tr>
+<tr>
+<td>ST-94 "In neuem Tab öffnen"</td>
+<td>mit Tab, Stand des Auslösers (RAM: auch sensible Werte)</td>
+<td>+1 Tab oder Hinweis bei voller Liste</td>
+<td>wie ein Host mit Tab</td>
+<td>kein <code>leave</code>; <code>tabClosed</code> beim Schließen</td>
+</tr>
+<tr>
+<td>ST-95 Tab-Karte</td>
+<td>mit Tab</td>
+<td>Stand des Tabs wird fortgeschrieben</td>
+<td><code>saveLast</code> nur bei Änderung, nie <code>clearLast</code></td>
+<td>kein <code>leave</code>; <code>tabClosed</code> beim Schließen</td>
+</tr>
+</tbody>
+</table></div>
+<p>Option: Teilen mit "Eingaben mitsenden" schließt aus: <code>sensitive</code>, <code>shareable: false</code>, Felder mit Standardwert, Assets, Ergebnisse, Sammlungen, Verlauf, Tabs und Nutzungsdaten. Die letzte Wahl steht in <code>share_include_inputs</code>.</p>
+<details class="code" open><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">lib/core/storage/history_repository.dart — Entwurf</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// lib/core/storage/history_repository.dart — Entwurf</span>
+<span class="n">enum</span><span class="w"> </span><span class="n">HistoryReason</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">leave</span><span class="p">,</span><span class="w"> </span><span class="n">explicit</span><span class="p">,</span><span class="w"> </span><span class="n">beforeReset</span><span class="p">,</span><span class="w"> </span><span class="n">beforeRestore</span><span class="p">,</span><span class="w"> </span><span class="n">tabClosed</span><span class="w"> </span><span class="p">}</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">AssetHint</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">AssetHint</span><span class="p">({</span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">slot</span><span class="p">,</span><span class="w"> </span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">mime</span><span class="p">,</span><span class="w"> </span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">size</span><span class="p">});</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">slot</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">mime</span><span class="p">;</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">size</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// lives in core/tool/ (ToolAssetSlot), imported here</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">HistoryEntry</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">toolId</span><span class="p">,</span><span class="w"> </span><span class="n">preview</span><span class="p">;</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">savedAt</span><span class="p">;</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">HistoryReason</span><span class="w"> </span><span class="n">reason</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">Object</span><span class="o">?&gt;</span><span class="w"> </span><span class="n">snapshot</span><span class="p">;</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">AssetHint</span><span class="o">&gt;</span><span class="w"> </span><span class="n">assets</span><span class="p">;</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">hasSensitive</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">HistoryRepository</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">ChangeNotifier</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">List</span><span class="o">&lt;</span><span class="n">HistoryEntry</span><span class="o">&gt;</span><span class="w"> </span><span class="n">entriesFor</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">toolId</span><span class="p">);</span>
+<span class="w">  </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">toolsWithHistory</span><span class="p">();</span>
+<span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">includeSensitive</span><span class="p">;</span><span class="w">                 </span><span class="c1">// history_include_sensitive</span>
+<span class="w">  </span><span class="n">HistoryEntry</span><span class="o">?</span><span class="w"> </span><span class="n">commit</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">toolId</span><span class="p">,</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">Object</span><span class="o">?&gt;</span><span class="w"> </span><span class="n">snapshot</span><span class="p">,</span>
+<span class="w">      </span><span class="p">{</span><span class="kd">required</span><span class="w"> </span><span class="n">HistoryReason</span><span class="w"> </span><span class="n">reason</span><span class="p">,</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">preview</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">''</span><span class="p">,</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">AssetHint</span><span class="o">&gt;</span><span class="w"> </span><span class="n">assets</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">[]});</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">deleteEntry</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">toolId</span><span class="p">,</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">id</span><span class="p">);</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">clearTool</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">toolId</span><span class="p">);</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">clearAll</span><span class="p">();</span>
+<span class="p">}</span></code></pre></div></details>
+<h2 id="9-tabs-tabscontroller-d16">9. Tabs (<code>TabsController</code>, D16)</h2>
+<p>Tabs entstehen nur auf Wunsch. Tippen auf ein Tool öffnet es leer ohne Tab (ST-85), "Fortsetzen" lädt <code>last</code> ohne Tab (ST-86). Tabs entstehen nur über "In neuem Tab öffnen" und "Tab kopieren" und verschwinden nur durch Schließen (✕, "Alle schließen").</p>
+<h3 id="91-api">9.1 API</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Methode</th>
+<th>Aufrufer</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="st-96">
+<td>ST-96</td>
+<td><code>TabEntry? open(String toolId, {Map&lt;String,Object?&gt;? snapshot, Map&lt;String,Object?&gt;? sensitive})</code></td>
+<td>"In neuem Tab öffnen"</td>
+<td>Legt <strong>immer</strong> einen neuen Tab an (fokussiert nie einen vorhandenen) und macht ihn aktuell. <code>snapshot == null</code>: leerer Tab. <code>sensitive</code> (nur RAM): sensible Werte des Hosts, der den Tab erzeugt. Liefert <code>null</code>, wenn <code>isFull</code>; dann ändert sich nichts. Navigation danach zu <code>/tool/&lt;id&gt;?_tab=&lt;tabId&gt;</code>.</td>
+</tr>
+<tr id="st-97">
+<td>ST-97</td>
+<td><code>TabEntry? copy(String tabId)</code></td>
+<td>Tab-Karte, Tool-Menü</td>
+<td>Neuer Tab <strong>direkt hinter</strong> dem Original mit demselben Stand, auch den sensiblen Werten im RAM; ruft vorher den Flush eines eingehängten Quell-Hosts; wird aktuell. <code>null</code> bei voller Liste oder unbekannter ID. Die Einfügeposition wird auf der unveränderten Liste berechnet.</td>
+</tr>
+<tr id="st-98">
+<td>ST-98</td>
+<td><code>void focus(String tabId)</code></td>
+<td>Tab-Karte</td>
+<td>Macht einen vorhandenen Tab aktuell und setzt <code>touchedAt</code>. Unbekannte ID: keine Wirkung, kein Verlaufseintrag. Navigation danach zu <code>/tool/&lt;id&gt;?_tab=&lt;tabId&gt;</code>.</td>
+</tr>
+<tr id="st-99">
+<td>ST-99</td>
+<td><code>void close(String tabId)</code></td>
+<td>✕</td>
+<td>Ruft den Flush des eingehängten Hosts, entfernt den Tab, committet <code>tabClosed</code> nur bei <code>!pristine</code>. Unbekannte ID: keine Wirkung.</td>
+</tr>
+<tr id="st-100">
+<td>ST-100</td>
+<td><code>void closeAll()</code></td>
+<td>"Alle schließen"</td>
+<td>Wie <code>close</code> für jeden Tab, <strong>eine</strong> Benachrichtigung. Ohne Rückfrage; jeder nicht leere Tab landet im Verlauf.</td>
+</tr>
+<tr id="st-101">
+<td>ST-101</td>
+<td><code>void update(String tabId, TabState state)</code></td>
+<td>nur <code>ToolHost</code> (entprellt, beim Entladen, bei <code>paused</code>)</td>
+<td>Übernimmt Stand, <code>pristine</code>, <code>preview</code>, <code>resultPreview</code>, <code>assets</code>, sensible Werte; persistiert entprellt; benachrichtigt nur bei echter Änderung und verzögert per Microtask. Unbekannte ID: keine Wirkung.</td>
+</tr>
+<tr id="st-102">
+<td>ST-102</td>
+<td><code>void attach(String tabId, VoidCallback flush)</code></td>
+<td>nur <code>ToolHost.initState</code></td>
+<td>Macht den Tab aktuell und merkt <code>flush</code>, das vor <code>close</code> und <code>copy</code> aufgerufen wird.</td>
+</tr>
+<tr id="st-103">
+<td>ST-103</td>
+<td><code>void release(String tabId, VoidCallback flush)</code></td>
+<td>nur <code>ToolHost.dispose</code></td>
+<td>Nimmt <code>flush</code> zurück und setzt <code>currentId</code> auf <code>null</code>, wenn dieser Tab noch aktuell ist. Gehört <code>flush</code> einem älteren Host, geschieht nichts.</td>
+</tr>
+<tr id="st-104">
+<td>ST-104</td>
+<td><code>TabEntry? byId(String)</code>, <code>List&lt;TabEntry&gt; tabs</code>, <code>int count</code>, <code>String? currentId</code>, <code>bool isFull</code>, <code>List&lt;TabEntry&gt; tabsOf(String toolId)</code></td>
+<td>UI</td>
+<td>nur lesend</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="92-semantik">9.2 Semantik</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="st-105">
+<td>ST-105</td>
+<td><strong>Grenze ohne Verdrängen:</strong> <code>isFull</code> ist <code>count &gt;= StorageLimits.maxTabs</code>. Bei voller Liste liefern <code>open</code> und <code>copy</code> <code>null</code>, die UI zeigt "Maximal N Tabs. Schließe einen Tab." (<code>tabsLimitReached(n)</code>) und navigiert nicht. Es wird nie ein Tab verdrängt. Die UI darf den Menüpunkt vorab sperren und erklärt dann den Grund.</td>
+</tr>
+<tr id="st-106">
+<td>ST-106</td>
+<td><code>open</code> ist nur zulässig, wenn die <code>ToolDefinition</code> Tabs erlaubt (<code>allowTabs</code>).</td>
+</tr>
+<tr id="st-107">
+<td>ST-107</td>
+<td><strong>Sensible Werte nur im RAM:</strong> <code>TabEntry.sensitive</code> wird nie in <code>session.tabs</code>, <code>last</code>, Link oder Sicherung geschrieben. <code>saveTabs</code> schreibt nur das Kennzeichen <code>sv</code>. Nach einem Neustart sind sensible Felder leer, die Tab-Karte zeigt <code>tabsSensitiveCleared</code> ("Vertrauliche Eingaben wurden nicht gespeichert").</td>
+</tr>
+<tr id="st-108">
+<td>ST-108</td>
+<td><strong>Pristine:</strong> <code>TabState.pristine</code> kommt aus <code>ToolModel.isPristine</code>, nie aus <code>snapshot.isEmpty</code>. Nach <code>open</code> ist der Wert vorläufig (<code>snapshot == null</code>); der <code>ToolHost</code> korrigiert ihn beim Einhängen sofort.</td>
+</tr>
+<tr id="st-109">
+<td>ST-109</td>
+<td><strong>touchedAt:</strong> <code>touchedAt</code> (ms UTC) wird bei Anlegen, <code>focus</code> und echter Änderung gesetzt und erscheint auf der Karte als "vor 2 Std.".</td>
+</tr>
+<tr id="st-110">
+<td>ST-110</td>
+<td><strong>Tab-ID:</strong> <code>t</code> + Zeit (base 36) + Zähler + 2 Zufallszeichen; eindeutig je Gerät und je Browserfenster.</td>
+</tr>
+<tr id="st-111">
+<td>ST-111</td>
+<td><strong>Persistenz:</strong> <code>session.tabs</code> wird bei Änderung entprellt geschrieben, beim Pausieren geflusht (ST-233). Gesamtgröße höchstens 20 × 16 KiB.</td>
+</tr>
+<tr id="st-112">
+<td>ST-112</td>
+<td><strong>Zu große Stände:</strong> Ist <code>snapshot</code> größer als <code>maxTabBytes</code>, bleibt der Tab im RAM vollständig, <code>truncated</code> ist <code>true</code>, die Datei enthält <code>tr</code> und <code>{}</code>, und die Karte warnt ("Zu groß, nach Neustart leer"). Es wird nie still weggelassen.</td>
+</tr>
+<tr id="st-113">
+<td>ST-113</td>
+<td><strong>Start:</strong> Mit <code>restore_tabs</code> lädt <code>loadTabs</code> die Tabs in gespeicherter Reihenfolge; <code>currentId</code> ist <code>null</code>; <code>touchedAt</code>, <code>preview</code> und <code>resultPreview</code> stehen auf der Karte. Mit <code>restore_tabs = false</code> startet die Liste leer; <code>last</code> bleibt für "Fortsetzen".</td>
+</tr>
+<tr id="st-114">
+<td>ST-114</td>
+<td><code>loadTabs</code> verwirft Tabs mit unbekannter Tool-ID (Aliase werden kanonisch) und doppelter Tab-ID, liest höchstens <code>maxTabs</code> Tabs und ignoriert ein altes Feld <code>cur</code>. Fehlen <code>ta</code>, <code>pv</code>, <code>rv</code>, <code>u</code>, gilt <code>touchedAt = openedAt</code>, <code>preview = ''</code>, <code>resultPreview = ''</code>, <code>unshared = {}</code>.</td>
+</tr>
+<tr id="st-115">
+<td>ST-115</td>
+<td>Ein beschädigter <code>session.tabs</code>-Datensatz ergibt eine leere Liste (ST-27).</td>
+</tr>
+<tr id="st-116">
+<td>ST-116</td>
+<td><code>count</code> zählt nur Tabs mit bekannter Tool-ID; es ist die Zahl am Ziel "Tabs".</td>
+</tr>
+<tr id="st-117">
+<td>ST-117</td>
+<td><strong>Jobs und Tab-Wechsel:</strong> Ein Tab-Wechsel entlädt den Host; ein laufender Job (<a class="spec" href="spec-07-fehler.html#11-jobs"><code>07-fehler.md</code> §11</a>) wird abgebrochen und läuft nicht weiter. Eingaben bleiben, das Ergebnis wird neu berechnet, der Nutzer startet den Job neu.</td>
+</tr>
+<tr id="st-118">
+<td>ST-118</td>
+<td><strong>Verlauf beim Schließen:</strong> <code>historyPayload(includeSensitive)</code> ist <code>{...snapshot, if (includeSensitive) ...sensitive}</code> ohne Felder aus <code>unshared</code> und stimmt mit dem <code>leave</code>-Payload des Hosts überein; <code>preview</code> und <code>assets</code> kommen vom Tab. Solange ein Tab lebt, committet kein Wechsel, kein Verlassen der Seite und kein Neustart.</td>
+</tr>
+<tr id="st-119">
+<td>ST-119</td>
+<td><strong>Benachrichtigung:</strong> <code>focus</code>, <code>attach</code>, <code>release</code> und <code>update</code> benachrichtigen verzögert per Microtask (nie synchron aus <code>initState</code>/<code>dispose</code>, wenn der Baum gesperrt ist); <code>open</code>, <code>copy</code>, <code>close</code>, <code>closeAll</code> aus UI-Ereignissen benachrichtigen synchron.</td>
+</tr>
+<tr id="st-120">
+<td>ST-120</td>
+<td><strong>Zwei Browserfenster (Web):</strong> Zwei Fenster derselben Origin teilen <code>session.tabs</code>, haben aber je eigenes <code>TabsController</code>-Objekt. Es gilt "letzter Schreiber gewinnt" für die Tab-Liste, ohne Merge. Eine in diesem Fenster unbekannte <code>_tab</code> wird still ignoriert (das Tool startet ohne Tab). <code>last</code>, Verlauf und Favoriten sind eigene Datensätze (je Datensatz letzter Schreiber). Das Neueinlesen bei <code>resumed</code> betrifft <code>session.tabs</code> nicht (es würde RAM-Zustand verwerfen).</td>
+</tr>
+</tbody>
+</table></div>
+<details class="code" open><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">lib/core/storage/tabs_controller.dart — Entwurf</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// lib/core/storage/tabs_controller.dart — Entwurf</span>
+<span class="nd">@immutable</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">TabState</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">TabState</span><span class="p">({</span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">snapshot</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">sensitive</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{},</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">unshared</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">      </span><span class="k">this</span><span class="p">.</span><span class="n">preview</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">''</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">resultPreview</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">''</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">assets</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">[],</span><span class="w"> </span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">pristine</span><span class="p">});</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">Object</span><span class="o">?&gt;</span><span class="w"> </span><span class="n">snapshot</span><span class="p">;</span><span class="w">      </span><span class="c1">// ToolModel.snapshot(): no sensitive fields</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">Object</span><span class="o">?&gt;</span><span class="w"> </span><span class="n">sensitive</span><span class="p">;</span><span class="w">     </span><span class="c1">// ToolModel.sensitiveSnapshot(): memory only</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">Set</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">unshared</span><span class="p">;</span><span class="w">               </span><span class="c1">// ids of shareable:false fields</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">preview</span><span class="p">;</span><span class="w">                     </span><span class="c1">// ToolModel.preview (input line of the tab card)</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">resultPreview</span><span class="p">;</span><span class="w">               </span><span class="c1">// FormBody.resultSummary(model) or ''; never sensitive values</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">AssetHint</span><span class="o">&gt;</span><span class="w"> </span><span class="n">assets</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">pristine</span><span class="p">;</span><span class="w">                      </span><span class="c1">// ToolModel.isPristine</span>
+<span class="p">}</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">TabEntry</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">toolId</span><span class="p">;</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">openedAt</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">touchedAt</span><span class="p">;</span>
+<span class="w">  </span><span class="n">Map</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">Object</span><span class="o">?&gt;</span><span class="w"> </span><span class="n">snapshot</span><span class="p">;</span><span class="w">            </span><span class="c1">// persisted</span>
+<span class="w">  </span><span class="n">Map</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">Object</span><span class="o">?&gt;</span><span class="w"> </span><span class="n">sensitive</span><span class="p">;</span><span class="w">           </span><span class="c1">// RAM only</span>
+<span class="w">  </span><span class="n">Set</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">unshared</span><span class="p">;</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">preview</span><span class="p">,</span><span class="w"> </span><span class="n">resultPreview</span><span class="p">;</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">AssetHint</span><span class="o">&gt;</span><span class="w"> </span><span class="n">assets</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="n">pristine</span><span class="p">,</span><span class="w"> </span><span class="n">hadSensitive</span><span class="p">,</span><span class="w"> </span><span class="n">truncated</span><span class="p">;</span>
+<span class="w">  </span><span class="n">Map</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">Object</span><span class="o">?&gt;</span><span class="w"> </span><span class="n">historyPayload</span><span class="p">({</span><span class="kd">required</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">includeSensitive</span><span class="p">});</span>
+<span class="p">}</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">TabsController</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">ChangeNotifier</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">TabsController</span><span class="p">(</span><span class="n">SessionRepository</span><span class="w"> </span><span class="n">repo</span><span class="p">,</span><span class="w"> </span><span class="n">HistoryRepository</span><span class="w"> </span><span class="n">history</span><span class="p">,</span>
+<span class="w">      </span><span class="p">{</span><span class="kd">required</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="kt">Function</span><span class="p">()</span><span class="w"> </span><span class="n">now</span><span class="p">,</span><span class="w"> </span><span class="kd">required</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">restore</span><span class="p">,</span>
+<span class="w">       </span><span class="kd">required</span><span class="w"> </span><span class="kt">String</span><span class="o">?</span><span class="w"> </span><span class="kt">Function</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">toolId</span><span class="p">)</span><span class="w"> </span><span class="n">resolveToolId</span><span class="p">,</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="kt">Function</span><span class="p">()</span><span class="o">?</span><span class="w"> </span><span class="n">idGenerator</span><span class="p">});</span>
+<span class="w">  </span><span class="n">List</span><span class="o">&lt;</span><span class="n">TabEntry</span><span class="o">&gt;</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">tabs</span><span class="p">;</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">count</span><span class="p">;</span><span class="w"> </span><span class="kt">String</span><span class="o">?</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">currentId</span><span class="p">;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">isFull</span><span class="p">;</span>
+<span class="w">  </span><span class="n">TabEntry</span><span class="o">?</span><span class="w"> </span><span class="n">byId</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">id</span><span class="p">);</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">TabEntry</span><span class="o">&gt;</span><span class="w"> </span><span class="n">tabsOf</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">toolId</span><span class="p">);</span>
+<span class="w">  </span><span class="n">TabEntry</span><span class="o">?</span><span class="w"> </span><span class="n">open</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">toolId</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="n">Map</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">Object</span><span class="o">?&gt;?</span><span class="w"> </span><span class="n">snapshot</span><span class="p">,</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">Object</span><span class="o">?&gt;?</span><span class="w"> </span><span class="n">sensitive</span><span class="p">});</span>
+<span class="w">  </span><span class="n">TabEntry</span><span class="o">?</span><span class="w"> </span><span class="n">copy</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">tabId</span><span class="p">);</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">focus</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">tabId</span><span class="p">);</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">close</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">tabId</span><span class="p">);</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">closeAll</span><span class="p">();</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">update</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">tabId</span><span class="p">,</span><span class="w"> </span><span class="n">TabState</span><span class="w"> </span><span class="n">state</span><span class="p">);</span><span class="w">          </span><span class="c1">// ToolHost only</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">attach</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">tabId</span><span class="p">,</span><span class="w"> </span><span class="n">VoidCallback</span><span class="w"> </span><span class="n">flush</span><span class="p">);</span><span class="w">      </span><span class="c1">// ToolHost only</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">release</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">tabId</span><span class="p">,</span><span class="w"> </span><span class="n">VoidCallback</span><span class="w"> </span><span class="n">flush</span><span class="p">);</span><span class="w">     </span><span class="c1">// ToolHost only</span>
+<span class="p">}</span></code></pre></div></details>
+<h2 id="10-favoriten-zuletzt-tool-eigene-daten-zwischenablage">10. Favoriten, Zuletzt, tool-eigene Daten, Zwischenablage</h2>
+<h3 id="101-favoriten-und-zuletzt">10.1 Favoriten und Zuletzt</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="st-121">
+<td>ST-121</td>
+<td><code>FavoritesRepository</code> speichert eine Menge von Tool-IDs (<code>ids</code>). Es gibt keine eigene Reihenfolge und kein <code>reorder</code> (<a class="spec dec" href="spec-ai-entscheidungen.html#d17">D17</a>); eine in Altdaten gespeicherte Reihenfolge hat keine Bedeutung.</td>
+</tr>
+<tr id="st-122">
+<td>ST-122</td>
+<td><code>toggle(toolId)</code> fügt hinzu oder entfernt. <code>isFavorite(toolId)</code> prüft. Beim Lesen werden Duplikate und IDs verworfen, für die <code>isKnownTool</code> (Registry, Alias eingeschlossen) <code>false</code> liefert.</td>
+</tr>
+<tr id="st-123">
+<td>ST-123</td>
+<td><code>RecentsRepository.toolOpened(toolId)</code> zählt <code>usage.counts</code> hoch und stellt das Tool an die Spitze von <code>usage.recents</code> (höchstens 20, ohne Duplikat). Er wird bei jedem Öffnen einer Tool-Seite aufgerufen, auch bei "Fortsetzen" und bei Tabs.</td>
+</tr>
+<tr id="st-124">
+<td>ST-124</td>
+<td><code>searchSubmitted(query)</code> speichert nur beim Öffnen eines Ergebnisses oder Absenden, nie pro Tastendruck; Mindestlänge 2 nach <code>trim</code>; Duplikate ohne Beachtung der Groß-/Kleinschreibung wandern nach vorn; höchstens 10.</td>
+</tr>
+<tr id="st-125">
+<td>ST-125</td>
+<td><code>topUsed(n)</code> liefert die <code>n</code> meistgenutzten Tool-IDs (Block <code>freq</code>). Die Anzeige "Zuletzt" sortiert nach Zeit absteigend.</td>
+</tr>
+<tr id="st-126">
+<td>ST-126</td>
+<td><code>clearSearches</code>, <code>clearRecents</code>, <code>clearCounts</code> löschen je den Datensatz und benachrichtigen.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="102-tooldatarepository-tool-eigene-sammlungen">10.2 <code>ToolDataRepository</code> (tool-eigene Sammlungen)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="st-127">
+<td>ST-127</td>
+<td>Sammlungen (Formelgruppen, eigene Alphabete, Koordinatenformeln, Multidecoder-Ketten, Zufallslisten, Kartenansichten, Zwischenablage) liegen in <code>data.&lt;toolId&gt;.&lt;name&gt;</code> als <code>items:[{id,…}]</code>. Jedes Element hat eine stabile <code>id</code> (String); sonst verlangt die Speicherschicht nur JSON-Verträglichkeit.</td>
+</tr>
+<tr id="st-128">
+<td>ST-128</td>
+<td><code>put(toolId, name, item, {atFront = false})</code> ersetzt per <code>id</code> oder fügt an (Ende oder, mit <code>atFront</code>, Anfang). Würde die Sammlung <code>maxCollectionBytes</code> überschreiten, liefert <code>put</code> <code>false</code> und ändert nichts.</td>
+</tr>
+<tr id="st-129">
+<td>ST-129</td>
+<td><code>remove(toolId, name, id)</code> entfernt ein Element; <code>items(toolId, name)</code> liefert eine unveränderliche Kopie.</td>
+</tr>
+<tr id="st-130">
+<td>ST-130</td>
+<td>Sammlungen mit Standorten (Kartenansichten, Wegpunkte) sind Nutzerinhalt mit Datenschutzbezug und stehen nie in Links oder im Verlauf.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="103-zwischenablage-d7-a1-a2">10.3 Zwischenablage (D7, A1, A2)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="st-131">
+<td>ST-131</td>
+<td><code>ClipboardService</code> (<code>core/clipboard/</code>, reines Dart, A1) persistiert über <code>ToolDataRepository</code> in <code>data.clipboard.items</code>. Ein Eintrag ist <code>{"id": String, "text": String, "created": int ms UTC}</code> (<code>ClipboardEntry(id, text, created)</code>). Die Sammlung ist neueste zuerst sortiert.</td>
+</tr>
+<tr id="st-132">
+<td>ST-132</td>
+<td>Ein Eintrag wird auf höchstens 20 KB (20 480 UTF-8-Bytes) gekürzt; geschnitten wird an einer Zeichengrenze, ohne Zusatztext.</td>
+</tr>
+<tr id="st-133">
+<td>ST-133</td>
+<td>Es gelten <code>clipboard_max_items</code> (Standard 10, 1 bis 50) und <code>clipboard_keep_days</code> (Standard 7, 1 bis 365). <code>pruneClipboard(maxItems, keepDays)</code> entfernt Einträge, deren <code>created</code> älter als <code>keepDays</code> ist, und behält danach die ersten <code>maxItems</code>; es liefert die Zahl der entfernten Einträge. Es läuft beim Start (Schritt 11, Abschnitt 12) und nach jedem Einfügen.</td>
+</tr>
+<tr id="st-134">
+<td>ST-134</td>
+<td>Überschreitet die Zwischenablage-Sammlung <code>maxCollectionBytes</code> (50 × 20 KB wären 1 000 KB), entfernt der <code>ClipboardService</code> die ältesten Einträge, bis sie passt. Der neue Eintrag bleibt immer erhalten. Für diese Sammlung liefert <code>put</code> also nicht <code>false</code>.</td>
+</tr>
+<tr id="st-135">
+<td>ST-135</td>
+<td>Die Zwischenablage liegt im <code>KeyValueStore</code> und braucht keine Browser-Berechtigung; sie funktioniert im Web. Sie ergänzt das System-Einfügen und ersetzt es nicht (<a class="spec dec" href="spec-ai-entscheidungen.html#d7">D7</a>). Die Systemzwischenablage wird nie gespeichert.</td>
+</tr>
+<tr id="st-136">
+<td>ST-136</td>
+<td>Die Seite <code>clipboard_editor</code> (<code>placement: linkOnly</code>, D13) hat ein lokales <code>ToolModel</code> und erzeugt keinen Verlaufseintrag (<code>isPristine</code> bleibt <code>true</code>).</td>
+</tr>
+<tr id="st-137">
+<td>ST-137</td>
+<td><code>data.clipboard.items</code> enthält kopierte Texte unverschlüsselt (mittlerer bis hoher Schutzbedarf); der Hilfetext sagt das.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="11-app-meta-und-sitzung">11. App-Meta und Sitzung</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="st-138">
+<td>ST-138</td>
+<td><code>AppMetaRepository</code> hält in <code>meta.app</code> die Felder <code>opened</code>, <code>first_start</code>, <code>changelog_seen</code>, <code>onboarded</code>, <code>support_shown_at</code>.</td>
+</tr>
+<tr id="st-139">
+<td>ST-139</td>
+<td><code>registerStart({version, nowMs})</code> läuft einmal je Prozessstart: <code>opened</code> + 1; <code>first_start</code> beim ersten Start; <code>changelog_seen</code> auf die aktuelle Version, wenn leer. Eine Neuinstallation zählt 1, ein migrierter Nutzer setzt bei <code>app_count_opened</code> fort.</td>
+</tr>
+<tr id="st-140">
+<td>ST-140</td>
+<td><code>needsWelcome</code> ist <code>!onboarded &amp;&amp; !_welcomeDismissedThisSession</code>. <code>dismissWelcome(forever: true)</code> setzt <code>onboarded = true</code> und schreibt; <code>forever: false</code> merkt die Seite nur für diese Sitzung als erledigt (nicht gespeichert).</td>
+</tr>
+<tr id="st-141">
+<td>ST-141</td>
+<td><code>whatsNewPending(version)</code> ist <code>changelog_seen != version &amp;&amp; opened &gt; 1</code>; <code>markChangelogSeen(version)</code> schreibt.</td>
+</tr>
+<tr id="st-142">
+<td>ST-142</td>
+<td><code>showSupportHint()</code> ist wahr bei Start 10 und jedem 50. Start, wenn <code>support_shown_at != opened</code>; <code>markSupportHintShown()</code> schreibt. Ob der Hinweis angezeigt wird (nicht Web, nicht Gold), entscheidet <code>AppInfo</code> (<a class="spec" href="spec-05-app-rahmen.html#3-startseite"><code>05-app-rahmen.md §3</a></code>).</td>
+</tr>
+<tr id="st-143">
+<td>ST-143</td>
+<td><code>SessionRepository.lastDestination</code> liest und schreibt <code>session.nav.destination</code> (<code>tools</code> oder <code>favorites</code>); <code>null</code> löscht den Schlüssel. Der Router speichert es beim Zielwechsel; gelesen wird es nur bei <code>start_behavior = last_destination</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="12-startsequenz-und-safe-mode">12. Startsequenz und Safe-Mode</h2>
+<h3 id="121-reihenfolge">12.1 Reihenfolge</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Schritt</th>
+<th>Fehlerpfad</th>
+</tr>
+</thead>
+<tbody>
+<tr id="st-144">
+<td>ST-144</td>
+<td>1. <code>WidgetsFlutterBinding.ensureInitialized()</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td></td>
+<td>2. <code>ErrorCenter</code> und <code>AppLog</code> erzeugen, <code>installErrorHooks(center)</code> (<a class="spec" href="spec-07-fehler.html#6-globale-hooks"><code>07-fehler.md</code> §6</a>), <strong>vor</strong> jedem Code, der scheitern kann</td>
+<td>–</td>
+</tr>
+<tr>
+<td></td>
+<td>3. <code>configureUrlStrategy()</code> (nur Web)</td>
+<td>Ausnahme: <code>report</code>, Hash-Strategie bleibt</td>
+</tr>
+<tr>
+<td></td>
+<td>4. <strong>Registry aufbauen und prüfen</strong> (<code>ToolRegistry.assemble</code>, <code>install</code>): reine Daten, kein I/O, <strong>vor</strong> Speicher und Migration, weil <code>MigrationContext.toolIdFor</code> und <code>FavoritesRepository.isKnownTool</code> die Registry brauchen</td>
+<td>Debug/Profile: <code>assert</code> mit allen Problemen. Release: fehlerhafte Einträge entfallen, Meldung an <code>ErrorCenter</code></td>
+</tr>
+<tr>
+<td></td>
+<td>5. <code>PlatformCapabilities</code> erzeugen</td>
+<td>–</td>
+</tr>
+<tr>
+<td></td>
+<td>6. <code>AppInfo.load()</code></td>
+<td>Ausnahme: <code>report</code>, <code>AppInfo.unknown</code></td>
+</tr>
+<tr>
+<td></td>
+<td>7. <code>KeyValueStore</code> öffnen (<code>PrefsKeyValueStore.open</code>)</td>
+<td>Ausnahme: Safe-Mode <code>storageUnavailable</code>, <code>MemoryKeyValueStore</code>, Migration entfällt</td>
+</tr>
+<tr>
+<td></td>
+<td>8. <code>RecordIo</code>, <code>WriteScheduler</code>, Uhr</td>
+<td>–</td>
+</tr>
+<tr>
+<td></td>
+<td>9. <strong>Migration</strong> <code>MigrationRunner([V0ToV1(), …]).run(...)</code> vor dem ersten Repository; <code>PrefsLegacySource</code> öffnet sich nur, wenn <code>gcw.meta.schema</code> fehlt</td>
+<td><code>futureSchema</code>: Safe-Mode <code>futureSchema</code>. <code>failed</code>: Safe-Mode <code>migrationFailed</code></td>
+</tr>
+<tr>
+<td></td>
+<td>10. Repositories in dieser Reihenfolge: <code>SettingsRepository</code>, <code>ToolStateRepository</code>, <code>HistoryRepository(settings)</code>, <code>FavoritesRepository(registry)</code>, <code>RecentsRepository</code>, <code>ToolDataRepository</code>, <code>SessionRepository</code>, <code>TabsController(history)</code>, <code>AppMetaRepository</code></td>
+<td>beschädigte Datensätze setzt <code>RecordIo</code> einzeln zurück, kein Abbruch</td>
+</tr>
+<tr>
+<td></td>
+<td>11. <code>meta.registerStart(...)</code>, <code>pruneClipboard</code>, automatisches Löschen des Verlaufs (ST-78), <code>StorageLifecycle(writes)</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td></td>
+<td>12. <code>runApp(ErrorCenterScope(…, GcwApp(services)))</code></td>
+<td>Ausnahme in <code>bootstrap</code>: Notfallseite <code>StartupFailureApp</code> (<a class="spec" href="spec-05-app-rahmen.html#2-erststart-und-willkommensseite"><code>05-app-rahmen.md §2</a></code>)</td>
+</tr>
+<tr>
+<td></td>
+<td>13. Nach dem ersten Frame (nicht im Start): Willkommensseite, "Neu in", Spendenhinweis, Startziel</td>
+<td>–</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="122-safe-mode">12.2 Safe-Mode</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="st-145">
+<td>ST-145</td>
+<td>Der Safe-Mode hat drei Gründe: <code>storageUnavailable</code> (<code>open</code> wirft), <code>futureSchema</code> (Daten stammen von einer neueren App), <code>migrationFailed</code> (ein Migrationsschritt wirft). In allen Fällen ersetzt ein <strong>leerer</strong> <code>MemoryKeyValueStore</code> den Speicher.</td>
+</tr>
+<tr id="st-146">
+<td>ST-146</td>
+<td>Im Safe-Mode läuft die App vollständig mit Standardwerten; nichts bleibt erhalten (Einstellungen, Verlauf, Favoriten und Tabs nur im RAM).</td>
+</tr>
+<tr id="st-147">
+<td>ST-147</td>
+<td>Im Safe-Mode wird der <code>PrefsKeyValueStore</code> nie beschrieben, auch nicht <code>gcw.meta.schema</code>. Bei <code>futureSchema</code> wird nichts überschrieben. Bei <code>migrationFailed</code> bleibt der Speicher unberührt und der <strong>nächste Start wiederholt die Migration</strong>.</td>
+</tr>
+<tr id="st-148">
+<td>ST-148</td>
+<td>Die Shell zeigt dauerhaft einen nicht wegklickbaren Hinweis (<code>GcwNotice</code>, Art <code>warning</code>) mit Text je Grund (<a class="spec" href="spec-05-app-rahmen.html#2-erststart-und-willkommensseite"><code>05-app-rahmen.md §2</a></code>). Das <code>ErrorCenter</code> erhält einen Eintrag je Grund (<code>AppIoException(IoKind.file)</code>, Scope <code>storage</code>; nur Art und Schlüssel).</td>
+</tr>
+<tr id="st-149">
+<td>ST-149</td>
+<td>"Sichern" (Abschnitt 14) bleibt im Safe-Mode nutzbar und liest aus dem RAM-Speicher; es ist der einzige Weg, Eingaben der Sitzung zu retten. Die Wiederherstellung erfolgt nur durch Neustart.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="123-schema-migration">12.3 Schema-Migration</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="st-150">
+<td>ST-150</td>
+<td><code>MigrationRunner</code> führt <code>Migration</code>-Schritte (<code>to</code> streng aufsteigend) aus, deren <code>to</code> größer als die aktuelle Schema-Nummer ist, und schreibt nach jedem Schritt <code>gcw.meta.schema = to</code>.</td>
+</tr>
+<tr id="st-151">
+<td>ST-151</td>
+<td>Jeder Schritt ist idempotent (ein Absturz vor dem Schreiben von <code>gcw.meta.schema</code> wiederholt ihn) und additiv: er schreibt neue Schlüssel und löscht keine alten.</td>
+</tr>
+<tr id="st-152">
+<td>ST-152</td>
+<td>Ist die gespeicherte Schema-Nummer größer als die neueste bekannte, meldet der Runner <code>futureSchema</code>; bei einer Ausnahme eines Schritts <code>failed</code> (Schema bleibt auf dem letzten erfolgreichen Schritt).</td>
+</tr>
+<tr id="st-153">
+<td>ST-153</td>
+<td>Schritt 1 (<code>to: 1</code>, <code>V0ToV1</code>) übernimmt die Altdaten (Abschnitt 13). Eine Neuinstallation ohne Altdaten schreibt nur <code>gcw.meta.schema = 1</code>.</td>
+</tr>
+<tr id="st-154">
+<td>ST-154</td>
+<td>Ein Schritt <code>to: 2</code> entfernt die Altschlüssel erst nach zwei weiteren erfolgreichen Starts (<code>meta.app.opened</code>). Bis dahin bleiben sie unberührt.</td>
+</tr>
+</tbody>
+</table></div>
+<details class="code" open><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">lib/core/storage/migration.dart — Entwurf</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// lib/core/storage/migration.dart — Entwurf</span>
+<span class="kd">abstract</span><span class="w"> </span><span class="n">interface</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Migration</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">to</span><span class="p">;</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="kd">get</span><span class="w"> </span><span class="n">description</span><span class="p">;</span>
+<span class="w">  </span><span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">run</span><span class="p">(</span><span class="n">MigrationContext</span><span class="w"> </span><span class="n">ctx</span><span class="p">);</span><span class="w">    </span><span class="c1">// idempotent</span>
+<span class="p">}</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">MigrationContext</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">MigrationContext</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="n">store</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">io</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">now</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="k">this</span><span class="p">.</span><span class="n">legacy</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">toolIdFor</span><span class="p">});</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">KeyValueStore</span><span class="w"> </span><span class="n">store</span><span class="p">;</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">RecordIo</span><span class="w"> </span><span class="n">io</span><span class="p">;</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="kt">Function</span><span class="p">()</span><span class="w"> </span><span class="n">now</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">LegacySource</span><span class="o">?</span><span class="w"> </span><span class="n">legacy</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="kt">String</span><span class="o">?</span><span class="w"> </span><span class="kt">Function</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">legacyId</span><span class="p">)</span><span class="o">?</span><span class="w"> </span><span class="n">toolIdFor</span><span class="p">;</span><span class="w">   </span><span class="c1">// ToolRegistry.byIdOrAlias(id)?.id</span>
+<span class="p">}</span>
+<span class="n">enum</span><span class="w"> </span><span class="n">MigrationStatus</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">upToDate</span><span class="p">,</span><span class="w"> </span><span class="n">migrated</span><span class="p">,</span><span class="w"> </span><span class="n">failed</span><span class="p">,</span><span class="w"> </span><span class="n">futureSchema</span><span class="w"> </span><span class="p">}</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">MigrationReport</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">MigrationReport</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">from</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">to</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="k">this</span><span class="p">.</span><span class="n">error</span><span class="p">]);</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">MigrationStatus</span><span class="w"> </span><span class="n">status</span><span class="p">;</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">from</span><span class="p">,</span><span class="w"> </span><span class="n">to</span><span class="p">;</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">Object</span><span class="o">?</span><span class="w"> </span><span class="n">error</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">MigrationRunner</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">MigrationRunner</span><span class="p">(</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Migration</span><span class="o">&gt;</span><span class="w"> </span><span class="n">steps</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Future</span><span class="o">&lt;</span><span class="n">MigrationReport</span><span class="o">&gt;</span><span class="w"> </span><span class="n">run</span><span class="p">(</span><span class="n">MigrationContext</span><span class="w"> </span><span class="n">ctx</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="kd">abstract</span><span class="w"> </span><span class="n">interface</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">LegacySource</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">Object</span><span class="o">?&gt;</span><span class="w"> </span><span class="n">readAll</span><span class="p">();</span><span class="w"> </span><span class="p">}</span><span class="w">  </span><span class="c1">// tries `key` and `flutter.key`</span></code></pre></div></details>
+<h2 id="13-migration-der-altapp">13. Migration der Altapp</h2>
+<p>Die neue App behält die Anwendungs-ID der Altapp (Update auf demselben Gerät, Build-Nummer &gt; 369, D3). <code>V0ToV1</code> übernimmt die 42 Schlüssel der Altapp (<code>lib/application/settings/logic/preferences.dart</code>, <code>ALL_PREFERENCES</code>) und den Altschlüssel <code>font_size</code> (Quelle der Zählung: Altcode, 15 allgemeine + 10 Koordinaten + 10 Werkzeug-Einstellungen + 7 Sammlungen = 42).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="st-155">
+<td>ST-155</td>
+<td><code>V0ToV1</code> schreibt einen Zielschlüssel nur, wenn er im neuen Speicher noch fehlt (nie neuere Daten überschreiben). Altdaten werden nicht gelöscht (ST-151).</td>
+</tr>
+<tr id="st-156">
+<td>ST-156</td>
+<td><code>LegacySource.readAll</code> liest jeden Altschlüssel unter <code>key</code> und unter <code>flutter.key</code> (Präfix des alten Plugins). Ob <code>SharedPreferencesWithCache</code> die Altschlüssel liest, ist ungeprüft (Spike <a class="spec dec" href="spec-ai-offen.html#s18">S18</a>).</td>
+</tr>
+<tr id="st-157">
+<td>ST-157</td>
+<td>Die Umwandlung ist die reine Funktion <code>convertLegacy(old, {toolIdFor, nowMs})</code>; sie wird auch beim Import alter <code>.gcw</code>-Dateien genutzt (Abschnitt 14).</td>
+</tr>
+<tr id="st-158">
+<td>ST-158</td>
+<td>Ein fehlerhafter Alteintrag (kaputtes JSON, falscher Typ) wird verworfen und gezählt; er bricht den Lauf nicht ab.</td>
+</tr>
+<tr id="st-159">
+<td>ST-159</td>
+<td><strong>D4:</strong> <code>convertLegacy</code> schreibt weder <code>settings.general.profile</code> noch <code>meta.app.onboarded</code>. Nach der Migration ist <code>needsWelcome</code> wahr; die Willkommensseite mit Profilwahl erscheint nach dem Update <strong>neu</strong>. Es gibt kein automatisches Profil "Erfahren".</td>
+</tr>
+<tr id="st-160">
+<td>ST-160</td>
+<td>Die Profilwahl überschreibt die migrierten Werte der Bereiche <code>general</code> (außer der Startseite, ST-49), <code>coords</code>, <code>tools</code> nicht.</td>
+</tr>
+<tr id="st-161">
+<td>ST-161</td>
+<td><code>meta.app.opened</code> kommt aus <code>app_count_opened</code>, <code>changelog_seen</code> aus <code>changelog_displayed</code>.</td>
+</tr>
+<tr id="st-162">
+<td>ST-162</td>
+<td><code>convertLegacy</code> und <code>LegacySource</code> sind in der Migration die einzigen Stellen, die Altschlüssel kennen.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="131-allgemein-und-anwendung">13.1 Allgemein und Anwendung</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Alter Schlüssel (Typ)</th>
+<th>Neu</th>
+<th>Umwandlung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="st-163">
+<td>ST-163</td>
+<td><code>language_code</code> (String; wurde über <code>SharedPreferences</code> statt <code>Prefs</code> geschrieben)</td>
+<td><code>settings.general.locale</code></td>
+<td>1:1 für jede Sprache, die die neue App anbietet (datengetrieben aus den ARB-Dateien, D1); sonst <code>''</code> (System, Rückfall <code>en</code>)</td>
+</tr>
+<tr id="st-164">
+<td>ST-164</td>
+<td><code>theme_color</code> (<code>ThemeType.DARK</code>/<code>LIGHT</code>)</td>
+<td><code>settings.general.theme_mode</code></td>
+<td><code>dark</code>/<code>light</code>; fehlt der Schlüssel: <code>system</code></td>
+</tr>
+<tr id="st-165">
+<td>ST-165</td>
+<td><code>theme_font_size</code> (double 10 bis 30, Standard 16)</td>
+<td><code>settings.general.font_level</code></td>
+<td>≤ 12 <code>small</code>, ≤ 18 <code>medium</code>, sonst <code>large</code></td>
+</tr>
+<tr id="st-166">
+<td>ST-166</td>
+<td><code>font_size</code> (double, Altschlüssel vor v1.2.0)</td>
+<td>–</td>
+<td>nur Rückfall, wenn <code>theme_font_size</code> fehlt; gleiche Umrechnung wie ST-165; wird sonst nicht übernommen</td>
+</tr>
+<tr id="st-167">
+<td>ST-167</td>
+<td><code>toollist_show_descriptions</code> (bool)</td>
+<td><code>settings.general.toollist_show_descriptions</code></td>
+<td>1:1, nur wenn der Schlüssel vorhanden ist (überschreibt die Profil-Voreinstellung)</td>
+</tr>
+<tr id="st-168">
+<td>ST-168</td>
+<td><code>toollist_show_examples</code> (bool)</td>
+<td><code>settings.general.toollist_show_examples</code></td>
+<td>wie ST-167</td>
+</tr>
+<tr id="st-169">
+<td>ST-169</td>
+<td><code>tool_count_sort</code> (bool)</td>
+<td><code>settings.general.toollist_sort</code></td>
+<td><code>true</code> → <code>usage</code>, sonst <code>az</code></td>
+</tr>
+<tr id="st-170">
+<td>ST-170</td>
+<td><code>tabs_use_default_tab</code> (bool)</td>
+<td><code>settings.general.start_behavior</code></td>
+<td><code>true</code> → <code>fixed_destination</code>, <code>false</code> → <code>last_destination</code></td>
+</tr>
+<tr id="st-171">
+<td>ST-171</td>
+<td><code>tabs_default_tab</code> (int 0 Kategorien, 1 alle Tools, 2 Favoriten)</td>
+<td><code>settings.general.start_destination</code></td>
+<td>0, 1 → <code>tools</code>; 2 → <code>favorites</code></td>
+</tr>
+<tr id="st-172">
+<td>ST-172</td>
+<td><code>tabs_last_viewed_tab</code> (int)</td>
+<td><code>session.nav.destination</code></td>
+<td>0, 1 → <code>tools</code>; 2 → <code>favorites</code></td>
+</tr>
+<tr id="st-173">
+<td>ST-173</td>
+<td><code>app_count_opened</code> (int)</td>
+<td><code>meta.app.opened</code></td>
+<td>1:1</td>
+</tr>
+<tr id="st-174">
+<td>ST-174</td>
+<td><code>changelog_displayed</code> (String)</td>
+<td><code>meta.app.changelog_seen</code></td>
+<td>1:1</td>
+</tr>
+<tr id="st-175">
+<td>ST-175</td>
+<td><code>clipboard_max_items</code> (int)</td>
+<td><code>settings.general.clipboard_max_items</code></td>
+<td>1:1, auf 1 bis 50 begrenzt</td>
+</tr>
+<tr id="st-176">
+<td>ST-176</td>
+<td><code>clipboard_keep_entries_in_days</code> (int)</td>
+<td><code>settings.general.clipboard_keep_days</code></td>
+<td>1:1, auf 1 bis 365 begrenzt</td>
+</tr>
+<tr id="st-177">
+<td>ST-177</td>
+<td><code>favorites</code> (StringList <code>longId</code>)</td>
+<td><code>favorites.ids</code></td>
+<td>je ID über Alias auf die neue ID; unbekannte und leere IDs verwerfen; Duplikate entfernen</td>
+</tr>
+<tr id="st-178">
+<td>ST-178</td>
+<td><code>tool_count</code> (String, JSON-Objekt <code>longId</code> → int)</td>
+<td><code>usage.counts.c</code></td>
+<td>IDs über Alias; bei Kollision Summe; Werte ≤ 0 verwerfen; kaputtes JSON: verwerfen</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="132-koordinaten">13.2 Koordinaten</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Alter Schlüssel</th>
+<th>Neu</th>
+<th>Umwandlung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="st-179">
+<td>ST-179</td>
+<td><code>coord_default_format</code></td>
+<td><code>settings.coords.default_format</code></td>
+<td>stabiler Formatschlüssel; der Altwert <code>coords_deg</code> wird zum Schlüssel von DMM</td>
+</tr>
+<tr id="st-180">
+<td>ST-180</td>
+<td><code>coord_default_format_subtype</code></td>
+<td><code>settings.coords.default_format_subtype</code></td>
+<td>1:1</td>
+</tr>
+<tr id="st-181">
+<td>ST-181</td>
+<td><code>coord_default_hemisphere_latitude</code> (<code>HemisphereLatitude.North</code>)</td>
+<td><code>settings.coords.hemisphere_lat</code></td>
+<td><code>north</code>/<code>south</code></td>
+</tr>
+<tr id="st-182">
+<td>ST-182</td>
+<td><code>coord_default_hemisphere_longitude</code> (<code>HemisphereLongitude.East</code>)</td>
+<td><code>settings.coords.hemisphere_lon</code></td>
+<td><code>east</code>/<code>west</code></td>
+</tr>
+<tr id="st-183">
+<td>ST-183</td>
+<td><code>coord_default_ellipsoid_type</code> (<code>EllipsoidType.STANDARD</code>/<code>USER_DEFINED</code>)</td>
+<td><code>settings.coords.ellipsoid_type</code></td>
+<td><code>standard</code>/<code>user_defined</code></td>
+</tr>
+<tr id="st-184">
+<td>ST-184</td>
+<td><code>coord_default_ellipsoid_name</code></td>
+<td><code>settings.coords.ellipsoid_name</code></td>
+<td>1:1; unbekannt → <code>WGS84</code></td>
+</tr>
+<tr id="st-185">
+<td>ST-185</td>
+<td><code>coord_default_ellipsoid_a</code> (double)</td>
+<td><code>settings.coords.ellipsoid_a</code></td>
+<td>1:1</td>
+</tr>
+<tr id="st-186">
+<td>ST-186</td>
+<td><code>coord_default_ellipsoid_invf</code> (double)</td>
+<td><code>settings.coords.ellipsoid_invf</code></td>
+<td>1:1</td>
+</tr>
+<tr id="st-187">
+<td>ST-187</td>
+<td><code>coord_map_default_precision_geometries</code> (<code>MapPrecision.LOW</code>)</td>
+<td><code>settings.coords.map_precision</code></td>
+<td>Enum-Name in Kleinbuchstaben</td>
+</tr>
+<tr id="st-188">
+<td>ST-188</td>
+<td><code>coord_precision_dmm_copy</code> (int)</td>
+<td><code>settings.coords.precision_dmm_copy</code></td>
+<td>1:1, 0 bis 8</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="133-werkzeug-einstellungen">13.3 Werkzeug-Einstellungen</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Alter Schlüssel</th>
+<th>Neu</th>
+<th>Umwandlung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="st-189">
+<td>ST-189</td>
+<td><code>alphabetvalues_default_alphabet</code></td>
+<td><code>settings.tools.default_alphabet</code></td>
+<td>1:1; unbekannt → <code>alphabetAZ</code></td>
+</tr>
+<tr id="st-190">
+<td>ST-190</td>
+<td><code>default_length_unit</code></td>
+<td><code>settings.tools.default_length_unit</code></td>
+<td>1:1</td>
+</tr>
+<tr id="st-191">
+<td>ST-191</td>
+<td><code>formulasolver_coloredformulas</code> (bool)</td>
+<td><code>settings.tools.formula_colored</code></td>
+<td>1:1</td>
+</tr>
+<tr id="st-192">
+<td>ST-192</td>
+<td><code>imagecolorcorrections_maxpreviewheight</code> (int)</td>
+<td><code>settings.tools.imagecolor_preview_height</code></td>
+<td>1:1, 100 bis 2000; Einstellung, kein Modellfeld des Tools</td>
+</tr>
+<tr id="st-193">
+<td>ST-193</td>
+<td><code>mapview_marker_icon</code> (<code>LOCATION</code>/<code>CROSSLINES</code>)</td>
+<td><code>settings.tools.map_marker_icon</code></td>
+<td>Kleinbuchstaben</td>
+</tr>
+<tr id="st-194">
+<td>ST-194</td>
+<td><code>mayacalendar_correlation</code></td>
+<td><code>settings.tools.maya_correlation</code></td>
+<td>1:1</td>
+</tr>
+<tr id="st-195">
+<td>ST-195</td>
+<td><code>symboltables_countcolumns_portrait</code> (int)</td>
+<td>–</td>
+<td>entfällt (adaptives Raster)</td>
+</tr>
+<tr id="st-196">
+<td>ST-196</td>
+<td><code>symboltables_countcolumns_landscape</code> (int)</td>
+<td>–</td>
+<td>entfällt (adaptives Raster)</td>
+</tr>
+<tr id="st-197">
+<td>ST-197</td>
+<td><code>wherigoanalyzer_expertmode</code> (bool)</td>
+<td><code>settings.tools.wherigo_expert</code></td>
+<td>1:1</td>
+</tr>
+<tr id="st-198">
+<td>ST-198</td>
+<td><code>tool_ean_open_gtin_api_key</code> (String, <strong>sensibel</strong>)</td>
+<td><code>settings.tools.ean_opengtin_api_key</code></td>
+<td>1:1; nie in Sicherung oder Verlauf ohne Zustimmung</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="134-tool-eigene-daten">13.4 Tool-eigene Daten</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Alter Schlüssel (StringList, JSON je Element)</th>
+<th>Neu</th>
+<th>Umwandlung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="st-199">
+<td>ST-199</td>
+<td><code>alphabetvalues_custom_alphabets</code> <code>{key,name,alphabet}</code></td>
+<td><code>data.alphabetvalues.alphabets</code></td>
+<td><code>id := key</code>; ungültige Elemente verwerfen</td>
+</tr>
+<tr id="st-200">
+<td>ST-200</td>
+<td><code>formulasolver_formulas</code> <code>{id,name,formulas[],values[]}</code></td>
+<td><code>data.formulasolver.groups</code></td>
+<td><code>id</code> als String erzwingen; Rest 1:1</td>
+</tr>
+<tr id="st-201">
+<td>ST-201</td>
+<td><code>coord_variablecoordinate_formulas</code> <code>{id,name,formula,projection,values[]}</code></td>
+<td><code>data.coords_variablecoordinate.formulas</code></td>
+<td>wie ST-200</td>
+</tr>
+<tr id="st-202">
+<td>ST-202</td>
+<td><code>multidecoder_tools</code> <code>{id,name,decoderFunctionName,options[]}</code></td>
+<td><code>data.multidecoder.tools</code></td>
+<td><code>decoderFunctionName</code> auf die neue Tool-ID abbilden (<a class="spec" href="spec-09-tools.html#10-multi-decoder-adapter"><code>09-tools.md §10</a></code>); Ketten mit unbekanntem Decoder verwerfen und zählen</td>
+</tr>
+<tr id="st-203">
+<td>ST-203</td>
+<td><code>randomizer_lists</code> (String, JSON-Objekt Name → Liste)</td>
+<td><code>data.randomizer_lists.lists</code></td>
+<td><code>[{id,name,list}]</code>, <code>id</code> aus dem Namen abgeleitet</td>
+</tr>
+<tr id="st-204">
+<td>ST-204</td>
+<td><code>mapview_mapviews</code> <code>{id,name,points[],polylines[]}</code></td>
+<td><code>data.coords_openmap.views</code></td>
+<td>1:1; Größe gegen <code>maxCollectionBytes</code> prüfen</td>
+</tr>
+<tr id="st-205">
+<td>ST-205</td>
+<td><code>clipboard_items</code> <code>{text, created: "&lt;ms&gt;"}</code></td>
+<td><code>data.clipboard.items</code></td>
+<td>siehe ST-206</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung (Zwischenablage-Migration, A2)</th>
+</tr>
+</thead>
+<tbody>
+<tr id="st-206">
+<td>ST-206</td>
+<td>Jeder Alteintrag <code>{text, created}</code> erhält eine neue <code>id</code>; <code>created</code> (String) wird <code>int</code>; die Sammlung wird neueste zuerst sortiert; <code>text</code> wird auf 20 KB gekürzt (ST-132). Einträge, die älter als <code>clipboard_keep_days</code> sind, entfallen; danach gilt <code>clipboard_max_items</code>. Einträge ohne <code>text</code> oder ohne lesbares <code>created</code> entfallen.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ohne Gegenstück in der Altapp (nur neu): <code>settings.general.profile</code>, <code>home.layout</code>, <code>session.tabs</code>, <code>last.*</code>, <code>hist.*</code>, <code>usage.recents</code>, <code>usage.searches</code>, <code>history_*</code>, <code>restore_tabs</code>, <code>share_include_inputs</code>. Es entfallen außerdem der Typ-Ratemechanismus der Altapp (<code>getPrefType</code>, <code>setUntypedPref</code>) und der Rückruf <code>afterRestorePreferences</code>.</p>
+<h2 id="14-sichern-und-laden">14. Sichern und Laden</h2>
+<p>Die App-Funktion (Einstellungen › Daten, "Sichern und Laden") ersetzt das Tool <code>settings_saverestore</code>.</p>
+<h3 id="141-format">14.1 Format</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="st-207">
+<td>ST-207</td>
+<td>Dateiendung <code>.gcw</code>, MIME <code>application/json</code>, Dateiname <code>gcwizard_&lt;Datum&gt;.gcw</code>.</td>
+</tr>
+<tr id="st-208">
+<td>ST-208</td>
+<td>Die Datei ist ein JSON-Objekt mit <code>format: "gcwizard-backup"</code>, <code>version: 1</code>, <code>createdAt</code> (ISO-8601 UTC), <code>app: {version, schema}</code> und <code>sections</code>.</td>
+</tr>
+<tr id="st-209">
+<td>ST-209</td>
+<td><code>sections</code> hat die Bereiche <code>settings</code>, <code>favorites</code>, <code>usage</code>, <code>history</code>, <code>toolData</code>. Jeder Bereich ist eine Abbildung Speicherschlüssel ohne <code>gcw.v1.</code> → Umschlag <code>{v,t,d}</code>.</td>
+</tr>
+<tr id="st-210">
+<td>ST-210</td>
+<td>Zuordnung der Bereiche zu Schlüsseln: <code>settings</code> → <code>settings.*</code>, <code>home.*</code>; <code>favorites</code> → <code>favorites</code>; <code>usage</code> → <code>usage.*</code>; <code>history</code> → <code>hist.*</code>; <code>toolData</code> → <code>data.*</code>. Nie gesichert werden <code>last.*</code>, <code>session.*</code>, <code>meta.*</code>.</td>
+</tr>
+<tr id="st-211">
+<td>ST-211</td>
+<td>Das Altformat (<code>.gcw</code> ohne <code>format</code>, flaches Schlüssel-Wert-JSON) wird erkannt und über <code>convertLegacy</code> im Modus <code>replace</code> importiert.</td>
+</tr>
+<tr id="st-212">
+<td>ST-212</td>
+<td>Die Sicherung ist unverschlüsselt; der Dialog weist darauf hin. (<a class="spec dec" href="spec-ai-entscheidungen.html#a14">A14</a>)</td>
+</tr>
+<tr id="st-213">
+<td>ST-213</td>
+<td>Dateien über 8 MiB werden abgelehnt.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="142-export">14.2 Export</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Bereich</th>
+<th>Export-Standard</th>
+</tr>
+</thead>
+<tbody>
+<tr id="st-214">
+<td>ST-214</td>
+<td>Einstellungen (inkl. Startseite)</td>
+<td>an, ohne <code>sensitive</code>-Einstellungen</td>
+</tr>
+<tr id="st-215">
+<td>ST-215</td>
+<td>Favoriten</td>
+<td>an</td>
+</tr>
+<tr id="st-216">
+<td>ST-216</td>
+<td>Nutzung (Zähler, Zuletzt, Suchen)</td>
+<td>aus</td>
+</tr>
+<tr id="st-217">
+<td>ST-217</td>
+<td>Verlauf</td>
+<td>aus, wählbar; Einträge mit <code>x: true</code> nur mit dem Schalter "Zugangsdaten einschließen"</td>
+</tr>
+<tr id="st-218">
+<td>ST-218</td>
+<td>Tool-Daten</td>
+<td>an; <code>data.clipboard.items</code> nur mit dem Schalter "Zwischenablage einschließen" (Standard aus)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Option: Der Schalter "Zugangsdaten einschließen" (Standard aus) nimmt <code>sensitive</code>-Einstellungen und Verlaufseinträge mit <code>x: true</code> mit.</p>
+<h3 id="143-laden">14.3 Laden</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="st-219">
+<td>ST-219</td>
+<td><code>parse</code> validiert die Datei vollständig und schreibt nichts. Fehler sind <code>FormatException</code> mit lesbarem Grund: keine GC-Wizard-Sicherung, zu groß, neuere Version (<code>version &gt; 1</code>). Die UI übersetzt sie in <code>DataFormatException</code> (<a class="spec" href="spec-07-fehler.html#2-appexception-taxonomie"><code>07-fehler.md</code> §2</a>).</td>
+</tr>
+<tr id="st-220">
+<td>ST-220</td>
+<td>Unbekannte Schlüssel, die in keinem Bereichspräfix liegen, und Umschläge ohne <code>d</code> werden beim Parsen verworfen.</td>
+</tr>
+<tr id="st-221">
+<td>ST-221</td>
+<td>Die Vorschau zeigt je Bereich die Zahl der Datensätze. Der Nutzer wählt Bereiche und Modus (<code>replace</code> oder <code>merge</code>) und bestätigt per Rückfrage.</td>
+</tr>
+<tr id="st-222">
+<td>ST-222</td>
+<td><code>apply</code> ist alles oder nichts: Vor dem Schreiben werden die bisherigen Werte aller betroffenen Schlüssel gemerkt; scheitert ein Schreibvorgang, werden sie zurückgeschrieben und der Fehler weitergereicht.</td>
+</tr>
+<tr id="st-223">
+<td>ST-223</td>
+<td>Anders als in der Altapp wird vor dem Import <strong>nicht</strong> alles auf Standard zurückgesetzt. Im Modus <code>replace</code> wird nur ersetzt, was die gewählten Bereiche enthalten.</td>
+</tr>
+<tr id="st-224">
+<td>ST-224</td>
+<td>Nach <code>apply</code> werden die Repositories neu aufgebaut (ST-38).</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Bereich</th>
+<th><code>replace</code></th>
+<th><code>merge</code></th>
+</tr>
+</thead>
+<tbody>
+<tr id="st-225">
+<td>ST-225</td>
+<td>Einstellungen</td>
+<td>Bereichs-Datensatz ersetzt</td>
+<td>Feld für Feld, Import gewinnt</td>
+</tr>
+<tr id="st-226">
+<td>ST-226</td>
+<td>Startseite</td>
+<td>ersetzt</td>
+<td>ersetzt (Blöcke sind eine Einheit)</td>
+</tr>
+<tr id="st-227">
+<td>ST-227</td>
+<td>Favoriten</td>
+<td>ersetzt</td>
+<td>Vereinigung (vorhandene zuerst, neue am Ende)</td>
+</tr>
+<tr id="st-228">
+<td>ST-228</td>
+<td>Zähler</td>
+<td>ersetzt</td>
+<td>je Tool das Maximum</td>
+</tr>
+<tr id="st-229">
+<td>ST-229</td>
+<td>Zuletzt benutzt</td>
+<td>ersetzt</td>
+<td>je Tool die neuere Zeit, höchstens 20, neueste zuerst</td>
+</tr>
+<tr id="st-230">
+<td>ST-230</td>
+<td>Zuletzt gesucht</td>
+<td>ersetzt</td>
+<td>Vereinigung ohne Beachtung der Groß-/Kleinschreibung, höchstens 10</td>
+</tr>
+<tr id="st-231">
+<td>ST-231</td>
+<td>Verlauf</td>
+<td>ersetzt</td>
+<td>je Tool Vereinigung nach <code>id</code>, nach <code>t</code> absteigend sortiert, auf <code>history_max_per_tool</code> gekürzt</td>
+</tr>
+<tr id="st-232">
+<td>ST-232</td>
+<td>Tool-Daten</td>
+<td>ersetzt</td>
+<td>je Element-<code>id</code>: Import gewinnt, übrige bleiben; Zwischenablage zusätzlich neueste zuerst und nach ST-133 beschnitten</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dateizugriff: <code>BackupFiles { Future&lt;bool&gt; save(String name, String text); Future&lt;String?&gt; pick(); }</code> als Adapter in <code>platform/files/</code> (<a class="spec" href="spec-08-web-und-plattform.html#5-plattformadapter"><code>08-web-und-plattform.md §5</a></code>). Im Web erfolgen Speichern und Auswählen über Download und <code>&lt;input type=file&gt;</code>.</p>
+<details class="code" open><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">lib/core/storage/backup_service.dart — Entwurf</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// lib/core/storage/backup_service.dart — Entwurf</span>
+<span class="n">enum</span><span class="w"> </span><span class="n">BackupSection</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">settings</span><span class="p">,</span><span class="w"> </span><span class="n">favorites</span><span class="p">,</span><span class="w"> </span><span class="n">usage</span><span class="p">,</span><span class="w"> </span><span class="n">history</span><span class="p">,</span><span class="w"> </span><span class="n">toolData</span><span class="w"> </span><span class="p">}</span>
+<span class="n">enum</span><span class="w"> </span><span class="n">ImportMode</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">replace</span><span class="p">,</span><span class="w"> </span><span class="n">merge</span><span class="w"> </span><span class="p">}</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">BackupService</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">BackupService</span><span class="p">(</span><span class="n">KeyValueStore</span><span class="w"> </span><span class="n">store</span><span class="p">,</span><span class="w"> </span><span class="n">RecordIo</span><span class="w"> </span><span class="n">io</span><span class="p">,</span><span class="w"> </span><span class="n">WriteScheduler</span><span class="w"> </span><span class="n">writes</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">maxFileBytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">1024</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">1024</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">String</span><span class="w"> </span><span class="k">export</span><span class="err">(</span><span class="n">Set</span><span class="err">&lt;</span><span class="n">BackupSection</span><span class="err">&gt;</span><span class="w"> </span><span class="n">sections</span><span class="p">,</span>
+<span class="w">      </span><span class="err">{</span><span class="n">bool</span><span class="w"> </span><span class="n">includeSensitive</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="n">false</span><span class="p">,</span><span class="w"> </span><span class="n">bool</span><span class="w"> </span><span class="n">includeClipboard</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="n">false</span><span class="p">,</span><span class="w"> </span><span class="n">required</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">appVersion</span><span class="err">})</span><span class="p">;</span>
+<span class="w">  </span><span class="n">Map</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">Record</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">parse</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">text</span><span class="p">);</span><span class="w">        </span><span class="c1">// throws FormatException; writes nothing</span>
+<span class="w">  </span><span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">apply</span><span class="p">(</span><span class="n">Map</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">Record</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">parsed</span><span class="p">,</span><span class="w"> </span><span class="n">Set</span><span class="o">&lt;</span><span class="n">BackupSection</span><span class="o">&gt;</span><span class="w"> </span><span class="n">sections</span><span class="p">,</span><span class="w"> </span><span class="n">ImportMode</span><span class="w"> </span><span class="n">mode</span><span class="p">);</span>
+<span class="p">}</span></code></pre></div></details>
+<h2 id="15-lebenszyklus-und-loschen">15. Lebenszyklus und Löschen</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="st-233">
+<td>ST-233</td>
+<td><code>StorageLifecycle</code> flusht den <code>WriteScheduler</code> bei <code>AppLifecycleState.paused</code>, <code>hidden</code> und <code>detached</code>. Der Flush läuft per <code>scheduleMicrotask</code>, <strong>nach</strong> den Beobachtern des <code>ToolHost</code>, die bei denselben Zuständen ihren Stand in die Repositories schreiben (Spike <a class="spec dec" href="spec-ai-offen.html#s14">S14</a>).</td>
+</tr>
+<tr id="st-234">
+<td>ST-234</td>
+<td><code>ToolHost</code> speichert beim Entladen sofort (kein Verlust der letzten 400 ms) und ruft die Repositories, die es braucht, in <code>initState</code> ab, nie in <code>dispose</code>.</td>
+</tr>
+<tr id="st-235">
+<td>ST-235</td>
+<td>Auf Android und iOS gibt es keine Garantie, dass ein Schreibvorgang nach <code>paused</code> noch endet; bei App-Kill fehlt der Verlaufseintrag, <code>last</code> und Tabs bleiben (entprellt bzw. beim Pausieren geschrieben).</td>
+</tr>
+<tr id="st-236">
+<td>ST-236</td>
+<td><code>RestorationMixin</code> wird für Tool-Werte nicht benutzt; Quelle der Wahrheit sind <code>ToolField</code>s, <code>last</code> und <code>session.tabs</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Befehl</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="st-237">
+<td>ST-237</td>
+<td>Verlauf eines Tools löschen</td>
+<td><code>HistoryRepository.clearTool</code> (nicht <code>last</code>)</td>
+</tr>
+<tr id="st-238">
+<td>ST-238</td>
+<td>Einzelnen Eintrag löschen</td>
+<td><code>deleteEntry</code></td>
+</tr>
+<tr id="st-239">
+<td>ST-239</td>
+<td>Gesamten Verlauf löschen</td>
+<td><code>clearAll</code></td>
+</tr>
+<tr id="st-240">
+<td>ST-240</td>
+<td>Letzte Stände ("Fortsetzen") löschen</td>
+<td><code>ToolStateRepository.clearAll</code></td>
+</tr>
+<tr id="st-241">
+<td>ST-241</td>
+<td>Zuletzt gesucht / Zuletzt benutzt / Zähler löschen</td>
+<td><code>RecentsRepository.clear*</code></td>
+</tr>
+<tr id="st-242">
+<td>ST-242</td>
+<td>Alle Tabs schließen</td>
+<td><code>TabsController.closeAll</code> (ST-100)</td>
+</tr>
+<tr id="st-243">
+<td>ST-243</td>
+<td>Alles zurücksetzen</td>
+<td>Rückfrage; alle Schlüssel mit Präfix <code>gcw.</code> löschen; Repositories neu aufbauen</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="16-sonderfalle">16. Sonderfälle</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Sonderfall</th>
+<th>Verhalten</th>
+</tr>
+</thead>
+<tbody>
+<tr id="st-244">
+<td>ST-244</td>
+<td>Tool-ID aus Speicher unbekannt</td>
+<td>ignorieren, beim nächsten Schreiben entfernen (ST-30)</td>
+</tr>
+<tr id="st-245">
+<td>ST-245</td>
+<td>Alias <code>pi_irrationalnumbers_decimalrange</code> in Altdaten (Favoriten, Zähler, Multidecoder)</td>
+<td>wird über <code>toolIdFor</code> auf das Pi-Tool abgebildet (<a class="spec dec" href="spec-ai-entscheidungen.html#a15">A15</a>)</td>
+</tr>
+<tr id="st-246">
+<td>ST-246</td>
+<td><code>last</code> größer als <code>maxLastBytes</code></td>
+<td>kein <code>last</code> (ST-56)</td>
+</tr>
+<tr id="st-247">
+<td>ST-247</td>
+<td>Tab-Stand größer als <code>maxTabBytes</code></td>
+<td><code>tr</code>, Karte warnt (ST-112)</td>
+</tr>
+<tr id="st-248">
+<td>ST-248</td>
+<td>Tab voll</td>
+<td><code>open</code>/<code>copy</code> liefern <code>null</code> (ST-105)</td>
+</tr>
+<tr id="st-249">
+<td>ST-249</td>
+<td><code>_tab</code> unbekannt (anderes Browserfenster, kopierte Adresse)</td>
+<td>Tool startet ohne Tab (ST-120)</td>
+</tr>
+<tr id="st-250">
+<td>ST-250</td>
+<td>Datensatz beschädigt</td>
+<td>nur dieser Schlüssel wird zurückgesetzt (ST-27)</td>
+</tr>
+<tr id="st-251">
+<td>ST-251</td>
+<td>Neuere Datenversion</td>
+<td>Safe-Mode <code>futureSchema</code> (ST-145)</td>
+</tr>
+<tr id="st-252">
+<td>ST-252</td>
+<td>Speicher nicht verfügbar</td>
+<td>Safe-Mode <code>storageUnavailable</code></td>
+</tr>
+<tr id="st-253">
+<td>ST-253</td>
+<td>Migration scheitert</td>
+<td>Safe-Mode <code>migrationFailed</code>, Wiederholung beim nächsten Start (ST-147)</td>
+</tr>
+<tr id="st-254">
+<td>ST-254</td>
+<td>Link beim Start (Web, App Link)</td>
+<td>öffnet das Tool ohne Tab und lässt die Tab-Liste unverändert; <code>last</code>, Verlauf und Tabs ändern sich erst nach einer Nutzeränderung (ST-93)</td>
+</tr>
+<tr id="st-255">
+<td>ST-255</td>
+<td>Zwei Browserfenster</td>
+<td>letzter Schreiber gewinnt (ST-120)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="17-abnahme">17. Abnahme</h2>
+<p>Die Prüfungen sind Gruppen in <a class="spec" href="spec-10-tests.html#136-kapitel-06-zustand-t-st"><code>10-tests.md §13.6</a></code>; alle laufen ohne Plattform mit <code>MemoryKeyValueStore</code>, fester Uhr und <code>WriteScheduler(delay: Duration.zero)</code> plus <code>flush()</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Test-ID</th>
+<th>Prüfung</th>
+<th>Anforderungen</th>
+</tr>
+</thead>
+<tbody>
+<tr id="t-st-01">
+<td>T-ST-01</td>
+<td><code>RecordIo</code>: gültiger Umschlag; kaputtes JSON → <code>null</code>, Schlüssel gelöscht, <code>corrupt</code> gemeldet; falscher Typ von <code>d</code>; fehlendes <code>t</code></td>
+<td>ST-17, ST-26, ST-27</td>
+</tr>
+<tr id="t-st-02">
+<td>T-ST-02</td>
+<td><code>WriteScheduler</code>: mehrfaches <code>schedule</code> → ein Schreibvorgang mit letztem Stand; <code>writeNow</code>; <code>remove</code>; <code>flush</code>; Schreibfehler gemeldet, wirft nicht</td>
+<td>ST-7 bis ST-10, ST-31</td>
+</tr>
+<tr id="t-st-03">
+<td>T-ST-03</td>
+<td><code>ToolStateRepository</code>: Rundlauf, Kopie, zu groß → kein <code>last</code>, LRU bei 61 Tools, Benachrichtigung nur beim ersten Speichern, Persistenz über neues Repository</td>
+<td>ST-54 bis ST-60</td>
+</tr>
+<tr id="t-st-04">
+<td>T-ST-04</td>
+<td><code>HistoryRepository</code>: Commit, Duplikat nach vorn (ID bleibt), Limit je Tool, globales Limit (Anzahl und Bytes), <code>history_enabled = false</code>, zu großer Eintrag, Löschen (einzeln/Tool/alle), Asset-Hinweise ohne Bytes, <code>x</code>, <code>history_auto_delete_days</code></td>
+<td>ST-63 bis ST-80</td>
+</tr>
+<tr id="t-st-05">
+<td>T-ST-05</td>
+<td>Sensible Felder: nie in <code>last</code>, <code>session.tabs</code> (Rohdaten), Sicherung; im Verlauf nur mit Schalter; nach Neuaufbau leer, <code>sv</code> gesetzt</td>
+<td>ST-81 bis ST-84, ST-107</td>
+</tr>
+<tr id="t-st-06">
+<td>T-ST-06</td>
+<td><code>TabsController</code>: <code>open</code> legt immer neu an (zwei Tabs desselben Tools); <code>open</code>/<code>copy</code> bei <code>isFull</code> → <code>null</code>, nichts verdrängt, Grenze aus <code>limits.maxTabs</code>; <code>copy</code>-Index am Anfang, in der Mitte, am Ende; unbekannte ID wirkungslos</td>
+<td>ST-96 bis ST-98, ST-105</td>
+</tr>
+<tr id="t-st-07">
+<td>T-ST-07</td>
+<td><code>TabsController</code>: <code>attach</code>/<code>release</code> (auch Vorgänger-Host), <code>update</code> benachrichtigt verzögert und nur bei Änderung, <code>pristine</code> aus <code>TabState</code>, <code>touchedAt</code>, <code>closeAll</code> mit einer Benachrichtigung, <code>close</code> ruft Flush</td>
+<td>ST-99 bis ST-104, ST-108, ST-109, ST-119</td>
+</tr>
+<tr id="t-st-08">
+<td>T-ST-08</td>
+<td>Tabs: Persistenz, <code>tr</code> bei zu großem Stand, unbekannte Tool-IDs und Aliase, altes <code>cur</code>, beschädigter Datensatz, <code>restore_tabs = false</code></td>
+<td>ST-111 bis ST-116</td>
+</tr>
+<tr id="t-st-09">
+<td>T-ST-09</td>
+<td><code>tabClosed</code>-Payload gleich <code>snapshot(includeSensitive, shareableOnly: true)</code>; ein Eintrag je Tab; kein <code>leave</code> im Tab-Host; Duplikatregel</td>
+<td>ST-63, ST-64, ST-72, ST-118</td>
+</tr>
+<tr id="t-st-10">
+<td>T-ST-10</td>
+<td><code>ToolHost</code>-Regeln (Widget-Test): Link ohne Änderung schreibt kein <code>last</code>; Lifecycle-Flush; kein <code>clearLast</code> im Tab; Tab-Wechsel mit sensiblem Feld</td>
+<td>ST-60, ST-61, ST-93, ST-95, ST-233, ST-234</td>
+</tr>
+<tr id="t-st-11">
+<td>T-ST-11</td>
+<td><code>SettingsRepository</code>: Standardwerte bei fehlendem/falschem Typ; <code>int</code> für <code>double</code>; Standardblöcke; <code>blockLength</code> nur 3 oder 5, Altdatensatz ohne <code>len</code>; <code>hasFixedHome</code>; <code>setProfile</code> setzt Startseite zurück; <code>homeCustomized</code>; neue Blöcke erscheinen "aus" am Ende</td>
+<td>ST-39 bis ST-53</td>
+</tr>
+<tr id="t-st-12">
+<td>T-ST-12</td>
+<td><code>FavoritesRepository</code>: Menge, <code>toggle</code>, unbekannte IDs verworfen, Duplikate; <code>reorder</code> existiert nicht. <code>RecentsRepository</code>: Zähler, 20/10, Mindestlänge, Duplikate ohne Groß-/Kleinschreibung</td>
+<td>ST-121 bis ST-126</td>
+</tr>
+<tr id="t-st-13">
+<td>T-ST-13</td>
+<td><code>ToolDataRepository</code>: <code>put</code>/<code>remove</code>/<code>atFront</code>, <code>maxCollectionBytes</code> → <code>false</code></td>
+<td>ST-127 bis ST-129</td>
+</tr>
+<tr id="t-st-14">
+<td>T-ST-14</td>
+<td>Zwischenablage: Kürzen auf 20 KB an Zeichengrenze (Mehrbyte-Zeichen), <code>pruneClipboard</code> (Alter, <code>maxItems</code>, Rückgabewert), Größenbeschnitt ohne Verlust des neuen Eintrags, Persistenz, neueste zuerst</td>
+<td>ST-131 bis ST-134</td>
+</tr>
+<tr id="t-st-15">
+<td>T-ST-15</td>
+<td><code>AppMetaRepository</code>: <code>registerStart</code>, <code>needsWelcome</code>, <code>dismissWelcome(forever:)</code>, <code>whatsNewPending</code>, <code>showSupportHint</code> bei 10 und jedem 50. Start; <code>lastDestination</code> Rundlauf</td>
+<td>ST-138 bis ST-143</td>
+</tr>
+<tr id="t-st-16">
+<td>T-ST-16</td>
+<td>Migration: <code>convertLegacy</code> mit allen 42 Schlüsseln plus <code>font_size</code> (Golden-JSON je Zeile aus 13.1 bis 13.4); <code>profile</code> und <code>onboarded</code> nicht gesetzt, <code>needsWelcome == true</code>; <code>opened</code> aus <code>app_count_opened</code>; Sprache außerhalb einer festen Liste bleibt erhalten; idempotent; überschreibt neue Daten nicht; fehlerhafter Eintrag kippt den Lauf nicht</td>
+<td>ST-155 bis ST-205</td>
+</tr>
+<tr id="t-st-17">
+<td>T-ST-17</td>
+<td>Zwischenablage-Migration: <code>created</code> String → <code>int</code>, neue IDs, neueste zuerst, Kürzen, <code>keep_days</code>, <code>max_items</code></td>
+<td>ST-206</td>
+</tr>
+<tr id="t-st-18">
+<td>T-ST-18</td>
+<td>Start: Reihenfolge (Registry vor Speicher, Hooks zuerst), <code>futureSchema</code> → leerer RAM-Speicher und nichts geschrieben (auch nicht <code>gcw.meta.schema</code>), <code>failed</code> → Schema unverändert und Wiederholung beim nächsten Start, <code>open</code> wirft → <code>storageUnavailable</code></td>
+<td>ST-144 bis ST-154</td>
+</tr>
+<tr id="t-st-19">
+<td>T-ST-19</td>
+<td>Backup: Rundlauf, Altformat, falsches <code>format</code>, zu groß, neuere Version, Merge-Regeln je Bereich, Zugangsdaten und Zwischenablage ausgelassen, Rollback bei Schreibfehler (<code>failWith</code>), Neuaufbau der Repositories, Sichern im Safe-Mode</td>
+<td>ST-207 bis ST-232, ST-149</td>
+</tr>
+<tr id="t-st-20">
+<td>T-ST-20</td>
+<td>Architektur: <code>lib/core/storage/</code> importiert kein <code>material_ui</code>; kein <code>provider</code>, kein <code>prefs</code>; jeder Scope hat <code>repository:</code> und <code>of(context, {listen})</code></td>
+<td>ST-33, ST-34</td>
+</tr>
+<tr id="t-st-21">
+<td>T-ST-21</td>
+<td>Plattform (manuell, Spike <a class="spec dec" href="spec-ai-offen.html#s18">S18</a>): Web mit zwei Browserfenstern, Quota; Android/iOS: App-Kill nach Eingabe; Altschlüssel mit Präfix <code>flutter.</code> bei Update</td>
+<td>ST-120, ST-156, ST-235</td>
+</tr>
+</tbody>
+</table></div>
+    <nav class="pager" aria-label="Seitenfolge"><a class="prev" href="spec-05-app-rahmen.html" rel="prev"><small>Zurück</small><span>App-Rahmen</span></a><a class="next" href="spec-07-fehler.html" rel="next"><small>Weiter</small><span>Fehlerbehandlung</span></a></nav>
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="assets/handbuch.js"></script>
+</body>
+</html>

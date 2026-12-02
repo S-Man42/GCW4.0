@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10a · Testrezepte für Ausnahme-Tools · GC Wizard Handbuch</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="assets/handbuch.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="index.html">GC Wizard Handbuch</a>
+  <a class="proto" href="https://s-man42.de/gcwizard/ui/prototyp/gcw-paper-prototype.html" target="_blank" rel="noopener">Prototyp (führend) <span aria-hidden="true">↗</span></a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <p class="nav-switch"><a href="index.html">← Handbuch</a></p><p class="nav-title">Spezifikation (Anforderungen)</p><ul class="pages"><li><a href="spec-readme.html">GC Wizard – Spezifikation der Neuentwicklung</a></li><li><a href="spec-01-architektur.html">Architektur</a></li><li><a href="spec-02-theme-schrift-sprache.html">Theme, Schrift, Sprache</a></li><li><a href="spec-03-framework.html">Framework: der Vertrag für Tools</a></li><li><a href="spec-04-ui-kit.html">UI-Kit (lib/uikit/)</a></li><li><a href="spec-04a-ui-kit-abloese.html">04a · UI-Kit: Ablöse der Altklassen</a></li><li><a href="spec-05-app-rahmen.html">App-Rahmen</a></li><li><a href="spec-06-zustand.html">Zustand, Verlauf und Speicher</a></li><li><a href="spec-07-fehler.html">Fehlerbehandlung</a></li><li><a href="spec-08-web-und-plattform.html">Web und Plattform</a></li><li><a href="spec-09-tools.html">Tools</a></li><li><a href="spec-09a-ausnahmen.html">09a · Ausnahme-Tools</a></li><li><a href="spec-09b-familien-und-gruppen.html">09b · Familien und Auswahlgruppen</a></li><li><a href="spec-10-tests.html">Tests</a></li><li class="current"><a href="spec-10a-test-rezepte.html" aria-current="page">10a · Testrezepte für Ausnahme-Tools</a><ul class="subtoc" aria-label="Auf dieser Seite"><li class="l2"><a href="#1-aufbau-und-regeln">1. Aufbau und Regeln</a></li><li class="l2"><a href="#2-wann-daten-canvas-golden">2. Wann Daten, Canvas, Golden</a></li><li class="l2"><a href="#3-rezepte">3. Rezepte</a></li><li class="l2"><a href="#4-m1-karte-coords_openmap">4. M1 Karte (coords_openmap)</a></li><li class="l2"><a href="#5-x1-formelrechner-formulasolver">5. X1 Formelrechner (formulasolver)</a></li><li class="l2"><a href="#6-m2-multi-decoder-multidecoder">6. M2 Multi-Decoder (multidecoder)</a></li><li class="l2"><a href="#7-x2-gcwizard-script-gcwizard_script">7. X2 GCWizard-Script (gcwizard_script)</a></li><li class="l2"><a href="#8-x3-wherigo-wherigo">8. X3 Wherigo (wherigo)</a></li><li class="l2"><a href="#9-abnahme">9. Abnahme</a></li></ul></li><li><a href="spec-ai-entscheidungen.html">ai/ Entscheidungen (verbindlich)</a></li><li><a href="spec-ai-offen.html">ai/ Offene Punkte und Spike</a></li><li><a href="spec-ai-arbeitsregeln.html">ai/ Arbeitsregeln für AI-Agenten</a></li><li><a href="spec-ai-kapitelvorlage.html">ai/ Vorlage für Kapitel der Spezifikation</a></li><li><a href="spec-ai-daten-und-skripte.html">ai/ Daten und Skripte</a></li></ul>
+  </nav>
+  <main id="inhalt" class="content">
+    
+    <h1 id="10a-testrezepte-fur-ausnahme-tools">10a · Testrezepte für Ausnahme-Tools</h1>
+<p>Dieses Kapitel beschreibt die Rezepte, die <a class="spec" href="spec-10-tests.html#11-ausnahme-rezepte"><code>10-tests.md §11</a></code> zusammenfasst. Ein Rezept ergänzt die Suite eines Tools um Prüfungen, die das Standardschema nicht abdeckt. Welches Tool welches Rezept trägt, steht in <a class="spec" href="spec-09a-ausnahmen.html"><code>09a-ausnahmen.md</code></a> und maschinenlesbar in <code>tools/exception_test_recipes.csv</code>.
+Gilt für: alle Einträge der Spalte <code>exception</code> in <code>tools/id_map.csv</code>, <code>clipboard_editor</code> und alle Tools mit Unterrouten.  Hängt ab von: <a class="spec" href="spec-10-tests.html"><code>10-tests.md</code></a> (Harnisch, Fakes, Schema), <a class="spec" href="spec-09a-ausnahmen.html"><code>09a-ausnahmen.md</code></a>, <a class="spec" href="spec-08-web-und-plattform.html#5-plattformadapter"><code>08-web-und-plattform.md §5</a></code> (Adapter).</p>
+<h2 id="1-aufbau-und-regeln">1. Aufbau und Regeln</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TSR-1</td>
+<td>Jede Rezeptfunktion <code>recipe&lt;Code&gt;(...)</code> liegt in <code>test/harness/recipes/&lt;code&gt;.dart</code> und wird aus der Testdatei des Tools aufgerufen, nach <code>toolGuiSuite</code> oder <code>familyGuiSuite</code>.</td>
+</tr>
+<tr>
+<td>TSR-2</td>
+<td>Ein Rezept nutzt nur Fakes aus <code>test/adapters/</code> (<a class="spec" href="spec-10-tests.html#47-fakes-der-adapter"><code>10-tests.md §4.7</a></code>) und liest keine echte Datei außer <code>fixtureBytes</code>.</td>
+</tr>
+<tr>
+<td>TSR-3</td>
+<td>Die Spalte <code>web</code> der CSV bestimmt den Webanteil: <code>run</code> läuft in Chrome; <code>partial</code> läuft mit eingebetteten Fixtures und trägt sonst <code>skipOn: {TestPlatform.web}</code>; <code>skip-partial</code> läuft in Chrome nur auf Datenebene.</td>
+</tr>
+<tr>
+<td>TSR-4</td>
+<td>Die Spalten <code>canvas</code> und <code>golden</code> bestimmen die Prüfart (§2). Eine Zeichnung wird nie über ein Golden geprüft, wenn ein Datenmodell oder ein Pixel-Test sie belegt.</td>
+</tr>
+<tr>
+<td>TSR-5</td>
+<td>Tools mit Beleg-Stufe B in <a class="spec" href="spec-09a-ausnahmen.html"><code>09a-ausnahmen.md</code></a> (Quelle nicht gelesen) lesen vor dem ersten Rezepttest ihren Quellcode (OFFEN W3). Der Test verändert das Rezept nicht, er meldet Abweichungen als Befund.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-wann-daten-canvas-golden">2. Wann Daten, Canvas, Golden</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fall</th>
+<th>Mittel</th>
+<th>Rezepte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zeichnung entsteht aus einem Datenmodell (<code>logic/</code> liefert Segmente, Striche, Punkte)</td>
+<td>Datenmodell prüfen (Zeichenbefehle: Segment-IDs, Linien, Farben); der Painter baut nur ohne Fehler</td>
+<td><code>P1</code></td>
+</tr>
+<tr>
+<td>Der Painter setzt Pixel selbst</td>
+<td><code>paints</code>-Matcher von <code>flutter_test</code> auf dem <code>RenderCustomPaint</code>; alternativ <code>PictureRecorder</code> mit Pixelproben an drei bis fünf Stellen (<code>tester.runAsync</code>)</td>
+<td><code>P1</code>, <code>P2</code></td>
+</tr>
+<tr>
+<td>Berührung auf Zelle (<code>GcwPixelGrid</code>, <code>GcwBoardEditor</code>, Segmenteingabe)</td>
+<td><code>tester.tapAt</code> und Modellwert prüfen; Punkt aus <code>tester.getRect</code> und Zellmaß</td>
+<td><code>P2</code></td>
+</tr>
+<tr>
+<td>Bildausgabe aus Bytes (Farbkorrektur, Stegano, QR)</td>
+<td>Bytes mit dem <code>image</code>-Paket dekodieren, Größe und Pixel prüfen</td>
+<td><code>F1</code>, <code>F2</code>, <code>X10</code></td>
+</tr>
+<tr>
+<td>Seite als Designreferenz</td>
+<td>Golden, nur für Tools mit <code>golden: yes</code> (heute <code>braille</code>, <code>segmentdisplay_7segments</code>, <code>telegraph_chappe</code>, <code>mayanumbers</code>, <code>sudokusolver</code>, <code>punchtape</code>)</td>
+<td><code>P1</code>, <code>P2</code></td>
+</tr>
+<tr>
+<td>Karte</td>
+<td>kein Golden; Daten und <code>FakeMapAdapter</code></td>
+<td><code>M1</code></td>
+</tr>
+<tr>
+<td>Audio</td>
+<td>Daten (Länge, Hüllkurve) und Adapter-Aufrufe</td>
+<td><a class="spec dec" href="spec-ai-entscheidungen.html#a1"><code>A1</code></a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-rezepte">3. Rezepte</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Prüfungen zusätzlich zur Suite</th>
+<th>Fakes</th>
+<th>Web</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>P1</code> Zeichnung aus Daten</td>
+<td>Datenmodell der Zeichnung für drei Eingaben (leer, Normalfall, Grenzfall); <code>GcwPainterView</code> baut bei 360 dp und Faktor 3.0 ohne Überlauf; Zoom ± ändert die Größe; PNG-Export ruft <code>FileAdapter.save</code> mit PNG-Signatur <code>89 50 4E 47</code></td>
+<td><code>FileAdapter</code></td>
+<td>läuft</td>
+</tr>
+<tr>
+<td><code>P2</code> Brett oder Raster mit Berührung</td>
+<td>Tippen auf eine Zelle (Hit-Test) setzt den Modellwert; Löser über <code>ManualJobRunner</code>: Lösung, "keine Lösung", Abbruch; <code>GcwPager</code> bei mehreren Lösungen; Brett mit Zellen ≥ 48 dp bei <code>compact</code>, sonst Zoom oder Scroll (<a class="spec" href="spec-04-ui-kit.html"><code>04-ui-kit.md</code></a>)</td>
+<td><code>ToolJobController</code></td>
+<td>läuft</td>
+</tr>
+<tr>
+<td><code>F1</code> Datei ohne Job</td>
+<td>Datei wählen (<code>queueFixture</code>) und Ausgabe prüfen; Datei abwählen; <code>AppIoException</code> aus <code>pick</code> zeigt Snackbar; Export schreibt in <code>saved</code> (Name, Bytes); ohne <code>Capability.fileSystem</code> Hinweis statt Inhalt</td>
+<td><code>FileAdapter</code></td>
+<td>teils</td>
+</tr>
+<tr>
+<td><code>F2</code> Datei mit Job</td>
+<td>wie <code>F1</code>; zusätzlich Fortschritt sichtbar (<code>ManualJobRunner</code>), Abbruch ergibt <code>JobIdle</code>, Zeitlimit ergibt Fehlerkarte</td>
+<td><code>FileAdapter</code>, <code>ToolJobController</code></td>
+<td>teils</td>
+</tr>
+<tr>
+<td><a class="spec dec" href="spec-ai-entscheidungen.html#a1"><code>A1</code></a> Audio</td>
+<td>Wiedergabe: <code>played</code> hat die richtige Länge; <code>autoplayBlocked</code> zeigt "Tippen zum Abspielen" ohne Fehler; ohne <code>audioOutput</code> ist der Knopf aus und erklärt</td>
+<td><code>AudioAdapter</code>, <code>FileAdapter</code></td>
+<td>teils</td>
+</tr>
+<tr>
+<td><code>J1</code> Löser als Job</td>
+<td>Fortschritt, Abbruch und Zeitlimit mit kleiner Eingabe; ein zählender <code>JobSink</code> weist <code>checkpoint()</code> in den Schleifen nach (<a class="spec req" href="spec-07-fehler.html#err-86">ERR-86</a>)</td>
+<td><code>ToolJobController</code></td>
+<td>läuft</td>
+</tr>
+<tr>
+<td><code>M1</code> Karte</td>
+<td>§4</td>
+<td><code>MapAdapter</code>, <code>LocationAdapter</code>, <code>FileAdapter</code>, <code>ShareAdapter</code></td>
+<td>teils</td>
+</tr>
+<tr>
+<td><code>M2</code> Multi-Decoder</td>
+<td>§6</td>
+<td><code>ToolJobController</code></td>
+<td>läuft</td>
+</tr>
+<tr>
+<td><code>X1</code> Formelrechner</td>
+<td>§5</td>
+<td><code>FileAdapter</code>, <code>ShareAdapter</code>, <code>UrlAdapter</code></td>
+<td>läuft</td>
+</tr>
+<tr>
+<td><code>X2</code> GCWizard-Script</td>
+<td>§7</td>
+<td><code>ToolJobController</code>, <code>AudioAdapter</code>, <code>FileAdapter</code></td>
+<td>teils</td>
+</tr>
+<tr>
+<td><code>X3</code> Wherigo</td>
+<td>§8</td>
+<td><code>ToolJobController</code>, <code>FileAdapter</code>, <code>AudioAdapter</code>, <code>MapAdapter</code></td>
+<td>teils</td>
+</tr>
+<tr>
+<td><code>X4</code> Referenztabelle ohne Eingabe</td>
+<td><code>cases</code> ist leer; die Suite prüft nur Matrix, A11y und Dispose; die Tabelle hat eine Kopfzeile mit <code>Semantics(header)</code></td>
+<td>–</td>
+<td>läuft</td>
+</tr>
+<tr>
+<td><code>X5</code> App-Seite</td>
+<td>Seitentest <code>test/app/pages/&lt;id&gt;_page_test.dart</code>: baut in der Worst-Case-Zelle; <code>settings_general</code>: Schriftstufe, Sprache, Theme ändern wirkt sofort; <code>settings_saverestore</code>: Sichern und Laden über <code>FileAdapter</code> im Rundlauf (<a class="spec req" href="spec-06-zustand.html#st-207">ST-207</a> bis <a class="spec req" href="spec-06-zustand.html#st-232">ST-232</a>); <code>licenses</code>: Liste und Detailroute; <code>mainmenu_changelog</code>: Aufklappen; <code>mainmenu_about</code>: Links erscheinen in <code>FakeUrlAdapter.opened</code>; <code>clipboard_editor</code>: Bearbeiten, Speichern, Abbrechen, Löschen (<a class="spec req" href="spec-05-app-rahmen.html#app-175">APP-175</a>)</td>
+<td><code>FileAdapter</code>, <code>UrlAdapter</code></td>
+<td>läuft</td>
+</tr>
+<tr>
+<td><code>X7</code> Symboltabelle mit Hooks</td>
+<td><code>afterDecode</code> und <code>beforeEncode</code> im Rundlauf, <code>alwaysIgnoreUnknown</code> wirkt (Fall mit unbekanntem Zeichen)</td>
+<td>–</td>
+<td>läuft</td>
+</tr>
+<tr>
+<td><code>X8</code> Galerie mit Mehrfachauswahl</td>
+<td>alle oder keine auswählen; Warndialog ab der festgelegten Zahl von Auswahlen; "Auswählen und weiter" öffnet die Beispielansicht mit höchstens fünf parallelen Ladevorgängen (Zähler im Test)</td>
+<td>–</td>
+<td>läuft</td>
+</tr>
+<tr>
+<td><code>X9</code> Symbolersetzer</td>
+<td>drei Seiten (Haupt, Handeinstellung, Setzen) als Routen; Bildpipeline mit Fixture ≤ 64×64; automatische Suche als Job mit Abbruch; die Auswahl zeigt nur Symboltabellen</td>
+<td><code>FileAdapter</code>, <code>ToolJobController</code></td>
+<td>teils</td>
+</tr>
+<tr>
+<td><code>X10</code> Farbkorrektur</td>
+<td><code>CustomBody</code> mit drei Fällen (ohne Bild nur der Laden-Knopf, mit Bild Vorschau und Regler, Zurücksetzen stellt die Standardwerte her; Bild per <code>ModelStep</code>, <code>variants: kUiOnly</code>); <code>matrixCheck</code> lädt vor der Überlaufprüfung das Bild, <code>disposables</code> nennt den Bild-Notifier; Regler-Entprellung mit <code>FakeClock</code> (eine Berechnung je Geste); Vorschau in <code>compact</code> höchstens 40 % der Höhe; Ersatz für den Tastaturtest (<a class="spec req" href="spec-10-tests.html#tst-77">TST-77</a>)</td>
+<td><code>FileAdapter</code>, <code>ToolJobController</code></td>
+<td>teils</td>
+</tr>
+<tr>
+<td><code>X11</code> WASD</td>
+<td>acht Eigentasten als <code>Wrap</code> bei 360 dp und Faktor 3.0 ohne Überlauf; <code>GcwKeyPad</code>-Tasten ≥ 48 dp; Dekodieren aus Bild und Text; PNG-Export</td>
+<td><code>FileAdapter</code></td>
+<td>läuft</td>
+</tr>
+<tr>
+<td><code>R1</code> Detailrouten</td>
+<td>je Unterroute <code>/tool/&lt;id&gt;/&lt;unter&gt;</code>: baut als Deep Link (<code>pumpApp(location:)</code>); Rücksprung erhält Eingabe und Modell (<code>modelsCreated == 1</code>); Übergabe an ein anderes Tool über <code>extra</code>: Zieltool zeigt den Wert, <code>extra</code> steht nicht in der Adresse und fehlt nach Neuladen; persistenter Zustand überlebt den Neustart (<code>randomizer_lists</code>)</td>
+<td>–</td>
+<td>läuft</td>
+</tr>
+<tr>
+<td><a class="spec dec" href="spec-ai-offen.html#s1"><code>S1</code></a> Familienmitglied mit Abweichung</td>
+<td>gehört zur Familie (<code>familyGuiSuite</code>); ein Fall zeigt, dass die Abweichung (z. B. Autokey-Flag) einen anderen Text als der Standard erzeugt</td>
+<td>–</td>
+<td>läuft</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TSR-6</td>
+<td>Die Tabelle gilt für alle Tools, deren Zeile in <code>exception_test_recipes.csv</code> den Code trägt. Tools aus <a class="spec" href="spec-09a-ausnahmen.html"><code>09a-ausnahmen.md</code></a>, die dort nicht stehen, werden in die CSV ergänzt (<a class="spec" href="spec-10-tests.html"><code>10-tests.md</code></a> <a class="spec req" href="spec-10-tests.html#tst-146">TST-146</a>).</td>
+</tr>
+<tr>
+<td>TSR-7</td>
+<td>Mitglieder einer Familie, die zugleich Ausnahme sind (Painter der Familie <code>segmentdisplay_output</code>, <code>autokey</code>), laufen in <code>familyGuiSuite</code> und im Rezept.</td>
+</tr>
+<tr>
+<td>TSR-8</td>
+<td><code>hexstring2file</code> (zusätzlich <code>AudioAdapter</code>) und <code>piet</code> (Eingabedialog zur Laufzeit) ergänzen den Fake beziehungsweise einen Dialogtest in der eigenen Datei zu <code>F1</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-m1-karte-coords_openmap">4. <code>M1</code> Karte (<code>coords_openmap</code>)</h2>
+<p>Geprüft werden das Modell der Karte (<code>MapRequest</code>, Punkte, Linien, Import und Export) und die Oberfläche um die Karte, nicht <code>flutter_map</code>. Kein Golden, kein Test der Kachelschicht. Ein Mapbox-Token (<a class="spec dec" href="spec-ai-entscheidungen.html#d5">D5</a>) steht nie im Test.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TSR-9</td>
+<td>Die Karte baut in <code>compact</code>, <code>medium</code> und <code>expanded</code>: <code>fake_map</code> ist gefüllt, schwebende Knöpfe ≥ 48 dp, kein <code>Scrollable</code> über der Karte, Quellenangabe (OSM, verlinkt) sichtbar.</td>
+</tr>
+<tr id="tsr-10">
+<td>TSR-10</td>
+<td>Ein <code>MapRequest</code> aus einem anderen Tool (Route mit <code>extra</code>) erscheint im Controller; mit <code>editable == false</code> legt ein Langdruck keinen Punkt an.</td>
+</tr>
+<tr id="tsr-11">
+<td>TSR-11</td>
+<td>Langdruck im editierbaren Modus (<code>FakeMapAdapter.longPress</code>) legt einen Punkt an und öffnet den Punkt-Editor als Sheet (<code>compact</code>) oder Panel (<code>medium</code>). Der Editor nutzt <code>GcwCoordinateInput</code>; Kopieren schreibt <code>FakeClipboardAdapter.lastText</code>.</td>
+</tr>
+<tr id="tsr-12">
+<td>TSR-12</td>
+<td>Einfügen aus der Zwischenablage (<code>toRead</code>: GPX, KML, JSON, Koordinate, Link mit <code>content</code>) ergibt die erwartete Zahl Punkte; Datei laden und speichern über <code>FileAdapter</code> (GPX, KML, KMZ, JSON, GeoJSON, ZIP).</td>
+</tr>
+<tr id="tsr-13">
+<td>TSR-13</td>
+<td>Eigene Position (<code>FakeLocationAdapter</code>): Punkt erscheint; <code>IoKind.permission</code> zeigt einen Hinweis; ohne <code>Capability.geolocation</code> fehlt der Knopf.</td>
+</tr>
+<tr id="tsr-14">
+<td>TSR-14</td>
+<td>Ansichten (<code>data.coords_openmap.views</code>) laufen im Rundlauf über <code>ToolDataRepository</code> auf <code>MemoryKeyValueStore</code> mit Größenprüfung. Ein Link mit <code>content</code> öffnet nur lesend. Das Mausrad ändert die Zoomstufe um 0,2. Alle Einträge des <code>GcwMenuButton</code> sind vorhanden und ≥ 48 dp.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-x1-formelrechner-formulasolver">5. <code>X1</code> Formelrechner (<code>formulasolver</code>)</h2>
+<p>Drei Routen: <code>/tool/formulasolver</code>, <code>/tool/formulasolver/g/:groupId</code>, <code>/tool/formulasolver/g/:groupId/values</code>. Jede Ebene wird einzeln mit <code>pumpApp(location: …)</code> und einer vorbereiteten Gruppe im <code>ToolDataRepository</code> (Seed des <code>MemoryKeyValueStore</code>) gepumpt.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="tsr-15">
+<td>TSR-15</td>
+<td>Gruppen: Anlegen, Umbenennen (inline), Löschen mit Bestätigung <code>showGcwConfirm</code>, Export als Text und QR (QR nur bis zur Grenze <code>MAX_QR_TEXT_LENGTH_FOR_EXPORT</code>), JSON einfügen (Import).</td>
+</tr>
+<tr id="tsr-16">
+<td>TSR-16</td>
+<td>Formeln: Hinzufügen; Ergebnis OK oder Fehlersymbol; Mehrfachergebnis einklappbar; Farbschalter; Menü (Bearbeiten, Ändern/Ersetzen, Benennen, Löschen, Kopieren, DMM-Nullen, "auf Karte" erzeugt <code>MapRequest</code>); Tabellenspalten bei Faktor 3.0 ohne Überlauf.</td>
+</tr>
+<tr id="tsr-17">
+<td>TSR-17</td>
+<td>Werte: Hinzufügen mit dem nächsten freien Buchstaben; Typ fest oder interpoliert; Prüfdialoge (Schlüssel ohne Buchstaben, Wert mit Buchstaben ohne Anführungszeichen, beide Anführungszeichen, ungültiger Bereich).</td>
+</tr>
+<tr id="tsr-18">
+<td>TSR-18</td>
+<td>Ein Link mit <code>input</code> (JSON der Gruppe) öffnet Ebene 2 mit der importierten Gruppe. Der <code>snapshot</code> des Tools enthält nur die aktuelle Ebene, nicht die Gruppen (diese liegen im <code>ToolDataRepository</code>).</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-m2-multi-decoder-multidecoder">6. <code>M2</code> Multi-Decoder (<code>multidecoder</code>)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="tsr-19">
+<td>TSR-19</td>
+<td>Adapter-Vertrag (Daten): Für jede Zeile von <code>tools/multidecoder_adapters.csv</code> ist <code>adapterId</code> einmalig, <code>toolId</code> existiert in der Registry (bei mehreren Kandidaten steht die Entscheidung in einer Ausnahmeliste im Test), <code>decode('Hello', key: '', options: defaults)</code> wirft nicht und liefert einen Wert, jede Option ist ein <code>ToolField</code> mit eindeutiger ID.</td>
+</tr>
+<tr id="tsr-20">
+<td>TSR-20</td>
+<td>Abbildung alt → neu: <code>convertLegacy</code> (<a class="spec req" href="spec-06-zustand.html#st-155">ST-155</a> bis <a class="spec req" href="spec-06-zustand.html#st-205">ST-205</a>) bildet bekannte <code>decoderFunctionName</code> auf <code>adapter_id</code> ab, unbekannte werden verworfen und gezählt.</td>
+</tr>
+<tr id="tsr-21">
+<td>TSR-21</td>
+<td>Hauptseite: Eingabe <code>input</code> und <code>key</code> ergeben je konfiguriertem Adapter eine Ergebniskarte; ein Adapter, der <code>AppException</code> wirft, zeigt eine Hinweiszeile in seiner Karte, die anderen Karten bleiben.</td>
+</tr>
+<tr id="tsr-22">
+<td>TSR-22</td>
+<td>Konfiguration <code>/tool/multidecoder/config</code>: Verfahren hinzufügen ("n-mal verwendet"), Reihenfolge ändern (<code>tester.drag</code> auf den Griff), bearbeiten (Optionen als Felder), entfernen, "Zurücksetzen" mit Bestätigung; der Standardsatz kommt aus der Datenliste. Die Konfiguration überlebt den Neustart (<code>ToolDataRepository</code>). Link mit <code>input</code> und Alias <code>multitool</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="7-x2-gcwizard-script-gcwizard_script">7. <code>X2</code> GCWizard-Script (<code>gcwizard_script</code>)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="tsr-23">
+<td>TSR-23</td>
+<td>Der Interpreter ist wiederaufnehmbar. Ein Programm im Feld <code>program</code> startet als <code>GcwTask</code> mit Abbruch; <code>PRINT</code> erscheint in der Ausgabe; <code>INPUT</code> öffnet das Eingabe-Sheet und setzt den Lauf fort; <code>OPENFILE</code> nutzt <code>FakeFileAdapter.queueFixture</code>; <code>SAVEFILE</code> schreibt in <code>saved</code>; <code>BEEP</code> erscheint in <code>FakeAudioAdapter.played</code>; Grafikbefehle ergeben eine Liste von Zeichenbefehlen (kein Pixelvergleich).</td>
+</tr>
+<tr id="tsr-24">
+<td>TSR-24</td>
+<td><code>PopScope</code> fragt nur bei ungespeichertem Code: Zurück ohne Änderung zeigt keinen Dialog, nach Änderung einen; "Speichern" ruft <code>FileAdapter.save</code>.</td>
+</tr>
+<tr id="tsr-25">
+<td>TSR-25</td>
+<td>Im Web pausiert der Lauf nach der festgelegten Zeitscheibe (mit <code>FakeClock</code> getestet); <code>SLEEP</code> blockiert nicht. Dateien mit <code>dart:io</code> laufen nur in der VM (<code>skipOn: {web}</code>).</td>
+</tr>
+<tr id="tsr-26">
+<td>TSR-26</td>
+<td>Hilfe: <code>/tool/gcwizard_script/help</code> zeigt alle Links; Tippen erscheint in <code>FakeUrlAdapter.opened</code>. Logiktests des Bestands bleiben unverändert.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-x3-wherigo-wherigo">8. <code>X3</code> Wherigo (<code>wherigo</code>)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="tsr-27">
+<td>TSR-27</td>
+<td>Zustandsmaschine <code>leer → Datei → Prüfung → Task → bereit oder Fehler</code>: <code>GcwFileInput(types: [gwc])</code>; ungültige Cartridge zeigt einen Hinweis ohne Task; gültige Cartridge startet <code>GcwTask</code> (Fortschritt, Abbruch) und danach die Ansichtsauswahl.</td>
+</tr>
+<tr id="tsr-28">
+<td>TSR-28</td>
+<td>Je Ansicht (Benutzer- und Expertenansichten) baut die Seite in der Worst-Case-Zelle; <code>GcwPager</code> zeigt Index und Anzahl. Umschalten von einer Expertenansicht in den Benutzermodus fällt auf <code>header</code> zurück.</td>
+</tr>
+<tr id="tsr-29">
+<td>TSR-29</td>
+<td><code>PopScope</code> fragt nur bei geladener Datei. Export (LUA-Bytecode, Quelltext, TXT, ZIP) erscheint in <code>FakeFileAdapter.saved</code>. Karte erzeugt <code>MapRequest</code> mit Zonenlinien (nur lesend). Die Hexviewer-Route erhält die Bytes.</td>
+</tr>
+<tr id="tsr-30">
+<td>TSR-30</td>
+<td>Die Ansichten werden mit <code>ModelStep</code> und einem vorab geparsten Modell gespeist; der Parser hat eigene Logiktests. Ein Test lädt zwei Cartridges nacheinander und weist nach, dass kein Zustand durchsickert. Fixtures über 100 KB tragen <code>skipOn: {web}</code>.</td>
+</tr>
+<tr id="tsr-31">
+<td>TSR-31</td>
+<td>Eine kleine echte <code>.gwc</code> liegt unter <code>test/fixtures/wherigo/</code>; im Web läuft nur die Datenebene mit eingebetteter Mini-Cartridge.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-abnahme">9. Abnahme</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Prüfung</th>
+<th>Nachweis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jede Zeile mit Rezeptcode in <code>exception_test_recipes.csv</code> und <a class="spec" href="spec-09a-ausnahmen.html"><code>09a-ausnahmen.md</code></a> hat einen Aufruf <code>recipe&lt;Code&gt;</code> in der Testdatei des Tools</td>
+<td>T-TL-8</td>
+</tr>
+<tr>
+<td>Jedes Rezept dieses Kapitels hat eine Rezeptfunktion in <code>test/harness/recipes/</code> und mindestens ein Tool, das sie aufruft</td>
+<td>T-TL-9</td>
+</tr>
+<tr>
+<td><code>clipboard_editor</code>, die Tools mit Unterrouten und die Tools mit Beleg-Stufe B sind in der CSV ergänzt</td>
+<td>T-TL-8</td>
+</tr>
+<tr>
+<td>Rezepte nutzen nur Fakes aus <code>test/adapters/</code>; ein nicht gefakter Adapter wirft</td>
+<td><a class="spec req" href="spec-08-web-und-plattform.html#web-a11">WEB-A11</a></td>
+</tr>
+</tbody>
+</table></div>
+    <nav class="pager" aria-label="Seitenfolge"><a class="prev" href="spec-10-tests.html" rel="prev"><small>Zurück</small><span>Tests</span></a><a class="next" href="spec-ai-entscheidungen.html" rel="next"><small>Weiter</small><span>ai/ Entscheidungen (verbindlich)</span></a></nav>
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="assets/handbuch.js"></script>
+</body>
+</html>

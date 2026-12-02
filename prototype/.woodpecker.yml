@@ -1,0 +1,41 @@
+# Build-Pipeline des Prototyps (ADR-0023, CI-001–024).
+#
+# Warum diese Datei? Sie belegt, dass der Neubau ohne Handarbeit prüfbar ist:
+# Generatorlauf, Format, Analyse, Tests, Web-Build und Server-Binary laufen
+# bei jedem Push automatisch. Der Runner ist als Woodpecker angenommen (A-21);
+# die Stages selbst sind unabhängig vom CI-System.
+when:
+  - event: [push, pull_request]
+
+steps:
+  - name: verify
+    # Flutter-Image mit Dart 3.14; Tag noch unverifiziert (F14).
+    image: ghcr.io/cirruslabs/flutter:3.50.0
+    commands:
+      - flutter pub get --enforce-lockfile
+      # Generierte Dateien sind nicht eingecheckt (ADR-0040): im Build erzeugen.
+      - (cd packages/gcw_core && dart run tool/gen.dart)
+      # gen.dart schreibt bereits formatiert (dart format im Generator).
+      - dart format --set-exit-if-changed packages/gcw_core/lib packages/gcw_core/test packages/gcw_core/tool packages/gcw_server/lib packages/gcw_server/bin packages/gcw_server/test packages/gcw_app/lib packages/gcw_app/test
+      - flutter analyze
+      - dart test packages/gcw_core
+      - dart test packages/gcw_server
+      # Goldens/Isolate-Tests bewusst nicht im PR-Lauf.
+      - flutter test packages/gcw_app --exclude-tags golden,isolate
+
+  - name: android
+    image: ghcr.io/cirruslabs/flutter:3.50.0
+    commands:
+      - flutter pub get --enforce-lockfile
+      - (cd packages/gcw_app && flutter build apk --debug --flavor normal)
+    depends_on: [verify]
+
+  - name: build
+    image: ghcr.io/cirruslabs/flutter:3.50.0
+    commands:
+      - flutter pub get --enforce-lockfile
+      # Web als JS-Build (Code-Splitting, S-3); Wasm optional.
+      - (cd packages/gcw_app && flutter build web)
+      # Server ohne Flutter-Laufzeit; `dart compile exe` nutzt das Dart-SDK.
+      - dart compile exe packages/gcw_server/bin/server.dart -o build/server.exe
+    depends_on: [verify]

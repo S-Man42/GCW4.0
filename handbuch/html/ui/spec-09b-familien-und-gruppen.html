@@ -1,0 +1,1318 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09b · Familien und Auswahlgruppen · GC Wizard Handbuch</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="assets/handbuch.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="index.html">GC Wizard Handbuch</a>
+  <a class="proto" href="https://s-man42.de/gcwizard/ui/prototyp/gcw-paper-prototype.html" target="_blank" rel="noopener">Prototyp (führend) <span aria-hidden="true">↗</span></a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <p class="nav-switch"><a href="index.html">← Handbuch</a></p><p class="nav-title">Spezifikation (Anforderungen)</p><ul class="pages"><li><a href="spec-readme.html">GC Wizard – Spezifikation der Neuentwicklung</a></li><li><a href="spec-01-architektur.html">Architektur</a></li><li><a href="spec-02-theme-schrift-sprache.html">Theme, Schrift, Sprache</a></li><li><a href="spec-03-framework.html">Framework: der Vertrag für Tools</a></li><li><a href="spec-04-ui-kit.html">UI-Kit (lib/uikit/)</a></li><li><a href="spec-04a-ui-kit-abloese.html">04a · UI-Kit: Ablöse der Altklassen</a></li><li><a href="spec-05-app-rahmen.html">App-Rahmen</a></li><li><a href="spec-06-zustand.html">Zustand, Verlauf und Speicher</a></li><li><a href="spec-07-fehler.html">Fehlerbehandlung</a></li><li><a href="spec-08-web-und-plattform.html">Web und Plattform</a></li><li><a href="spec-09-tools.html">Tools</a></li><li><a href="spec-09a-ausnahmen.html">09a · Ausnahme-Tools</a></li><li class="current"><a href="spec-09b-familien-und-gruppen.html" aria-current="page">09b · Familien und Auswahlgruppen</a><ul class="subtoc" aria-label="Auf dieser Seite"><li class="l2"><a href="#1-regeln">1. Regeln</a></li><li class="l2"><a href="#2-familien-25">2. Familien (25)</a></li><li class="l3"><a href="#21-mitglieder-je-familie">2.1 Mitglieder je Familie</a></li><li class="l2"><a href="#3-auswahlgruppen-118">3. Auswahlgruppen (118)</a></li><li class="l2"><a href="#4-abnahme">4. Abnahme</a></li></ul></li><li><a href="spec-10-tests.html">Tests</a></li><li><a href="spec-10a-test-rezepte.html">10a · Testrezepte für Ausnahme-Tools</a></li><li><a href="spec-ai-entscheidungen.html">ai/ Entscheidungen (verbindlich)</a></li><li><a href="spec-ai-offen.html">ai/ Offene Punkte und Spike</a></li><li><a href="spec-ai-arbeitsregeln.html">ai/ Arbeitsregeln für AI-Agenten</a></li><li><a href="spec-ai-kapitelvorlage.html">ai/ Vorlage für Kapitel der Spezifikation</a></li><li><a href="spec-ai-daten-und-skripte.html">ai/ Daten und Skripte</a></li></ul>
+  </nav>
+  <main id="inhalt" class="content">
+    
+    <h1 id="09b-familien-und-auswahlgruppen">09b · Familien und Auswahlgruppen</h1>
+<p>Dieses Kapitel listet alle Familien und alle Auswahlgruppen mit ihren Mitgliedern. Die Listen sind aus <code>tools/family_members.csv</code>, <code>tools/group_members.csv</code> und <code>tools/id_map.csv</code> erzeugt. Gilt für: die Generatoren für <code>families.g.dart</code> und <code>selection_groups.g.dart</code>. Hängt ab von: <a class="spec" href="spec-03-framework.html#7-toolfamily-selectiongroup-symboltabledefinition"><code>03-framework.md</code> §7</a> (<code>ToolFamily</code>, <code>SelectionGroup</code>), <a class="spec" href="spec-09-tools.html#3-auswahlgruppen"><code>09-tools.md</code> §3</a> und §5.</p>
+<h2 id="1-regeln">1. Regeln</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="tl-b1">
+<td>TL-B1</td>
+<td>Es gibt 25 Familien mit zusammen 375 Mitgliedern (<code>tools/family_members.csv</code>). Jedes Mitglied ist ein Tool mit eigener ID, eigenen Texten und eigenen Aliasen (<a class="spec req" href="spec-03-framework.html#fw-94">FW-94</a>).</td>
+</tr>
+<tr id="tl-b2">
+<td>TL-B2</td>
+<td>Eine Familie hat <strong>eine</strong> View und <strong>ein</strong> Modell; die Mitglieder unterscheiden sich nur durch <code>params</code> (<a class="spec req" href="spec-03-framework.html#fw-93">FW-93</a> bis <a class="spec req" href="spec-03-framework.html#fw-97">FW-97</a>). Die Tabelle in §2 nennt je Familie den Basis-Widget-Typ der Altapp und die variierenden Parameter.</td>
+</tr>
+<tr id="tl-b3">
+<td>TL-B3</td>
+<td>Der Generator <code>tool/gen_families.dart</code> schreibt <code>lib/tools/generated/families.g.dart</code> aus <code>tools/family_members.csv</code> und den Parameterwerten der Altkonstruktoren. Die Parameterwerte je Mitglied (Modus, Codebuch, Hash-Funktion, Obergrenze) liest er aus der Quelle des Mitglieds (<code>tool_inventory.csv</code>, Spalte <code>source_file</code>); die vollständige Wertetabelle ist offen (<a class="spec" href="spec-ai-offen.html"><code>ai/OFFEN.md</code></a> W2). Fehlt ein Wert, bricht der Generator ab.</td>
+</tr>
+<tr id="tl-b4">
+<td>TL-B4</td>
+<td>Mitglieder, die zugleich Ausnahmen sind (Spalte "davon Ausnahmen" in §2), bleiben Mitglied; ihre Abweichung steht als <code>body</code>-Parameter und ihre Zeile in <a class="spec" href="spec-09a-ausnahmen.html"><code>09a-ausnahmen.md</code></a> (<a class="spec req" href="spec-03-framework.html#fw-97">FW-97</a>).</td>
+</tr>
+<tr id="tl-b5">
+<td>TL-B5</td>
+<td>Je Familie läuft ein Test über alle Mitglieder: öffnen, Beispieleingabe, kein Überlauf (<a class="spec req" href="spec-03-framework.html#fw-98">FW-98</a>).</td>
+</tr>
+<tr id="tl-b6">
+<td>TL-B6</td>
+<td>Es gibt 118 Auswahlgruppen: 8 Kategorie-Seiten (<code>category_&lt;snake_case&gt;</code>) und 110 <code>SelectionGroup</code>s (<code>&lt;stamm&gt;_group</code>). Die Mitglieder stehen in <code>tools/group_members.csv</code>; ein Tool steht in mehreren Gruppen, wenn <code>also_in_groups</code> gesetzt ist (<a class="spec req" href="spec-03-framework.html#fw-101">FW-101</a>).</td>
+</tr>
+<tr id="tl-b7">
+<td>TL-B7</td>
+<td>Die beiden neuen Symboltabellen (<a class="spec dec" href="spec-ai-entscheidungen.html#d22">D22</a>) stehen mit <code>parent_group = category_symbol_tables</code> in <code>tools/id_map.csv</code>; <code>tools/group_members.csv</code> führt sie noch nicht. Der Generator <code>tool/gen_selection_groups.dart</code> liest die Mitglieder aus <code>id_map.csv</code> (<code>parent_group</code>, <code>also_in_groups</code>) und nutzt <code>group_members.csv</code> als Gegenprobe. Bis dahin gilt: <code>category_symbol_tables</code> hat 376 Mitglieder (374 aus <code>group_members.csv</code> plus 2 neu).</td>
+</tr>
+<tr id="tl-b8">
+<td>TL-B8</td>
+<td>Gruppen mit genau einem Mitglied (<a class="spec dec" href="spec-ai-entscheidungen.html#a10">A10</a>) sind in §3 mit "A10" markiert; die Eltern-Liste zeigt dort direkt das Mitglied.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-familien-25">2. Familien (25)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Familie</th>
+<th>Mitglieder</th>
+<th>davon Ausnahmen</th>
+<th>Kategorie</th>
+<th>Basis-Widget (Altapp)</th>
+<th>Variierende Parameter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alphabet_number_systems</code></td>
+<td>2</td>
+<td>0</td>
+<td>scienceAndTechnology</td>
+<td><code>AbstractAlphabetNumberSystem</code></td>
+<td>Zahlensystem (hebräisch, milesisch)</td>
+</tr>
+<tr>
+<td><code>base</code></td>
+<td>7</td>
+<td>0</td>
+<td>cryptography</td>
+<td><code>AbstractBase(encode, decode, searchMultimedia, apiSpecification)</code></td>
+<td>Kodier- und Dekodierfunktion, Mediensuche</td>
+</tr>
+<tr>
+<td><code>bcd</code></td>
+<td>16</td>
+<td>0</td>
+<td>cryptography</td>
+<td><code>AbstractBCD(type)</code></td>
+<td><code>BCDType</code> (original, Aiken, Glixon, Gray, 2-aus-5 …)</td>
+</tr>
+<tr>
+<td><code>checkdigits_calculate_digit</code></td>
+<td>8</td>
+<td>0</td>
+<td>scienceAndTechnology</td>
+<td><code>CheckDigitsCalculateCheckDigit(mode)</code></td>
+<td><code>CheckDigitsMode</code></td>
+</tr>
+<tr>
+<td><code>checkdigits_calculate_number</code></td>
+<td>8</td>
+<td>0</td>
+<td>scienceAndTechnology</td>
+<td><code>CheckDigitsCalculateMissingDigits(mode)</code></td>
+<td><code>CheckDigitsMode</code></td>
+</tr>
+<tr>
+<td><code>checkdigits_checknumber</code></td>
+<td>8</td>
+<td>0</td>
+<td>scienceAndTechnology</td>
+<td><code>CheckDigitsCheckNumber(mode)</code></td>
+<td><code>CheckDigitsMode</code> (creditcard, de_taxid, ean, euro, iban, imei, isbn, uic)</td>
+</tr>
+<tr>
+<td><code>countries</code></td>
+<td>5</td>
+<td>0</td>
+<td>scienceAndTechnology</td>
+<td><code>Countries(fields)</code></td>
+<td>Liste der <code>CountryProperties</code></td>
+</tr>
+<tr>
+<td><code>crosstotal_output</code></td>
+<td>7</td>
+<td>0</td>
+<td>cryptography, games, misc, scienceAndTechnology</td>
+<td><code>CrosstotalOutput(values, text, inputType, …)</code>, <code>CrosstotalSwitch</code></td>
+<td>Eingabetyp, Summen- oder Wortmodus</td>
+</tr>
+<tr>
+<td><code>distance_bearing</code></td>
+<td>2</td>
+<td>0</td>
+<td>coordinates</td>
+<td><code>DistanceBearing</code></td>
+<td>Berechnungsart (geodätisch, Loxodrome)</td>
+</tr>
+<tr>
+<td><code>epoch_time</code></td>
+<td>2</td>
+<td>0</td>
+<td>scienceAndTechnology</td>
+<td><code>EpochTime</code></td>
+<td>Epoche (Unix, Excel)</td>
+</tr>
+<tr>
+<td><code>gauss_weber_telegraph</code></td>
+<td>2</td>
+<td>0</td>
+<td>scienceAndTechnology</td>
+<td><code>GaussWeberTelegraph</code></td>
+<td>Codebuch (Schilling/Canstatt, Wheatstone/Cooke)</td>
+</tr>
+<tr>
+<td><code>hashes</code></td>
+<td>51</td>
+<td>0</td>
+<td>cryptography</td>
+<td><code>_DefaultHash(hashFunction, keyRequired)</code></td>
+<td>Hash-Funktion; HMAC-Varianten mit Schlüsselfeld <code>key</code> (<code>sensitive</code>)</td>
+</tr>
+<tr>
+<td><code>irrationalnumbers_decimalrange</code></td>
+<td>9</td>
+<td>0</td>
+<td>scienceAndTechnology</td>
+<td><code>IrrationalNumbersDecimalRange(irrationalNumber)</code></td>
+<td><code>IrrationalNumber</code></td>
+</tr>
+<tr>
+<td><code>irrationalnumbers_nthdecimal</code></td>
+<td>9</td>
+<td>0</td>
+<td>scienceAndTechnology</td>
+<td><code>IrrationalNumbersNthDecimal(irrationalNumber)</code></td>
+<td><code>IrrationalNumber</code> (e, pau, phi, pi, silberner Schnitt, sqrt2, sqrt3, sqrt5, tau)</td>
+</tr>
+<tr>
+<td><code>irrationalnumbers_search</code></td>
+<td>9</td>
+<td>0</td>
+<td>scienceAndTechnology</td>
+<td><code>IrrationalNumbersSearch(irrationalNumber)</code></td>
+<td><code>IrrationalNumber</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_check</code></td>
+<td>37</td>
+<td>0</td>
+<td>scienceAndTechnology</td>
+<td><code>NumberSequenceCheckNumber(mode, maxIndex)</code></td>
+<td><code>NumberSequencesMode</code>, <code>maxIndex</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_containsdigits</code></td>
+<td>37</td>
+<td>0</td>
+<td>scienceAndTechnology</td>
+<td><code>NumberSequenceContainsDigits(mode, maxIndex)</code></td>
+<td><code>NumberSequencesMode</code>, <code>maxIndex</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_digits</code></td>
+<td>37</td>
+<td>0</td>
+<td>scienceAndTechnology</td>
+<td><code>NumberSequenceDigits(mode, maxIndex)</code></td>
+<td><code>NumberSequencesMode</code>, <code>maxIndex</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_nth</code></td>
+<td>37</td>
+<td>0</td>
+<td>scienceAndTechnology</td>
+<td><code>NumberSequenceNthNumber(mode, maxIndex)</code></td>
+<td><code>NumberSequencesMode</code>, <code>maxIndex</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_range</code></td>
+<td>37</td>
+<td>0</td>
+<td>scienceAndTechnology</td>
+<td><code>NumberSequenceRange(mode, maxIndex)</code></td>
+<td><code>NumberSequencesMode</code>, <code>maxIndex</code></td>
+</tr>
+<tr>
+<td><code>rotation</code></td>
+<td>4</td>
+<td>0</td>
+<td>cryptography</td>
+<td><code>AbstractRotation(rotate)</code></td>
+<td>Rotationsfunktion (Rot5, Rot13, Rot18, Rot47)</td>
+</tr>
+<tr>
+<td><code>segmentdisplay_output</code></td>
+<td>23</td>
+<td>22</td>
+<td>cryptography, scienceAndTechnology</td>
+<td><code>SegmentDisplayOutput(segmentFunction, segments, upsideDownButton, …)</code>, <code>SegmentDisplay(type)</code></td>
+<td>Segmentfunktion, Zeichensatz, Abstand, Zoom (Painter je Mitglied)</td>
+</tr>
+<tr>
+<td><code>teletypewriter</code></td>
+<td>14</td>
+<td>0</td>
+<td>cryptography, scienceAndTechnology</td>
+<td><code>Teletypewriter(defaultCodebook, codebook)</code></td>
+<td>Standard-Codebuch, Codebuch-Map</td>
+</tr>
+<tr>
+<td><code>vigenere_variants</code></td>
+<td>2</td>
+<td>1</td>
+<td>cryptography</td>
+<td><code>Vigenere(autoKey)</code></td>
+<td>Flag <code>autoKey</code></td>
+</tr>
+<tr>
+<td><code>waypoint_projection</code></td>
+<td>2</td>
+<td>0</td>
+<td>coordinates</td>
+<td><code>WaypointProjection</code></td>
+<td>Berechnungsart (geodätisch, Loxodrome)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Summe: 375 Mitglieder, davon 23 Ausnahmen.</p>
+<p>Hinweise:</p>
+<ul>
+<li><code>numbersequence_*</code>: 37 Folgen in je 5 Tool-Arten (n-te Zahl, Bereich, Prüfen, Ziffern, enthält Ziffern). Die neue ID lautet <code>&lt;präfix&gt;_numbersequence_&lt;art&gt;</code> (z. B. <code>bell_numbersequence_nth</code>).</li>
+<li><code>irrationalnumbers_*</code>: neun Konstanten in drei Tool-Arten. Tau hat die eigene ID <code>tau_irrationalnumbers_decimalrange</code> (A15 für den Altlink).</li>
+<li><code>hashes</code>: Hash-Analyse-Tools (<code>hashes_overview</code>, <code>hashes_identification</code>, <code>hashes_hashbreaker</code>) sind keine Mitglieder, sondern normale STANDARD-Tools.</li>
+<li><code>segmentdisplay_output</code>: 22 von 23 Mitgliedern sind Ausnahmen (Painter, <a class="spec" href="spec-09a-ausnahmen.html#4-painter-und-raster-31"><code>09a-ausnahmen.md</code> §4</a>).</li>
+</ul>
+<h3 id="21-mitglieder-je-familie">2.1 Mitglieder je Familie</h3>
+<p>Die Mitglieder stehen in der Reihenfolge von <code>tools/family_members.csv</code>.</p>
+<p><strong><code>alphabet_number_systems</code></strong> (2): <code>hebrew_numbers</code>, <code>milesian_numbers</code></p>
+<p><strong><code>base</code></strong> (7): <code>base_base122</code>, <code>base_base16</code>, <code>base_base32</code>, <code>base_base58</code>, <code>base_base64</code>, <code>base_base85</code>, <code>base_base91</code></p>
+<p><strong><code>bcd</code></strong> (16): <code>bcd_1of10</code>, <code>bcd_2of5</code>, <code>bcd_2of5planet</code>, <code>bcd_2of5postnet</code>, <code>bcd_aiken</code>, <code>bcd_biquinary</code>, <code>bcd_glixon</code>, <code>bcd_gray</code>, <code>bcd_grayexcess</code>, <code>bcd_hamming</code>, <code>bcd_libawcraig</code>, <code>bcd_obrien</code>, <code>bcd_original</code>, <code>bcd_petherick</code>, <code>bcd_stibitz</code>, <code>bcd_tompkins</code></p>
+<p><strong><code>checkdigits_calculate_digit</code></strong> (8): <code>checkdigits_creditcard_calculate_digit</code>, <code>checkdigits_de_taxid_calculate_digit</code>, <code>checkdigits_ean_calculate_digit</code>, <code>checkdigits_euro_calculate_digit</code>, <code>checkdigits_iban_calculate_digit</code>, <code>checkdigits_imei_calculate_digit</code>, <code>checkdigits_isbn_calculate_digit</code>, <code>checkdigits_uic_calculate_digit</code></p>
+<p><strong><code>checkdigits_calculate_number</code></strong> (8): <code>checkdigits_creditcard_calculate_number</code>, <code>checkdigits_de_taxid_calculate_number</code>, <code>checkdigits_ean_calculate_number</code>, <code>checkdigits_euro_calculate_number</code>, <code>checkdigits_iban_calculate_number</code>, <code>checkdigits_imei_calculate_number</code>, <code>checkdigits_isbn_calculate_number</code>, <code>checkdigits_uic_calculate_number</code></p>
+<p><strong><code>checkdigits_checknumber</code></strong> (8): <code>checkdigits_creditcard_checknumber</code>, <code>checkdigits_de_taxid_checknumber</code>, <code>checkdigits_ean_checknumber</code>, <code>checkdigits_euro_checknumber</code>, <code>checkdigits_iban_checknumber</code>, <code>checkdigits_imei_checknumber</code>, <code>checkdigits_isbn_checknumber</code>, <code>checkdigits_uic_checknumber</code></p>
+<p><strong><code>countries</code></strong> (5): <code>countries_callingcode</code>, <code>countries_embassycodes_ger</code>, <code>countries_ioccode</code>, <code>countries_isocode</code>, <code>countries_vehiclecode</code></p>
+<p><strong><code>crosstotal_output</code></strong> (7): <code>alphabetvalues</code>, <code>crosssum_crosssum</code>, <code>divisor</code>, <code>randomizer_dice</code>, <code>randomizer_integer</code>, <code>randomizer_letter</code>, <code>scrabble</code></p>
+<p><strong><code>distance_bearing</code></strong> (2): <code>coords_distancebearing</code>, <code>coords_rhumbline_distancebearing</code></p>
+<p><strong><code>epoch_time</code></strong> (2): <code>excel_time</code>, <code>unix_time</code></p>
+<p><strong><code>gauss_weber_telegraph</code></strong> (2): <code>telegraph_schillingcanstatt</code>, <code>telegraph_wheatstonecooke_needle</code></p>
+<p><strong><code>hashes</code></strong> (51): <code>hashes_blake2b160</code>, <code>hashes_blake2b224</code>, <code>hashes_blake2b256</code>, <code>hashes_blake2b384</code>, <code>hashes_blake2b512</code>, <code>hashes_keccak128</code>, <code>hashes_keccak224</code>, <code>hashes_keccak256</code>, <code>hashes_keccak288</code>, <code>hashes_keccak384</code>, <code>hashes_keccak512</code>, <code>hashes_md2</code>, <code>hashes_md2hmac</code>, <code>hashes_md4</code>, <code>hashes_md4hmac</code>, <code>hashes_md5</code>, <code>hashes_md5hmac</code>, <code>hashes_ripemd128</code>, <code>hashes_ripemd128hmac</code>, <code>hashes_ripemd160</code>, <code>hashes_ripemd160hmac</code>, <code>hashes_ripemd256</code>, <code>hashes_ripemd256hmac</code>, <code>hashes_ripemd320</code>, <code>hashes_ripemd320hmac</code>, <code>hashes_sha1</code>, <code>hashes_sha1hmac</code>, <code>hashes_sha224</code>, <code>hashes_sha224hmac</code>, <code>hashes_sha256</code>, <code>hashes_sha256hmac</code>, <code>hashes_sha384</code>, <code>hashes_sha384hmac</code>, <code>hashes_sha3_224</code>, <code>hashes_sha3_224hmac</code>, <code>hashes_sha3_256</code>, <code>hashes_sha3_256hmac</code>, <code>hashes_sha3_384</code>, <code>hashes_sha3_384hmac</code>, <code>hashes_sha3_512</code>, <code>hashes_sha3_512hmac</code>, <code>hashes_sha512</code>, <code>hashes_sha512_224</code>, <code>hashes_sha512_224hmac</code>, <code>hashes_sha512_256</code>, <code>hashes_sha512_256hmac</code>, <code>hashes_sha512hmac</code>, <code>hashes_tiger192</code>, <code>hashes_tiger192hmac</code>, <code>hashes_whirlpool512</code>, <code>hashes_whirlpool512hmac</code></p>
+<p><strong><code>irrationalnumbers_decimalrange</code></strong> (9): <code>e_irrationalnumbers_decimalrange</code>, <code>pau_irrationalnumbers_decimalrange</code>, <code>phi_irrationalnumbers_decimalrange</code>, <code>pi_irrationalnumbers_decimalrange</code>, <code>silver_ration_irrationalnumbers_decimalrange</code>, <code>sqrt_2_irrationalnumbers_decimalrange</code>, <code>sqrt_3_irrationalnumbers_decimalrange</code>, <code>sqrt_5_irrationalnumbers_decimalrange</code>, <code>tau_irrationalnumbers_decimalrange</code></p>
+<p><strong><code>irrationalnumbers_nthdecimal</code></strong> (9): <code>e_irrationalnumbers_nthdecimal</code>, <code>pau_irrationalnumbers_nthdecimal</code>, <code>phi_irrationalnumbers_nthdecimal</code>, <code>pi_irrationalnumbers_nthdecimal</code>, <code>silver_ration_irrationalnumbers_nthdecimal</code>, <code>sqrt_2_irrationalnumbers_nthdecimal</code>, <code>sqrt_3_irrationalnumbers_nthdecimal</code>, <code>sqrt_5_irrationalnumbers_nthdecimal</code>, <code>tau_irrationalnumbers_nthdecimal</code></p>
+<p><strong><code>irrationalnumbers_search</code></strong> (9): <code>e_irrationalnumbers_search</code>, <code>pau_irrationalnumbers_search</code>, <code>phi_irrationalnumbers_search</code>, <code>pi_irrationalnumbers_search</code>, <code>silver_ration_irrationalnumbers_search</code>, <code>sqrt_2_irrationalnumbers_search</code>, <code>sqrt_3_irrationalnumbers_search</code>, <code>sqrt_5_irrationalnumbers_search</code>, <code>tau_irrationalnumbers_search</code></p>
+<p><strong><code>numbersequence_check</code></strong> (37): <code>bell_numbersequence_check</code>, <code>busy_beaver_numbersequence_check</code>, <code>carmichaelnumbers_numbersequence_check</code>, <code>catalan_numbersequence_check</code>, <code>factorial_numbersequence_check</code>, <code>fermat_numbersequence_check</code>, <code>fibonacci_numbersequence_check</code>, <code>happy_numbers_numbersequence_check</code>, <code>harshadnumbers_numbersequence_check</code>, <code>jacobsthal_lucas_numbersequence_check</code>, <code>jacobsthal_numbersequence_check</code>, <code>jacobsthal_oblong_numbersequence_check</code>, <code>lonelynumbers_numbersequence_check</code>, <code>lookandsay_numbersequence_check</code>, <code>lucas_numbersequence_check</code>, <code>lucky_numbers_numbersequence_check</code>, <code>lychrel_numbers_numbersequence_check</code>, <code>memorable_primes_indexes_numbersequence_check</code>, <code>memorable_primes_numbersequence_check</code>, <code>mersenne_exponents_numbersequence_check</code>, <code>mersenne_fermat_numbersequence_check</code>, <code>mersenne_numbersequence_check</code>, <code>mersenne_primes_numbersequence_check</code>, <code>palindromeprimes_numbersequence_check</code>, <code>pell_lucas_numbersequence_check</code>, <code>pell_numbersequence_check</code>, <code>perfect_numbers_numbersequence_check</code>, <code>permutable_primes_numbersequence_check</code>, <code>primes_numbersequence_check</code>, <code>pseudoperfect_numbers_numbersequence_check</code>, <code>recaman_numbersequence_check</code>, <code>sphenicnumbers_numbersequence_check</code>, <code>sublime_numbers_numbersequence_check</code>, <code>suitablenumbers_numbersequence_check</code>, <code>superperfect_numbers_numbersequence_check</code>, <code>taxicabnumbers_numbersequence_check</code>, <code>weird_numbers_numbersequence_check</code></p>
+<p><strong><code>numbersequence_containsdigits</code></strong> (37): <code>bell_numbersequence_containsdigits</code>, <code>busy_beaver_numbersequence_containsdigits</code>, <code>carmichaelnumbers_numbersequence_containsdigits</code>, <code>catalan_numbersequence_containsdigits</code>, <code>factorial_numbersequence_containsdigits</code>, <code>fermat_numbersequence_containsdigits</code>, <code>fibonacci_numbersequence_containsdigits</code>, <code>happy_numbers_numbersequence_containsdigits</code>, <code>harshadnumbers_numbersequence_containsdigits</code>, <code>jacobsthal_lucas_numbersequence_containsdigits</code>, <code>jacobsthal_numbersequence_containsdigits</code>, <code>jacobsthal_oblong_numbersequence_containsdigits</code>, <code>lonelynumbers_numbersequence_containsdigits</code>, <code>lookandsay_numbersequence_containsdigits</code>, <code>lucas_numbersequence_containsdigits</code>, <code>lucky_numbers_numbersequence_containsdigits</code>, <code>lychrel_numbers_numbersequence_containsdigits</code>, <code>memorable_primes_indexes_numbersequence_containsdigits</code>, <code>memorable_primes_numbersequence_containsdigits</code>, <code>mersenne_exponents_numbersequence_containsdigits</code>, <code>mersenne_fermat_numbersequence_containsdigits</code>, <code>mersenne_numbersequence_containsdigits</code>, <code>mersenne_primes_numbersequence_containsdigits</code>, <code>palindromeprimes_numbersequence_containsdigits</code>, <code>pell_lucas_numbersequence_containsdigits</code>, <code>pell_numbersequence_containsdigits</code>, <code>perfect_numbers_numbersequence_containsdigits</code>, <code>permutable_primes_numbersequence_containsdigits</code>, <code>primes_numbersequence_containsdigits</code>, <code>pseudoperfect_numbers_numbersequence_containsdigits</code>, <code>recaman_numbersequence_containsdigits</code>, <code>sphenicnumbers_numbersequence_containsdigits</code>, <code>sublime_numbers_numbersequence_containsdigits</code>, <code>suitablenumbers_numbersequence_containsdigits</code>, <code>superperfect_numbers_numbersequence_containsdigits</code>, <code>taxicabnumbers_numbersequence_containsdigits</code>, <code>weird_numbers_numbersequence_containsdigits</code></p>
+<p><strong><code>numbersequence_digits</code></strong> (37): <code>bell_numbersequence_digits</code>, <code>busy_beaver_numbersequence_digits</code>, <code>carmichaelnumbers_numbersequence_digits</code>, <code>catalan_numbersequence_digits</code>, <code>factorial_numbersequence_digits</code>, <code>fermat_numbersequence_digits</code>, <code>fibonacci_numbersequence_digits</code>, <code>happy_numbers_numbersequence_digits</code>, <code>harshadnumbers_numbersequence_digits</code>, <code>jacobsthal_lucas_numbersequence_digits</code>, <code>jacobsthal_numbersequence_digits</code>, <code>jacobsthal_oblong_numbersequence_digits</code>, <code>lonelynumbers_numbersequence_digits</code>, <code>lookandsay_numbersequence_digits</code>, <code>lucas_numbersequence_digits</code>, <code>lucky_numbers_numbersequence_digits</code>, <code>lychrel_numbers_numbersequence_digits</code>, <code>memorable_primes_indexes_numbersequence_digits</code>, <code>memorable_primes_numbersequence_digits</code>, <code>mersenne_exponents_numbersequence_digits</code>, <code>mersenne_fermat_numbersequence_digits</code>, <code>mersenne_numbersequence_digits</code>, <code>mersenne_primes_numbersequence_digits</code>, <code>palindromeprimes_numbersequence_digits</code>, <code>pell_lucas_numbersequence_digits</code>, <code>pell_numbersequence_digits</code>, <code>perfect_numbers_numbersequence_digits</code>, <code>permutable_primes_numbersequence_digits</code>, <code>primes_numbersequence_digits</code>, <code>pseudoperfect_numbers_numbersequence_digits</code>, <code>recaman_numbersequence_digits</code>, <code>sphenicnumbers_numbersequence_digits</code>, <code>sublime_numbers_numbersequence_digits</code>, <code>suitablenumbers_numbersequence_digits</code>, <code>superperfect_numbers_numbersequence_digits</code>, <code>taxicabnumbers_numbersequence_digits</code>, <code>weird_numbers_numbersequence_digits</code></p>
+<p><strong><code>numbersequence_nth</code></strong> (37): <code>bell_numbersequence_nth</code>, <code>busy_beaver_numbersequence_nth</code>, <code>carmichaelnumbers_numbersequence_nth</code>, <code>catalan_numbersequence_nth</code>, <code>factorial_numbersequence_nth</code>, <code>fermat_numbersequence_nth</code>, <code>fibonacci_numbersequence_nth</code>, <code>happy_numbers_numbersequence_nth</code>, <code>harshadnumbers_numbersequence_nth</code>, <code>jacobsthal_lucas_numbersequence_nth</code>, <code>jacobsthal_numbersequence_nth</code>, <code>jacobsthal_oblong_numbersequence_nth</code>, <code>lonelynumbers_numbersequence_nth</code>, <code>lookandsay_numbersequence_nth</code>, <code>lucas_numbersequence_nth</code>, <code>lucky_numbers_numbersequence_nth</code>, <code>lychrel_numbers_numbersequence_nth</code>, <code>memorable_primes_indexes_numbersequence_nth</code>, <code>memorable_primes_numbersequence_nth</code>, <code>mersenne_exponents_numbersequence_nth</code>, <code>mersenne_fermat_numbersequence_nth</code>, <code>mersenne_numbersequence_nth</code>, <code>mersenne_primes_numbersequence_nth</code>, <code>palindromeprimes_numbersequence_nth</code>, <code>pell_lucas_numbersequence_nth</code>, <code>pell_numbersequence_nth</code>, <code>perfect_numbers_numbersequence_nth</code>, <code>permutable_primes_numbersequence_nth</code>, <code>primes_numbersequence_nth</code>, <code>pseudoperfect_numbers_numbersequence_nth</code>, <code>recaman_numbersequence_nth</code>, <code>sphenicnumbers_numbersequence_nth</code>, <code>sublime_numbers_numbersequence_nth</code>, <code>suitablenumbers_numbersequence_nth</code>, <code>superperfect_numbers_numbersequence_nth</code>, <code>taxicabnumbers_numbersequence_nth</code>, <code>weird_numbers_numbersequence_nth</code></p>
+<p><strong><code>numbersequence_range</code></strong> (37): <code>bell_numbersequence_range</code>, <code>busy_beaver_numbersequence_range</code>, <code>carmichaelnumbers_numbersequence_range</code>, <code>catalan_numbersequence_range</code>, <code>factorial_numbersequence_range</code>, <code>fermat_numbersequence_range</code>, <code>fibonacci_numbersequence_range</code>, <code>happy_numbers_numbersequence_range</code>, <code>harshadnumbers_numbersequence_range</code>, <code>jacobsthal_lucas_numbersequence_range</code>, <code>jacobsthal_numbersequence_range</code>, <code>jacobsthal_oblong_numbersequence_range</code>, <code>lonelynumbers_numbersequence_range</code>, <code>lookandsay_numbersequence_range</code>, <code>lucas_numbersequence_range</code>, <code>lucky_numbers_numbersequence_range</code>, <code>lychrel_numbers_numbersequence_range</code>, <code>memorable_primes_indexes_numbersequence_range</code>, <code>memorable_primes_numbersequence_range</code>, <code>mersenne_exponents_numbersequence_range</code>, <code>mersenne_fermat_numbersequence_range</code>, <code>mersenne_numbersequence_range</code>, <code>mersenne_primes_numbersequence_range</code>, <code>palindromeprimes_numbersequence_range</code>, <code>pell_lucas_numbersequence_range</code>, <code>pell_numbersequence_range</code>, <code>perfect_numbers_numbersequence_range</code>, <code>permutable_primes_numbersequence_range</code>, <code>primes_numbersequence_range</code>, <code>pseudoperfect_numbers_numbersequence_range</code>, <code>recaman_numbersequence_range</code>, <code>sphenicnumbers_numbersequence_range</code>, <code>sublime_numbers_numbersequence_range</code>, <code>suitablenumbers_numbersequence_range</code>, <code>superperfect_numbers_numbersequence_range</code>, <code>taxicabnumbers_numbersequence_range</code>, <code>weird_numbers_numbersequence_range</code></p>
+<p><strong><code>rotation</code></strong> (4): <code>rotation_rot13</code>, <code>rotation_rot18</code>, <code>rotation_rot47</code>, <code>rotation_rot5</code></p>
+<p><strong><code>segmentdisplay_output</code></strong> (23): <code>babylonnumbers</code>, <code>beghilos</code>, <code>braille</code>, <code>brailledotnumbers</code>, <code>cistercian</code>, <code>mayacalendar</code>, <code>mayanumbers</code>, <code>music_notes</code>, <code>predator</code>, <code>segmentdisplay_14segments</code>, <code>segmentdisplay_16segments</code>, <code>segmentdisplay_7segments</code>, <code>semaphore_telegraph</code>, <code>shadoksnumbers</code>, <code>telegraph_chappe</code>, <code>telegraph_chappe_foybreguet</code>, <code>telegraph_edelcrantz</code>, <code>telegraph_murray</code>, <code>telegraph_ohlsen</code>, <code>telegraph_pasley</code>, <code>telegraph_popham</code>, <code>telegraph_prussia</code>, <code>telegraph_steinheil</code></p>
+<p><strong><code>teletypewriter</code></strong> (14): <code>algol</code>, <code>ccitt</code>, <code>ccitt_1</code>, <code>ccitt_2</code>, <code>ccitt_3</code>, <code>ccitt_4</code>, <code>ccitt_5</code>, <code>ccitt_ancient</code>, <code>ccitt_ccir476</code>, <code>ccitt_other</code>, <code>illiac</code>, <code>tts</code>, <code>z22</code>, <code>zc1</code></p>
+<p><strong><code>vigenere_variants</code></strong> (2): <code>autokey</code>, <code>vigenere</code></p>
+<p><strong><code>waypoint_projection</code></strong> (2): <code>coords_rhumbline_projection</code>, <code>coords_waypointprojection</code></p>
+<h2 id="3-auswahlgruppen-118">3. Auswahlgruppen (118)</h2>
+<p>Spalte <em>Tools</em> zählt direkte Mitglieder, die keine Gruppen sind; <em>Untergruppen</em> zählt direkte Mitglieder, die Gruppen sind. Die Reihenfolge der Mitglieder in der App ist alphabetisch nach dem lokalisierten Titel (<a class="spec req" href="spec-03-framework.html#fw-103">FW-103</a>); die Liste unten folgt der CSV.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Gruppe</th>
+<th>Kategorie</th>
+<th>Eltern</th>
+<th>Tools</th>
+<th>Untergruppen</th>
+<th>Mitglieder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>category_coordinates</code></td>
+<td>coordinates</td>
+<td>–</td>
+<td>28</td>
+<td>1</td>
+<td><code>coords_antipodes</code>, <code>coords_averaging</code>, <code>coords_centerthreepoints</code>, <code>coords_centertwopoints</code>, <code>coords_centroid</code>, <code>coords_centroid_centerofgravity</code>, <code>coords_crossbearing</code>, <code>coords_distancebearing</code>, <code>coords_dmmoffset</code>, <code>coords_ellipsoidtransform</code>, <code>coords_equilateraltriangle</code>, <code>coords_formatconverter</code>, <code>coords_intersectbearingcircle</code>, <code>coords_intersectbearings</code>, <code>coords_intersectfourpoints</code>, <code>coords_intersection</code>, <code>coords_intersectthreecircles</code>, <code>coords_intersecttwocircles</code>, <code>coords_openmap</code>, <code>coords_orthogonalprojection_bearing</code>, <code>coords_orthogonalprojection_twopoints</code>, <code>coords_resection</code>, <code>coords_rhumbline_distancebearing</code>, <code>coords_rhumbline_projection</code>, <code>coords_segmentbearings</code>, <code>coords_segmentline</code>, <code>coords_variablecoordinate</code>, <code>coords_waypointprojection</code>, <code>triangle_ellipsoid_group</code></td>
+</tr>
+<tr>
+<td><code>category_cryptography</code></td>
+<td>cryptography</td>
+<td>–</td>
+<td>73</td>
+<td>24</td>
+<td><code>abaddon</code>, <code>adfgvx</code>, <code>affine</code>, <code>alphabetvalues</code>, <code>amsco</code>, <code>asciivalues</code>, <code>atbash</code>, <code>autokey</code>, <code>avemaria</code>, <code>babylonnumbers_group</code>, <code>bacon_group</code>, <code>base_group</code>, <code>battleship</code>, <code>bcd_group</code>, <code>beghilos</code>, <code>bifid</code>, <code>book_cipher</code>, <code>braille_group</code>, <code>bundeswehr_talkingboard_group</code>, <code>burrowswheeler</code>, <code>caesar</code>, <code>ccitt_group</code>, <code>chao</code>, <code>cipherwheel</code>, <code>cistercian_group</code>, <code>echo</code>, <code>enclosedareas</code>, <code>enigma</code>, <code>esotericprogramminglanguages_group</code>, <code>fox</code>, <code>gade</code>, <code>gccode</code>, <code>geohashing</code>, <code>gray</code>, <code>grenztruppen_535</code>, <code>hashes_group</code>, <code>hill</code>, <code>homophone</code>, <code>houdini</code>, <code>hva</code>, <code>juno</code>, <code>jupiter</code>, <code>kamasutra</code>, <code>kenny</code>, <code>languagegames_group</code>, <code>major_system</code>, <code>mayanumbers_group</code>, <code>mexicanarmycipherwheel</code>, <code>midi_coding</code>, <code>morbit</code>, <code>morse_group</code>, <code>navajo</code>, <code>navajolist</code>, <code>nema</code>, <code>numberpyramidsolver</code>, <code>numeralwords_group</code>, <code>onetimepad</code>, <code>playfair</code>, <code>pokemon_code</code>, <code>pollux</code>, <code>polybios</code>, <code>predator_group</code>, <code>primealphabet</code>, <code>protocolbuffer</code>, <code>punycode</code>, <code>rabbit</code>, <code>ragbaby</code>, <code>railfence</code>, <code>rc4</code>, <code>reverse</code>, <code>romannumbers_group</code>, <code>rotation_group</code>, <code>rsa_group</code>, <code>shadoks_group</code>, <code>skytale</code>, <code>slash_and_pipe_group</code>, <code>solitaire</code>, <code>straddlingcheckerboard</code>, <code>substitution</code>, <code>tapcode</code>, <code>tapir</code>, <code>textanalysis</code>, <code>textanalysis_letterfrequencies</code>, <code>toki_pona_group</code>, <code>tomtom_group</code>, <code>trifid</code>, <code>tupper_formula</code>, <code>ufi</code>, <code>universalproductcode</code>, <code>upsidedown</code>, <code>vigenere_group</code>, <code>visual_cryptography</code>, <code>wasd</code>, <code>wherigourwigo_group</code>, <code>zalgo_text</code>, <code>zamoniannumbers</code>, <code>zebra</code></td>
+</tr>
+<tr>
+<td><code>category_games</code></td>
+<td>games</td>
+<td>–</td>
+<td>14</td>
+<td>1</td>
+<td><code>bingo_calls</code>, <code>bowling</code>, <code>catan</code>, <code>gameoflife</code>, <code>grid</code>, <code>logicalsupporter</code>, <code>nonogramsolver</code>, <code>numberpyramidsolver</code>, <code>scrabble_group</code>, <code>sudokusolver</code>, <code>tower_of_hanoi</code>, <code>tridokusolver</code>, <code>verbal_arithmetic</code>, <code>word_search</code>, <code>wordokusolver</code></td>
+</tr>
+<tr>
+<td><code>category_general_codebreakers</code></td>
+<td>generalCodebreakers</td>
+<td>–</td>
+<td>3</td>
+<td>0</td>
+<td><code>multidecoder</code>, <code>substitutionbreaker</code>, <code>wherigo</code></td>
+</tr>
+<tr>
+<td><code>category_images_and_files</code></td>
+<td>imagesAndFiles</td>
+<td>–</td>
+<td>17</td>
+<td>0</td>
+<td><code>animated_image</code>, <code>animated_image_morse_code</code>, <code>binary2image</code>, <code>exif</code>, <code>hexstring2file</code>, <code>hexviewer</code>, <code>hiddendata</code>, <code>image_colorcorrections</code>, <code>image_fliprotate</code>, <code>image_stretchshrink</code>, <code>jab_code</code>, <code>magic_eye</code>, <code>qr_code</code>, <code>stegano</code>, <code>tupper_formula</code>, <code>visual_cryptography</code>, <code>waveform</code></td>
+</tr>
+<tr>
+<td><code>category_science_and_technology</code></td>
+<td>scienceAndTechnology</td>
+<td>–</td>
+<td>44</td>
+<td>33</td>
+<td><code>alcoholmass</code>, <code>algol</code>, <code>apparenttemperature_group</code>, <code>astronomy_group</code>, <code>ballistics</code>, <code>beaufort_group</code>, <code>binary</code>, <code>bloodalcoholcontent</code>, <code>checkdigits_group</code>, <code>colors_group</code>, <code>combinatorics_group</code>, <code>complex_numbers</code>, <code>compoundinterest</code>, <code>countries_group</code>, <code>crosssum_group</code>, <code>dates_group</code>, <code>decabit</code>, <code>divisor</code>, <code>dna_group</code>, <code>dtmf</code>, <code>e_group</code>, <code>elementsofgeocaching_group</code>, <code>gcd</code>, <code>guitarstrings</code>, <code>hebrew_numbers</code>, <code>hexadecimal</code>, <code>iataicao</code>, <code>icecodes_group</code>, <code>ieee754</code>, <code>illiac</code>, <code>ipaddress_group</code>, <code>ipcodes</code>, <code>kaprekar</code>, <code>keyboard_group</code>, <code>lcm</code>, <code>lueneburg_calculation_table</code>, <code>machine_identification_code</code>, <code>mathematical_constants</code>, <code>midi</code>, <code>milesian_numbers</code>, <code>music_notes</code>, <code>numbersequence_group</code>, <code>numeralbases</code>, <code>paperformat</code>, <code>pau_group</code>, <code>periodictable_group</code>, <code>phi_group</code>, <code>physical_constants</code>, <code>pi_group</code>, <code>piano</code>, <code>postcode</code>, <code>primes_group</code>, <code>projectiles</code>, <code>quadratic_equation</code>, <code>recycling</code>, <code>regex</code>, <code>resistor_group</code>, <code>segmentdisplay_group</code>, <code>silverratio_group</code>, <code>sort</code>, <code>spelling_alphabets_group</code>, <code>sqrt2_group</code>, <code>sqrt3_group</code>, <code>sqrt5_group</code>, <code>tau_group</code>, <code>telegraph_group</code>, <code>teletypewriter_group</code>, <code>triangle_euclidic</code>, <code>tts</code>, <code>ufi</code>, <code>uic_wagoncode_group</code>, <code>unitconverter</code>, <code>vanity_group</code>, <code>velocity_acceleration</code>, <code>weathersymbols</code>, <code>z22</code>, <code>zc1</code></td>
+</tr>
+<tr>
+<td><code>category_misc</code></td>
+<td>misc</td>
+<td>–</td>
+<td>2</td>
+<td>2</td>
+<td><code>gcwizard_script</code>, <code>randomizer_group</code>, <code>wedding_anniversaries</code>, <code>zodiac_group</code></td>
+</tr>
+<tr>
+<td><code>category_symbol_tables</code></td>
+<td>symbolTables</td>
+<td>–</td>
+<td>376</td>
+<td>0</td>
+<td>372 Symboltabellen <code>symboltables_&lt;key&gt;</code> (<code>tools/symbol_tables.csv</code>), <code>symboltables_birkenbihl</code>, <code>symboltables_ita1_1929</code> (D22, neu), <code>symbol_replacer</code>, <code>symboltablesexamples</code></td>
+</tr>
+<tr>
+<td><code>apparenttemperature_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>category_science_and_technology</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>heatindex</code>, <code>humidex</code>, <code>summersimmerindex</code>, <code>wet_bulb_temperature</code>, <code>windchill</code></td>
+</tr>
+<tr>
+<td><code>astronomy_easter_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>astronomy_group</code></td>
+<td>2</td>
+<td>0</td>
+<td><code>astronomy_easter_easterdate</code>, <code>astronomy_easter_easteryears</code></td>
+</tr>
+<tr>
+<td><code>astronomy_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>category_science_and_technology</code></td>
+<td>10</td>
+<td>1</td>
+<td><code>astronomy_astrotimes</code>, <code>astronomy_easter_group</code>, <code>astronomy_moonposition</code>, <code>astronomy_moonriseset</code>, <code>astronomy_seasons</code>, <code>astronomy_sunposition</code>, <code>astronomy_sunriseset</code>, <code>iau_constellation</code>, <code>iau_constellation_single</code>, <code>right_ascension_to_degree</code>, <code>shadowlength</code></td>
+</tr>
+<tr>
+<td><code>babylonnumbers_group</code></td>
+<td>cryptography</td>
+<td><code>category_cryptography</code></td>
+<td>1</td>
+<td>0</td>
+<td><code>babylonnumbers</code> (<a class="spec dec" href="spec-ai-entscheidungen.html#a10">A10</a>)</td>
+</tr>
+<tr>
+<td><code>bacon_group</code></td>
+<td>cryptography</td>
+<td><code>category_cryptography</code></td>
+<td>2</td>
+<td>0</td>
+<td><code>bacon</code>, <code>bacon_analyze</code></td>
+</tr>
+<tr>
+<td><code>base_group</code></td>
+<td>cryptography</td>
+<td><code>category_cryptography</code></td>
+<td>7</td>
+<td>0</td>
+<td><code>base_base122</code>, <code>base_base16</code>, <code>base_base32</code>, <code>base_base58</code>, <code>base_base64</code>, <code>base_base85</code>, <code>base_base91</code></td>
+</tr>
+<tr>
+<td><code>bcd_group</code></td>
+<td>cryptography</td>
+<td><code>category_cryptography</code></td>
+<td>16</td>
+<td>0</td>
+<td><code>bcd_1of10</code>, <code>bcd_2of5</code>, <code>bcd_2of5planet</code>, <code>bcd_2of5postnet</code>, <code>bcd_aiken</code>, <code>bcd_biquinary</code>, <code>bcd_glixon</code>, <code>bcd_gray</code>, <code>bcd_grayexcess</code>, <code>bcd_hamming</code>, <code>bcd_libawcraig</code>, <code>bcd_obrien</code>, <code>bcd_original</code>, <code>bcd_petherick</code>, <code>bcd_stibitz</code>, <code>bcd_tompkins</code></td>
+</tr>
+<tr>
+<td><code>beaufort_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>category_science_and_technology</code></td>
+<td>1</td>
+<td>0</td>
+<td><code>beaufort</code> (<a class="spec dec" href="spec-ai-entscheidungen.html#a10">A10</a>)</td>
+</tr>
+<tr>
+<td><code>braille_group</code></td>
+<td>cryptography</td>
+<td><code>category_cryptography</code></td>
+<td>2</td>
+<td>0</td>
+<td><code>braille</code>, <code>brailledotnumbers</code></td>
+</tr>
+<tr>
+<td><code>bundeswehr_talkingboard_group</code></td>
+<td>cryptography</td>
+<td><code>category_cryptography</code></td>
+<td>2</td>
+<td>0</td>
+<td><code>bundeswehr_talkingboard_auth</code>, <code>bundeswehr_talkingboard_code</code></td>
+</tr>
+<tr>
+<td><code>ccitt_group</code></td>
+<td>cryptography</td>
+<td><code>category_cryptography</code></td>
+<td>7</td>
+<td>0</td>
+<td><code>ccitt_1</code>, <code>ccitt_2</code>, <code>ccitt_3</code>, <code>ccitt_4</code>, <code>ccitt_5</code>, <code>ccitt_ccir476</code>, <code>punchtape</code></td>
+</tr>
+<tr>
+<td><code>checkdigits_creditcard_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>checkdigits_group</code></td>
+<td>3</td>
+<td>0</td>
+<td><code>checkdigits_creditcard_calculate_digit</code>, <code>checkdigits_creditcard_calculate_number</code>, <code>checkdigits_creditcard_checknumber</code></td>
+</tr>
+<tr>
+<td><code>checkdigits_de_taxid_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>checkdigits_group</code></td>
+<td>3</td>
+<td>0</td>
+<td><code>checkdigits_de_taxid_calculate_digit</code>, <code>checkdigits_de_taxid_calculate_number</code>, <code>checkdigits_de_taxid_checknumber</code></td>
+</tr>
+<tr>
+<td><code>checkdigits_ean_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>checkdigits_group</code></td>
+<td>3</td>
+<td>0</td>
+<td><code>checkdigits_ean_calculate_digit</code>, <code>checkdigits_ean_calculate_number</code>, <code>checkdigits_ean_checknumber</code></td>
+</tr>
+<tr>
+<td><code>checkdigits_euro_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>checkdigits_group</code></td>
+<td>3</td>
+<td>0</td>
+<td><code>checkdigits_euro_calculate_digit</code>, <code>checkdigits_euro_calculate_number</code>, <code>checkdigits_euro_checknumber</code></td>
+</tr>
+<tr>
+<td><code>checkdigits_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>category_science_and_technology</code></td>
+<td>0</td>
+<td>8</td>
+<td><code>checkdigits_creditcard_group</code>, <code>checkdigits_de_taxid_group</code>, <code>checkdigits_ean_group</code>, <code>checkdigits_euro_group</code>, <code>checkdigits_iban_group</code>, <code>checkdigits_imei_group</code>, <code>checkdigits_isbn_group</code>, <code>checkdigits_uic_group</code></td>
+</tr>
+<tr>
+<td><code>checkdigits_iban_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>checkdigits_group</code></td>
+<td>3</td>
+<td>0</td>
+<td><code>checkdigits_iban_calculate_digit</code>, <code>checkdigits_iban_calculate_number</code>, <code>checkdigits_iban_checknumber</code></td>
+</tr>
+<tr>
+<td><code>checkdigits_imei_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>checkdigits_group</code></td>
+<td>3</td>
+<td>0</td>
+<td><code>checkdigits_imei_calculate_digit</code>, <code>checkdigits_imei_calculate_number</code>, <code>checkdigits_imei_checknumber</code></td>
+</tr>
+<tr>
+<td><code>checkdigits_isbn_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>checkdigits_group</code></td>
+<td>3</td>
+<td>0</td>
+<td><code>checkdigits_isbn_calculate_digit</code>, <code>checkdigits_isbn_calculate_number</code>, <code>checkdigits_isbn_checknumber</code></td>
+</tr>
+<tr>
+<td><code>checkdigits_uic_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>checkdigits_group</code></td>
+<td>3</td>
+<td>0</td>
+<td><code>checkdigits_uic_calculate_digit</code>, <code>checkdigits_uic_calculate_number</code>, <code>checkdigits_uic_checknumber</code></td>
+</tr>
+<tr>
+<td><code>cistercian_group</code></td>
+<td>cryptography</td>
+<td><code>category_cryptography</code></td>
+<td>1</td>
+<td>0</td>
+<td><code>cistercian</code> (<a class="spec dec" href="spec-ai-entscheidungen.html#a10">A10</a>)</td>
+</tr>
+<tr>
+<td><code>colors_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>category_science_and_technology</code></td>
+<td>4</td>
+<td>0</td>
+<td><code>colors</code>, <code>pantonecolorcodes</code>, <code>ralcolorcodes</code>, <code>xkcdcolorcodes</code></td>
+</tr>
+<tr>
+<td><code>combinatorics_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>category_science_and_technology</code></td>
+<td>3</td>
+<td>0</td>
+<td><code>combinatorics_combination</code>, <code>combinatorics_combinationpermutation</code>, <code>combinatorics_permutation</code></td>
+</tr>
+<tr>
+<td><code>countries_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>category_science_and_technology</code></td>
+<td>6</td>
+<td>0</td>
+<td><code>countries_callingcode</code>, <code>countries_embassycodes_ger</code>, <code>countries_flags</code>, <code>countries_ioccode</code>, <code>countries_isocode</code>, <code>countries_vehiclecode</code></td>
+</tr>
+<tr>
+<td><code>crosssum_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>category_science_and_technology</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>crosssum_crosssum</code>, <code>crosssum_range</code>, <code>crosssum_range_frequency</code>, <code>crosssum_range_iterated</code>, <code>crosssum_range_iterated_frequency</code></td>
+</tr>
+<tr>
+<td><code>dates_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>category_science_and_technology</code></td>
+<td>9</td>
+<td>1</td>
+<td><code>dates_calendar</code>, <code>dates_calendarweek</code>, <code>dates_day_of_the_year</code>, <code>dates_daycalculator</code>, <code>dates_timecalculator</code>, <code>dates_weekday</code>, <code>excel_time</code>, <code>mayacalendar_group</code>, <code>time_converter</code>, <code>unix_time</code></td>
+</tr>
+<tr>
+<td><code>dna_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>category_science_and_technology</code></td>
+<td>3</td>
+<td>0</td>
+<td><code>dna_aminoacids</code>, <code>dna_aminoacids_table</code>, <code>dna_nucleicacidsequence</code></td>
+</tr>
+<tr>
+<td><code>e_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>category_science_and_technology</code></td>
+<td>3</td>
+<td>0</td>
+<td><code>e_irrationalnumbers_decimalrange</code>, <code>e_irrationalnumbers_nthdecimal</code>, <code>e_irrationalnumbers_search</code></td>
+</tr>
+<tr>
+<td><code>elementsofgeocaching_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>category_science_and_technology</code></td>
+<td>3</td>
+<td>0</td>
+<td><code>atomicnumberstotext</code>, <code>elementsofgeocaching</code>, <code>elementsofgeocaching_dataview</code></td>
+</tr>
+<tr>
+<td><code>esotericprogramminglanguages_group</code></td>
+<td>cryptography</td>
+<td><code>category_cryptography</code></td>
+<td>12</td>
+<td>0</td>
+<td><code>beatnik</code>, <code>befunge</code>, <code>brainfk</code>, <code>chef</code>, <code>cow</code>, <code>deadfish</code>, <code>hohoho</code>, <code>karol_robot</code>, <code>malbolge</code>, <code>ook</code>, <code>piet</code>, <code>whitespace_language</code></td>
+</tr>
+<tr>
+<td><code>hashes_group</code></td>
+<td>cryptography</td>
+<td><code>category_cryptography</code></td>
+<td>55</td>
+<td>0</td>
+<td><code>hashes_blake2b160</code>, <code>hashes_blake2b224</code>, <code>hashes_blake2b256</code>, <code>hashes_blake2b384</code>, <code>hashes_blake2b512</code>, <code>hashes_hashbreaker</code>, <code>hashes_identification</code>, <code>hashes_keccak128</code>, <code>hashes_keccak224</code>, <code>hashes_keccak256</code>, <code>hashes_keccak288</code>, <code>hashes_keccak384</code>, <code>hashes_keccak512</code>, <code>hashes_md2</code>, <code>hashes_md2hmac</code>, <code>hashes_md4</code>, <code>hashes_md4hmac</code>, <code>hashes_md5</code>, <code>hashes_md5hmac</code>, <code>hashes_overview</code>, <code>hashes_ripemd128</code>, <code>hashes_ripemd128hmac</code>, <code>hashes_ripemd160</code>, <code>hashes_ripemd160hmac</code>, <code>hashes_ripemd256</code>, <code>hashes_ripemd256hmac</code>, <code>hashes_ripemd320</code>, <code>hashes_ripemd320hmac</code>, <code>hashes_sha1</code>, <code>hashes_sha1hmac</code>, <code>hashes_sha224</code>, <code>hashes_sha224hmac</code>, <code>hashes_sha256</code>, <code>hashes_sha256hmac</code>, <code>hashes_sha384</code>, <code>hashes_sha384hmac</code>, <code>hashes_sha3_224</code>, <code>hashes_sha3_224hmac</code>, <code>hashes_sha3_256</code>, <code>hashes_sha3_256hmac</code>, <code>hashes_sha3_384</code>, <code>hashes_sha3_384hmac</code>, <code>hashes_sha3_512</code>, <code>hashes_sha3_512hmac</code>, <code>hashes_sha512</code>, <code>hashes_sha512_224</code>, <code>hashes_sha512_224hmac</code>, <code>hashes_sha512_256</code>, <code>hashes_sha512_256hmac</code>, <code>hashes_sha512hmac</code>, <code>hashes_tiger192</code>, <code>hashes_tiger192hmac</code>, <code>hashes_whirlpool512</code>, <code>hashes_whirlpool512hmac</code>, <code>urwigo_hashbreaker</code></td>
+</tr>
+<tr>
+<td><code>icecodes_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>category_science_and_technology</code></td>
+<td>1</td>
+<td>0</td>
+<td><code>icecodes</code> (<a class="spec dec" href="spec-ai-entscheidungen.html#a10">A10</a>)</td>
+</tr>
+<tr>
+<td><code>ipaddress_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>category_science_and_technology</code></td>
+<td>2</td>
+<td>0</td>
+<td><code>ipaddress</code>, <code>ipaddress_minimumsubnet</code></td>
+</tr>
+<tr>
+<td><code>keyboard_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>category_science_and_technology</code></td>
+<td>2</td>
+<td>0</td>
+<td><code>keyboard_layout</code>, <code>keyboard_numbers</code></td>
+</tr>
+<tr>
+<td><code>languagegames_group</code></td>
+<td>cryptography</td>
+<td><code>category_cryptography</code></td>
+<td>6</td>
+<td>0</td>
+<td><code>chickenlanguage</code>, <code>duckspeak</code>, <code>judoon</code>, <code>piglatin</code>, <code>robberlanguage</code>, <code>spoonlanguage</code></td>
+</tr>
+<tr>
+<td><code>mayacalendar_group</code></td>
+<td>cryptography</td>
+<td><code>dates_group</code></td>
+<td>1</td>
+<td>0</td>
+<td><code>mayacalendar</code> (<a class="spec dec" href="spec-ai-entscheidungen.html#a10">A10</a>)</td>
+</tr>
+<tr>
+<td><code>mayanumbers_group</code></td>
+<td>cryptography</td>
+<td><code>category_cryptography</code></td>
+<td>1</td>
+<td>0</td>
+<td><code>mayanumbers</code> (<a class="spec dec" href="spec-ai-entscheidungen.html#a10">A10</a>)</td>
+</tr>
+<tr>
+<td><code>morse_group</code></td>
+<td>cryptography</td>
+<td><code>category_cryptography</code></td>
+<td>1</td>
+<td>0</td>
+<td><code>morse</code> (<a class="spec dec" href="spec-ai-entscheidungen.html#a10">A10</a>)</td>
+</tr>
+<tr>
+<td><code>numbersequence_bell_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>numbersequence_group</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>bell_numbersequence_check</code>, <code>bell_numbersequence_containsdigits</code>, <code>bell_numbersequence_digits</code>, <code>bell_numbersequence_nth</code>, <code>bell_numbersequence_range</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_busy_beaver_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>numbersequence_group</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>busy_beaver_numbersequence_check</code>, <code>busy_beaver_numbersequence_containsdigits</code>, <code>busy_beaver_numbersequence_digits</code>, <code>busy_beaver_numbersequence_nth</code>, <code>busy_beaver_numbersequence_range</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_carmichaelnumbers_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>numbersequence_group</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>carmichaelnumbers_numbersequence_check</code>, <code>carmichaelnumbers_numbersequence_containsdigits</code>, <code>carmichaelnumbers_numbersequence_digits</code>, <code>carmichaelnumbers_numbersequence_nth</code>, <code>carmichaelnumbers_numbersequence_range</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_catalan_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>numbersequence_group</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>catalan_numbersequence_check</code>, <code>catalan_numbersequence_containsdigits</code>, <code>catalan_numbersequence_digits</code>, <code>catalan_numbersequence_nth</code>, <code>catalan_numbersequence_range</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_factorial_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>numbersequence_group</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>factorial_numbersequence_check</code>, <code>factorial_numbersequence_containsdigits</code>, <code>factorial_numbersequence_digits</code>, <code>factorial_numbersequence_nth</code>, <code>factorial_numbersequence_range</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_fermat_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>numbersequence_group</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>fermat_numbersequence_check</code>, <code>fermat_numbersequence_containsdigits</code>, <code>fermat_numbersequence_digits</code>, <code>fermat_numbersequence_nth</code>, <code>fermat_numbersequence_range</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_fibonacci_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>numbersequence_group</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>fibonacci_numbersequence_check</code>, <code>fibonacci_numbersequence_containsdigits</code>, <code>fibonacci_numbersequence_digits</code>, <code>fibonacci_numbersequence_nth</code>, <code>fibonacci_numbersequence_range</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>category_science_and_technology</code></td>
+<td>0</td>
+<td>37</td>
+<td><code>numbersequence_bell_group</code>, <code>numbersequence_busy_beaver_group</code>, <code>numbersequence_carmichaelnumbers_group</code>, <code>numbersequence_catalan_group</code>, <code>numbersequence_factorial_group</code>, <code>numbersequence_fermat_group</code>, <code>numbersequence_fibonacci_group</code>, <code>numbersequence_happynumbers_group</code>, <code>numbersequence_harshadnumbers_group</code>, <code>numbersequence_jacobsthal_group</code>, <code>numbersequence_jacobsthallucas_group</code>, <code>numbersequence_jacobsthaloblong_group</code>, <code>numbersequence_lonelynumbers_group</code>, <code>numbersequence_look_and_saynumbers_group</code>, <code>numbersequence_lucas_group</code>, <code>numbersequence_luckynumbers_group</code>, <code>numbersequence_lychrel_group</code>, <code>numbersequence_memorableprimes_group</code>, <code>numbersequence_memorableprimesindexes_group</code>, <code>numbersequence_mersenne_group</code>, <code>numbersequence_mersenneexponents_group</code>, <code>numbersequence_mersennefermat_group</code>, <code>numbersequence_mersenneprimes_group</code>, <code>numbersequence_palindromeprimes_group</code>, <code>numbersequence_pell_group</code>, <code>numbersequence_pelllucas_group</code>, <code>numbersequence_perfectnumbers_group</code>, <code>numbersequence_permutableprimes_group</code>, <code>numbersequence_primarypseudoperfectnumbers_group</code>, <code>numbersequence_primes_group</code>, <code>numbersequence_recaman_group</code>, <code>numbersequence_sphenicnumbers_group</code>, <code>numbersequence_sublimenumbers_group</code>, <code>numbersequence_suitablenumbers_group</code>, <code>numbersequence_superperfectnumbers_group</code>, <code>numbersequence_taxicabnumbers_group</code>, <code>numbersequence_weirdnumbers_group</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_happynumbers_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>numbersequence_group</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>happy_numbers_numbersequence_check</code>, <code>happy_numbers_numbersequence_containsdigits</code>, <code>happy_numbers_numbersequence_digits</code>, <code>happy_numbers_numbersequence_nth</code>, <code>happy_numbers_numbersequence_range</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_harshadnumbers_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>numbersequence_group</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>harshadnumbers_numbersequence_check</code>, <code>harshadnumbers_numbersequence_containsdigits</code>, <code>harshadnumbers_numbersequence_digits</code>, <code>harshadnumbers_numbersequence_nth</code>, <code>harshadnumbers_numbersequence_range</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_jacobsthal_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>numbersequence_group</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>jacobsthal_numbersequence_check</code>, <code>jacobsthal_numbersequence_containsdigits</code>, <code>jacobsthal_numbersequence_digits</code>, <code>jacobsthal_numbersequence_nth</code>, <code>jacobsthal_numbersequence_range</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_jacobsthallucas_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>numbersequence_group</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>jacobsthal_lucas_numbersequence_check</code>, <code>jacobsthal_lucas_numbersequence_containsdigits</code>, <code>jacobsthal_lucas_numbersequence_digits</code>, <code>jacobsthal_lucas_numbersequence_nth</code>, <code>jacobsthal_lucas_numbersequence_range</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_jacobsthaloblong_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>numbersequence_group</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>jacobsthal_oblong_numbersequence_check</code>, <code>jacobsthal_oblong_numbersequence_containsdigits</code>, <code>jacobsthal_oblong_numbersequence_digits</code>, <code>jacobsthal_oblong_numbersequence_nth</code>, <code>jacobsthal_oblong_numbersequence_range</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_lonelynumbers_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>numbersequence_group</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>lonelynumbers_numbersequence_check</code>, <code>lonelynumbers_numbersequence_containsdigits</code>, <code>lonelynumbers_numbersequence_digits</code>, <code>lonelynumbers_numbersequence_nth</code>, <code>lonelynumbers_numbersequence_range</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_look_and_saynumbers_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>numbersequence_group</code></td>
+<td>6</td>
+<td>0</td>
+<td><code>look_and_say</code>, <code>lookandsay_numbersequence_check</code>, <code>lookandsay_numbersequence_containsdigits</code>, <code>lookandsay_numbersequence_digits</code>, <code>lookandsay_numbersequence_nth</code>, <code>lookandsay_numbersequence_range</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_lucas_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>numbersequence_group</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>lucas_numbersequence_check</code>, <code>lucas_numbersequence_containsdigits</code>, <code>lucas_numbersequence_digits</code>, <code>lucas_numbersequence_nth</code>, <code>lucas_numbersequence_range</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_luckynumbers_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>numbersequence_group</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>lucky_numbers_numbersequence_check</code>, <code>lucky_numbers_numbersequence_containsdigits</code>, <code>lucky_numbers_numbersequence_digits</code>, <code>lucky_numbers_numbersequence_nth</code>, <code>lucky_numbers_numbersequence_range</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_lychrel_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>numbersequence_group</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>lychrel_numbers_numbersequence_check</code>, <code>lychrel_numbers_numbersequence_containsdigits</code>, <code>lychrel_numbers_numbersequence_digits</code>, <code>lychrel_numbers_numbersequence_nth</code>, <code>lychrel_numbers_numbersequence_range</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_memorableprimes_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>numbersequence_group</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>memorable_primes_numbersequence_check</code>, <code>memorable_primes_numbersequence_containsdigits</code>, <code>memorable_primes_numbersequence_digits</code>, <code>memorable_primes_numbersequence_nth</code>, <code>memorable_primes_numbersequence_range</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_memorableprimesindexes_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>numbersequence_group</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>memorable_primes_indexes_numbersequence_check</code>, <code>memorable_primes_indexes_numbersequence_containsdigits</code>, <code>memorable_primes_indexes_numbersequence_digits</code>, <code>memorable_primes_indexes_numbersequence_nth</code>, <code>memorable_primes_indexes_numbersequence_range</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_mersenne_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>numbersequence_group</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>mersenne_numbersequence_check</code>, <code>mersenne_numbersequence_containsdigits</code>, <code>mersenne_numbersequence_digits</code>, <code>mersenne_numbersequence_nth</code>, <code>mersenne_numbersequence_range</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_mersenneexponents_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>numbersequence_group</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>mersenne_exponents_numbersequence_check</code>, <code>mersenne_exponents_numbersequence_containsdigits</code>, <code>mersenne_exponents_numbersequence_digits</code>, <code>mersenne_exponents_numbersequence_nth</code>, <code>mersenne_exponents_numbersequence_range</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_mersennefermat_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>numbersequence_group</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>mersenne_fermat_numbersequence_check</code>, <code>mersenne_fermat_numbersequence_containsdigits</code>, <code>mersenne_fermat_numbersequence_digits</code>, <code>mersenne_fermat_numbersequence_nth</code>, <code>mersenne_fermat_numbersequence_range</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_mersenneprimes_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>numbersequence_group</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>mersenne_primes_numbersequence_check</code>, <code>mersenne_primes_numbersequence_containsdigits</code>, <code>mersenne_primes_numbersequence_digits</code>, <code>mersenne_primes_numbersequence_nth</code>, <code>mersenne_primes_numbersequence_range</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_palindromeprimes_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>numbersequence_group</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>palindromeprimes_numbersequence_check</code>, <code>palindromeprimes_numbersequence_containsdigits</code>, <code>palindromeprimes_numbersequence_digits</code>, <code>palindromeprimes_numbersequence_nth</code>, <code>palindromeprimes_numbersequence_range</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_pell_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>numbersequence_group</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>pell_numbersequence_check</code>, <code>pell_numbersequence_containsdigits</code>, <code>pell_numbersequence_digits</code>, <code>pell_numbersequence_nth</code>, <code>pell_numbersequence_range</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_pelllucas_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>numbersequence_group</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>pell_lucas_numbersequence_check</code>, <code>pell_lucas_numbersequence_containsdigits</code>, <code>pell_lucas_numbersequence_digits</code>, <code>pell_lucas_numbersequence_nth</code>, <code>pell_lucas_numbersequence_range</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_perfectnumbers_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>numbersequence_group</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>perfect_numbers_numbersequence_check</code>, <code>perfect_numbers_numbersequence_containsdigits</code>, <code>perfect_numbers_numbersequence_digits</code>, <code>perfect_numbers_numbersequence_nth</code>, <code>perfect_numbers_numbersequence_range</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_permutableprimes_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>numbersequence_group</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>permutable_primes_numbersequence_check</code>, <code>permutable_primes_numbersequence_containsdigits</code>, <code>permutable_primes_numbersequence_digits</code>, <code>permutable_primes_numbersequence_nth</code>, <code>permutable_primes_numbersequence_range</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_primarypseudoperfectnumbers_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>numbersequence_group</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>pseudoperfect_numbers_numbersequence_check</code>, <code>pseudoperfect_numbers_numbersequence_containsdigits</code>, <code>pseudoperfect_numbers_numbersequence_digits</code>, <code>pseudoperfect_numbers_numbersequence_nth</code>, <code>pseudoperfect_numbers_numbersequence_range</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_primes_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>numbersequence_group</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>primes_numbersequence_check</code>, <code>primes_numbersequence_containsdigits</code>, <code>primes_numbersequence_digits</code>, <code>primes_numbersequence_nth</code>, <code>primes_numbersequence_range</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_recaman_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>numbersequence_group</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>recaman_numbersequence_check</code>, <code>recaman_numbersequence_containsdigits</code>, <code>recaman_numbersequence_digits</code>, <code>recaman_numbersequence_nth</code>, <code>recaman_numbersequence_range</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_sphenicnumbers_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>numbersequence_group</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>sphenicnumbers_numbersequence_check</code>, <code>sphenicnumbers_numbersequence_containsdigits</code>, <code>sphenicnumbers_numbersequence_digits</code>, <code>sphenicnumbers_numbersequence_nth</code>, <code>sphenicnumbers_numbersequence_range</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_sublimenumbers_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>numbersequence_group</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>sublime_numbers_numbersequence_check</code>, <code>sublime_numbers_numbersequence_containsdigits</code>, <code>sublime_numbers_numbersequence_digits</code>, <code>sublime_numbers_numbersequence_nth</code>, <code>sublime_numbers_numbersequence_range</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_suitablenumbers_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>numbersequence_group</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>suitablenumbers_numbersequence_check</code>, <code>suitablenumbers_numbersequence_containsdigits</code>, <code>suitablenumbers_numbersequence_digits</code>, <code>suitablenumbers_numbersequence_nth</code>, <code>suitablenumbers_numbersequence_range</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_superperfectnumbers_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>numbersequence_group</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>superperfect_numbers_numbersequence_check</code>, <code>superperfect_numbers_numbersequence_containsdigits</code>, <code>superperfect_numbers_numbersequence_digits</code>, <code>superperfect_numbers_numbersequence_nth</code>, <code>superperfect_numbers_numbersequence_range</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_taxicabnumbers_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>numbersequence_group</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>taxicabnumbers_numbersequence_check</code>, <code>taxicabnumbers_numbersequence_containsdigits</code>, <code>taxicabnumbers_numbersequence_digits</code>, <code>taxicabnumbers_numbersequence_nth</code>, <code>taxicabnumbers_numbersequence_range</code></td>
+</tr>
+<tr>
+<td><code>numbersequence_weirdnumbers_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>numbersequence_group</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>weird_numbers_numbersequence_check</code>, <code>weird_numbers_numbersequence_containsdigits</code>, <code>weird_numbers_numbersequence_digits</code>, <code>weird_numbers_numbersequence_nth</code>, <code>weird_numbers_numbersequence_range</code></td>
+</tr>
+<tr>
+<td><code>numeralwords_group</code></td>
+<td>cryptography</td>
+<td><code>category_cryptography</code></td>
+<td>4</td>
+<td>0</td>
+<td><code>numeralwords_converter</code>, <code>numeralwords_identify_languages</code>, <code>numeralwords_lists</code>, <code>numeralwords_textsearch</code></td>
+</tr>
+<tr>
+<td><code>pau_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>category_science_and_technology</code></td>
+<td>3</td>
+<td>0</td>
+<td><code>pau_irrationalnumbers_decimalrange</code>, <code>pau_irrationalnumbers_nthdecimal</code>, <code>pau_irrationalnumbers_search</code></td>
+</tr>
+<tr>
+<td><code>periodictable_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>category_science_and_technology</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>atomicnumberstotext</code>, <code>elementsofgeocaching</code>, <code>elementsofgeocaching_dataview</code>, <code>periodictable</code>, <code>periodictable_dataview</code></td>
+</tr>
+<tr>
+<td><code>phi_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>category_science_and_technology</code></td>
+<td>3</td>
+<td>0</td>
+<td><code>phi_irrationalnumbers_decimalrange</code>, <code>phi_irrationalnumbers_nthdecimal</code>, <code>phi_irrationalnumbers_search</code></td>
+</tr>
+<tr>
+<td><code>pi_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>category_science_and_technology</code></td>
+<td>3</td>
+<td>0</td>
+<td><code>pi_irrationalnumbers_decimalrange</code>, <code>pi_irrationalnumbers_nthdecimal</code>, <code>pi_irrationalnumbers_search</code></td>
+</tr>
+<tr>
+<td><code>predator_group</code></td>
+<td>cryptography</td>
+<td><code>category_cryptography</code></td>
+<td>1</td>
+<td>0</td>
+<td><code>predator</code> (<a class="spec dec" href="spec-ai-entscheidungen.html#a10">A10</a>)</td>
+</tr>
+<tr>
+<td><code>primes_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>category_science_and_technology</code></td>
+<td>5</td>
+<td>0</td>
+<td><code>primes_integerfactorization</code>, <code>primes_isprime</code>, <code>primes_nearestprime</code>, <code>primes_nthprime</code>, <code>primes_primeindex</code></td>
+</tr>
+<tr>
+<td><code>randomizer_group</code></td>
+<td>misc</td>
+<td><code>category_misc</code></td>
+<td>12</td>
+<td>0</td>
+<td><code>randomizer_cards</code>, <code>randomizer_coin</code>, <code>randomizer_color</code>, <code>randomizer_coords</code>, <code>randomizer_dice</code>, <code>randomizer_double</code>, <code>randomizer_integer</code>, <code>randomizer_letter</code>, <code>randomizer_lists</code>, <code>randomizer_password</code>, <code>randomizer_rockpaperscissors</code>, <code>randomizer_text</code></td>
+</tr>
+<tr>
+<td><code>resistor_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>category_science_and_technology</code></td>
+<td>2</td>
+<td>0</td>
+<td><code>resistor_colorcodecalculator</code>, <code>resistor_eia96</code></td>
+</tr>
+<tr>
+<td><code>romannumbers_group</code></td>
+<td>cryptography</td>
+<td><code>category_cryptography</code></td>
+<td>2</td>
+<td>0</td>
+<td><code>chronogram</code>, <code>romannumbers</code></td>
+</tr>
+<tr>
+<td><code>rotation_group</code></td>
+<td>cryptography</td>
+<td><code>category_cryptography</code></td>
+<td>7</td>
+<td>0</td>
+<td><code>rotation_general</code>, <code>rotation_rot123</code>, <code>rotation_rot13</code>, <code>rotation_rot18</code>, <code>rotation_rot47</code>, <code>rotation_rot5</code>, <code>rotation_rotxyz</code></td>
+</tr>
+<tr>
+<td><code>rsa_group</code></td>
+<td>cryptography</td>
+<td><code>category_cryptography</code></td>
+<td>7</td>
+<td>0</td>
+<td><code>rsa_d_calculator</code>, <code>rsa_d_checker</code>, <code>rsa_e_checker</code>, <code>rsa_n_calculator</code>, <code>rsa_phi_calculator</code>, <code>rsa_primes_calculator</code>, <code>rsa_rsa</code></td>
+</tr>
+<tr>
+<td><code>scrabble_group</code></td>
+<td>games</td>
+<td><code>category_games</code></td>
+<td>2</td>
+<td>0</td>
+<td><code>scrabble</code>, <code>scrabbleoverview</code></td>
+</tr>
+<tr>
+<td><code>segmentdisplay_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>category_science_and_technology</code></td>
+<td>3</td>
+<td>0</td>
+<td><code>segmentdisplay_14segments</code>, <code>segmentdisplay_16segments</code>, <code>segmentdisplay_7segments</code></td>
+</tr>
+<tr>
+<td><code>shadoks_group</code></td>
+<td>cryptography</td>
+<td><code>category_cryptography</code></td>
+<td>1</td>
+<td>0</td>
+<td><code>shadoksnumbers</code> (<a class="spec dec" href="spec-ai-entscheidungen.html#a10">A10</a>)</td>
+</tr>
+<tr>
+<td><code>silverratio_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>category_science_and_technology</code></td>
+<td>3</td>
+<td>0</td>
+<td><code>silver_ration_irrationalnumbers_decimalrange</code>, <code>silver_ration_irrationalnumbers_nthdecimal</code>, <code>silver_ration_irrationalnumbers_search</code></td>
+</tr>
+<tr>
+<td><code>slash_and_pipe_group</code></td>
+<td>cryptography</td>
+<td><code>category_cryptography</code></td>
+<td>1</td>
+<td>0</td>
+<td><code>slash_and_pipe</code> (<a class="spec dec" href="spec-ai-entscheidungen.html#a10">A10</a>)</td>
+</tr>
+<tr>
+<td><code>spelling_alphabets_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>category_science_and_technology</code></td>
+<td>2</td>
+<td>0</td>
+<td><code>spelling_alphabets_crypt</code>, <code>spelling_alphabets_list</code></td>
+</tr>
+<tr>
+<td><code>sqrt2_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>category_science_and_technology</code></td>
+<td>3</td>
+<td>0</td>
+<td><code>sqrt_2_irrationalnumbers_decimalrange</code>, <code>sqrt_2_irrationalnumbers_nthdecimal</code>, <code>sqrt_2_irrationalnumbers_search</code></td>
+</tr>
+<tr>
+<td><code>sqrt3_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>category_science_and_technology</code></td>
+<td>3</td>
+<td>0</td>
+<td><code>sqrt_3_irrationalnumbers_decimalrange</code>, <code>sqrt_3_irrationalnumbers_nthdecimal</code>, <code>sqrt_3_irrationalnumbers_search</code></td>
+</tr>
+<tr>
+<td><code>sqrt5_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>category_science_and_technology</code></td>
+<td>3</td>
+<td>0</td>
+<td><code>sqrt_5_irrationalnumbers_decimalrange</code>, <code>sqrt_5_irrationalnumbers_nthdecimal</code>, <code>sqrt_5_irrationalnumbers_search</code></td>
+</tr>
+<tr>
+<td><code>tau_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>category_science_and_technology</code></td>
+<td>3</td>
+<td>0</td>
+<td><code>tau_irrationalnumbers_decimalrange</code>, <code>tau_irrationalnumbers_nthdecimal</code>, <code>tau_irrationalnumbers_search</code></td>
+</tr>
+<tr>
+<td><code>telegraph_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>category_science_and_technology</code></td>
+<td>14</td>
+<td>0</td>
+<td><code>semaphore_telegraph</code>, <code>telegraph_chappe</code>, <code>telegraph_chappe_foybreguet</code>, <code>telegraph_edelcrantz</code>, <code>telegraph_gausswebertelegraph</code>, <code>telegraph_murray</code>, <code>telegraph_ohlsen</code>, <code>telegraph_pasley</code>, <code>telegraph_popham</code>, <code>telegraph_prussia</code>, <code>telegraph_schillingcanstatt</code>, <code>telegraph_steinheil</code>, <code>telegraph_wheatstonecooke_needle</code>, <code>telegraph_wigwag</code></td>
+</tr>
+<tr>
+<td><code>teletypewriter_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>category_science_and_technology</code></td>
+<td>4</td>
+<td>0</td>
+<td><code>ccitt</code>, <code>ccitt_ancient</code>, <code>ccitt_other</code>, <code>punchtape</code></td>
+</tr>
+<tr>
+<td><code>toki_pona_group</code></td>
+<td>cryptography</td>
+<td><code>category_cryptography</code></td>
+<td>1</td>
+<td>0</td>
+<td><code>toki_pona</code> (<a class="spec dec" href="spec-ai-entscheidungen.html#a10">A10</a>)</td>
+</tr>
+<tr>
+<td><code>tomtom_group</code></td>
+<td>cryptography</td>
+<td><code>category_cryptography</code></td>
+<td>1</td>
+<td>0</td>
+<td><code>tomtom</code> (<a class="spec dec" href="spec-ai-entscheidungen.html#a10">A10</a>)</td>
+</tr>
+<tr>
+<td><code>triangle_ellipsoid_circles_group</code></td>
+<td>coordinates</td>
+<td><code>triangle_ellipsoid_group</code></td>
+<td>3</td>
+<td>0</td>
+<td><code>triangle_point_circumcircle</code>, <code>triangle_point_excircles</code>, <code>triangle_point_incircle</code></td>
+</tr>
+<tr>
+<td><code>triangle_ellipsoid_group</code></td>
+<td>coordinates</td>
+<td><code>category_coordinates</code></td>
+<td>2</td>
+<td>2</td>
+<td><code>triangle_area</code>, <code>triangle_ellipsoid_circles_group</code>, <code>triangle_ellipsoid_specialpoints_group</code>, <code>triangle_point_sidesmidpoint</code></td>
+</tr>
+<tr>
+<td><code>triangle_ellipsoid_specialpoints_group</code></td>
+<td>coordinates</td>
+<td><code>triangle_ellipsoid_group</code></td>
+<td>3</td>
+<td>0</td>
+<td><code>triangle_point_centerofgravity</code>, <code>triangle_point_napoleon</code>, <code>triangle_point_orthocenter</code></td>
+</tr>
+<tr>
+<td><code>uic_wagoncode_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>category_science_and_technology</code></td>
+<td>5</td>
+<td>1</td>
+<td><code>checkdigits_uic_group</code>, <code>uic_wagoncode</code>, <code>uic_wagoncode_countrycodes</code>, <code>uic_wagoncode_freight_classification</code>, <code>uic_wagoncode_passenger_lettercodes</code>, <code>uic_wagoncode_vkm</code></td>
+</tr>
+<tr>
+<td><code>vanity_group</code></td>
+<td>scienceAndTechnology</td>
+<td><code>category_science_and_technology</code></td>
+<td>4</td>
+<td>0</td>
+<td><code>vanity_multitap</code>, <code>vanity_singletap</code>, <code>vanity_words_list</code>, <code>vanity_words_search</code></td>
+</tr>
+<tr>
+<td><code>vigenere_group</code></td>
+<td>cryptography</td>
+<td><code>category_cryptography</code></td>
+<td>6</td>
+<td>0</td>
+<td><code>gronsfeld</code>, <code>larrabee</code>, <code>porta</code>, <code>trithemius</code>, <code>vigenere</code>, <code>vigenerebreaker</code></td>
+</tr>
+<tr>
+<td><code>wherigourwigo_group</code></td>
+<td>cryptography</td>
+<td><code>category_cryptography</code></td>
+<td>4</td>
+<td>0</td>
+<td><code>earwigo_textdeobfuscation</code>, <code>urwigo_hashbreaker</code>, <code>urwigo_textdeobfuscation</code>, <code>wherigo</code></td>
+</tr>
+<tr>
+<td><code>zodiac_group</code></td>
+<td>misc</td>
+<td><code>category_misc</code></td>
+<td>1</td>
+<td>0</td>
+<td><code>zodiac</code> (<a class="spec dec" href="spec-ai-entscheidungen.html#a10">A10</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Gruppen mit genau einem Mitglied (<a class="spec dec" href="spec-ai-entscheidungen.html#a10">A10</a>): 13 (<code>babylonnumbers_group</code>, <code>beaufort_group</code>, <code>cistercian_group</code>, <code>icecodes_group</code>, <code>mayacalendar_group</code>, <code>mayanumbers_group</code>, <code>morse_group</code>, <code>predator_group</code>, <code>shadoks_group</code>, <code>slash_and_pipe_group</code>, <code>toki_pona_group</code>, <code>tomtom_group</code>, <code>zodiac_group</code>).</p>
+<p>Tools in mehreren Gruppen (<code>also_in_groups</code>, 11): <code>numberpyramidsolver</code> auch in <code>category_cryptography</code>, <code>punchtape</code> auch in <code>teletypewriter_group</code>, <code>tupper_formula</code> auch in <code>category_cryptography</code>, <code>ufi</code> auch in <code>category_science_and_technology</code>, <code>visual_cryptography</code> auch in <code>category_cryptography</code>, <code>checkdigits_uic_group</code> auch in <code>uic_wagoncode_group</code>, <code>elementsofgeocaching</code> auch in <code>periodictable_group</code>, <code>elementsofgeocaching_dataview</code> auch in <code>periodictable_group</code>, <code>urwigo_hashbreaker</code> auch in <code>wherigourwigo_group</code>, <code>atomicnumberstotext</code> auch in <code>periodictable_group</code>, <code>wherigo</code> auch in <code>category_general_codebreakers</code>.</p>
+<h2 id="4-abnahme">4. Abnahme</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Prüfung</th>
+<th>Nachweis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jede Gruppe hat mindestens ein Mitglied; jeder <code>parent_group</code> verweist auf eine Gruppe</td>
+<td><code>python ui/doc/spec/tools/coverage_check.py</code>, Prüfung C4; T-TL-2, T-TL-7 (<a class="spec" href="spec-10-tests.html"><code>10-tests.md</code></a>)</td>
+</tr>
+<tr>
+<td>Die Zahl der Mitglieder je Familie und je Gruppe stimmt mit den CSV-Dateien</td>
+<td>T-TL-2, T-TL-3 (<a class="spec" href="spec-10-tests.html"><code>10-tests.md</code></a>)</td>
+</tr>
+<tr>
+<td>Je Familie ein Test über alle Mitglieder (<a class="spec req" href="spec-03-framework.html#fw-98">FW-98</a>)</td>
+<td>T-TL-3, T-TL-4 (<a class="spec" href="spec-10-tests.html"><code>10-tests.md</code></a>)</td>
+</tr>
+<tr>
+<td><code>ToolRegistry.assemble</code> meldet keine <code>unknownGroupMember</code>, <code>groupCycle</code>, <code>emptyGroup</code></td>
+<td>T-FW-4 (<a class="spec" href="spec-10-tests.html"><code>10-tests.md</code></a>), T-TL-2</td>
+</tr>
+</tbody>
+</table></div>
+    <nav class="pager" aria-label="Seitenfolge"><a class="prev" href="spec-09a-ausnahmen.html" rel="prev"><small>Zurück</small><span>09a · Ausnahme-Tools</span></a><a class="next" href="spec-10-tests.html" rel="next"><small>Weiter</small><span>Tests</span></a></nav>
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="assets/handbuch.js"></script>
+</body>
+</html>

@@ -1,0 +1,668 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GC Wizard – Paper Prototype (Vorschlag 2)</title>
+<style>
+body{--canvas:#2A2B33;--surface:#33333D;--raised:#3D3E49;--field:#26282F;--hair:#4F505E;--border:#7C7E8E;--text:#FFFFFF;--text2:#C9CBD3;--text3:#B0B2BE;--accent:#FFAB40;--accent-text:#FFAB40;--on-accent:#1F1F26;--accent-soft:#4A3D2A;--error:#FF8A80;--scrim:rgba(0,0,0,.55);--page:#16161B;--page-text:#E9E9EE}
+body[data-theme="light"]{--canvas:#F5F3ED;--surface:#FFFFFF;--raised:#FFFFFF;--field:#FFFFFF;--hair:#D9D4C7;--border:#85807A;--text:#1E1E24;--text2:#4A4A55;--text3:#6B6B76;--accent:#FF9800;--accent-text:#9A4F00;--on-accent:#1E1E24;--accent-soft:#FFE8C7;--error:#C62828;--scrim:rgba(30,30,36,.35);--page:#DCD8CC;--page-text:#1E1E24}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--page);color:var(--page-text);font-family:Roboto,"Segoe UI",system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+.mono{font-family:"Courier Prime","Courier New",monospace}
+button{font:inherit;color:inherit}
+/* ---- Kopf der Seite (nicht Teil der App) ---- */
+.top{flex:none;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:8px 14px;border-bottom:1px solid rgba(128,128,128,.35);font-size:13px}
+.top h1{font-size:14px;margin:0;font-weight:700}
+.top .grp{display:flex;align-items:center}
+.top .grp b{font-weight:500;opacity:.75;margin-right:6px}
+.top button{background:transparent;border:1px solid rgba(128,128,128,.6);padding:4px 11px;cursor:pointer}
+.top .grp button:first-of-type{border-radius:8px 0 0 8px}
+.top .grp button:last-of-type{border-radius:0 8px 8px 0}
+.top .grp button+button{border-left:0}
+.top button[aria-pressed="true"]{background:#FFAB40;color:#1F1F26;border-color:#FFAB40;font-weight:600}
+.top .rs{border-radius:8px}
+.top .hint{opacity:.75}
+#stage{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;padding:10px;overflow:auto}
+#device{position:relative;background:var(--canvas);color:var(--text);overflow:hidden;display:flex;font-size:16px}
+body[data-dev="phone"] #device{width:390px;height:min(844px,calc(100vh - 96px));min-height:560px;border-radius:34px;border:1px solid rgba(128,128,128,.55);box-shadow:0 12px 36px rgba(0,0,0,.3)}
+body[data-dev="web"] #stage{padding:0;align-items:stretch}
+body[data-dev="web"] #device{width:100%;min-width:1000px;border-radius:0;font-size:15px}
+#app{flex:1;min-width:0;display:flex;flex-direction:column}
+body[data-dev="web"] #app{flex-direction:row}
+svg.i{width:1.25em;height:1.25em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+svg.i.fill{fill:var(--accent-text);color:var(--accent-text)}
+/* ---- Gerüst ---- */
+.main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;position:relative}
+.scroll{flex:1;min-height:0;overflow:auto;padding:14px 16px 20px;display:flex;flex-direction:column;gap:14px;scrollbar-width:thin}
+.scroll>*{flex-shrink:0}
+body[data-dev="web"] .scroll{padding:22px 28px 28px}
+.appbar{display:flex;align-items:center;gap:.2em;min-height:56px;padding:0 .3em;border-bottom:1px solid var(--hair);flex:none}
+.appbar .ttl{flex:1;min-width:0;padding:.2em .2em}
+.appbar .ttl b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:1.05em;line-height:1.15}
+.appbar .ttl small{display:block;font-size:.75em;color:var(--text2)}
+.appbar .ttl.link,.wtb .ttl.link{cursor:pointer}
+.logo{width:38px;height:38px;border-radius:50%;margin:0 .4em;flex:none}
+.bi{min-width:46px;min-height:46px;display:grid;place-items:center;border-radius:999px;color:var(--text);flex:none;cursor:pointer;user-select:none}
+.bi:hover{background:rgba(128,128,128,.18)}
+.bi.acc{color:var(--accent-text)}
+.wtb{display:flex;align-items:center;gap:.8em;padding:.7em 1.4em;border-bottom:1px solid var(--hair);flex:none;min-height:60px}
+.wtb .ttl b{font-size:1.2em;display:block;line-height:1.15}
+.wtb .ttl small{color:var(--text2);font-size:.8em}
+.wtb .sp{flex:1}
+.wtb .search{flex:1;max-width:34em;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--hair);border-radius:16px;padding:.9em 1em}
+.lab{display:block;font-size:.8125em;font-weight:500;color:var(--text2);margin:0 0 .35em}
+.help{font-size:.75em;color:var(--text2)}
+.btn{min-height:48px;padding:0 1.2em;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:.5em;font-weight:600;cursor:pointer;border:1px solid transparent;white-space:nowrap;user-select:none}
+.btn.pri{background:var(--accent);color:var(--on-accent)}
+.btn.ton{background:var(--accent-soft);color:var(--accent-text)}
+.btn.out{border-color:var(--border);color:var(--text)}
+.btn.sm{min-height:38px;padding:0 .9em;font-size:.875em}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:scale(.98)}
+.search{display:flex;align-items:center;gap:.6em;min-height:52px;padding:0 1em;background:var(--field);border:1px solid var(--border);border-radius:999px;color:var(--text3);cursor:text}
+.search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--text);font:inherit}
+.search input::placeholder{color:var(--text3)}
+.search.on{border:2px solid var(--accent-text);padding:0 calc(1em - 1px)}
+.search .grow{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chips{display:flex;gap:.5em;flex-wrap:wrap}
+.chip{min-height:36px;display:inline-flex;align-items:center;gap:.3em;padding:0 .9em;border-radius:999px;border:1px solid var(--border);color:var(--text);cursor:pointer;user-select:none}
+.chip.on{background:var(--accent-soft);border-color:var(--accent-text);color:var(--accent-text);font-weight:700}
+.seg{display:flex;background:var(--field);border:1px solid var(--border);border-radius:999px;padding:3px;gap:2px}
+.seg .opt{flex:1;min-width:0;min-height:42px;display:flex;align-items:center;justify-content:center;border-radius:999px;padding:0 .6em;text-align:center;cursor:pointer;user-select:none}
+.seg .opt.on{background:var(--accent);color:var(--on-accent);font-weight:700}
+.shead{display:flex;justify-content:space-between;align-items:baseline;gap:1em;margin:.2em 0 -.3em}
+.shead b{font-size:1.02em}
+.shead span{color:var(--accent-text);font-size:.8em;font-weight:600;white-space:nowrap;cursor:pointer}
+.tip{display:flex;gap:.6em;align-items:flex-start;background:var(--accent-soft);border:1px solid var(--accent-text);border-radius:14px;padding:.7em .9em;font-size:.9em}
+.tip svg{color:var(--accent-text);margin-top:.1em}
+/* ---- Listen ---- */
+.list{background:var(--surface);border:1px solid var(--hair);border-radius:16px;overflow:hidden}
+.gh{position:sticky;top:-14px;z-index:2;margin:.9em 0 .55em;padding:.1em .3em;color:var(--accent-text);font-weight:700;background:var(--canvas)}
+.gh:first-child{margin-top:0}
+.row{display:flex;gap:.8em;align-items:flex-start;padding:.7em .9em;border-bottom:1px solid var(--hair);cursor:pointer;position:relative}
+.row:last-child{border-bottom:0}
+.row:hover{background:rgba(128,128,128,.12)}
+.row.sel{background:var(--accent-soft)}
+.row .tx{flex:1;min-width:0}
+.row .nm{font-weight:600}
+.row .ds{font-size:.8125em;color:var(--text2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+[data-prof="pro"] .row .ds{-webkit-line-clamp:1}
+.row .ex{font-size:.75em;color:var(--text2);font-family:"Courier Prime","Courier New",monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:.1em}
+.row .fd{font-size:.8125em;color:var(--accent-text)}
+.row .st{color:var(--text2);min-width:44px;min-height:44px;display:grid;place-items:center;margin:-.4em -.5em -.4em 0;flex:none;cursor:pointer;border-radius:50%}
+.row .st:hover{background:rgba(128,128,128,.2)}
+.row .st.on svg{fill:var(--accent-text);color:var(--accent-text)}
+.row .go{align-self:center;color:var(--text2)}
+.rpw{margin-top:.4em}
+.rp{display:inline-flex;align-items:center;gap:.4em;min-height:32px;padding:0 .7em;border-radius:999px;background:var(--accent-soft);color:var(--accent-text);font-size:.78em;font-weight:700;cursor:pointer}
+.rp i{font-style:normal;opacity:.7}
+.rp:hover{filter:brightness(1.12)}
+.tl{display:flex;gap:.2em;align-items:flex-start}
+.tl .lst{flex:1;min-width:0}
+.scrub{position:sticky;top:0;display:flex;flex-direction:column;align-items:center;font-size:.62em;color:var(--text2);padding-top:.5em;gap:.1em}
+.scrub span{padding:.15em .5em;cursor:pointer}
+.scrub span:hover{color:var(--accent-text)}
+.az{display:flex;gap:.15em;flex-wrap:wrap;font-size:.8em}
+.az span{min-width:2em;min-height:2em;display:grid;place-items:center;border-radius:8px;color:var(--text3);cursor:default}
+.az span.has{color:var(--text);cursor:pointer}
+.az span.has:hover{background:var(--accent-soft);color:var(--accent-text)}
+.cols3{column-count:3;column-gap:1.4em}
+.cols3 .gh{break-after:avoid;break-inside:avoid;position:static;background:transparent}
+.cols3 .list{break-inside:avoid;margin-bottom:.4em}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.8em}
+body[data-dev="web"] .grid3{grid-template-columns:repeat(auto-fill,minmax(8em,1fr))}
+.gtile{display:flex;flex-direction:column;gap:.35em;font-size:.78em;align-items:center;text-align:center;min-width:0;cursor:pointer}
+.gtile .lg{width:100%;aspect-ratio:1;border-radius:16px;background:var(--surface);border:1px solid var(--hair);display:grid;place-items:center;font-size:2.4em;color:var(--accent-text)}
+.gtile:hover .lg{border-color:var(--accent-text)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:.7em}
+body[data-dev="web"] .tiles{grid-template-columns:repeat(auto-fill,minmax(11em,1fr))}
+.tile{background:var(--surface);border:1px solid var(--hair);border-radius:16px;padding:.8em;min-height:5.4em;display:flex;flex-direction:column;gap:.45em;cursor:pointer}
+.tile:hover{border-color:var(--accent-text)}
+.tile .g{color:var(--accent-text)}
+.tile b{font-size:.9em;font-weight:600;line-height:1.2;display:block}
+.tile small{color:var(--text2);font-size:.75em}
+.intent{display:flex;gap:.8em;align-items:center;background:var(--surface);border:1px solid var(--hair);border-radius:16px;padding:.7em .9em;cursor:pointer}
+.intent:hover{border-color:var(--accent-text)}
+.intent .ic{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center;flex:none}
+.intent .tx{flex:1;min-width:0}
+.intent b{display:block}
+.intent small{display:block;color:var(--text2);font-size:.78em}
+.intent .go{color:var(--text2)}
+.intent.big{border:2px solid var(--accent-text)}
+.igrid{display:flex;flex-direction:column;gap:.6em}
+body[data-dev="web"] .igrid{display:grid;grid-template-columns:1fr 1fr}
+.empty{border:1px dashed var(--border);border-radius:16px;padding:1.2em;text-align:center;color:var(--text2)}
+/* ---- Navigation ---- */
+.bnav{display:flex;background:var(--surface);border-top:1px solid var(--hair);padding:.4em .3em .5em;flex:none}
+.bnav .it,.abar .it{flex:1;display:flex;flex-direction:column;align-items:center;gap:.2em;font-size:.72em;color:var(--text2);cursor:pointer;user-select:none;min-height:48px;justify-content:center}
+.bnav .pl{width:4em;height:2em;border-radius:999px;display:grid;place-items:center}
+.bnav .it.on{color:var(--accent-text);font-weight:700}
+.bnav .it.on .pl{background:var(--accent-soft)}
+.abar{display:flex;background:var(--surface);border-top:1px solid var(--hair);padding:.3em .3em .5em;flex:none}
+.abar .it:hover{color:var(--accent-text)}
+.cnt{width:1.55em;height:1.55em;border:2px solid currentColor;border-radius:.45em;display:inline-grid;place-items:center;font-size:.85em;font-weight:700}
+.sidebar{width:15.5em;flex:none;border-right:1px solid var(--hair);padding:.9em .6em;display:flex;flex-direction:column;gap:.15em;background:var(--surface);overflow:auto}
+.sidebar .brand{display:flex;align-items:center;gap:.6em;padding:.1em .5em .9em;font-weight:700;font-size:1.1em}
+.sidebar .brand img{width:38px;height:38px;border-radius:50%}
+.sidebar .ni{display:flex;align-items:center;gap:.7em;min-height:2.6em;padding:0 .7em;border-radius:10px;color:var(--text2);cursor:pointer;user-select:none}
+.sidebar .ni:hover{background:rgba(128,128,128,.15)}
+.sidebar .ni.on{background:var(--accent-soft);color:var(--accent-text);font-weight:700}
+.sidebar .ni.sub{padding-left:2.4em;font-size:.88em;min-height:2.2em}
+.sidebar .ni .c2{margin-left:auto;font-size:.8em}
+.sidebar .lab{margin:.9em 0 .2em .7em;text-transform:uppercase;letter-spacing:.1em;font-size:.68em}
+.sidebar .sp{flex:1}
+/* ---- Tool ---- */
+.fld textarea{width:100%;min-height:5.2em;resize:vertical;background:var(--field);border:1px solid var(--border);border-radius:12px;padding:.6em .8em;color:var(--text);font:inherit;outline:0}
+.fld textarea:focus{border:2px solid var(--accent-text);padding:calc(.6em - 1px) calc(.8em - 1px)}
+.col{background:var(--surface);border:1px solid var(--hair);border-radius:16px}
+.col .hd{display:flex;align-items:center;gap:.6em;min-height:52px;padding:0 1em;cursor:pointer}
+.col .hd b{font-weight:600}
+.col .hd .sum{flex:1;text-align:right;color:var(--text2);font-size:.8125em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.col .bd{padding:.9em 1em 1em;display:flex;flex-direction:column;gap:.9em;border-top:1px solid var(--hair)}
+.pick{display:flex;align-items:center;gap:.5em;min-height:48px;padding:.4em .8em;background:var(--field);border:1px solid var(--border);border-radius:12px}
+.pick .grow{flex:1}
+.step{display:flex;border:1px solid var(--border);border-radius:12px;background:var(--field);overflow:hidden}
+.step .b{width:52px;min-height:48px;display:grid;place-items:center;color:var(--accent-text);font-size:1.3em;font-weight:700;cursor:pointer;user-select:none}
+.step .b:hover{background:var(--accent-soft)}
+.step .v{flex:1;display:grid;place-items:center;font-weight:600}
+.res{background:var(--surface);border:1px solid var(--hair);border-radius:16px;overflow:hidden}
+.res .hd{display:flex;align-items:center;justify-content:space-between;padding:.55em .6em 0 1em;min-height:2.6em}
+.res .hd .l{font-size:.78em;letter-spacing:.1em;text-transform:uppercase;color:var(--text2);font-weight:600}
+.res .val{padding:.2em 1em .8em;font-size:1.12em;line-height:1.45;word-break:break-word}
+.res .meta{padding:0 1em .7em;color:var(--text2);font-size:.8125em}
+.copyfab{min-width:44px;min-height:44px;display:grid;place-items:center;border-radius:999px;background:var(--accent-soft);color:var(--accent-text);cursor:pointer}
+.copyfab:hover{filter:brightness(1.15)}
+.tbl{width:100%;border-collapse:collapse;font-size:.875em}
+.tbl td{padding:.45em .6em;border-bottom:1px solid var(--hair)}
+.tbl td:last-child{text-align:right}
+.toolcols{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:1240px;margin:0 auto;width:100%;align-items:start}
+.pn{width:22em;flex:none;border-left:1px solid var(--hair);padding:1.1em;overflow:auto;background:var(--surface)}
+.dt{width:22em;flex:none;border-left:1px solid var(--hair);padding:1.1em;overflow:auto;background:var(--surface)}
+.code{font-family:"Courier Prime","Courier New",monospace;font-size:.85em;background:var(--field);border:1px solid var(--hair);border-radius:10px;padding:.5em .7em;margin:.6em 0;word-break:break-word}
+.badge{display:inline-block;font-size:.7em;padding:.15em .6em;border-radius:999px;background:var(--field);border:1px solid var(--hair);color:var(--text2)}
+/* ---- Tabs ---- */
+.tabgrid{display:grid;grid-template-columns:1fr 1fr;gap:.7em}
+body[data-dev="web"] .tabgrid{grid-template-columns:repeat(auto-fill,minmax(15em,1fr))}
+.tabcard{background:var(--surface);border:1px solid var(--hair);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;min-height:9em}
+.tabcard:hover{border-color:var(--accent-text)}
+.tabcard.cur{border:2px solid var(--accent-text)}
+.tabcard .th{display:flex;align-items:center;gap:.3em;padding:.1em .1em .1em .8em;border-bottom:1px solid var(--hair);font-weight:600}
+.tabcard .th span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabcard .th .bi{min-width:38px;min-height:38px}
+.tabcard .pv{flex:1;padding:.6em;display:flex;flex-direction:column;gap:.35em;font-size:.78em}
+.tabcard .pv .v2{background:var(--field);border:1px solid var(--hair);border-radius:6px;padding:.3em .5em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabcard.new{border-style:dashed;align-items:center;justify-content:center;color:var(--text2);gap:.4em}
+/* ---- Sheets und Dialoge ---- */
+#sheet,#over,#toasts{position:absolute;inset:0;pointer-events:none;z-index:20}
+#sheet>*,#over>*{pointer-events:auto}
+.scrim{position:absolute;inset:0;background:var(--scrim)}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:92%;overflow:auto;background:var(--raised);border:1px solid var(--hair);border-radius:24px 24px 0 0;padding:.7em 1em 1.1em}
+.sheet.fresh{animation:up .2s ease-out}
+.sheet .gr{width:2.4em;height:.3em;border-radius:3px;background:var(--border);margin:0 auto .7em}
+.sheet h3{margin:0 0 .6em;font-size:1.05em;display:flex;align-items:center;justify-content:space-between}
+.sheet .x{display:none}
+body[data-dev="web"] .sheet{left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:36rem;max-width:92%;max-height:88%;border-radius:20px;padding:1.2em 1.4em 1.4em}
+body[data-dev="web"] .sheet.fresh{animation:fade .15s ease-out}
+body[data-dev="web"] .sheet .gr{display:none}
+body[data-dev="web"] .sheet .x{display:grid}
+.sbody{display:flex;flex-direction:column;gap:.9em}
+.mgroup{background:var(--surface);border:1px solid var(--hair);border-radius:16px;padding:0 .9em}
+.menurow{display:flex;gap:.9em;align-items:center;min-height:54px;padding:.2em .1em;border-bottom:1px solid var(--hair);cursor:pointer}
+.menurow:last-child{border-bottom:0}
+.menurow:hover{color:var(--accent-text)}
+.menurow .tx{flex:1;min-width:0}
+.menurow small{display:block;color:var(--text2);font-size:.78em}
+.menurow>svg{color:var(--text2)}
+.menurow.dng{color:var(--error)}
+.menurow.dng>svg{color:var(--error)}
+.trow{display:flex;align-items:center;gap:1em;min-height:48px;cursor:pointer}
+.trow .tx{flex:1;min-width:0}
+.trow small{display:block;color:var(--text2);font-size:.75em}
+.sw{width:3em;height:1.75em;border-radius:999px;background:var(--field);border:2px solid var(--border);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:.2em;left:.25em;width:1.05em;height:1.05em;border-radius:50%;background:var(--border)}
+.sw.on{background:var(--accent);border-color:var(--accent)}
+.sw.on::after{left:calc(100% - 1.3em);background:var(--on-accent)}
+.qrbox{background:#fff;border-radius:16px;padding:10px;width:fit-content;margin:.2em auto;border:1px solid var(--hair);line-height:0}
+.qrbox svg{width:170px;height:170px}
+.cfgb{display:flex;flex-direction:column;gap:.55em}
+.cfgb .hd{display:flex;align-items:center;gap:.4em}
+.cfgb .hd b{flex:1}
+.cfgb .bi{min-width:36px;min-height:36px}
+.choice{border:2px solid var(--border);border-radius:18px;padding:.85em 1em;display:flex;flex-direction:column;gap:.3em;background:var(--surface);cursor:pointer}
+.choice.on{border-color:var(--accent-text);background:var(--accent-soft)}
+.choice h4{margin:0;font-size:1.02em;display:flex;justify-content:space-between;gap:.5em}
+.choice p{margin:0;color:var(--text2);font-size:.84em}
+#over .welcome{position:absolute;inset:0;background:var(--canvas);overflow:auto;display:flex;flex-direction:column;align-items:center}
+#over .welcome .in{width:100%;max-width:30em;padding:1.4em 1.2em 2em;display:flex;flex-direction:column;gap:.9em}
+.toast{position:absolute;left:50%;bottom:5.5em;transform:translateX(-50%);background:var(--text);color:var(--canvas);padding:.6em 1.1em;border-radius:999px;font-size:.88em;max-width:90%;box-shadow:0 6px 18px rgba(0,0,0,.3);animation:fade .15s ease-out}
+body[data-dev="web"] .toast{bottom:2em}
+body[data-dev="web"] #lctl .seg{max-width:18em}
+body[data-theme="light"] .sheet{background:#F1EEE5}
+.hs{display:flex;gap:.7em;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:.1em 16px .3em}
+.hs::-webkit-scrollbar{display:none}
+body[data-dev="web"] .hs{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
+.rc{width:10.5em;flex:none;background:var(--surface);border:1px solid var(--hair);border-radius:16px;padding:.75em .85em;display:flex;flex-direction:column;gap:.45em;cursor:pointer}
+.rc:hover{border-color:var(--accent-text)}
+.rc .nm{font-weight:700}
+.rc .snip{font-size:.78em;background:var(--field);border-radius:8px;padding:.3em .55em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:"Courier Prime","Courier New",monospace;color:var(--text2)}
+.grip{min-width:36px;min-height:44px;display:grid;place-items:center;color:var(--text2);cursor:grab;touch-action:none;user-select:none;border-radius:8px}
+.grip:hover,.grip:focus-visible{background:rgba(128,128,128,.18);outline:0}
+.cfgb{touch-action:pan-y}
+body[data-dev="phone"][data-size="s"] #device{font-size:14px}
+body[data-dev="phone"][data-size="l"] #device{font-size:19px}
+body[data-dev="web"][data-size="s"] #device{font-size:13px}
+body[data-dev="web"][data-size="l"] #device{font-size:18px}
+@keyframes up{from{transform:translateY(24px);opacity:0}}
+@keyframes fade{from{opacity:0}}
+</style>
+</head>
+<body data-theme="dark" data-dev="phone" data-size="m">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M10.11 4.64 L10.70 2.29 L13.30 2.29 L13.89 4.64 L15.87 5.46 L17.95 4.21 L19.79 6.05 L18.54 8.13 L19.36 10.11 L21.71 10.70 L21.71 13.30 L19.36 13.89 L18.54 15.87 L19.79 17.95 L17.95 19.79 L15.87 18.54 L13.89 19.36 L13.30 21.71 L10.70 21.71 L10.11 19.36 L8.13 18.54 L6.05 19.79 L4.21 17.95 L5.46 15.87 L4.64 13.89 L2.29 13.30 L2.29 10.70 L4.64 10.11 L5.46 8.13 L4.21 6.05 L6.05 4.21 L8.13 5.46 Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16.2 16.2L21 21"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 6.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h.5"/></symbol>
+  <symbol id="i-paste" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="16" rx="2.5"/><path d="M9 5V4h6v1M9 11h6M9 15h4"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-chevu" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.5-6.2 6.5-11A6.5 6.5 0 0 0 5.5 10c0 4.8 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-4.6 8.2A2 2 0 0 0 7.2 20h9.6a2 2 0 0 0 1.8-2.8L14 9V3"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M5 17l4.5-4.5 3 3L16 12l3 3"/></symbol>
+  <symbol id="i-game" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="10" rx="4"/><path d="M8 11v4M6 13h4"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M8.5 8h7M9 12.5h.1M12 12.5h.1M15 12.5h.1M9 16h.1M12 16h.1M15 16h.1"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M9 7l-4 5 4 5M15 7l4 5-4 5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+  <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="7.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></symbol>
+  <symbol id="i-input" viewBox="0 0 24 24"><path d="M5 12h12M12 6.5L17.5 12 12 17.5"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7.5 8.5L12 4l4.5 4.5"/><path d="M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.2-5"/><path d="M5 4v4h4"/></symbol>
+  <symbol id="i-space" viewBox="0 0 24 24"><path d="M4 11v4h16v-4"/></symbol>
+  <symbol id="i-backsp" viewBox="0 0 24 24"><path d="M9 6h11v12H9l-5-6z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 7h12l-3-3M17 17H5l3 3"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.6a2.3 2.3 0 1 1 3.4 2c-.8.5-1.2 1-1.2 1.9M12 16.6v.1"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></symbol>
+<symbol id="i-grip" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></g></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-hist" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4M12 8v4l3 2"/></symbol>
+  <symbol id="i-tabs" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="13" rx="2.5"/><path d="M8 6V4.5h8V6"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5"/><path d="M5 13v6h14v-6"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-info2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.1"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-dotsh" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3.5 3 13.5 0 17M12 3.5c-3 3.5-3 13.5 0 17"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 7h12M8 12h12M8 17h12M4 7h.1M4 12h.1M4 17h.1"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7a1.5 1.5 0 0 1 1.5-1.5h4l2 2.5h8A1.5 1.5 0 0 1 20.5 9.5V18a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18z"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M5 19l1-4L16.5 4.5a2 2 0 0 1 3 3L9 18z"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+  <symbol id="i-split" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2.5"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
+  <symbol id="i-copy2" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+</svg>
+<div class="top">
+  <h1>GC Wizard · Paper Prototype <span style="font-weight:400;opacity:.7">(Vorschlag 2 mit Tabs-Ziel)</span></h1>
+  <div class="grp"><b>Theme</b><button data-top="theme" data-v="dark" aria-pressed="true">Dunkel</button><button data-top="theme" data-v="light" aria-pressed="false">Hell</button></div>
+  <div class="grp"><b>Gerät</b><button data-top="dev" data-v="phone" aria-pressed="true">Handy</button><button data-top="dev" data-v="web" aria-pressed="false">Web</button></div>
+  <div class="grp"><b>Schrift</b><button data-top="size" data-v="s" aria-pressed="false">Klein</button><button data-top="size" data-v="m" aria-pressed="true">Mittel</button><button data-top="size" data-v="l" aria-pressed="false">Groß</button></div>
+  <button class="rs" data-top="reset">Neu starten</button>
+  <span class="hint">Tipp: Langer Druck oder Rechtsklick auf einen Listeneintrag zeigt weitere Aktionen. Alle Inhalte sind Beispiele.</span>
+</div>
+<main id="stage"><div id="device"><div id="app"></div><div id="sheet"></div><div id="over"></div><div id="toasts"></div></div></main>
+<script>
+(function(){
+var LOGO="data:image/png;base64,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";
+var RAW=[{"id":"affine","cat":"krypto","de":["Affine Chiffre","Eine Substitutionschiffre","HALLO → LWBBA"],"fr":["Affine","Un chiffrement par substitution","HELLO → LMBBA"],"ko":["아핀 암호","문자 교환식 암호","HELLO → LMBBA"]},{"id":"alphabetvalues","cat":"krypto","de":["Buchstabenwerte","Buchstaben zu ihrer Position im Alphabet","A → 1, B → 2, C → 3, ..."],"fr":["Alphabet","Position des lettres dans l'alphabet","A → 1, B → 2, C → 3, ..."],"ko":["알파벳 값","알파벳에서의 위치와 비교한 문자","A → 1, B → 2, C → 3, ..."]},{"id":"amsco","cat":"krypto","de":["AMSCO Chiffre","Spaltentausch-Chiffre","Beispiel → IIELSPBE"],"fr":["AMSCO","Cryptage par inversion de colonnes","Exemple → LAEMPEX"],"ko":["AMSCO 암호","기둥 교환 암호","Example → LAEMPEX"]},{"id":"bacon","cat":"krypto","de":["Bacon Chiffre","Buchstaben zu Fünfergruppen aus A, B","XYZ → BABABBABBABABBB / 101011011010111"],"fr":["Bacon","Lettres vers un groupe de 5 éléments composés de A et B","XYZ → BABABBABBABABBB / 101011011010111"],"ko":["베이컨 암호","문자를 A와 B의 5 개 요소 그룹으로 변경","XYZ → BABABBABBABABBB / 101011011010111"]},{"id":"bifid","cat":"krypto","de":["Bifid Chiffre","Verschlüsselung basierend auf einem Quadrat mit zusätzlicher Transposition","HALLO → FNNAD"],"fr":["Bifid","Chiffrement basé sur un carré avec une transposition supplémentaire","HELLO → FNNVD"],"ko":["비피드 암호","추가 전치가 있는 정사각형을 기반으로하는 암호","HELLO → FNNVD"]},{"id":"book_cipher","cat":"krypto","de":["Buch Chiffre","Ermittelt die Position eines Wortes oder das Wort an der angegebenen Position","Text → 4.3.1 9.8.2 7.3.2 5.9.4"],"fr":["Livre","Trouve la position d'un mot ou du mot à la position spécifiée","texte → 4.3.1 9.8.2 7.3.2 5.9.4"],"ko":["책 암호","지정된 위치에서 단어 또는 단어의 위치를 찾습니다.","텍스트 → 4.3.1 9.8.2 7.3.2 5.9.4"]},{"id":"braille","cat":"krypto","de":["Braille/Fakoo","Grafische Verschlüsselung/Entschlüsselung von Braille","TEST → ⠞ ⠑ ⠎ ⠞"],"fr":["Braille/ Fakoo","Encodage/décodage du Braille (Tactiles)","TEST → ⠞ ⠑ ⠎ ⠞"],"ko":["Braille/ Fakoo","점자의 그림 부호화/해독기 (촉각)","TEST → ⠞ ⠑ ⠎ ⠞"]},{"id":"caesar","cat":"krypto","de":["Caesar Chiffre","Verschiebt Buchstaben im Alphabet (Mit Schlüssel = 13: Entschlüsselung von Hinweisen in Geocaching-Beschreibungen)","ABC → NOP"],"fr":["César","Décalage des lettres sur l'alphabet standard (avec la clé = 13: Déchiffrer les indices dans les indices de géocaching)","ABC → NOP"],"ko":["시저 암호","표준 알파벳의 문자 이동 (키 = 13 사용: 지오캐싱 목록의 힌트를 위한 암호 해독기)","ABC → NOP"]},{"id":"coords_distancebearing","cat":"coords","de":["Distanz und Peilung","Kürzeste Entfernung zwischen 2 gegebenen Punkten, sowie Richtungen von einem zum anderen (Geodäte, Orthodrome)",""],"fr":["Distance et angle","Distance entre 2 points et le point de départ",""],"ko":["거리 및 베어링","이 도구는 두 점 사이의 거리와 시작점까지의 베어링과 시작점에서의 베어링도 제공합니다.",""]},{"id":"coords_variablecoordinate","cat":"coords","de":["Variable Koordinate","Interpoliert Variablen und errechnet mögliche Koordinaten",""],"fr":["Coordonnées variables","Interpolation des variables et calcul des coordonnées possibles",""],"ko":["가변 좌표","변수를 보간하고 가능한 좌표를 계산합니다",""]},{"id":"coords_waypointprojection","cat":"coords","de":["Wegpunktprojektion (Peilung)","Berechnet den nächsten Zielpunkt aus Start, Richtung und Entfernung (Geodäte, Orthodrome)",""],"fr":["Projection d'un point de passage","Calcule le point d'arrivée à partir du début en utilisant l'angle et la distance",""],"ko":["지점 투영","베어링 및 거리를 사용하여 처음부터 목적지 지점을 계산합니다.",""]},{"id":"enigma","cat":"krypto","de":["Enigma","Deutsche Verschlüsselungsmaschine im 2. Weltkrieg","SJDSF TTVWB ZXPDU"],"fr":["Enigma","Machine de cryptage militaire allemande pendant la Seconde Guerre mondiale.","SJDSF TTVWB ZXPDU"],"ko":["에니그마","제 2 차 세계 대전 당시 독일 군사 암호화 기계","SJDSF TTVWB ZXPDU"]},{"id":"formulasolver","cat":"formula","de":["Formelrechner","Erstelle Formeln für Stationen und Finals, füge Variablen hinzu, errechne Ergebnis",""],"fr":["Solveur de formule","Créer des formules pour des étapes ou des finals, ajouter des variables, et résoudre",""],"ko":["수식 해법기","이것은 단계 및 최종 지점에 대한 수식을 만들고 변수를 추가하고 해결하는 것입니다.",""]},{"id":"geohashing","cat":"coords","de":["Geohashing","Koordinatenberechnung aus dem XKCD-Webcomic","2023-09-10 34 -111"],"fr":["Geohashing","Coordinate format from xkcd webcomic","2023-09-10 34 -111"],"ko":["Geohashing","xkcd 웹코믹의 좌표 형식","2023-09-10 34 -111"]},{"id":"hashes_hashbreaker","cat":"codes","de":["Hash-Suche","Konfigurierbare Suche nach Lösung zu einem Hash-Wert",""],"fr":["Recherche par hachage","Recherche configurable d'une solution de hachage",""],"ko":["해시 검색","해시 값 해결책에 대한 구성 가능한 검색",""]},{"id":"hexadecimal","cat":"sci","de":["Hexadezimalzahlen","Wandelt Hexadezimalzahlen in Dezimalzahlen um","2A → 42"],"fr":["Nombres hexadécimaux","Convertir un nombre hexadécimal en nombre decimal","2A → 42"],"ko":["16 진수","16 진수를 10 진수로 변환","2A → 42"]},{"id":"image_colorcorrections","cat":"img","de":["Farbkorrektur","Farbwerte eines Bildes anpassen",""],"fr":["Correction des couleurs","Ajuster les valeurs de couleur d'une image",""],"ko":["색상 보정","이미지의 색상 값 조정",""]},{"id":"kenny","cat":"krypto","de":["Kennys Code","Buchstaben zu einer Dreiergruppe aus m, p, f; inspiriert durch 'South Park'","pmpmffpmfpmf"],"fr":["Code de Kenny","Une lettre pour un groupe de 3 éléments parmi m, p, f; inspiré de la série 'South Park'","pmpmffpmfpmf"],"ko":["케니의 코드","m, p, f의 3 요소 그룹에 대한 한 글자; '사우스 파크'에서 영감을 얻은","pmpmffpmfpmf"]},{"id":"keyboard_layout","cat":"sci","de":["Tastatur-Layouts","Konvertiert von/nach QWERTZ, QWERTY, DVORAK, AZERTY, ...","QWERTY → Ü;:PY"],"fr":["Disposition du clavier","Convertir vers/depuis QWERTZ, QWERTY, DVORAK, AZERTY, ...","QWERTY → Ü;:PY"],"ko":["키보드 레이아웃","QWERTZ, QWERTY, DVORAK, AZERTY, 등에서/로 변환","QWERTY → Ü;:PY"]},{"id":"magic_eye","cat":"img","de":["Magic Eye Solver","Löst sogenannte Autostereogramme, bekannt als 'Magic Eye' oder '3D Stereogramm'",""],"fr":["Solveur de stéréogrammes","Résout ce que l'on appelle les autostéréogrammes, les images 'Magic Eye' ou 'Stéréogramme 3D'",""],"ko":["매직 아이 해법기","'매직 아이' 또는 '3D 스테레오그램' 사진으로 알려진 오토스테레오그램을 해결합니다.",""]},{"id":"morse","cat":"krypto","de":["Morse","","-- --- .-. ... ."],"fr":["Morse","","-- --- .-. ... ."],"ko":["모스 부호","","-- --- .-. ... ."]},{"id":"navajo","cat":"krypto","de":["Navajo Code","Codieren von Text unter Nutzung des Navajo Code Sprecher-Wörterbuch","CODE → YIL-TAS"],"fr":["Navajo Code","Encodage du texte à l'aide du dictionnaire Navajo Code Talker","CODE → YIL-TAS"],"ko":["나바호어 코드","나바호어 코드 토커 사전을 사용하여 텍스트 부호화","CODE → YIL-TAS"]},{"id":"numeralbases","cat":"sci","de":["Zahlensysteme","Konvertiert Zahlen zwischen verschiedenen Zahlensystemen (z.B. binär oder hexadezimal zu dezimal)","101010 → 42, 2A → 42"],"fr":["Systèmes numération - Base ou Radix","Convertit des nombres entre différents radix (par exemple, hexadécimal ou binaire en décimal)","101010 → 42, 2A → 42"],"ko":["위치 숫자 시스템 - 기수","다른 기수 사이의 숫자를 변환합니다 (예: 16진수 또는 2진수를 10진수로)","101010 → 42, 2A → 42"]},{"id":"periodictable","cat":"sci","de":["Periodensystem der Elemente","",""],"fr":["Tableau périodique des éléments","",""],"ko":["원소 주기율표","",""]},{"id":"playfair","cat":"krypto","de":["Playfair","","AM EF KP RC PQ CW CB"],"fr":["Playfair","","AM EF KP RC PQ CW CB"],"ko":["플레이페어","","AM EF KP RC PQ CW CB"]},{"id":"polybios","cat":"krypto","de":["Polybios Chiffre","Verschlüsselung basierend auf einem Quadrat","ABCXYZ → 11 12 13 53 54 55"],"fr":["Polybe","Chiffrement basé sur un carré","ABCXYZ → 11 12 13 53 54 55"],"ko":["폴리비오스 암호","사각형을 기반으로하는 암호","ABCXYZ → 11 12 13 53 54 55"]},{"id":"rotation_rot13","cat":"krypto","de":["ROT-13","Verschiebt Buchstaben um 13 Stellen (halbes Alphabet); Verwendet für die Hinweise in Geocache-Beschreibungen","ABC → NOP"],"fr":["ROT-13","Décale les lettres de 13 (moitié de l'alphabet); utilisé pour les indices dans les listes de géocaching","ABC → NOP"],"ko":["ROT-13","문자를 13(알파벳의 절반)만큼 이동합니다. 지오캐시의 힌트에 사용","ABC → NOP"]},{"id":"scrabble","cat":"game","de":["Scrabble","Buchstaben zu Scrabble-Buchstabenwerte und -häufigkeiten",""],"fr":["Scrabble","Valeur des lettres au Scrabble ou leurs valeurs de fréquence",""],"ko":["스크래블","문자 맞추기 값 또는 빈도 값",""]},{"id":"segmentdisplay_7segments","cat":"sci","de":["7-Segment-Anzeige","","2 → abdeg"],"fr":["Affichage 7 segment","","2 → abdeg"],"ko":["7 세그먼트 디스플레이","","2 → abdeg"]},{"id":"skytale","cat":"krypto","de":["Skytale","Schreibe Buchstaben auf ein um einen Stock gewickeltes Lederband (Transposition)","ABCDEF → ADBECF"],"fr":["Scytale","Écrire des mots sur une bande de cuir enveloppée autour d'un bâton (transposition)","ABCDEF → ADBECF"],"ko":["스키테일","막대기로 감싼 가죽 밴드에 단어 쓰기 (전치형 암호)","ABCDEF → ADBECF"]},{"id":"sudokusolver","cat":"game","de":["Sudoku-Löser","Berechnet eine Lösung für ein Sudoku",""],"fr":["Solveur Sudoku","Crée une solution pour un Sudoku donné",""],"ko":["스도쿠 해법기","주어진 스도쿠에 대한 솔루션을 만듭니다.",""]},{"id":"symbol_replacer","cat":"sym","de":["Symbolersetzung","Versucht, Symboltabellen für ein Bild automatisch zu identifizieren. Möglichkeit der manuellen Symbolersetzung.",""],"fr":["Remplacement des symboles","Tente d'identifier automatiquement une table de symboles pour une image. Possibilité de remplacement manuel des symboles.",""],"ko":["기호 교체기","이미지에 대한 기호 테이블을 자동으로 식별하려고 시도합니다. 수동 기호 교체 가능성.",""]},{"id":"textanalysis","cat":"krypto","de":["Buchstabenanzahl","Zählt Wörter und alle vorkommenden Zeichen sowie deren Häufigkeiten",""],"fr":["Nombre de lettres","Compte les mots et tous les caractères qui surviennent ainsi que leurs fréquences",""],"ko":["문자 수","단어와 발생하는 모든 문자 및 빈도를 계산합니다.",""]},{"id":"unitconverter","cat":"sci","de":["Einheiten umrechnen","Rechnet Werte von einer Einheit in eine andere um","km/h → mph, °C → °F"],"fr":["Convertisseur d'unité","Convertit les valeurs d'une unité en une autre","km/h → mph, °C → °F"],"ko":["단위 변환기","한 단위에서 다른 단위로 값을 변환합니다.","km/h → mph, °C → °F"]},{"id":"upsidedown","cat":"krypto","de":["Text rotieren/spiegeln","Spiegelt und rotiert einen Text","YOU SHOULD RUN → NՈꓤ ꓷ⅂ՈOHS ՈO⅄"],"fr":["Upside Down Text","Flips and rotates a text","YOU SHOULD RUN → NՈꓤ ꓷ⅂ՈOHS ՈO⅄"],"ko":["Upside Down Text","Flips and rotates a text","YOU SHOULD RUN → NՈꓤ ꓷ⅂ՈOHS ՈO⅄"]},{"id":"vigenere","cat":"krypto","de":["Vigenère Chiffre","Verschiebt Buchstaben um den Buchstabenwert des Schlüssels. Funktioniert auch für Zahlenschlüssel.","ABCDE mit Schlüssel DEF → DFHGI, ABCDE mit Schlüssel '3,4,5' → DFHGI"],"fr":["Vigenère","Shifts letters by the letter value of the key. Works also for numeral keys.","ABCDE with key DEF → DFHGI, ABCDE with key '3,4,5' → DFHGI"],"ko":["비즈네르 암호","Shifts letters by the letter value of the key. Works also for numeral keys.","ABCDE with key DEF → DFHGI, ABCDE with key '3,4,5' → DFHGI"]},{"id":"vigenerebreaker","cat":"codes","de":["Vigenère Codeknacker","Chance, automatisch einen polyalphabetischen Code zu knacken","ABC mit Schlüssel DEF → DFH"],"fr":["Casseur de code Vigenère","Chance de casser automatiquement les algorithmes de chiffrement polyalphabétiques","ABC avec la clé DEF → DFH"],"ko":["비즈네르 암호 해독기","이 도구는 다중 알파벳 암호를 자동으로 깰 수있는 기회를 제공합니다.","ABC는 DEF 키와 → DFH"]},{"id":"wherigo","cat":"codes","de":["Wherigo-Analysierer","Extrahiert Daten aus Wherigo-Cartridges. Zeigt Mediendateien, Dialogtexte, Zonen und sogar mögliche Antworten für Dialoge an.",""],"fr":["Analyseur Wherigo","Extrait plusieurs données des cartouches Wherigo. Affiche les fichiers multimédia, les textes, les zones et même les réponses possibles aux dialogues.",""],"ko":["웨리고 분석기","Wherigo 카트리지에서 여러 데이터를 추출합니다. 미디어 파일, 메시지 텍스트, 영역 및 가능한 대화 응답을 표시합니다.",""]},{"id":"word_search","cat":"game","de":["Wörtersuche (Buchstabengitter)","Wörtersuche in einem Buchstabengitter",""],"fr":["Word Search (Letter Grid)","Word search in a letter grid",""],"ko":["Word Search (Letter Grid)","Word search in a letter grid",""]},{"id":"symboltables_morse","cat":"sym","de":["Morse (Internationaler Standard)","Morse-Code",""],"fr":["Morse (International Standard)","Code Morse",""],"ko":["모스 (국제 표준)","모스 부호",""]},{"id":"symboltables_braille_de","cat":"sym","de":["Braille (Deutsch)","Blindenschrift (Braille) - Deutsche Version",""],"fr":["Braille (Allemand)","Signes tactiles pour personnes aveugles - adaptation allemande",""],"ko":["점자 (독일어)","시각 장애인을 위한 촉각 표지판 - 독일어 적응",""]},{"id":"symboltables_eurythmy","cat":"sym","de":["Eurythmie-Buchstaben","Anthroposphische Tanzfiguren aus den Lehren von Rudolf Steiner (u.a. Waldorfschulen)",""],"fr":["Lettres Eurythmy","Figures de danse anthroposophique de Rudolf Steiner (par exemple Waldorf)",""],"ko":["오이리트미 문자","Rudolf Steiner (예: Waldorf)의 인지학적 춤추는 인물",""]}];
+var $=function(s,r){return (r||document).querySelector(s)};
+function I(n,c){return '<svg class="i '+(c||'')+'"><use href="#i-'+n+'"/></svg>'}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+var body=document.body;
+
+/* ===== Daten ===== */
+var CATK={krypto:'Verschlüsselungen und Codes',coords:'Koordinaten',sym:'Symboltabellen',sci:'Wissenschaft und Technik',img:'Bilder und Dateien',game:'Spiele',codes:'Allgemeine Codelöser',formula:'Formelrechner'};
+var CATI={krypto:'lock',coords:'pin',sym:'grid',sci:'flask',img:'image',game:'game',codes:'code',formula:'calc'};
+var FIX={morse:['Morse','Wandelt Text in Punkte und Striche um','HALLO → .... .- .-.. .-.. ---'],playfair:['Playfair','Verschlüsselt Buchstabenpaare auf einem Quadrat','AM EF KP RC PQ CW CB'],periodictable:['Periodensystem der Elemente','Eigenschaften aller Elemente','Fe → Eisen, 26'],segmentdisplay_7segments:['7-Segment-Anzeige','Zeigt Ziffern als Segmente','2 → abdeg'],symboltables_morse:['Morse (Symboltabelle)','Internationaler Standard','—'],symboltables_braille_de:['Braille (Deutsch)','Blindenschrift, deutsche Version','⠃'],symboltables_eurythmy:['Eurythmie','Tanzfiguren aus der Anthroposophie','✶']};
+var KEYS={morse:['Punkte','Striche','Funk'],braille:['Punkte','Blindenschrift'],symboltables_braille_de:['Punkte','Blindenschrift'],symboltables_morse:['Punkte','Striche'],caesar:['Rotation','Verschiebung'],rotation_rot13:['Rotation','Verschiebung'],enigma:['Rotor','Wehrmacht'],vigenere:['Schlüsselwort']};
+var GLY={symboltables_morse:'—',symboltables_braille_de:'⠃',symboltables_eurythmy:'✶',symboltables_alchemy:'☿',symboltables_hexahue:'▦',symboltables_magicode:'✧',symboltables_runes:'ᚠ',symboltables_tokipona:'◎',symboltables_zodiac:'♈'};
+var EXTRA=[['symboltables_alchemy','Alchemie','Alchemistische Symbole'],['symboltables_hexahue','Hexahue','Farbige Buchstaben'],['symboltables_magicode','Magicode','Fantasiealphabet'],['symboltables_runes','Runen','Germanische Runenreihe'],['symboltables_tokipona','Tokipona','Hieroglyphen der Plansprache'],['symboltables_zodiac','Tierkreiszeichen','Sternzeichen']].map(function(x){return {id:x[0],cat:'sym',de:[x[1],x[2],'']}});
+var TOOLS=RAW.concat(EXTRA).map(function(o){var d=FIX[o.id]||o.de;return {id:o.id,cat:o.cat,name:d[0],desc:d[1]||'',ex:d[2]||'',keys:KEYS[o.id]||[],g:GLY[o.id]}});
+var INT=[['lock','Text ver- oder entschlüsseln','Caesar, Morse, Vigenère, Enigma …','krypto'],['pin','Koordinaten berechnen','Umrechnen, Peilung, Karte, Formeln','coords'],['calc','Zahlen und Einheiten','Zahlensysteme, Einheiten, Segmente','sci'],['image','Bild oder Datei untersuchen','Farbkorrektur, Magic Eye','img'],['grid','Symbole entziffern','Alphabete, Runen, Braille …','sym'],['game','Spiele und Gitter','Sudoku, Scrabble, Wörtersuche','game']];
+function byId(id){return TOOLS.filter(function(t){return t.id===id})[0]}
+function letter(n){var c=n.trim().charAt(0).toUpperCase();return /[A-ZÄÖÜ]/.test(c)?c.replace('Ä','A').replace('Ö','O').replace('Ü','U'):'#'}
+function sortAz(a){return a.slice().sort(function(x,y){return x.name.localeCompare(y.name,'de',{sensitivity:'base'})})}
+
+/* ===== Tool-Logik (echt, einfach) ===== */
+var MORSE={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..',0:'-----',1:'.----',2:'..---',3:'...--',4:'....-',5:'.....',6:'-....',7:'--...',8:'---..',9:'----.'};
+var MREV={};Object.keys(MORSE).forEach(function(k){MREV[MORSE[k]]=k});
+function rot(t,n){return t.replace(/[a-z]/gi,function(c){var b=c<='Z'?65:97;return String.fromCharCode(((c.charCodeAt(0)-b+n)%26+26)%26+b)})}
+function atbash(t){return t.replace(/[a-z]/gi,function(c){var b=c<='Z'?65:97;return String.fromCharCode(b+25-(c.charCodeAt(0)-b))})}
+function calc(tab){var t=tab.tool,s=tab.st,x=s.text||'';
+  if(t==='caesar')return {text:rot(x,s.mode===0?s.shift:-s.shift),meta:'Verschiebung '+s.shift};
+  if(t==='rotation_rot13')return {text:rot(x,13),meta:'Verschiebung 13'};
+  if(t==='atbash')return {text:atbash(x),meta:'Alphabet gespiegelt'};
+  if(t==='morse'){if(s.mode===0)return {text:x.toUpperCase().split(/\s+/).map(function(w){return w.split('').map(function(c){return MORSE[c]||''}).filter(Boolean).join(' ')}).join(' / '),meta:'Text zu Morse'};return {text:x.trim().split(/\s*\/\s*/).map(function(w){return w.split(/\s+/).map(function(c){return MREV[c]||'?'}).join('')}).join(' '),meta:'Morse zu Text'}}
+  if(t==='alphabetvalues'){var rows=[],sum=0;x.toUpperCase().split('').forEach(function(c){if(c>='A'&&c<='Z'){var v=c.charCodeAt(0)-65+(s.zero?0:1);rows.push([c,v]);sum+=v}});return {rows:rows,sum:sum,text:'Summe '+sum,meta:rows.length+' Buchstaben'}}
+  return {text:x.split('').reverse().join(''),meta:'Platzhalter-Ausgabe (Tool im Prototyp nicht nachgebaut)'};
+}
+function defState(id){return {mode:0,text:'',shift:id==='rotation_rot13'?13:3,zero:0,var:0,open:false}}
+var REAL={caesar:1,rotation_rot13:1,atbash:1,morse:1,alphabetvalues:1};
+
+/* ===== Zustand ===== */
+var S;
+function setBlocks(p){S.blocks=p==='neu'?[{id:'intents',mode:'list'},{id:'recent',mode:'list'},{id:'favs',mode:'off'},{id:'freq',mode:'off'},{id:'cats',mode:'off'}]:[{id:'recent',mode:'list'},{id:'favs',mode:'tiles'},{id:'freq',mode:'tiles'},{id:'intents',mode:'off'},{id:'cats',mode:'off'}]}
+function fresh(){
+  var keep=S?{dev:S.dev}:{};
+  var c1={mode:0,text:'Hallo Welt',shift:3,zero:0,var:0,open:false},m1={mode:0,text:'HALLO',shift:3,zero:0,var:0,open:false},a1={mode:0,text:'Hallo Welt',shift:3,zero:0,var:0,open:false};
+  S={welcome:true,wp:'neu',profile:'neu',nav:'start',tv:{t:'root'},ret:null,tabs:[{id:1,tool:'caesar',st:clone(c1)},{id:2,tool:'morse',st:clone(m1)},{id:3,tool:'alphabetvalues',st:clone(a1)}],cur:null,nt:4,
+    favs:{caesar:1,morse:1,rotation_rot13:1,alphabetvalues:1},last:{caesar:{st:c1,when:'vor 2 Std.'},alphabetvalues:{st:a1,when:'gestern'},morse:{st:m1,when:'Mo'}},
+    recent:['caesar','alphabetvalues','morse'],hist:{caesar:[{st:{mode:1,text:'Khoor Zruog',shift:3,zero:0,var:0,open:false},when:'gestern'},{st:{mode:0,text:'GC8XYZ Mystery',shift:5,zero:0,var:0,open:false},when:'Mo'}]},
+    counts:{caesar:14,morse:9,vigenere:7,alphabetvalues:5},rs:['rot13','Morse','Koordinaten'],q:'',lq:'',filt:'all',sort:'az',symView:'grid',hover:'caesar',panel:false,sheet:null,shSeg:1,shInputs:true,len:3,dev:keep.dev||'phone',neverShow:false,blocks:null};
+  setBlocks('neu');
+  try{if(localStorage.getItem('gcw_proto_never')==='1'){S.welcome=false}}catch(e){}
+}
+
+/* ===== Bausteine ===== */
+function bi(ic,a,v,cls,t){return '<span class="bi '+(cls||'')+'" data-a="'+a+'"'+(v!==undefined?' data-v="'+v+'"':'')+(t?' title="'+t+'" aria-label="'+t+'"':'')+' role="button" tabindex="0">'+I(ic,cls==='acc'&&ic==='star'?'fill':'')+'</span>'}
+function seg(key,opts,sel,act){return '<div class="seg">'+opts.map(function(o,i){return '<div class="opt'+(i===sel?' on':'')+'" data-a="'+(act||'set')+'" data-k="'+key+'" data-v="'+i+'">'+o+'</div>'}).join('')+'</div>'}
+function shd(a,b,act,v){return '<div class="shead"><b>'+a+'</b>'+(b?'<span data-a="'+act+'"'+(v!==undefined?' data-v="'+v+'"':'')+'>'+b+'</span>':'')+'</div>'}
+function mrow(ic,tx,sub,a,v,cls){return '<div class="menurow '+(cls||'')+'" data-a="'+a+'"'+(v!==undefined?' data-v="'+v+'"':'')+'>'+I(ic)+'<div class="tx">'+tx+(sub?'<small>'+sub+'</small>':'')+'</div></div>'}
+function mgroup(r){return '<div class="mgroup">'+r.join('')+'</div>'}
+function hl(s,q){var i=s.toLowerCase().indexOf(q.toLowerCase());return i<0?esc(s):esc(s.slice(0,i))+'<span style="color:var(--accent-text);font-weight:800">'+esc(s.slice(i,i+q.length))+'</span>'+esc(s.slice(i+q.length))}
+function row(t,o){o=o||{};var l=S.last[t.id],fav=S.favs[t.id];
+  return '<div class="row'+(o.sel?' sel':'')+'" data-a="open" data-v="'+t.id+'" data-lp="'+t.id+'" data-hv="'+t.id+'"><div class="tx"><div class="nm">'+(o.hl?hl(t.name,o.hl):esc(t.name))+'</div>'+(t.desc?'<div class="ds">'+esc(t.desc)+'</div>':'')+(S.profile==='neu'&&t.ex&&!o.noex?'<div class="ex">'+esc(t.ex)+'</div>':'')+(o.found?'<div class="fd">gefunden über „'+esc(o.found)+'“</div>':'')+(l&&!o.noresume?'<div class="rpw"><span class="rp" data-a="resume" data-v="'+t.id+'">'+I('hist')+'<span>Fortsetzen</span><i>·</i><span>'+l.when+'</span></span></div>':'')+'</div><span class="st'+(fav?' on':'')+'" data-a="fav" data-v="'+t.id+'" title="Favorit" role="button">'+I('star')+'</span></div>'}
+function card(rows){return '<div class="list">'+rows+'</div>'}
+function openCount(){return S.tabs.length}
+function tile(t,sub){return '<div class="tile" data-a="open" data-v="'+t.id+'" data-lp="'+t.id+'"><span class="g">'+I(CATI[t.cat]||'grid')+'</span><div><b>'+esc(t.name)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</div></div>'}
+function head(title,o){o=o||{};
+  if(S.dev==='phone')return '<div class="appbar">'+(o.back?bi('back',o.back,undefined,'','Zurück'):(o.logo?'<img class="logo" src="'+LOGO+'" alt="Logo">':'<span style="width:.8em"></span>'))+'<div class="ttl'+(o.titleAct?' link':'')+'"'+(o.titleAct?' data-a="'+o.titleAct+'"':'')+'><b>'+title+(o.chev?' '+I('chev'):'')+'</b>'+(o.sub?'<small>'+o.sub+'</small>':'')+'</div>'+(o.right||'')+'</div>';
+  return '<div class="wtb">'+(o.back?bi('back',o.back,undefined,'','Zurück'):'')+'<div class="ttl'+(o.titleAct?' link':'')+'"'+(o.titleAct?' data-a="'+o.titleAct+'"':'')+'><b>'+title+(o.chev?' '+I('chev'):'')+'</b>'+(o.sub?'<small>'+o.sub+'</small>':'')+'</div>'+(o.mid||'')+'<div class="sp"></div>'+(o.right||'')+'</div>'}
+function searchBox(ph,o){o=o||{};return '<div class="search'+(o.on?' on':'')+'" '+(o.act?'data-a="'+o.act+'"':'')+'>'+I('search')+(o.input?'<input data-in="'+o.input+'" value="'+esc(o.val||'')+'" placeholder="'+esc(ph)+'" autocomplete="off" spellcheck="false">':'<span class="grow">'+esc(ph)+'</span>')+(o.x?'<span data-a="'+o.x+'" style="cursor:pointer">'+I('x')+'</span>':'')+'</div>'}
+function bnav(){var a=S.nav==='search'?'start':S.nav;var d=[['home','Start','start'],['grid','Tools','tools'],['star','Favoriten','favs'],['tabs','Tabs','tabs']];
+  return '<div class="bnav">'+d.map(function(x){return '<div class="it'+(x[2]===a?' on':'')+'" data-a="nav" data-v="'+x[2]+'"><span class="pl">'+(x[2]==='tabs'?'<span class="cnt">'+openCount()+'</span>':I(x[0]))+'</span>'+x[1]+'</div>'}).join('')+'</div>'}
+function sidebar(){var a=S.nav==='search'?'start':S.nav;var d=[['home','Start','start'],['grid','Tools','tools'],['star','Favoriten','favs'],['tabs','Tabs','tabs']];
+  var open=S.tabs.length?'<label class="lab">Offene Tools</label>'+S.tabs.map(function(t){return '<div class="ni sub'+(S.nav==='tool'&&S.cur===t.id?' on':'')+'" data-a="tab" data-v="'+t.id+'">'+esc(byId(t.tool).name)+'</div>'}).join(''):'';
+  return '<div class="sidebar"><div class="brand"><img src="'+LOGO+'" alt="Logo">GC Wizard</div>'+d.map(function(x){return '<div class="ni'+(x[2]===a&&S.nav!=='tool'?' on':'')+'" data-a="nav" data-v="'+x[2]+'">'+I(x[0])+x[1]+(x[2]==='tabs'?'<span class="c2">'+openCount()+'</span>':'')+'</div>'}).join('')+open+'<div class="sp"></div><div class="ni" data-a="gear">'+I('menu')+'Menü</div></div>'}
+
+/* ===== Startseite ===== */
+function recentTools(){return S.recent.map(byId).filter(Boolean)}
+function freqTools(){return TOOLS.filter(function(t){return S.counts[t.id]}).sort(function(a,b){return S.counts[b.id]-S.counts[a.id]})}
+function renderBlock(b){var L=S.len,h='';
+  if(b.id==='intents'){h+=shd('Was möchtest du lösen?');
+    var items=INT.map(function(x){return b.mode==='tiles'?'<div class="tile" data-a="cat" data-v="'+x[3]+'"><span class="g">'+I(x[0])+'</span><div><b>'+x[1]+'</b><small>'+x[2]+'</small></div></div>':'<div class="intent" data-a="cat" data-v="'+x[3]+'"><span class="ic">'+I(x[0])+'</span><div class="tx"><b>'+x[1]+'</b><small>'+x[2]+'</small></div><span class="go">'+I('right')+'</span></div>'}).join('');
+    h+=b.mode==='tiles'?'<div class="tiles">'+items+'</div>':'<div class="igrid">'+items+'<div class="intent big" data-a="nav" data-v="tools"><span class="ic">'+I('bulb')+'</span><div class="tx"><b>Ich weiß nicht, was das ist</b><small>Alle Tools durchsuchen</small></div><span class="go">'+I('right')+'</span></div></div>'}
+  if(b.id==='recent'){var r=recentTools().slice(0,b.mode==='tiles'?L+1:L);h+=shd('Zuletzt benutzt','Alle ›','recentAll');h+=!r.length?'<div class="empty">Noch nichts benutzt.</div>':b.mode==='tiles'?'<div class="tiles">'+r.map(recentTile).join('')+'</div>':card(r.map(function(t){return row(t,{noex:true})}).join(''))}
+  if(b.id==='favs'){var f=TOOLS.filter(function(t){return S.favs[t.id]});h+=shd('Favoriten','Alle ('+f.length+') ›','nav','favs');
+    if(!f.length)h+='<div class="empty">Tippe bei einem Tool auf den Stern, dann erscheint es hier.</div>';
+    else if(b.mode==='tiles')h+='<div class="tiles">'+f.slice(0,L+1).map(function(t){return tile(t,'')}).join('')+'</div>';
+    else h+=card(f.slice(0,L).map(function(t){return row(t,{noex:true,noresume:true})}).join(''))}
+  if(b.id==='freq'){var q=freqTools().slice(0,3);h+=shd('Häufig benutzt');
+    h+=b.mode==='tiles'?'<div class="tiles">'+q.map(function(t){return tile(t,S.counts[t.id]+'×')}).join('')+'</div>':card(q.map(function(t){return row(t,{noex:true,noresume:true})}).join(''))}
+  if(b.id==='cats'){h+=shd('Kategorien','Alle ›','nav','tools');var cs=Object.keys(CATK);
+    h+=b.mode==='tiles'?'<div class="tiles">'+cs.slice(0,6).map(function(c){return '<div class="tile" data-a="cat" data-v="'+c+'"><span class="g">'+I(CATI[c])+'</span><div><b>'+CATK[c]+'</b><small>'+TOOLS.filter(function(t){return t.cat===c}).length+' Tools</small></div></div>'}).join('')+'</div>':card(cs.slice(0,6).map(function(c){return catRow(c)}).join(''))}
+  return h}
+function catRow(c){return '<div class="row" data-a="cat" data-v="'+c+'" style="align-items:center"><span style="color:var(--accent-text)">'+I(CATI[c])+'</span><div class="tx"><div class="nm">'+CATK[c]+'</div></div><span style="color:var(--text2);font-size:.8125em">'+TOOLS.filter(function(t){return t.cat===c}).length+' Tools</span><span class="go">'+I('right')+'</span></div>'}
+var POPIDS=['caesar','morse','rotation_rot13','alphabetvalues','vigenere','atbash','hexadecimal','numeralbases'];
+function startNeu(){var h='<div class="tip">'+I('bulb')+'<div><b>Neu hier?</b><br>Tippe auf einen Einstieg oder suche nach einem Stichwort, zum Beispiel „Morse“.</div></div>';
+  h+=shd('Beliebte Einstiege','Alle ›','allTools');
+  h+='<div class="hs">'+POPIDS.map(byId).filter(Boolean).map(function(t){return '<div class="rc" data-a="open" data-v="'+t.id+'" data-lp="'+t.id+'"><div class="nm">'+esc(t.name)+'</div><div class="snip">'+esc(t.ex||t.desc)+'</div></div>'}).join('')+'</div>';
+  h+=shd('Kategorien','Alle ›','nav','tools');
+  h+='<div class="tiles">'+Object.keys(CATK).slice(0,6).map(function(c){return '<div class="tile" data-a="cat" data-v="'+c+'"><span class="g">'+I(CATI[c])+'</span><div><b>'+CATK[c]+'</b><small>'+TOOLS.filter(function(t){return t.cat===c}).length+' Tools</small></div></div>'}).join('')+'</div>';return h}
+function recentTile(t){var l=S.last[t.id];return '<div class="tile" data-a="resume" data-v="'+t.id+'" data-lp="'+t.id+'"><span class="g">'+I('hist')+'</span><div><b>'+esc(t.name)+'</b>'+(l?'<small>Fortsetzen · '+l.when+'</small>':'')+'</div></div>'}
+function cfgLink(){return '<div style="text-align:center"><span class="btn out sm" data-a="sheet" data-v="cfg">'+I('sliders')+' Startseite anpassen</span></div>'}
+function openCard(){return '<div class="card"><div class="shead" style="margin:0 0 .4em"><b>Offene Tools</b>'+(S.tabs.length?'<span data-a="closeAll">Alle schließen</span>':'')+'</div>'+(S.tabs.length?S.tabs.map(function(t){var tt=byId(t.tool);return '<div class="menurow" data-a="tab" data-v="'+t.id+'" style="min-height:48px"><div class="tx"><b>'+esc(tt.name)+'</b><small>'+esc((t.st.text||'Leer').slice(0,30))+'</small></div><span class="bi" data-a="closeTab" data-v="'+t.id+'" style="min-width:36px;min-height:36px">'+I('x')+'</span></div>'}).join(''):'<div class="help">Keine offenen Tools.</div>')+'</div>'}
+function screenStart(){var blocks=S.profile==='neu'?startNeu():S.blocks.filter(function(b){return b.mode!=='off'}).map(renderBlock).join('');var cfg=S.profile==='neu'?'':cfgLink();
+  var right='<span class="bi" data-a="gear" title="Menü" aria-label="Menü" role="button">'+I('menu')+'</span>';
+  if(S.dev==='phone')return {head:head('GC Wizard',{logo:1,right:right}),body:searchBox('Werkzeug, Code oder Stichwort',{act:'openSearch'})+blocks+cfg,foot:bnav()};
+  return {head:head('GC Wizard',{mid:searchBox('Werkzeug, Code oder Stichwort',{act:'openSearch'}),right:right}),body:'<div style="display:grid;grid-template-columns:minmax(0,1fr) 22em;gap:28px;max-width:1300px;margin:0 auto;width:100%;align-items:start"><div style="display:flex;flex-direction:column;gap:14px">'+blocks+cfg+'</div><div style="display:flex;flex-direction:column;gap:14px">'+openCard()+'</div></div>'}}
+
+/* ===== Suche ===== */
+function runSearch(q){q=q.trim().toLowerCase();if(!q)return [];var out=[];
+  TOOLS.forEach(function(t){if(t.name.toLowerCase().indexOf(q)>=0){out.push({t:t,s:0})}else{var k=t.keys.filter(function(k){return k.toLowerCase().indexOf(q)>=0})[0];if(k){out.push({t:t,s:1,f:k})}else{var w=(t.desc+' '+t.ex).split(/[\s,.:;()\/→]+/).filter(function(w){return w.length>2&&w.toLowerCase().indexOf(q)>=0})[0];if(w)out.push({t:t,s:2,f:w})}}});
+  return out.sort(function(a,b){return a.s-b.s||a.t.name.localeCompare(b.t.name,'de')})}
+function searchResultsHtml(){var q=S.q.trim();
+  if(!q){var r=recentTools().slice(0,3);return shd('Zuletzt benutzt')+card(r.map(function(t){return row(t,{noex:true})}).join(''))+shd('Zuletzt gesucht')+'<div class="card" style="padding:.1em .9em">'+S.rs.map(function(x){return '<div class="menurow" data-a="rs" data-v="'+esc(x)+'">'+I('clock')+'<div class="tx">'+esc(x)+'</div></div>'}).join('')+'</div>'}
+  var res=runSearch(q);if(!res.length)return '<div class="empty">Keine Treffer für „'+esc(q)+'“.</div>';
+  return '<div class="help">'+res.length+' Treffer</div>'+card(res.map(function(x){return row(x.t,{hl:x.s===0?q:null,found:x.f,noex:true})}).join(''))}
+function screenSearch(){var right='<span class="bi" data-a="gear" title="Menü" aria-label="Menü" role="button">'+I('menu')+'</span>';var box=searchBox('Werkzeug, Code oder Stichwort',{on:1,input:'q',val:S.q,x:'closeSearch'});
+  var inner=box+'<div id="results" style="display:flex;flex-direction:column;gap:14px">'+searchResultsHtml()+'</div>';
+  if(S.dev==='phone')return {head:head('GC Wizard',{logo:1,right:right}),body:inner,foot:bnav()};
+  return {head:head('GC Wizard',{right:right}),body:'<div style="max-width:760px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:14px">'+inner+'</div>'}}
+
+/* ===== Listen ===== */
+function listBase(tv){var a=TOOLS.slice();if(tv.t==='cat')a=a.filter(function(t){return t.cat===tv.c});if(tv.t==='favs')a=a.filter(function(t){return S.favs[t.id]});return a}
+function listItems(tv){var a=listBase(tv);
+  if(tv.t!=='favs'){if(S.filt==='favs')a=a.filter(function(t){return S.favs[t.id]});if(S.filt==='recent')a=a.filter(function(t){return S.recent.indexOf(t.id)>=0})}
+  if(S.lq.trim()){var q=S.lq.trim().toLowerCase();a=a.filter(function(t){return (t.name+' '+t.desc+' '+t.keys.join(' ')).toLowerCase().indexOf(q)>=0})}
+  if(S.sort==='freq')return a.slice().sort(function(x,y){return (S.counts[y.id]||0)-(S.counts[x.id]||0)||x.name.localeCompare(y.name,'de')});
+  return sortAz(a)}
+function groupHtml(arr,sel){var cur='',h='',rows='';arr.forEach(function(t){var L=letter(t.name);if(L!==cur){if(cur)h+=card(rows);cur=L;rows='';h+='<div class="gh" id="g'+L+'">'+L+'</div>'}rows+=row(t,{sel:t.id===sel})});return h+card(rows)}
+function listInner(tv){var arr=listItems(tv),base=listBase(tv).length,h='';
+  if(!arr.length)return '<div class="empty">'+(tv.t==='favs'?'Noch keine Favoriten. Tippe bei einem Tool auf den Stern.':'Keine Einträge.')+'</div>';
+  if(tv.t==='cat'&&tv.c==='sym'&&S.symView==='grid'){return '<div class="help">'+arr.length+' Einträge</div><div class="grid3">'+arr.map(function(t){return '<div class="gtile" data-a="open" data-v="'+t.id+'" data-lp="'+t.id+'"><span class="lg">'+(t.g||'◇')+'</span><span>'+esc(t.name)+'</span></div>'}).join('')+'</div>'}
+  var grouped=S.sort==='az'&&base>=13;var cnt='<div class="help">'+(arr.length===base?arr.length+' Einträge':arr.length+' von '+base+' Einträgen')+'</div>';
+  if(S.dev==='web')return cnt+(grouped?'<div class="cols3">'+groupHtml(arr)+'</div>':card(arr.map(function(t){return row(t)}).join('')));
+  var main=grouped?groupHtml(arr):card(arr.map(function(t){return row(t)}).join(''));
+  if(grouped&&base>=40){var Ls=[];arr.forEach(function(t){var L=letter(t.name);if(Ls.indexOf(L)<0)Ls.push(L)});return cnt+'<div class="tl"><div class="lst">'+main+'</div><div class="scrub">'+Ls.map(function(L){return '<span data-a="jump" data-v="'+L+'">'+L+'</span>'}).join('')+'</div></div>'}
+  return cnt+main}
+function detailHtml(){var t=byId(S.hover)||TOOLS[0],l=S.last[t.id];
+  return '<div style="display:flex;justify-content:space-between;align-items:center"><span class="badge">'+CATK[t.cat]+'</span><span class="row" style="padding:0;border:0;background:none"><span class="st'+(S.favs[t.id]?' on':'')+'" data-a="fav" data-v="'+t.id+'" style="margin:0">'+I('star')+'</span></span></div><div style="font-size:1.35em;font-weight:700;margin:.3em 0 .2em">'+esc(t.name)+'</div><div style="color:var(--text2)">'+esc(t.desc)+'</div>'+(t.ex?'<div class="code">'+esc(t.ex)+'</div>':'')+'<div style="display:flex;flex-direction:column;gap:.5em;margin-top:.8em"><span class="btn pri" data-a="open" data-v="'+t.id+'">Öffnen</span>'+(l?'<span class="btn out" data-a="resume" data-v="'+t.id+'">'+I('hist')+' Fortsetzen · '+l.when+'</span>':'')+'<span class="btn out" data-a="openNew" data-v="'+t.id+'">In neuem Tab öffnen</span></div><div class="help" style="margin-top:1em">Klick auf einen Eintrag öffnet das Tool direkt. Diese Info erscheint beim Überfahren.</div>'}
+function listControls(tv){var base=listBase(tv).length,h='';
+  if(base>=13){h+=searchBox('In dieser Liste suchen',{input:'lq',val:S.lq});
+    if(tv.t!=='favs')h+='<div class="chips">'+[['all','Alle'],['favs','★ Favoriten'],['recent','↺ Zuletzt']].map(function(x){return '<span class="chip'+(S.filt===x[0]?' on':'')+'" data-a="filt" data-v="'+x[0]+'">'+x[1]+'</span>'}).join('')+'</div>';
+    h+=seg('sort',['A–Z','Häufig'],S.sort==='az'?0:1,'sortSet')}
+  if(tv.t==='cat'&&tv.c==='sym')h+=seg('sym',['Liste','Raster'],S.symView==='grid'?1:0,'symSet');
+  return h}
+function screenList(tv,title,sub,back){var foot=S.dev==='phone'?bnav():'';
+  var ctl='<div id="lctl" style="display:flex;flex-direction:column;gap:14px">'+listControls(tv)+'</div>';
+  var inner=ctl+'<div id="lbody" style="display:flex;flex-direction:column;gap:6px">'+listInner(tv)+'</div>';
+  if(S.dev==='phone')return {head:head(title,{back:back,sub:sub}),body:inner,foot:foot};
+  var base=listBase(tv).length,Ls=[];listItems(tv).forEach(function(t){var L=letter(t.name);if(Ls.indexOf(L)<0)Ls.push(L)});
+  var az='<div class="az">'+'ABCDEFGHIJKLMNOPQRSTUVWXYZ#'.split('').map(function(c){return '<span class="'+(Ls.indexOf(c)>=0?'has':'')+'"'+(Ls.indexOf(c)>=0?' data-a="jump" data-v="'+c+'"':'')+'>'+c+'</span>'}).join('')+'</div>';
+  var wide=base>=13&&!(tv.t==='cat'&&tv.c==='sym');
+  return {head:head(title,{back:back,sub:sub}),body:'<div style="max-width:1500px;margin:0 auto;width:100%;display:flex;gap:28px;align-items:flex-start"><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:14px">'+ctl+(wide&&S.sort==='az'?az:'')+'<div id="lbody" style="display:flex;flex-direction:column;gap:6px">'+listInner(tv)+'</div></div></div>',aside:wide?'<div class="dt" id="detail">'+detailHtml()+'</div>':''}}
+function screenTools(){var tv=S.tv;
+  if(tv.t==='root'){var inner='<div class="list"><div class="row" data-a="allTools" style="align-items:center"><span style="color:var(--accent-text)">'+I('list')+'</span><div class="tx"><div class="nm">Alle Tools (A–Z)</div></div><span style="color:var(--text2);font-size:.8125em">'+TOOLS.length+' Einträge</span><span class="go">'+I('right')+'</span></div></div>'+shd('Kategorien')+card(Object.keys(CATK).map(catRow).join(''))+'<div class="help">Der Prototyp enthält eine Auswahl der Tools.</div>';
+    var s={head:head('Tools',{sub:TOOLS.length+' Einträge'}),body:inner};if(S.dev==='phone')s.foot=bnav();else s.body='<div style="max-width:760px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:14px">'+inner+'</div>';return s}
+  var title=tv.t==='all'?'Alle Tools':CATK[tv.c];return screenList(tv,title,'','toolsRoot')}
+function screenFavs(){return screenList({t:'favs'},'Favoriten','','')}
+
+/* ===== Tabs ===== */
+function tabCard(t){var tt=byId(t.tool),o=calc(t);var prev=(o.text||'').replace(/\s+/g,' ').slice(0,40);
+  return '<div class="tabcard'+(S.cur===t.id?' cur':'')+'" data-a="tab" data-v="'+t.id+'"><div class="th"><span>'+esc(tt.name)+'</span><span class="bi" data-a="closeTab" data-v="'+t.id+'" title="Schließen" role="button">'+I('x')+'</span></div><div class="pv"><div class="v2">'+esc(t.st.text||'Leer')+'</div><div class="v2 mono">'+esc(prev||'–')+'</div><div style="margin-top:.2em"><span class="btn out sm" data-a="copyTab" data-v="'+t.id+'">'+I('copy2')+' Kopie</span></div></div></div>'}
+function screenTabs(){var n=S.tabs.length;var inner=n?'<div class="tabgrid">'+S.tabs.map(tabCard).join('')+'<div class="tabcard new" data-a="nav" data-v="tools">'+I('plus')+'<span>Neuer Tab</span></div></div>':'<div class="empty">Keine offenen Tools.<div style="margin-top:.8em"><span class="btn pri" data-a="nav" data-v="tools">Zu den Tools</span></div></div>';
+  var right=n?'<span class="btn out sm" data-a="closeAll" style="margin-right:.5em">Alle schließen</span>':'';
+  var s={head:head(n+' offene Tools',{right:right}),body:inner};if(S.dev==='phone')s.foot=bnav();return s}
+
+/* ===== Tool ===== */
+function curTab(){return S.tabs.filter(function(t){return t.id===S.cur})[0]}
+function stepper(){var s=curTab().st;return '<div class="step"><div class="b" data-a="step" data-v="-1">−</div><div class="v">'+s.shift+'</div><div class="b" data-a="step" data-v="1">+</div></div>'}
+function toolIn(tab){var s=tab.st,t=tab.tool,h='';
+  if(S.profile==='neu'&&!s.text)h+='<div class="tip">'+I('bulb')+'<div>Gib einen Text ein. Das Ergebnis steht darunter.</div></div>';
+  if(t==='caesar'||t==='morse')h+='<div>'+'<label class="lab">Modus</label>'+seg('mode',t==='morse'?['Text zu Morse','Morse zu Text']:['Verschlüsseln','Entschlüsseln'],s.mode)+'</div>';
+  h+='<div class="fld"><label class="lab">Eingabe</label><textarea data-in="text" rows="3" placeholder="Hier eingeben …" spellcheck="false">'+esc(s.text||'')+'</textarea></div>';
+  if(t==='caesar')h+='<div class="col"><div class="hd" data-a="toggleOpt"><b>Einstellungen</b><span class="sum">Deutsch · '+s.shift+'</span>'+I(s.open?'chevu':'chev')+'</div>'+(s.open?'<div class="bd"><div><label class="lab">Alphabet</label><div class="pick"><span class="grow">Deutsch (A–Z)</span>'+I('chev')+'</div></div><div><label class="lab">Verschiebung</label>'+stepper()+'<div class="help" style="margin-top:.3em">1 – 25</div></div></div>':'')+'</div>';
+  if(t==='alphabetvalues')h+='<div class="col"><div class="hd" data-a="toggleOpt"><b>Einstellungen</b><span class="sum">'+(s.zero?'A=0':'A=1')+'</span>'+I(s.open?'chevu':'chev')+'</div>'+(s.open?'<div class="bd"><div><label class="lab">Zählung beginnt bei</label>'+seg('zero',['A=1','A=0'],s.zero)+'</div></div>':'')+'</div>';
+  if(!REAL[t])h+='<div class="col"><div class="hd" data-a="toggleOpt"><b>Einstellungen</b><span class="sum">Variante A</span>'+I(s.open?'chevu':'chev')+'</div>'+(s.open?'<div class="bd"><div><label class="lab">Variante</label>'+seg('var',['A','B'],s.var)+'</div></div>':'')+'</div>';
+  return h}
+function outHtml(tab){var s=tab.st;if(!(s.text||'').trim())return '<div class="empty">Das Ergebnis erscheint hier, sobald du etwas eingibst.</div>';
+  var o=calc(tab);
+  if(tab.tool==='alphabetvalues'){return '<div class="res"><div class="hd"><span class="l">Buchstabenwerte</span><span class="copyfab" data-a="copy" title="Kopieren" role="button">'+I('copy')+'</span></div><div style="padding:0 1em .6em"><table class="tbl">'+o.rows.map(function(r){return '<tr><td class="mono">'+r[0]+'</td><td class="mono">'+r[1]+'</td></tr>'}).join('')+'</table></div></div><div class="res"><div class="hd"><span class="l">Summe</span></div><div class="val mono">'+o.sum+'</div><div class="meta">'+o.meta+'</div></div>'}
+  return '<div class="res"><div class="hd"><span class="l">Ergebnis</span><span class="copyfab" data-a="copy" title="Kopieren" role="button">'+I('copy')+'</span></div><div class="val mono">'+esc(o.text||'–')+'</div><div class="meta">'+esc(o.meta||'')+'</div></div>'}
+function screenTool(){var tab=curTab();if(!tab){S.nav='tabs';return screenTabs()}var tt=byId(tab.tool),fav=S.favs[tt.id];
+  var ins=toolIn(tab),out='<div id="out" style="display:flex;flex-direction:column;gap:14px">'+outHtml(tab)+'</div>';
+  if(S.dev==='phone'){
+    var hd=head(tt.name,{back:'back',titleAct:'sheet',chev:1,right:bi('star','favCur',undefined,fav?'acc':'',fav?'Favorit entfernen':'Zu Favoriten')});
+    var ab='<div class="abar"><div class="it" data-a="sheet" data-v="share">'+I('share')+'Teilen</div><div class="it" data-a="sheet" data-v="hist">'+I('hist')+'Verlauf</div><div class="it" data-a="nav" data-v="tabs"><span class="cnt">'+openCount()+'</span>Tabs</div><div class="it" data-a="sheet" data-v="more">'+I('dotsh')+'Mehr</div></div>';
+    return {head:hd,body:'<div id="in" style="display:flex;flex-direction:column;gap:14px">'+ins+'</div>'+out,foot:ab}}
+  var btns='<span class="btn out sm" data-a="sheet" data-v="share">'+I('share')+' Teilen</span><span class="btn out sm'+(S.panel?' ton':'')+'" data-a="panel">'+I('hist')+' Verlauf</span><span class="btn out sm" data-a="nav" data-v="tabs">'+I('tabs')+' Tabs ('+openCount()+')</span><span class="btn out sm" data-a="sheet" data-v="more">'+I('dotsh')+' Mehr</span>'+bi('star','favCur',undefined,fav?'acc':'',fav?'Favorit entfernen':'Zu Favoriten');
+  var hd=head(tt.name,{back:'back',titleAct:'sheet',chev:1,sub:CATK[tt.cat],right:btns});
+  return {head:hd,body:'<div class="toolcols"><div id="in" style="display:flex;flex-direction:column;gap:14px">'+ins+'</div>'+out+'</div>',aside:S.panel?'<div class="pn"><div class="shead" style="margin:0 0 .6em"><b>Verlauf · '+esc(tt.name)+'</b><span data-a="panel">Schließen</span></div>'+histRows(tab)+'</div>':''}}
+function histRows(tab){var hs=(S.hist[tab.tool]||[]);var l=S.last[tab.tool];var all=hs.slice();
+  if(!all.length)return '<div class="help">Noch kein Verlauf. Er füllt sich, wenn du ein Tool mit Eingaben verlässt.</div>';
+  return '<div class="mgroup">'+all.map(function(h,i){return '<div class="menurow" data-a="histPick" data-v="'+i+'"><div class="tx"><b class="mono">'+esc((h.st.text||'').slice(0,28))+'</b><small>'+h.when+(tab.tool==='caesar'?' · Verschiebung '+h.st.shift:'')+'</small></div>'+I('right')+'</div>'}).join('')+'</div><div style="margin-top:.8em"><span class="btn out sm" data-a="histClear">'+I('trash')+' Verlauf löschen</span></div>'}
+
+/* ===== Sheets ===== */
+function sheetHtml(){var sh=S.sheet;if(!sh)return '';var inner='',title='';var tab=curTab();
+  if(sh.type==='info'){var t=byId(sh.tool||(tab&&tab.tool));title=esc(t.name);inner='<div class="sbody"><div><span class="badge">'+CATK[t.cat]+'</span></div><div style="color:var(--text2)">'+esc(t.desc||'Keine Beschreibung.')+'</div>'+(t.ex?'<div class="code" style="margin:0">'+esc(t.ex)+'</div>':'')+mgroup([mrow('book','Handbuch öffnen','Online','toast','Das Handbuch ist im Prototyp nicht enthalten.'),mrow('shield','Lizenzen','','toast','Keine Lizenzen im Prototyp.')])+'</div>'}
+  if(sh.type==='share'){title='Teilen';inner='<div class="sbody">'+seg('sh',['Link','QR-Code','Text'],S.shSeg,'shSet')+(S.shSeg===1?'<div class="qrbox">'+qr()+'</div>':S.shSeg===0?'<div class="code" style="margin:0;word-break:break-all">https://gcwizard.net/#/'+(tab?tab.tool:'')+(S.shInputs?'?input='+esc(encodeURIComponent((tab&&tab.st.text)||'')):'')+'</div>':'<div class="code" style="margin:0">'+esc(((tab&&tab.st.text)||'')+' → '+((tab&&calc(tab).text)||''))+'</div>')+'<div class="card" style="padding:.4em .9em"><div class="trow" data-a="shInp"><div class="tx">Eingaben mitsenden<small>Text und Optionen werden im Link mitgegeben</small></div><div class="sw'+(S.shInputs?' on':'')+'"></div></div></div><div style="display:flex;gap:.5em;flex-wrap:wrap"><span class="btn out" style="flex:1 1 9em" data-a="toast" data-v="Link kopiert (Prototyp)">'+I('link')+' Link kopieren</span><span class="btn pri" style="flex:1 1 9em" data-a="toast" data-v="Teilen-Dialog des Systems (Prototyp)">'+I('share')+' Teilen …</span></div></div>'}
+  if(sh.type==='hist'){title='Verlauf · '+esc(byId(tab.tool).name);inner='<div class="sbody">'+histRows(tab)+'</div>'}
+  if(sh.type==='more'){var t2=byId(tab.tool),f=S.favs[t2.id];title='Mehr';inner='<div class="sbody">'+mgroup([mrow('star',f?'Aus Favoriten entfernen':'Zu Favoriten hinzufügen','','favCur')])+mgroup([mrow('tabs','In neuem Tab öffnen','Leer','openNew',t2.id),mrow('copy2','Tab kopieren','Mit Eingaben','copyTab',tab.id),mrow('reset','Eingaben zurücksetzen','','resetTab')])+mgroup([mrow('book','Handbuch','','toast','Das Handbuch ist im Prototyp nicht enthalten.'),mrow('shield','Lizenzen','','toast','Keine Lizenzen im Prototyp.')])+mgroup([mrow('edit','Alphabete verwalten','Tool-eigener Eintrag','toast','Tool-eigene Einträge stehen hier.')])+'</div>'}
+  if(sh.type==='lp'){var t3=byId(sh.tool),l=S.last[t3.id];title=esc(t3.name);inner='<div class="sbody">'+mgroup([l?mrow('hist','Fortsetzen',esc((l.st.text||'').slice(0,24))+' · '+l.when,'resume',t3.id):'',mrow('play','Leer öffnen','','openFresh',t3.id)].filter(Boolean))+mgroup([mrow('star',S.favs[t3.id]?'Aus Favoriten entfernen':'Zu Favoriten hinzufügen','','fav',t3.id),mrow('info2','Info und Handbuch','','sheetTool',t3.id)])+'</div>'}
+  if(sh.type==='gear'){title='GC Wizard';inner='<div class="sbody">'+mgroup([S.profile==='neu'?'<div class="trow" data-a="expert" style="border-bottom:1px solid var(--hair)"><div class="tx"><b>Experten-Modus</b><small>Kompakte Ansicht ohne Hilfetexte</small></div><div class="sw"></div></div>':mrow('sliders','Startseite anpassen','Blöcke, Reihenfolge, Darstellung','sheet','cfg'),mrow('gear','Einstellungen','Profil und Schrift','sheet','settings'),mrow('save','Sichern und Laden','','toast','Im Prototyp nicht enthalten.')])+mgroup([mrow('book','Handbuch','','toast','Im Prototyp nicht enthalten.'),mrow('list','Changelog','','toast','Im Prototyp nicht enthalten.'),mrow('info2','Über GC Wizard','','toast','GC Wizard Paper Prototype'),mrow('heart','Mithelfen','','toast','Im Prototyp nicht enthalten.')])+'</div>'}
+  if(sh.type==='settings'){title='Einstellungen';inner='<div class="sbody"><div><label class="lab">Profil</label>'+seg('profile',['Neu hier','Erfahren'],S.profile==='neu'?0:1,'profSet')+'<div class="help" style="margin-top:.4em">„Neu hier“ zeigt Beschreibungen, Beispiele und Tipps. „Erfahren“ ist kompakter. Das Profil setzt auch die Startseite zurück.</div></div><div><label class="lab">Schriftgröße</label>'+seg('size',['Klein','Mittel','Groß'],['s','m','l'].indexOf(body.dataset.size||'m'),'sizeSet')+'</div></div>'}
+  if(sh.type==='cfg'){title='Startseite anpassen';var names={intents:'Was möchtest du lösen?',recent:'Zuletzt benutzt',favs:'Favoriten',freq:'Häufig benutzt',cats:'Kategorien'};
+    inner='<div class="sbody"><div class="help">Zum Verschieben am Griff ziehen. Wähle je Block: Aus, Liste oder Kacheln.</div>'+S.blocks.map(function(b,i){var opts=['Aus','Liste','Kacheln'];var vals=['off','list','tiles'];var sel=vals.indexOf(b.mode);
+      return '<div class="card cfgb"><div class="hd"><span class="grip" data-drag="'+i+'" tabindex="0" role="button" aria-label="Verschieben: ziehen oder Pfeiltasten hoch und runter" title="Ziehen zum Verschieben">'+I('grip')+'</span><b>'+names[b.id]+'</b></div><div class="seg">'+opts.map(function(o,j){return '<div class="opt'+(j===sel?' on':'')+'" data-a="blockMode" data-v="'+i+':'+vals[j]+'">'+o+'</div>'}).join('')+'</div></div>'}).join('')+'<div><label class="lab">Länge der Blöcke</label>'+seg('len',['3 Einträge','5 Einträge'],S.len===3?0:1,'lenSet')+'</div><span class="btn pri" data-a="closeSheet">Fertig</span></div>'}
+  return '<div class="scrim" data-a="closeSheet"></div><div class="sheet'+(sh.fresh?' fresh':'')+'"><div class="gr"></div><h3><span>'+title+'</span><span class="bi x" data-a="closeSheet" role="button" aria-label="Schließen" style="min-width:38px;min-height:38px">'+I('x')+'</span></h3>'+inner+'</div>'}
+function qr(){var n=25,r=7,c='';function rnd(){r=(r*1103515245+12345)&0x7fffffff;return r/0x7fffffff}
+  function fin(x,y){return '<rect x="'+x+'" y="'+y+'" width="7" height="7"/><rect x="'+(x+1)+'" y="'+(y+1)+'" width="5" height="5" fill="#fff"/><rect x="'+(x+2)+'" y="'+(y+2)+'" width="3" height="3"/>'}
+  for(var y=0;y<n;y++)for(var x=0;x<n;x++){if((x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16))continue;if(rnd()>.52)c+='<rect x="'+x+'" y="'+y+'" width="1" height="1"/>'}
+  return '<svg viewBox="0 0 25 25" fill="#000" shape-rendering="crispEdges">'+c+fin(0,0)+fin(18,0)+fin(0,18)+'</svg>'}
+function welcomeHtml(){return '<div class="welcome"><div class="in"><div style="display:flex;flex-direction:column;align-items:center;gap:.5em;padding-top:.6em"><img src="'+LOGO+'" alt="Logo" style="width:84px;height:84px;border-radius:50%"><div style="font-size:1.4em;font-weight:700;text-align:center">Willkommen bei GC Wizard</div><div style="color:var(--text2);text-align:center">Werkzeuge für Geocaching-Rätsel. Wie vertraut bist du damit?</div></div>'+
+  '<div class="choice'+(S.wp==='neu'?' on':'')+'" data-a="wp" data-v="neu"><h4><span>Neu hier</span>'+(S.wp==='neu'?I('check'):'')+'</h4><p>Mit Erklärungen, Beispielen und Einstiegshilfen.</p></div>'+
+  '<div class="choice'+(S.wp==='pro'?' on':'')+'" data-a="wp" data-v="pro"><h4><span>Erfahren</span>'+(S.wp==='pro'?I('check'):'')+'</h4><p>Kompakt, ohne Hilfetexte, mit schnellem Zugriff auf Verlauf und Häufiges.</p></div>'+
+  '<div class="trow" data-a="never"><div class="tx">Nie wieder anzeigen<small>Das Profil lässt sich in den Einstellungen ändern</small></div><div class="sw'+(S.neverShow?' on':'')+'"></div></div><span class="btn pri" data-a="startApp">Los geht’s</span></div></div>'}
+
+/* ===== Render ===== */
+function screen(){switch(S.nav){case 'start':return screenStart();case 'search':return screenSearch();case 'tools':return screenTools();case 'favs':return screenFavs();case 'tabs':return screenTabs();case 'tool':return screenTool()}return screenStart()}
+function render(){var app=$('#app');var sc=$('.scroll');var key=S.nav+JSON.stringify(S.tv)+S.cur+S.dev;var top=(sc&&app.dataset.key===key)?sc.scrollTop:0;
+  app.dataset.prof=S.profile;app.dataset.key=key;body.dataset.dev=S.dev;
+  var s=screen();
+  app.innerHTML=(S.dev==='web'?sidebar():'')+'<div class="main">'+s.head+'<div style="flex:1;min-height:0;display:flex"><div class="scroll">'+s.body+'</div>'+(s.aside||'')+'</div>'+(s.foot||'')+'</div>';
+  var sc2=$('.scroll');if(sc2)sc2.scrollTop=top;
+  $('#over').innerHTML=S.welcome?welcomeHtml():'';
+  renderSheet();var inp=$('#app input[data-in="q"]');if(inp&&S.nav==='search'&&!S._focused){inp.focus();S._focused=true}}
+function renderSheet(){var el=$('#sheet');el.innerHTML=sheetHtml();if(S.sheet)S.sheet.fresh=false}
+function toast(m){var t=document.createElement('div');t.className='toast';t.textContent=m;$('#toasts').appendChild(t);setTimeout(function(){t.remove()},1900)}
+function openSheet(o){o.fresh=true;S.sheet=o;renderSheet()}
+function closeSheet(){S.sheet=null;renderSheet()}
+
+/* ===== Aktionen ===== */
+function saveTab(tab){if(!tab)return;var s=tab.st;if(!(s.text||'').trim())return;S.last[tab.tool]={st:clone(s),when:'gerade eben'};
+  var h=(S.hist[tab.tool]=S.hist[tab.tool]||[]);if(!h.length||h[0].st.text!==s.text)h.unshift({st:clone(s),when:'gerade eben'});h.splice(8);
+  S.recent=[tab.tool].concat(S.recent.filter(function(x){return x!==tab.tool}))}
+function enterTool(){S.panel=false;S.sheet=null;S.nav='tool'}
+function openTool(id,mode){var ex=S.tabs.filter(function(t){return t.tool===id})[0];S.counts[id]=(S.counts[id]||0)+1;
+  if(ex&&mode!=='fresh'&&mode!=='new'){S.cur=ex.id}
+  else{var st=(mode==='resume'&&S.last[id])?clone(S.last[id].st):defState(id);var t={id:S.nt++,tool:id,st:st};S.tabs.push(t);S.cur=t.id}
+  if(S.nav!=='tool'&&S.nav!=='tabs'||!S.ret)S.ret={nav:S.nav,tv:S.tv};
+  enterTool();render()}
+function leaveTool(){saveTab(curTab());var r=S.ret||{nav:'start',tv:{t:'root'}};S.nav=r.nav;S.tv=r.tv;S.cur=null;S.sheet=null;S.ret=null;render()}
+function closeTab(id){var t=S.tabs.filter(function(x){return x.id===id})[0];saveTab(t);S.tabs=S.tabs.filter(function(x){return x.id!==id});if(S.cur===id){S.cur=null;if(S.nav==='tool')S.nav='tabs'}render()}
+function go(nav,tv){if(S.nav==='tool')saveTab(curTab());S.nav=nav;S.tv=tv||{t:'root'};S.cur=nav==='tool'?S.cur:null;if(nav!=='tool')S.ret=null;S.q='';S.lq='';S.filt='all';S.sort='az';S._focused=false;S.sheet=null;render()}
+function patchList(){var tv=S.tv.t==='favs'||S.nav==='favs'?{t:'favs'}:S.tv;var b=$('#lbody');if(b)b.innerHTML=listInner(tv);var c=$('#lctl');if(c){var af=document.activeElement&&document.activeElement.dataset.in;var keep=af==='lq';if(!keep)c.innerHTML=listControls(tv)}}
+function act(a,v,el,e){
+  switch(a){
+  case 'nav':go(v);break;
+  case 'cat':go('tools',{t:'cat',c:v});break;
+  case 'allTools':go('tools',{t:'all'});break;
+  case 'toolsRoot':go('tools',{t:'root'});break;
+  case 'recentAll':go('tools',{t:'all'});S.filt='recent';render();break;
+  case 'back':if(S.nav==='tool')leaveTool();else if(S.nav==='tools'){go('tools',{t:'root'})}else go('start');break;
+  case 'open':openTool(v,'empty');break;
+  case 'openNew':case 'openFresh':closeSheet();openTool(v,'fresh');break;
+  case 'resume':closeSheet();openTool(v,'resume');break;
+  case 'fav':if(S.favs[v])delete S.favs[v];else S.favs[v]=1;toast(S.favs[v]?'Zu Favoriten hinzugefügt':'Aus Favoriten entfernt');if(S.sheet&&S.sheet.type==='lp'){renderSheet()}if(S.nav==='favs'){render()}else{var d=$('#detail');if(d&&S.nav!=='start')d.innerHTML=detailHtml();render()}break;
+  case 'favCur':var t=curTab();if(t){if(S.favs[t.tool])delete S.favs[t.tool];else S.favs[t.tool]=1;toast(S.favs[t.tool]?'Zu Favoriten hinzugefügt':'Aus Favoriten entfernt');if(S.sheet)closeSheet();render()}break;
+  case 'tab':if(S.nav!=='tool'&&!S.ret)S.ret={nav:S.nav,tv:S.tv};if(S.nav==='tool')saveTab(curTab());S.cur=+v;enterTool();render();break;
+  case 'closeTab':closeTab(+v);break;
+  case 'closeAll':S.tabs.forEach(saveTab);S.tabs=[];S.cur=null;if(S.nav==='tool')S.nav='tabs';render();toast('Alle Tools geschlossen');break;
+  case 'copyTab':var src=S.tabs.filter(function(x){return x.id===+v})[0];if(src){var nt={id:S.nt++,tool:src.tool,st:clone(src.st)};S.tabs.push(nt);if(S.sheet)closeSheet();toast('Tab kopiert');render()}break;
+  case 'sheet':if(v==='share'||v==='hist'||v==='more'||v==='info'||v===undefined)openSheet({type:v||'info'});else openSheet({type:v});break;
+  case 'sheetTool':openSheet({type:'info',tool:v});break;
+  case 'closeSheet':closeSheet();break;
+  case 'gear':openSheet({type:'gear'});break;
+  case 'panel':S.panel=!S.panel;render();break;
+  case 'toast':toast(v);break;
+  case 'openSearch':S.nav='search';S.q='';S._focused=false;render();break;
+  case 'closeSearch':S.nav='start';S.q='';render();break;
+  case 'rs':S.q=v;render();var i=$('#app input[data-in="q"]');if(i){i.focus();i.setSelectionRange(v.length,v.length)}break;
+  case 'filt':S.filt=v;patchList();var c=$('#lctl');if(c)c.innerHTML=listControls(S.nav==='favs'?{t:'favs'}:S.tv);break;
+  case 'sortSet':S.sort=v==='0'?'az':'freq';render();break;
+  case 'symSet':S.symView=v==='1'?'grid':'list';render();break;
+  case 'jump':var g=document.getElementById('g'+v);if(g)g.scrollIntoView({block:'start'});break;
+  case 'set':var tb=curTab();if(tb){tb.st[el.dataset.k]=+v;render()}break;
+  case 'step':var t4=curTab();if(t4){t4.st.shift=Math.max(1,Math.min(25,t4.st.shift+(+v)));render()}break;
+  case 'toggleOpt':var t5=curTab();if(t5){t5.st.open=!t5.st.open;render()}break;
+  case 'copy':var t6=curTab();if(t6){var txt=calc(t6).text||'';try{navigator.clipboard.writeText(txt)}catch(x){}toast('Kopiert')}break;
+  case 'resetTab':var t7=curTab();if(t7){t7.st=defState(t7.tool);closeSheet();render();toast('Eingaben zurückgesetzt')}break;
+  case 'histPick':var t8=curTab(),h=(S.hist[t8.tool]||[])[+v];if(h){t8.st=clone(h.st);S.sheet=null;render();toast('Eingabe wiederhergestellt')}break;
+  case 'histClear':var t9=curTab();S.hist[t9.tool]=[];if(S.sheet)renderSheet();render();break;
+  case 'shSet':S.shSeg=+v;renderSheet();break;
+  case 'shInp':S.shInputs=!S.shInputs;renderSheet();break;
+  case 'expert':S.profile=S.profile==='neu'?'pro':'neu';setBlocks(S.profile);render();break;
+  case 'sizeSet':body.dataset.size=['s','m','l'][+v];document.querySelectorAll('.top button[data-top="size"]').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v===body.dataset.size)});render();break;
+  case 'profSet':S.profile=v==='0'?'neu':'pro';setBlocks(S.profile);render();break;
+  case 'blockMode':var p=v.split(':');S.blocks[+p[0]].mode=p[1];renderSheet();render();break;
+  case 'mv':var q=v.split(':'),i0=+q[0],i1=i0+(+q[1]);var tmp=S.blocks[i0];S.blocks[i0]=S.blocks[i1];S.blocks[i1]=tmp;renderSheet();render();break;
+  case 'lenSet':S.len=v==='0'?3:5;renderSheet();render();break;
+  case 'wp':S.wp=v;render();break;
+  case 'never':S.neverShow=!S.neverShow;render();break;
+  case 'startApp':S.profile=S.wp;setBlocks(S.profile);S.welcome=false;try{localStorage.setItem('gcw_proto_never',S.neverShow?'1':'0')}catch(x){}render();break;
+  }}
+
+/* ===== Ereignisse ===== */
+var lpT=null,lpFired=false;
+document.addEventListener('click',function(e){
+  if(lpFired){lpFired=false;e.preventDefault();return}
+  var el=e.target.closest('[data-a]');if(!el)return;
+  if(el.classList.contains('sheet'))return;
+  act(el.dataset.a,el.dataset.v,el,e)});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){if(S.sheet)closeSheet();else if(S.nav==='search'){S.nav='start';S.q='';render()}}
+  if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.a&&e.target.getAttribute('role')==='button'){e.preventDefault();act(e.target.dataset.a,e.target.dataset.v,e.target,e)}
+  if(e.target.dataset&&e.target.dataset.drag!==undefined&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();var i0=+e.target.dataset.drag,i1=i0+(e.key==='ArrowUp'?-1:1);if(i1>=0&&i1<S.blocks.length){var tmp=S.blocks[i0];S.blocks[i0]=S.blocks[i1];S.blocks[i1]=tmp;renderSheet();render();var g=document.querySelector('#sheet [data-drag="'+i1+'"]');if(g)g.focus()}}
+  if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.in==='q'){var q=S.q.trim();if(q){S.rs=[q].concat(S.rs.filter(function(x){return x!==q})).slice(0,5)}}});
+document.addEventListener('input',function(e){var k=e.target.dataset&&e.target.dataset.in;if(!k)return;
+  if(k==='text'){var t=curTab();if(t){t.st.text=e.target.value;var o=$('#out');if(o)o.innerHTML=outHtml(t);var tip=$('#in .tip');if(tip&&e.target.value)tip.remove()}}
+  if(k==='q'){S.q=e.target.value;$('#results').innerHTML=searchResultsHtml()}
+  if(k==='lq'){S.lq=e.target.value;var tv=S.nav==='favs'?{t:'favs'}:S.tv;$('#lbody').innerHTML=listInner(tv)}});
+document.addEventListener('pointerdown',function(e){lpFired=false;var el=e.target.closest('[data-lp]');if(!el||e.target.closest('[data-a="fav"],[data-a="resume"]'))return;lpFired=false;clearTimeout(lpT);lpT=setTimeout(function(){lpFired=true;openSheet({type:'lp',tool:el.dataset.lp})},550)});
+['pointerup','pointermove','pointercancel'].forEach(function(ev){document.addEventListener(ev,function(){clearTimeout(lpT)})});
+document.addEventListener('contextmenu',function(e){var el=e.target.closest('[data-lp]');if(el){e.preventDefault();clearTimeout(lpT);lpFired=false;openSheet({type:'lp',tool:el.dataset.lp})}});
+document.addEventListener('mouseover',function(e){if(S.dev!=='web')return;var el=e.target.closest('[data-hv]');if(!el||el.dataset.hv===S.hover)return;S.hover=el.dataset.hv;var d=$('#detail');if(d)d.innerHTML=detailHtml()});
+var drag=null;
+document.addEventListener('pointerdown',function(e){var h=e.target.closest('[data-drag]');if(!h)return;e.preventDefault();
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#sheet .cfgb')),i=+h.dataset.drag,card=cards[i];
+  var gap=cards.length>1?cards[1].getBoundingClientRect().top-cards[0].getBoundingClientRect().bottom:10;
+  drag={i:i,to:i,card:card,cards:cards,y0:e.clientY,step:card.offsetHeight+gap};
+  card.style.position='relative';card.style.zIndex=5;card.style.transition='none';card.style.boxShadow='0 10px 26px rgba(0,0,0,.35)';card.style.borderColor='var(--accent-text)';
+  try{h.setPointerCapture(e.pointerId)}catch(x){}});
+document.addEventListener('pointermove',function(e){if(!drag)return;var dy=e.clientY-drag.y0;drag.card.style.transform='translateY('+dy+'px)';
+  var to=Math.max(0,Math.min(drag.cards.length-1,drag.i+Math.round(dy/drag.step)));drag.to=to;
+  drag.cards.forEach(function(c,j){if(j===drag.i)return;var sh=0;if(drag.i<j&&j<=to)sh=-drag.step;if(to<=j&&j<drag.i)sh=drag.step;c.style.transition='transform .12s';c.style.transform=sh?'translateY('+sh+'px)':''})});
+function endDrag(){if(!drag)return;var d=drag;drag=null;if(d.to!==d.i){var b=S.blocks.splice(d.i,1)[0];S.blocks.splice(d.to,0,b)}renderSheet();render()}
+document.addEventListener('pointerup',endDrag);document.addEventListener('pointercancel',endDrag);
+document.querySelectorAll('.top button').forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.top;
+  if(k==='reset'){try{localStorage.removeItem('gcw_proto_never')}catch(x){}fresh();render();return}
+  if(k==='theme'){body.dataset.theme=b.dataset.v}if(k==='size'){body.dataset.size=b.dataset.v}
+  if(k==='dev'){S.dev=b.dataset.v;S.sheet=null;S.panel=false;body.dataset.dev=S.dev}
+  document.querySelectorAll('.top button[data-top="'+k+'"]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+  render()})});
+new URLSearchParams(location.search).forEach(function(val,key){if(key==='theme'||key==='dev'||key==='size'){body.dataset[key]=val;document.querySelectorAll('.top button[data-top="'+key+'"]').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v===val)})}});
+fresh();S.dev=body.dataset.dev;render();
+})();
+</script>
+</body>
+</html>
+

@@ -1,0 +1,1659 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App-Rahmen · GC Wizard Handbuch</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="assets/handbuch.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="index.html">GC Wizard Handbuch</a>
+  <a class="proto" href="https://s-man42.de/gcwizard/ui/prototyp/gcw-paper-prototype.html" target="_blank" rel="noopener">Prototyp (führend) <span aria-hidden="true">↗</span></a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <p class="nav-switch"><a href="index.html">← Handbuch</a></p><p class="nav-title">Spezifikation (Anforderungen)</p><ul class="pages"><li><a href="spec-readme.html">GC Wizard – Spezifikation der Neuentwicklung</a></li><li><a href="spec-01-architektur.html">Architektur</a></li><li><a href="spec-02-theme-schrift-sprache.html">Theme, Schrift, Sprache</a></li><li><a href="spec-03-framework.html">Framework: der Vertrag für Tools</a></li><li><a href="spec-04-ui-kit.html">UI-Kit (lib/uikit/)</a></li><li><a href="spec-04a-ui-kit-abloese.html">04a · UI-Kit: Ablöse der Altklassen</a></li><li class="current"><a href="spec-05-app-rahmen.html" aria-current="page">App-Rahmen</a><ul class="subtoc" aria-label="Auf dieser Seite"><li class="l2"><a href="#1-navigation-und-rahmen">1. Navigation und Rahmen</a></li><li class="l3"><a href="#11-ziele-und-fensterklassen">1.1 Ziele und Fensterklassen</a></li><li class="l3"><a href="#12-untere-navigationsleiste-compact">1.2 Untere Navigationsleiste (compact)</a></li><li class="l3"><a href="#13-seitenleiste-medium-expanded">1.3 Seitenleiste (medium, expanded)</a></li><li class="l3"><a href="#14-zuruck-und-routen">1.4 Zurück und Routen</a></li><li class="l2"><a href="#2-erststart-und-willkommensseite">2. Erststart und Willkommensseite</a></li><li class="l2"><a href="#3-startseite">3. Startseite</a></li><li class="l3"><a href="#31-gemeinsame-teile">3.1 Gemeinsame Teile</a></li><li class="l3"><a href="#32-profil-neu-hier-feste-startseite-d19">3.2 Profil &quot;Neu hier&quot;: feste Startseite (D19)</a></li><li class="l3"><a href="#33-profil-erfahren-konfigurierbare-blocke-d19">3.3 Profil &quot;Erfahren&quot;: konfigurierbare Blöcke (D19)</a></li><li class="l3"><a href="#34-spalte-offene-tools-nur-expanded">3.4 Spalte &quot;Offene Tools&quot; (nur expanded)</a></li><li class="l3"><a href="#35-anpassen-sheet-profilwechsel-a14">3.5 Anpassen-Sheet, Profilwechsel (A14)</a></li><li class="l2"><a href="#4-suche">4. Suche</a></li><li class="l2"><a href="#5-werkzeuglisten">5. Werkzeuglisten</a></li><li class="l3"><a href="#51-tools-wurzel">5.1 Tools-Wurzel</a></li><li class="l3"><a href="#52-kategorie-und-gruppe">5.2 Kategorie und Gruppe</a></li><li class="l3"><a href="#53-alle-tools-und-favoriten">5.3 Alle Tools und Favoriten</a></li><li class="l3"><a href="#54-verhalten-der-werkzeugliste-gcwtoollist">5.4 Verhalten der Werkzeugliste (GcwToolList)</a></li><li class="l3"><a href="#55-optionen-sheet-detailpanel-profilwirkung">5.5 Optionen-Sheet, Detailpanel, Profilwirkung</a></li><li class="l2"><a href="#6-tool-seite">6. Tool-Seite</a></li><li class="l3"><a href="#61-kopf">6.1 Kopf</a></li><li class="l3"><a href="#62-aktionsleiste">6.2 Aktionsleiste</a></li><li class="l3"><a href="#63-verlauf">6.3 Verlauf</a></li><li class="l3"><a href="#64-teilen-sheet">6.4 Teilen-Sheet</a></li><li class="l3"><a href="#65-info-sheet">6.5 Info-Sheet</a></li><li class="l3"><a href="#66-mehr-sheet">6.6 Mehr-Sheet</a></li><li class="l3"><a href="#67-tipp-karte">6.7 Tipp-Karte</a></li><li class="l3"><a href="#68-laden-des-tool-moduls-d11">6.8 Laden des Tool-Moduls (D11)</a></li><li class="l2"><a href="#7-tabs">7. Tabs</a></li><li class="l3"><a href="#71-tabs-seite">7.1 Tabs-Seite</a></li><li class="l3"><a href="#72-ablaufe-d16">7.2 Abläufe (D16)</a></li><li class="l2"><a href="#8-menu-einstellungen-app-seiten">8. Menü, Einstellungen, App-Seiten</a></li><li class="l3"><a href="#81-hauptmenu-sheet">8.1 Hauptmenü-Sheet</a></li><li class="l3"><a href="#82-einstellungen-sheet">8.2 Einstellungen-Sheet</a></li><li class="l3"><a href="#83-app-seiten">8.3 App-Seiten</a></li><li class="l3"><a href="#84-testschlussel-fur-tab-und-listenablaufe">8.4 Testschlüssel für Tab- und Listenabläufe</a></li><li class="l2"><a href="#9-abweichungen-vom-prototyp">9. Abweichungen vom Prototyp</a></li><li class="l2"><a href="#10-abnahme">10. Abnahme</a></li></ul></li><li><a href="spec-06-zustand.html">Zustand, Verlauf und Speicher</a></li><li><a href="spec-07-fehler.html">Fehlerbehandlung</a></li><li><a href="spec-08-web-und-plattform.html">Web und Plattform</a></li><li><a href="spec-09-tools.html">Tools</a></li><li><a href="spec-09a-ausnahmen.html">09a · Ausnahme-Tools</a></li><li><a href="spec-09b-familien-und-gruppen.html">09b · Familien und Auswahlgruppen</a></li><li><a href="spec-10-tests.html">Tests</a></li><li><a href="spec-10a-test-rezepte.html">10a · Testrezepte für Ausnahme-Tools</a></li><li><a href="spec-ai-entscheidungen.html">ai/ Entscheidungen (verbindlich)</a></li><li><a href="spec-ai-offen.html">ai/ Offene Punkte und Spike</a></li><li><a href="spec-ai-arbeitsregeln.html">ai/ Arbeitsregeln für AI-Agenten</a></li><li><a href="spec-ai-kapitelvorlage.html">ai/ Vorlage für Kapitel der Spezifikation</a></li><li><a href="spec-ai-daten-und-skripte.html">ai/ Daten und Skripte</a></li></ul>
+  </nav>
+  <main id="inhalt" class="content">
+    <div class="page-tools" role="group" aria-label="Codebeispiele"><button type="button" id="code-open">Code aufklappen</button><button type="button" id="code-close">Code einklappen</button></div>
+    <h1 id="05-app-rahmen">App-Rahmen</h1>
+<p>Dieses Kapitel legt fest, was die Nutzerin im App-Rahmen sieht und wie er sich verhält: Navigation, Willkommensseite, Startseite, Suche, Werkzeuglisten, Tool-Seite, Tabs, Menüs, Einstellungen und App-Seiten. Bildschirme, Sheets und Web-Ansicht folgen <code>ui/prototyp/gcw-paper-prototype.html</code> (<a class="spec dec" href="spec-ai-entscheidungen.html#d18">D18</a>). Wo ein Satz dort anders lautet als eine Entscheidung aus <a class="spec" href="spec-ai-entscheidungen.html"><code>ai/ENTSCHEIDUNGEN.md</code></a>, gilt die Entscheidung; die Abweichungen stehen gesammelt in §9.
+Gilt für: <code>lib/app/</code> (Rahmen, Seiten, Sheets). Hängt ab von: <a class="spec" href="spec-03-framework.html"><code>03-framework.md</code></a> (Router, <code>ToolHost</code>, <code>ToolEntry</code>), <a class="spec" href="spec-04-ui-kit.html"><code>04-ui-kit.md</code></a> (Widgets <code>GcwToolList</code>, <code>GcwActionBar</code>, Sheets), <a class="spec" href="spec-06-zustand.html"><code>06-zustand.md</code></a> (Repositories, <code>TabsController</code>), <a class="spec" href="spec-07-fehler.html"><code>07-fehler.md</code></a> (Safe-Mode, Fehleransicht), <a class="spec" href="spec-08-web-und-plattform.html"><code>08-web-und-plattform.md</code></a> (Linkformat, Adapter), <a class="spec" href="spec-02-theme-schrift-sprache.html"><code>02-theme-schrift-sprache.md</code></a> (Tokens, Schriftstufen).</p>
+<p>Konventionen: Beschriftungen stehen hier auf Deutsch wie im Prototyp; im Code kommen alle Texte aus ARB (<code>app_en.arb</code> als Quelle, R4). Maße in dp; "em" bezieht sich auf die gewählte Schriftstufe. Alle Tippziele sind mindestens 48 dp hoch und breit (§9). "Öffnen leer" bedeutet: Route <code>/tool/&lt;id&gt;</code> ohne <code>_tab</code> und ohne <code>_resume</code>, kein Tab (<a class="spec dec" href="spec-ai-entscheidungen.html#d16">D16</a>).</p>
+<h2 id="1-navigation-und-rahmen">1. Navigation und Rahmen</h2>
+<h3 id="11-ziele-und-fensterklassen">1.1 Ziele und Fensterklassen</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>APP-1</td>
+<td>Die App hat genau vier Ziele in dieser Reihenfolge: Start, Tools, Favoriten, Tabs.</td>
+</tr>
+<tr>
+<td>APP-2</td>
+<td>Der Rahmen hat zwei Formen, gewählt nach <code>WindowClass</code> (siehe Tabelle unten): untere Navigationsleiste (<code>compact</code>) und Seitenleiste (<code>medium</code>, <code>expanded</code>) (<a class="spec dec" href="spec-ai-entscheidungen.html#d24">D24</a>, Spike <a class="spec dec" href="spec-ai-offen.html#s10">S10</a>).</td>
+</tr>
+<tr>
+<td>APP-3</td>
+<td>Der Rahmen ist eine umhüllende Route. Tool-Seiten und App-Seiten liegen im Rahmen, nicht auf dem Wurzel-Navigator, damit die Seitenleiste im Tool sichtbar bleibt (<a class="spec dec" href="spec-ai-entscheidungen.html#a7">A7</a>, Spike <a class="spec dec" href="spec-ai-offen.html#s10">S10</a>).</td>
+</tr>
+<tr>
+<td>APP-4</td>
+<td>Der Safe-Mode-Hinweis (<a class="spec" href="spec-06-zustand.html#122-safe-mode"><code>06-zustand.md §12.2</a></code>) steht dauerhaft oberhalb des Seiteninhalts im Rahmen, ist nicht wegklickbar und erscheint nicht auf der Willkommensseite.</td>
+</tr>
+<tr>
+<td>APP-5</td>
+<td>Die Zahl am Ziel "Tabs" ist <code>TabsController.count</code> und wird in Navigationsleiste, Seitenleiste, Aktionsleiste und Tabs-Seite aus derselben Quelle gelesen.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Unterschiede je Fensterklasse (Schwellen aus <code>WindowClass</code>: 600 dp und 1100 dp, Spike <a class="spec dec" href="spec-ai-offen.html#s10">S10</a>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Merkmal</th>
+<th><code>compact</code> (&lt; 600 dp)</th>
+<th><code>medium</code> (600 bis &lt; 1100 dp)</th>
+<th><code>expanded</code> (≥ 1100 dp)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Navigation</td>
+<td>Navigationsleiste unten</td>
+<td>Seitenleiste links</td>
+<td>Seitenleiste links</td>
+</tr>
+<tr>
+<td>Aktionsleiste im Tool</td>
+<td>unten</td>
+<td>im Kopf</td>
+<td>im Kopf</td>
+</tr>
+<tr>
+<td>Sheets (<code>showGcwSheet</code>)</td>
+<td>Bottom Sheet</td>
+<td>Dialog, 36 rem breit, höchstens 92 % der Breite</td>
+<td>wie <code>medium</code></td>
+</tr>
+<tr>
+<td>Startseite</td>
+<td>eine Spalte</td>
+<td>eine Spalte, "Offene Tools" nur in der Seitenleiste</td>
+<td>zwei Spalten, rechts "Offene Tools"</td>
+</tr>
+<tr>
+<td>Liste: Buchstabenführung</td>
+<td>Leiste rechts ab 40 Einträgen</td>
+<td>A–Z-Leiste oben, bis 3 Spalten</td>
+<td>wie <code>medium</code></td>
+</tr>
+<tr>
+<td>Liste: Detailpanel</td>
+<td>nein</td>
+<td>nein</td>
+<td>ja</td>
+</tr>
+<tr>
+<td>Verlauf im Tool</td>
+<td>Sheet</td>
+<td>Dialog</td>
+<td>Seitenpanel rechts</td>
+</tr>
+<tr>
+<td>Suchansicht</td>
+<td>volle Breite</td>
+<td>Spalte, höchstens 760 dp, zentriert</td>
+<td>wie <code>medium</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="12-untere-navigationsleiste-compact">1.2 Untere Navigationsleiste (<code>compact</code>)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>APP-6</td>
+<td>Die Leiste zeigt vier Ziele mit Symbol über Beschriftung: "Start", "Tools", "Favoriten", "Tabs". Das aktive Ziel ist fett und trägt eine Akzentpille hinter dem Symbol; Farbe allein trägt den Zustand nicht.</td>
+</tr>
+<tr>
+<td>APP-7</td>
+<td>Das Ziel "Tabs" zeigt statt eines Symbols einen Zählerkasten (26 dp, 2-dp-Rahmen, Zahl fett) mit der Zahl offener Tools; bei 0 steht "0".</td>
+</tr>
+<tr>
+<td>APP-8</td>
+<td>Die Leiste ist sichtbar auf Start, Suche, Tools-Wurzel, Alle Tools, Kategorie, Gruppe, Favoriten und Tabs. Sie ist nicht sichtbar im Tool, auf App-Seiten und auf der Willkommensseite.</td>
+</tr>
+<tr>
+<td>APP-9</td>
+<td>Die Suchansicht hebt das Ziel "Start" hervor. Alle Listenseiten unter "Tools" (Alle Tools, Kategorie, Gruppe, Symboltabellen) heben "Tools" hervor.</td>
+</tr>
+<tr id="app-10">
+<td>APP-10</td>
+<td>Tippen auf ein Ziel, auch auf das aktive, öffnet die Wurzel dieses Ziels. Suchtext, Filter und Sortierung der verlassenen Seite werden verworfen.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="13-seitenleiste-medium-expanded">1.3 Seitenleiste (<code>medium</code>, <code>expanded</code>)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="app-11">
+<td>APP-11</td>
+<td>Die Seitenleiste ist 248 dp breit (15,5 em), hat rechts eine Haarlinie und scrollt, wenn der Inhalt höher ist als das Fenster.</td>
+</tr>
+<tr id="app-12">
+<td>APP-12</td>
+<td>Von oben nach unten enthält sie: Logo (38 dp, rund, dekorativ) mit dem Namen "GC Wizard" (fett); die vier Ziele Start, Tools, Favoriten, Tabs; ist mindestens ein Tab offen, die Beschriftung "OFFENE TOOLS" (Großbuchstaben, Überschrift für Screenreader) und je offenem Tab eine eingerückte Zeile mit dem Toolnamen; am unteren Rand "Menü".</td>
+</tr>
+<tr id="app-13">
+<td>APP-13</td>
+<td>Das Ziel "Tabs" zeigt rechts in der Zeile die Zahl offener Tools.</td>
+</tr>
+<tr id="app-14">
+<td>APP-14</td>
+<td>"Menü" ist am unteren Rand der Leiste verankert (nicht hinter der Tab-Liste) und öffnet das Hauptmenü-Sheet (§8.1).</td>
+</tr>
+<tr id="app-15">
+<td>APP-15</td>
+<td>Eine Zeile der Seitenleiste ist mindestens 48 dp hoch; ein Eintrag der Tab-Liste bricht den Toolnamen auf höchstens zwei Zeilen um.</td>
+</tr>
+<tr id="app-16">
+<td>APP-16</td>
+<td>Das aktive Ziel trägt Akzentfläche, Akzentschrift und Fettschrift. Im Tool und auf App-Seiten ist kein Ziel hervorgehoben; in der Tab-Liste ist der Tab hervorgehoben, dessen Tool gerade angezeigt wird.</td>
+</tr>
+<tr id="app-17">
+<td>APP-17</td>
+<td>Tippen auf eine Zeile der Tab-Liste wechselt zu diesem Tab (§7.2, "Wechseln").</td>
+</tr>
+<tr id="app-18">
+<td>APP-18</td>
+<td>Die Seitenleiste bleibt sichtbar auf allen Seiten außer der Willkommensseite, auch im Tool (<a class="spec dec" href="spec-ai-entscheidungen.html#d24">D24</a>, <a class="spec dec" href="spec-ai-entscheidungen.html#a7">A7</a>).</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="14-zuruck-und-routen">1.4 Zurück und Routen</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="app-19">
+<td>APP-19</td>
+<td>Der Zurück-Pfeil im Kopf einer Tool-Seite führt zur Seite, von der das Tool geöffnet wurde (Router-Rückschritt, Position der Liste bleibt). Gibt es keinen Rückschritt (Link, Neuladen im Web), führt er zur Startseite. Die System-Zurück-Taste verhält sich gleich.</td>
+</tr>
+<tr id="app-20">
+<td>APP-20</td>
+<td>Auf Kategorie-, Gruppen- und Alle-Tools-Seiten führt Zurück zur nächsthöheren Ebene: Gruppe zur übergeordneten Gruppe oder Kategorie, Kategorie und Alle Tools zur Tools-Wurzel.</td>
+</tr>
+<tr id="app-21">
+<td>APP-21</td>
+<td>Tools-Wurzel, Favoriten, Tabs und Start haben keinen Zurück-Pfeil.</td>
+</tr>
+<tr id="app-22">
+<td>APP-22</td>
+<td>Die Suchansicht schließt mit dem X im Feld und mit Esc und zeigt dann die Startseite.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Routenübersicht (maßgeblich ist der Router-Vertrag in <a class="spec" href="spec-03-framework.html#12-router"><code>03-framework.md §12</a></code>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pfad</th>
+<th>Seite</th>
+<th>Hervorgehobenes Ziel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/</code></td>
+<td>Startseite (§3)</td>
+<td>Start</td>
+</tr>
+<tr>
+<td><code>/search</code></td>
+<td>Suchansicht (§4)</td>
+<td>Start</td>
+</tr>
+<tr>
+<td><code>/tools</code></td>
+<td>Tools-Wurzel (§5.1)</td>
+<td>Tools</td>
+</tr>
+<tr>
+<td><code>/tools/all</code></td>
+<td>Alle Tools (§5.3)</td>
+<td>Tools</td>
+</tr>
+<tr>
+<td><code>/category/&lt;id&gt;</code></td>
+<td>Kategorie (§5.2), <code>&lt;id&gt;</code> = <code>category_&lt;snake&gt;</code></td>
+<td>Tools</td>
+</tr>
+<tr>
+<td><code>/group/&lt;id&gt;</code></td>
+<td>Gruppe (§5.2)</td>
+<td>Tools</td>
+</tr>
+<tr>
+<td><code>/favorites</code></td>
+<td>Favoriten (§5.3)</td>
+<td>Favoriten</td>
+</tr>
+<tr>
+<td><code>/tabs</code></td>
+<td>Tabs-Seite (§7)</td>
+<td>Tabs</td>
+</tr>
+<tr>
+<td><code>/tool/&lt;id&gt;</code></td>
+<td>Tool-Seite (§6) und App-Seiten (§8.3); lokale Parameter <code>_tab</code>, <code>_resume</code></td>
+<td>keines</td>
+</tr>
+<tr>
+<td><code>/tool/&lt;id&gt;/licenses</code></td>
+<td>Lizenzen des Tools (§6.5)</td>
+<td>keines</td>
+</tr>
+<tr>
+<td><code>/welcome</code></td>
+<td>Willkommensseite (§2), außerhalb des Rahmens</td>
+<td>keines</td>
+</tr>
+<tr>
+<td><code>/api</code></td>
+<td>Entwicklerseite mit allen <code>/tool/&lt;id&gt;</code>-Pfaden</td>
+<td>keines</td>
+</tr>
+</tbody>
+</table></div>
+<p>Schnittstelle (Entwurf):</p>
+<details class="code" open><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">lib/app/shell.dart — Entwurf</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// lib/app/shell.dart — Entwurf</span>
+<span class="n">enum</span><span class="w"> </span><span class="n">AppDestination</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">start</span><span class="p">,</span><span class="w"> </span><span class="n">tools</span><span class="p">,</span><span class="w"> </span><span class="n">favorites</span><span class="p">,</span><span class="w"> </span><span class="n">tabs</span><span class="w"> </span><span class="p">}</span>
+
+<span class="c1">/// Highlighted destination of a location; null for tool pages and app pages.</span>
+<span class="n">AppDestination</span><span class="o">?</span><span class="w"> </span><span class="n">destinationOf</span><span class="p">(</span><span class="n">Uri</span><span class="w"> </span><span class="n">location</span><span class="p">);</span>
+
+<span class="c1">/// ShellRoute builder: sidebar on medium/expanded, nothing extra on compact (bottom bar belongs to the shell branches).</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">AppFrame</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">StatelessWidget</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">AppFrame</span><span class="p">({</span><span class="k">super</span><span class="p">.</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">location</span><span class="p">,</span><span class="w"> </span><span class="kd">required</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">child</span><span class="p">});</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">Uri</span><span class="w"> </span><span class="n">location</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">Widget</span><span class="w"> </span><span class="n">child</span><span class="p">;</span>
+<span class="p">}</span></code></pre></div></details>
+<p>Optionen: keine. Sonderfälle: Sehr schmale Fenster im Web (&lt; 360 dp) verhalten sich wie <code>compact</code>.</p>
+<h2 id="2-erststart-und-willkommensseite">2. Erststart und Willkommensseite</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="app-23">
+<td>APP-23</td>
+<td>Die Willkommensseite ist eine Route (<code>/welcome</code>) außerhalb des Rahmens, kein Dialog. Sie erscheint, wenn <code>AppMetaRepository.needsWelcome</code> wahr ist und die App <code>/</code> ohne Query aufruft.</td>
+</tr>
+<tr id="app-24">
+<td>APP-24</td>
+<td>Links auf Tools (<code>/tool/&lt;id&gt;…</code>, Alias-Pfade) umgehen die Willkommensseite; <code>needsWelcome</code> bleibt dabei unverändert.</td>
+</tr>
+<tr id="app-25">
+<td>APP-25</td>
+<td>Nach einem Update aus der Altapp erscheint die Willkommensseite neu; migrierte Daten bleiben erhalten, ein Profil wird nicht automatisch gesetzt (<a class="spec dec" href="spec-ai-entscheidungen.html#d4">D4</a>).</td>
+</tr>
+<tr id="app-26">
+<td>APP-26</td>
+<td>Inhalt, von oben nach unten und zentriert in einer scrollbaren Spalte (höchstens 480 dp breit): Logo (84 dp, rund, dekorativ); Titel "Willkommen bei GC Wizard" (Überschrift); Untertitel "Werkzeuge für Geocaching-Rätsel. Wie vertraut bist du damit?"; Auswahlkarte "Neu hier" mit dem Text "Mit Erklärungen, Beispielen und Einstiegshilfen."; Auswahlkarte "Erfahren" mit dem Text "Kompakt, ohne Hilfetexte, mit schnellem Zugriff auf Verlauf und Häufiges."; Schalterzeile "Nie wieder anzeigen" mit dem Untertitel "Das Profil lässt sich in den Einstellungen ändern"; Knopf "Los geht's" (primär).</td>
+</tr>
+<tr id="app-27">
+<td>APP-27</td>
+<td>Genau eine Auswahlkarte ist gewählt und trägt ein Häkchen und einen hervorgehobenen Rahmen. Vorausgewählt ist "Neu hier". Antippen einer Karte wählt sie; es gibt keine Abwahl.</td>
+</tr>
+<tr id="app-28">
+<td>APP-28</td>
+<td>"Nie wieder anzeigen" ist beim Öffnen aus.</td>
+</tr>
+<tr id="app-29">
+<td>APP-29</td>
+<td>"Los geht's" ist der einzige Ausgang. Es gibt kein "Überspringen" und keinen Zurück-Pfeil; die System-Zurück-Taste schließt die Seite nicht.</td>
+</tr>
+<tr id="app-30">
+<td>APP-30</td>
+<td>"Los geht's" setzt das gewählte Profil, setzt die Startseitenblöcke auf die Standardwerte dieses Profils (§3.3), markiert die Willkommensseite für diese Sitzung als erledigt und öffnet <code>/</code>.</td>
+</tr>
+<tr id="app-31">
+<td>APP-31</td>
+<td>Ist "Nie wieder anzeigen" an, wird die Willkommensseite dauerhaft als erledigt gespeichert (<code>AppMetaRepository.dismissWelcome(forever: true)</code>). Ist der Schalter aus, erscheint die Seite beim nächsten Start der App wieder.</td>
+</tr>
+<tr id="app-32">
+<td>APP-32</td>
+<td>Die Auswahlkarten sind für Screenreader als Auswahlgruppe mit Zustand "ausgewählt" ausgezeichnet; die Überschrift ist als Überschrift ausgezeichnet.</td>
+</tr>
+<tr id="app-33">
+<td>APP-33</td>
+<td>Das Profil ist danach nur über das Hauptmenü ("Experten-Modus") und die Einstellungen änderbar (§3.5, §8).</td>
+</tr>
+</tbody>
+</table></div>
+<p>Schnittstelle (Entwurf):</p>
+<details class="code" open><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">lib/app/pages/welcome_page.dart — Entwurf</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// lib/app/pages/welcome_page.dart — Entwurf</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">WelcomeModel</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">ToolModel</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">late</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">ToolField</span><span class="o">&lt;</span><span class="n">Profile</span><span class="o">&gt;</span><span class="w"> </span><span class="n">profile</span><span class="p">;</span><span class="w">   </span><span class="c1">// default Profile.newcomer</span>
+<span class="w">  </span><span class="kd">late</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">ToolField</span><span class="o">&lt;</span><span class="kt">bool</span><span class="o">&gt;</span><span class="w"> </span><span class="n">neverAgain</span><span class="p">;</span><span class="w">   </span><span class="c1">// default false</span>
+<span class="p">}</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">WelcomePage</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">StatefulWidget</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">WelcomePage</span><span class="p">({</span><span class="k">super</span><span class="p">.</span><span class="n">key</span><span class="p">});</span><span class="w"> </span><span class="p">}</span></code></pre></div></details>
+<p>Optionen: Profil <code>Profile.newcomer</code> ("Neu hier") oder <code>Profile.expert</code> ("Erfahren"). Sonderfälle: Ist der Speicher nicht verfügbar (Safe-Mode), erscheint die Seite bei jedem Start.</p>
+<h2 id="3-startseite">3. Startseite</h2>
+<h3 id="31-gemeinsame-teile">3.1 Gemeinsame Teile</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="app-34">
+<td>APP-34</td>
+<td>Kopf Handy: Logo (dekorativ), Titel "GC Wizard", rechts Menü-Symbol (Hamburger, Tooltip "Menü"). Darunter folgt das Suchfeld "Werkzeug, Code oder Stichwort".</td>
+</tr>
+<tr id="app-35">
+<td>APP-35</td>
+<td>Kopf Web: Titel "GC Wizard", Suchfeld zentriert im Kopf (höchstens 34 em breit), rechts das Menü-Symbol.</td>
+</tr>
+<tr id="app-36">
+<td>APP-36</td>
+<td>Das Suchfeld der Startseite ist eine Schaltfläche in Feldoptik: Tippen öffnet die Suchansicht (§4) mit Fokus im Feld. Es nimmt auf der Startseite selbst keine Eingabe an.</td>
+</tr>
+<tr id="app-37">
+<td>APP-37</td>
+<td>Über den Blöcken stehen bei Bedarf Hinweiskarten: "Neu in <Version>" (Aktionen "Anzeigen", öffnet <code>mainmenu_changelog</code>, und "Schließen") nach einem Versionswechsel, und der Spendenhinweis. Beide Bedingungen liefert <code>AppMetaRepository</code> (<a class="spec" href="spec-06-zustand.html#11-app-meta-und-sitzung"><code>06-zustand.md §11</a></code>).</td>
+</tr>
+<tr id="app-38">
+<td>APP-38</td>
+<td>Jede Blocküberschrift ist fett und als Überschrift ausgezeichnet; ein Link rechts daneben ("Alle ›") ist ein eigenes 48-dp-Ziel.</td>
+</tr>
+<tr id="app-39">
+<td>APP-39</td>
+<td>Auf jeder Zeile, Kachel und Karte, die ein Werkzeug darstellt, öffnen langes Drücken und Rechtsklick das Optionen-Sheet der Werkzeugliste (§5.5, Sheet "Optionen").</td>
+</tr>
+<tr id="app-40">
+<td>APP-40</td>
+<td>Tippen auf eine Zeile, Kachel oder Karte eines Werkzeugs öffnet es leer ohne Tab (<a class="spec dec" href="spec-ai-entscheidungen.html#d16">D16</a>). Ausnahme: die Kachel im Block "Zuletzt benutzt" öffnet mit <code>_resume=1</code> ohne Tab.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="32-profil-neu-hier-feste-startseite-d19">3.2 Profil "Neu hier": feste Startseite (D19)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="app-41">
+<td>APP-41</td>
+<td>Die Startseite von "Neu hier" ist nicht konfigurierbar und zeigt von oben nach unten: Tipp-Karte, "Beliebte Einstiege", "Kategorien". Es gibt keinen Knopf "Startseite anpassen".</td>
+</tr>
+<tr id="app-42">
+<td>APP-42</td>
+<td>Tipp-Karte: Glühbirnen-Symbol, fett "Neu hier?", darunter "Tippe auf einen Einstieg oder suche nach einem Stichwort, zum Beispiel „Morse“.". Sie ist nicht wegklickbar.</td>
+</tr>
+<tr id="app-43">
+<td>APP-43</td>
+<td>"Beliebte Einstiege" hat den Link "Alle ›" (öffnet Alle Tools) und eine Reihe von Karten für die Tool-IDs <code>caesar</code>, <code>morse</code>, <code>rotation_rot13</code>, <code>alphabetvalues</code>, <code>vigenere</code>, <code>atbash</code>, <code>hexadecimal</code>, <code>numeralbases</code> in dieser Reihenfolge. Eine ID ohne Registry-Eintrag wird ausgelassen.</td>
+</tr>
+<tr id="app-44">
+<td>APP-44</td>
+<td>Eine Karte der Reihe zeigt den Toolnamen (fett) und darunter einen einzeiligen Schnipsel in Festbreitenschrift: das Beispiel des Tools, bei leerem Beispiel die Beschreibung. Kartenbreite 10,5 em.</td>
+</tr>
+<tr id="app-45">
+<td>APP-45</td>
+<td>Die Reihe läuft auf dem Handy waagerecht und wischbar (auch per Mausziehen) bis zum Bildschirmrand, ohne Scrollbalken; im Web bricht sie um.</td>
+</tr>
+<tr id="app-46">
+<td>APP-46</td>
+<td>"Kategorien" hat den Link "Alle ›" (öffnet die Tools-Wurzel) und zeigt sechs Kacheln in zwei Spalten (Web: so viele Spalten wie passen): Symbol, Kategoriename, "N Tools". Reihenfolge: Verschlüsselungen und Codes (<code>cryptography</code>), Koordinaten (<code>coordinates</code>), Symboltabellen (<code>symbolTables</code>), Wissenschaft und Technik (<code>scienceAndTechnology</code>), Bilder und Dateien (<code>imagesAndFiles</code>), Spiele (<code>games</code>). Tippen öffnet die Kategorieseite.</td>
+</tr>
+<tr id="app-47">
+<td>APP-47</td>
+<td>"N Tools" zählt die Werkzeuge mit <code>placement: catalog</code> und ohne Auswahlseiten unterhalb der Kategorie, einschließlich aller Untergruppen.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="33-profil-erfahren-konfigurierbare-blocke-d19">3.3 Profil "Erfahren": konfigurierbare Blöcke (D19)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="app-48">
+<td>APP-48</td>
+<td>Die Startseite von "Erfahren" zeigt die Blöcke aus <code>SettingsRepository.homeBlocks</code> in der gespeicherten Reihenfolge; Blöcke mit Modus "Aus" entfallen.</td>
+</tr>
+<tr id="app-49">
+<td>APP-49</td>
+<td>Es gibt fünf Blöcke mit den IDs <code>intents</code>, <code>recent</code>, <code>favs</code>, <code>freq</code>, <code>cats</code>. Jeder hat den Modus <code>off</code>, <code>list</code> oder <code>tiles</code>.</td>
+</tr>
+<tr id="app-50">
+<td>APP-50</td>
+<td>Standard beim ersten Wechsel zu "Erfahren": <code>recent</code> Liste, <code>favs</code> Kacheln, <code>freq</code> Kacheln, <code>intents</code> aus, <code>cats</code> aus.</td>
+</tr>
+<tr id="app-51">
+<td>APP-51</td>
+<td>Eine Länge L (3 oder 5, Standard 3) gilt für alle Blöcke. Listen zeigen höchstens L Einträge, Kachelblöcke höchstens L + 1 (zwei Spalten enden gerade). <code>intents</code> und <code>cats</code> ignorieren L.</td>
+</tr>
+<tr id="app-52">
+<td>APP-52</td>
+<td>Am Ende der Startseite steht, zentriert, der Knopf "Startseite anpassen" (umrandet, klein, Regler-Symbol). Er öffnet das Anpassen-Sheet (§3.5).</td>
+</tr>
+</tbody>
+</table></div>
+<p>Inhalt der Blöcke:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Überschrift, Link</th>
+<th>Modus Liste</th>
+<th>Modus Kacheln</th>
+<th>Leerzustand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>intents</code></td>
+<td>"Was möchtest du lösen?"</td>
+<td>sechs Absichtszeilen (Tabelle unten) und eine hervorgehobene Zeile "Ich weiß nicht, was das ist" (Untertitel "Alle Tools durchsuchen", Glühbirne, 2-dp-Akzentrahmen, fette Schrift), Ziel Tools-Wurzel; ein Raster aus höchstens zwei Spalten</td>
+<td>dieselben sechs Absichten als Kacheln (Symbol, Titel, Untertitel), ohne die hervorgehobene Zeile</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>recent</code></td>
+<td>"Zuletzt benutzt", Link "Alle ›" (öffnet Alle Tools mit Sortierung "Zuletzt")</td>
+<td>Werkzeugzeilen ohne Beispielzeile, mit Pille "Fortsetzen · <wann>", ohne Pille, wenn kein Stand gespeichert ist</td>
+<td>Kacheln mit Verlaufssymbol, Name, Untertitel "Fortsetzen · <wann>" (nur mit Stand); Tippen setzt fort (<code>_resume=1</code>, kein Tab)</td>
+<td>Leerkarte "Noch nichts benutzt."</td>
+</tr>
+<tr>
+<td><code>favs</code></td>
+<td>"Favoriten", Link "Alle (n) ›" (öffnet Favoriten)</td>
+<td>Werkzeugzeilen ohne Beispiel und ohne Pille</td>
+<td>Kacheln mit Kategoriesymbol und Name, ohne Untertitel</td>
+<td>Leerkarte "Tippe bei einem Tool auf den Stern, dann erscheint es hier."</td>
+</tr>
+<tr>
+<td><code>freq</code></td>
+<td>"Häufig benutzt"</td>
+<td>Werkzeugzeilen ohne Beispiel und ohne Pille, nach Nutzungszähler absteigend</td>
+<td>Kacheln mit Untertitel "<n>×" (Nutzungszähler)</td>
+<td>Leerkarte "Noch nichts benutzt."</td>
+</tr>
+<tr>
+<td><code>cats</code></td>
+<td>"Kategorien", Link "Alle ›" (öffnet die Tools-Wurzel)</td>
+<td>sechs Kategoriezeilen: Symbol, Name, "N Tools", Chevron</td>
+<td>sechs Kategoriekacheln wie in §3.2</td>
+<td>–</td>
+</tr>
+</tbody>
+</table></div>
+<p>Absichten des Blocks <code>intents</code> (Symbol, Titel, Untertitel, Zielkategorie; Tippen öffnet die Kategorieseite):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Titel</th>
+<th>Untertitel</th>
+<th>Zielkategorie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Schloss</td>
+<td>Text ver- oder entschlüsseln</td>
+<td>Caesar, Morse, Vigenère, Enigma …</td>
+<td><code>cryptography</code></td>
+</tr>
+<tr>
+<td>Pin</td>
+<td>Koordinaten berechnen</td>
+<td>Umrechnen, Peilung, Karte, Formeln</td>
+<td><code>coordinates</code></td>
+</tr>
+<tr>
+<td>Rechner</td>
+<td>Zahlen und Einheiten</td>
+<td>Zahlensysteme, Einheiten, Segmente</td>
+<td><code>scienceAndTechnology</code></td>
+</tr>
+<tr>
+<td>Bild</td>
+<td>Bild oder Datei untersuchen</td>
+<td>Farbkorrektur, Magic Eye</td>
+<td><code>imagesAndFiles</code></td>
+</tr>
+<tr>
+<td>Raster</td>
+<td>Symbole entziffern</td>
+<td>Alphabete, Runen, Braille …</td>
+<td><code>symbolTables</code></td>
+</tr>
+<tr>
+<td>Spiel</td>
+<td>Spiele und Gitter</td>
+<td>Sudoku, Scrabble, Wörtersuche</td>
+<td><code>games</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="34-spalte-offene-tools-nur-expanded">3.4 Spalte "Offene Tools" (nur <code>expanded</code>)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="app-53">
+<td>APP-53</td>
+<td>Auf <code>expanded</code> steht rechts neben den Blöcken eine Spalte von 22 em (352 dp) mit einer Karte "Offene Tools"; der Inhalt der Startseite ist höchstens 1300 dp breit, der Abstand zwischen den Spalten 28 dp.</td>
+</tr>
+<tr id="app-54">
+<td>APP-54</td>
+<td>Die Karte zeigt je offenem Tab eine Zeile: Toolname (fett) und darunter die ersten 30 Zeichen der Eingabe oder "Leer", rechts ein ✕ (48 dp). Tippen auf die Zeile wechselt zum Tab, ✕ schließt ihn ohne Rückfrage.</td>
+</tr>
+<tr id="app-55">
+<td>APP-55</td>
+<td>Sind Tabs offen, steht in der Kartenüberschrift der Link "Alle schließen" (ohne Rückfrage, §7.2). Ohne Tabs steht dort "Keine offenen Tools."</td>
+</tr>
+<tr id="app-56">
+<td>APP-56</td>
+<td>Auf <code>compact</code> und <code>medium</code> entfällt die Karte; offene Tools erreicht man über das Ziel "Tabs" und die Seitenleiste.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="35-anpassen-sheet-profilwechsel-a14">3.5 Anpassen-Sheet, Profilwechsel (A14)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="app-57">
+<td>APP-57</td>
+<td>Das Sheet "Startseite anpassen" (nur Profil "Erfahren") zeigt zuerst den Hilfetext "Zum Verschieben am Griff ziehen. Wähle je Block: Aus, Liste oder Kacheln.", dann eine Karte je Block in der aktuellen Reihenfolge, dann "Länge der Blöcke" und den Knopf "Fertig" (primär).</td>
+</tr>
+<tr id="app-58">
+<td>APP-58</td>
+<td>Eine Blockkarte enthält den Ziehgriff (48 dp), den Blocknamen ("Was möchtest du lösen?", "Zuletzt benutzt", "Favoriten", "Häufig benutzt", "Kategorien") und drei Segmente "Aus", "Liste", "Kacheln".</td>
+</tr>
+<tr id="app-59">
+<td>APP-59</td>
+<td>Länge der Blöcke: zwei Segmente "3 Einträge" und "5 Einträge".</td>
+</tr>
+<tr id="app-60">
+<td>APP-60</td>
+<td>Jede Änderung wirkt sofort auf die dahinterliegende Startseite und wird sofort gespeichert; "Fertig" schließt das Sheet.</td>
+</tr>
+<tr id="app-61">
+<td>APP-61</td>
+<td>Ziehen am Griff verschiebt den Block; die gezogene Karte hebt sich ab (Schatten, Akzentrahmen) und die anderen weichen aus. Der Griff ist fokussierbar; Pfeil hoch und Pfeil runter verschieben den Block um eine Position, der Fokus bleibt am Griff. Der Griff trägt das Label "Verschieben: ziehen oder Pfeiltasten hoch und runter"; für Screenreader gibt es die Aktionen "Nach oben" und "Nach unten".</td>
+</tr>
+<tr id="app-62">
+<td>APP-62</td>
+<td>Das Sheet ist hoch (<code>GcwSheetSize.tall</code>); im Web ist es ein Dialog.</td>
+</tr>
+<tr id="app-63">
+<td>APP-63</td>
+<td>Ein Profilwechsel (Hauptmenü-Schalter "Experten-Modus", Einstellungen, Segment "Profil") setzt die Startseitenblöcke und die Länge auf die Standardwerte des neuen Profils zurück (<a class="spec dec" href="spec-ai-entscheidungen.html#a14">A14</a>).</td>
+</tr>
+<tr id="app-64">
+<td>APP-64</td>
+<td>War die Startseite angepasst (Blöcke, Modi oder Länge weichen vom Standard ab), fragt der Wechsel vorher "Startseite zurücksetzen?" mit "Abbrechen" und "Wechseln". Bei "Abbrechen" bleiben Profil und Blöcke unverändert. War sie nicht angepasst, erfolgt der Wechsel ohne Rückfrage.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Schnittstelle (Entwurf):</p>
+<details class="code" open><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">lib/app/pages/start_page.dart — Entwurf</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// lib/app/pages/start_page.dart — Entwurf</span>
+<span class="n">enum</span><span class="w"> </span><span class="n">BlockMode</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">off</span><span class="p">,</span><span class="w"> </span><span class="n">list</span><span class="p">,</span><span class="w"> </span><span class="n">tiles</span><span class="w"> </span><span class="p">}</span>
+<span class="n">enum</span><span class="w"> </span><span class="n">HomeBlockId</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">intents</span><span class="p">,</span><span class="w"> </span><span class="n">recent</span><span class="p">,</span><span class="w"> </span><span class="n">favs</span><span class="p">,</span><span class="w"> </span><span class="n">freq</span><span class="p">,</span><span class="w"> </span><span class="n">cats</span><span class="w"> </span><span class="p">}</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">HomeBlock</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">HomeBlock</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">mode</span><span class="p">);</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">HomeBlockId</span><span class="w"> </span><span class="n">id</span><span class="p">;</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">BlockMode</span><span class="w"> </span><span class="n">mode</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="c1">/// Tool ids of "Beliebte Einstiege" (profile "Neu hier").</span>
+<span class="k">const</span><span class="w"> </span><span class="n">kPopularStarts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s1">'caesar'</span><span class="p">,</span><span class="w"> </span><span class="s1">'morse'</span><span class="p">,</span><span class="w"> </span><span class="s1">'rotation_rot13'</span><span class="p">,</span><span class="w"> </span><span class="s1">'alphabetvalues'</span><span class="p">,</span><span class="w"> </span><span class="s1">'vigenere'</span><span class="p">,</span><span class="w"> </span><span class="s1">'atbash'</span><span class="p">,</span><span class="w"> </span><span class="s1">'hexadecimal'</span><span class="p">,</span><span class="w"> </span><span class="s1">'numeralbases'</span><span class="p">];</span>
+
+<span class="c1">/// Opens the options sheet of GcwToolList for tiles, rail cards and rows outside a list.</span>
+<span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">showToolOptionsSheet</span><span class="p">(</span><span class="n">BuildContext</span><span class="w"> </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">ToolEntry</span><span class="w"> </span><span class="n">entry</span><span class="p">);</span>
+<span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">showCustomizeSheet</span><span class="p">(</span><span class="n">BuildContext</span><span class="w"> </span><span class="n">context</span><span class="p">);</span></code></pre></div></details>
+<p>Optionen: Modus je Block <code>off</code>, <code>list</code>, <code>tiles</code>; Länge 3 oder 5. Sonderfälle: Ein Block ohne Einträge zeigt Überschrift und Leerkarte; ein Block im Modus "Aus" belegt keinen Platz.</p>
+<h2 id="4-suche">4. Suche</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="app-65">
+<td>APP-65</td>
+<td>Die Suchansicht ersetzt den Inhalt der Startseite unter demselben Kopf (Handy: Logo, Titel, Menü-Symbol; Navigationsleiste sichtbar). Das Feld steht am Anfang des Inhalts, hat den Fokus, zeigt die Lupe und rechts ein X.</td>
+</tr>
+<tr id="app-66">
+<td>APP-66</td>
+<td>Bei leerem Feld zeigt die Ansicht "Zuletzt benutzt" (die drei zuletzt benutzten Werkzeuge, Zeilen ohne Beispielzeile, mit Pille "Fortsetzen · <wann>") und "Zuletzt gesucht" (Karte mit einer Zeile je Suchbegriff und Uhr-Symbol).</td>
+</tr>
+<tr id="app-67">
+<td>APP-67</td>
+<td>"Zuletzt gesucht" enthält höchstens fünf Begriffe, neuester zuerst, ohne Duplikate. Ein Begriff wird mit Enter im Feld gespeichert (getrimmt, nicht leer). Tippen auf einen Begriff trägt ihn ins Feld ein und setzt den Cursor ans Ende.</td>
+</tr>
+<tr id="app-68">
+<td>APP-68</td>
+<td>Ist "Zuletzt benutzt" oder "Zuletzt gesucht" leer, entfällt der jeweilige Abschnitt samt Überschrift.</td>
+</tr>
+<tr id="app-69">
+<td>APP-69</td>
+<td>Bei nicht leerem Feld erscheint der Zähler "N Treffer" und darunter eine flache Karte mit einer Zeile je Treffer, ohne Gruppen und ohne Bedienleiste. Die Zeile zeigt Name (Treffer hervorgehoben, Akzentfarbe und fett), Beschreibung, bei Treffern über Stichwort oder Beschreibung die Zeile "gefunden über „<Begriff>“", die Pille "Fortsetzen · <wann>" (wenn ein Stand existiert) und den Stern. Eine Beispielzeile gibt es nicht.</td>
+</tr>
+<tr id="app-70">
+<td>APP-70</td>
+<td>Ohne Treffer steht in einer Leerkarte "Keine Treffer für „<Suchtext>“.".</td>
+</tr>
+<tr id="app-71">
+<td>APP-71</td>
+<td>Rangfolge: erst Treffer im Namen, dann Treffer in einem Stichwort (Anzeige "gefunden über „<Stichwort>“"), dann Treffer in einem Wort der Beschreibung oder des Beispiels mit mindestens drei Zeichen (Anzeige "gefunden über „<Wort>“"); innerhalb eines Rangs alphabetisch nach Name.</td>
+</tr>
+<tr id="app-72">
+<td>APP-72</td>
+<td>Die Suche prüft Teilstrings ohne Beachtung von Groß- und Kleinschreibung und von Akzenten (Normalisierung aus <code>core/</code>), sucht in Name, Stichworten, Beschreibung und Beispiel aus den Übersetzungen der App-Sprache (<a class="spec dec" href="spec-ai-entscheidungen.html#d20">D20</a>) und liefert nur Werkzeuge mit <code>placement: catalog</code>, keine Kategorie- und Gruppenseiten.</td>
+</tr>
+<tr id="app-73">
+<td>APP-73</td>
+<td>Die Trefferliste aktualisiert sich nach höchstens 150 ms Pause beim Tippen; Pfeil runter springt in die erste Trefferzeile.</td>
+</tr>
+<tr id="app-74">
+<td>APP-74</td>
+<td>Tippen auf einen Treffer öffnet das Werkzeug leer ohne Tab; die Pille setzt fort; langes Drücken und Rechtsklick öffnen das Optionen-Sheet.</td>
+</tr>
+<tr id="app-75">
+<td>APP-75</td>
+<td>Das X und die Esc-Taste schließen die Suche und zeigen die Startseite.</td>
+</tr>
+<tr id="app-76">
+<td>APP-76</td>
+<td>Das Feld hat die Rolle "Suchfeld" und das Label "Werkzeug, Code oder Stichwort"; die Trefferzahl wird als Live-Region angesagt (Spike <a class="spec dec" href="spec-ai-offen.html#s17">S17</a>).</td>
+</tr>
+</tbody>
+</table></div>
+<p>Schnittstelle (Entwurf):</p>
+<details class="code" open><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">lib/app/pages/search_page.dart — Entwurf</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// lib/app/pages/search_page.dart — Entwurf</span>
+<span class="c1">/// rank 0 = name, 1 = keyword, 2 = description or example word.</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">ToolSearchHit</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">ToolSearchHit</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="n">entry</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">rank</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="n">foundVia</span><span class="p">);</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">ToolEntry</span><span class="w"> </span><span class="n">entry</span><span class="p">;</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">rank</span><span class="p">;</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">String</span><span class="o">?</span><span class="w"> </span><span class="n">foundVia</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="n">List</span><span class="o">&lt;</span><span class="n">ToolSearchHit</span><span class="o">&gt;</span><span class="w"> </span><span class="n">ToolRegistry</span><span class="p">.</span><span class="n">search</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">query</span><span class="p">,</span><span class="w"> </span><span class="n">AppLocalizations</span><span class="w"> </span><span class="n">l</span><span class="p">);</span></code></pre></div></details>
+<p>Optionen: keine. Sonderfälle: Der Suchtext ist Ansichtszustand und wird nicht gespeichert.</p>
+<h2 id="5-werkzeuglisten">5. Werkzeuglisten</h2>
+<h3 id="51-tools-wurzel">5.1 Tools-Wurzel</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="app-77">
+<td>APP-77</td>
+<td>Kopf: Titel "Tools", darunter klein "<N> Einträge" (N = Zahl der Werkzeuge mit <code>placement: catalog</code>, ohne Auswahlseiten).</td>
+</tr>
+<tr id="app-78">
+<td>APP-78</td>
+<td>Der Inhalt ist eine Spalte (Web: höchstens 760 dp, zentriert) mit einer Karte, die die Zeile "Alle Tools (A–Z)" enthält (Listen-Symbol, rechts "<N> Einträge" und Chevron), dem Abschnitt "Kategorien" und einer Karte mit einer Zeile je Kategorie: Kategoriesymbol, Name, rechts "N Tools" und Chevron.</td>
+</tr>
+<tr id="app-79">
+<td>APP-79</td>
+<td>Reihenfolge der Kategorien: Verschlüsselungen und Codes, Koordinaten, Symboltabellen, Wissenschaft und Technik, Bilder und Dateien, Spiele, Allgemeine Codelöser, Verschiedenes (je mit Kategorieseite); danach "Formelrechner" ohne Kategorieseite.</td>
+</tr>
+<tr id="app-80">
+<td>APP-80</td>
+<td>Die Zeile "Formelrechner" öffnet das Werkzeug <code>formulasolver</code> leer ohne Tab und zeigt statt "N Tools" keine Zahl.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="52-kategorie-und-gruppe">5.2 Kategorie und Gruppe</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="app-81">
+<td>APP-81</td>
+<td>Eine Kategorie- oder Gruppenseite zeigt Zurück-Pfeil, den Titel der Kategorie oder Gruppe und eine <code>GcwToolList</code> mit deren direkten Mitgliedern (Werkzeuge und Untergruppen).</td>
+</tr>
+<tr id="app-82">
+<td>APP-82</td>
+<td>Eine Untergruppe erscheint als Zeile mit Gruppentitel, Beschreibung, "N Tools" und Chevron, ohne Stern und ohne Pille. Tippen öffnet die Gruppenseite; ein Optionen-Sheet gibt es für Gruppen nicht. In den Sortierungen "Häufig" und "Zuletzt" zählt eine Gruppe als nie benutzt.</td>
+</tr>
+<tr id="app-83">
+<td>APP-83</td>
+<td>Eine Gruppe, die nach dem Auflösen leerer Ebenen genau ein Werkzeug enthält, wird übersprungen. Ihre Zeile zeigt dieses Werkzeug (Name, Beschreibung, Stern, Pille) und öffnet es leer ohne Tab (<a class="spec dec" href="spec-ai-entscheidungen.html#a10">A10</a>).</td>
+</tr>
+<tr id="app-84">
+<td>APP-84</td>
+<td>Die Kategorie "Symboltabellen" zeigt eine Umschaltung "Liste" und "Raster" (Standard Raster). Das Raster zeigt Kacheln mit dem Zeichen der Tabelle (quadratisch, Radius 16 dp) und dem Namen; 3 Spalten auf dem Handy, im Web so viele Spalten wie bei mindestens 8 em Breite passen. Über dem Raster steht der Zähler "N Einträge". Zeichen je Tabelle: <code>tools/symbol_tables.csv</code>; fehlt ein Zeichen, zeigt die Kachel "◇".</td>
+</tr>
+<tr id="app-85">
+<td>APP-85</td>
+<td>In der Kategorie "Symboltabellen" erscheint auf <code>expanded</code> kein Detailpanel, weder im Raster noch in der Liste.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="53-alle-tools-und-favoriten">5.3 Alle Tools und Favoriten</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="app-86">
+<td>APP-86</td>
+<td>"Alle Tools" ist eine einzelne <code>GcwToolList</code> über alle Werkzeuge mit <code>placement: catalog</code> ohne Auswahlseiten, Titel "Alle Tools", Standardsortierung A–Z. Die Sortierung "Zuletzt" lässt sich beim Öffnen vorgeben (Link "Alle ›" im Block "Zuletzt benutzt").</td>
+</tr>
+<tr id="app-87">
+<td>APP-87</td>
+<td>"Favoriten" ist dieselbe <code>GcwToolList</code>, gefiltert auf Favoriten; Titel "Favoriten", kein Zurück-Pfeil, keine Filter-Chips, keine eigene Reihenfolge, kein Ziehen (<a class="spec dec" href="spec-ai-entscheidungen.html#d17">D17</a>).</td>
+</tr>
+<tr id="app-88">
+<td>APP-88</td>
+<td>Eine leere Favoritenliste zeigt die Leerkarte "Noch keine Favoriten. Tippe bei einem Tool auf den Stern.".</td>
+</tr>
+<tr id="app-89">
+<td>APP-89</td>
+<td>Der Stern einer Zeile schaltet den Favoriten, zeigt den Hinweis "Zu Favoriten hinzugefügt" bzw. "Aus Favoriten entfernt" und entfernt die Zeile auf der Favoritenseite sofort.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="54-verhalten-der-werkzeugliste-gcwtoollist">5.4 Verhalten der Werkzeugliste (<code>GcwToolList</code>)</h3>
+<p>Die Widget-Schnittstelle steht in <a class="spec" href="spec-04-ui-kit.html#88-gcwtoollist"><code>04-ui-kit.md §8.8</a></code>. Alle Werkzeuglisten (Alle Tools, Kategorie, Gruppe, Symboltabellen, Favoriten, Suchtreffer) benutzen dieselbe Komponente; die Seite liefert die Einträge und den Status (Favorit, Stand, Zähler, Zeitpunkt).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="app-90">
+<td>APP-90</td>
+<td>Sortierung als drei Segmente "A–Z", "Häufig", "Zuletzt". A–Z: Anzeigename, sprachabhängig. Häufig: Nutzungszähler absteigend, Gleichstand A–Z. Zuletzt: Zeitpunkt der letzten Benutzung absteigend, nie benutzte am Ende in A–Z.</td>
+</tr>
+<tr id="app-91">
+<td>APP-91</td>
+<td>Filter-Chips "Alle" und "★ Favoriten"; sie entfallen auf der Favoritenseite.</td>
+</tr>
+<tr id="app-92">
+<td>APP-92</td>
+<td>Suchfeld "In dieser Liste suchen", Chips und Sortierung erscheinen nur, wenn die ungefilterte Liste mindestens 13 Einträge hat. Die Suche sucht in Name, Beschreibung und Stichworten.</td>
+</tr>
+<tr id="app-93">
+<td>APP-93</td>
+<td>Über der Liste steht der Zähler "N Einträge"; bei aktivem Filter oder Suchtext "M von N Einträgen".</td>
+</tr>
+<tr id="app-94">
+<td>APP-94</td>
+<td>Bei Sortierung A–Z und mindestens 13 Einträgen (ungefiltert) bildet jeder Anfangsbuchstabe eine Gruppenkarte mit angeheftetem Kopf (Buchstabe in Akzentfarbe). Sonst steht eine Karte für alle Einträge. Ä, Ö und Ü zählen als A, O und U; Einträge ohne lateinischen Anfangsbuchstaben stehen unter "#"; bei Hangul gilt der Anfangskonsonant.</td>
+</tr>
+<tr id="app-95">
+<td>APP-95</td>
+<td>Handy: Bei Sortierung A–Z mit Gruppen und mindestens 40 Einträgen steht am rechten Rand eine Buchstabenleiste; Tippen springt zur Gruppe.</td>
+</tr>
+<tr id="app-96">
+<td>APP-96</td>
+<td>Web (<code>medium</code>, <code>expanded</code>): Bei Sortierung A–Z mit mindestens 13 Einträgen steht oberhalb der Liste eine A–Z-Leiste mit allen Buchstaben und "#"; Buchstaben ohne Eintrag sind gedimmt und nicht bedienbar; Klick springt zur Gruppe. Die Gruppenkarten laufen in bis zu drei Spalten.</td>
+</tr>
+<tr id="app-97">
+<td>APP-97</td>
+<td>Eine Zeile zeigt den Namen (fett), die Beschreibung (bei "Neu hier" höchstens zwei Zeilen, bei "Erfahren" eine Zeile; ohne Beschreibung entfällt die Zeile), bei "Neu hier" zusätzlich das Beispiel in Festbreitenschrift (eine Zeile), die Pille "Fortsetzen · <wann>" (nur mit gespeichertem Stand) und rechts den Stern.</td>
+</tr>
+<tr id="app-98">
+<td>APP-98</td>
+<td>Tippen auf die Zeile öffnet das Werkzeug leer ohne Tab. Die Pille öffnet mit <code>_resume=1</code> ohne Tab. Pille und Stern sind eigene 48-dp-Ziele und lösen weder das Öffnen noch das Optionen-Sheet aus.</td>
+</tr>
+<tr id="app-99">
+<td>APP-99</td>
+<td>Der Zeitausdruck der Pille ("gerade eben", "vor 2 Std.", "gestern", Wochentag, Datum) stammt aus <code>lastSavedAt</code> und wird mit ARB-Plural-Texten erzeugt.</td>
+</tr>
+<tr id="app-100">
+<td>APP-100</td>
+<td>Sortierung, Filter und Suchtext sind Ansichtszustand und werden beim Verlassen der Seite verworfen.</td>
+</tr>
+<tr id="app-101">
+<td>APP-101</td>
+<td>Eine leere Liste zeigt eine Leerkarte (gestrichelter Rahmen) mit "Keine Einträge." bzw. dem Text der Seite.</td>
+</tr>
+<tr id="app-102">
+<td>APP-102</td>
+<td>Reihenfolge der Fokussierung und des Vorlesens entspricht der sichtbaren Reihenfolge; Gruppenköpfe sind Überschriften; jede Zeile ist ein Knopf mit Name und Beschreibung als Label.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="55-optionen-sheet-detailpanel-profilwirkung">5.5 Optionen-Sheet, Detailpanel, Profilwirkung</h3>
+<p>Optionen-Sheet (langes Drücken ab 550 ms, Rechtsklick, Kontexttaste):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="app-103">
+<td>APP-103</td>
+<td>Das Sheet trägt den Toolnamen als Titel und zeigt zwei Gruppenkarten. Gruppe 1: "Fortsetzen" (Untertitel "<Vorschau der Eingabe> · <wann>", nur mit gespeichertem Stand), "Leer öffnen", "In neuem Tab öffnen" (Untertitel "Leer", nur wenn <code>allowTabs</code>). Gruppe 2: "Zu Favoriten hinzufügen" bzw. "Aus Favoriten entfernen", "Info und Handbuch".</td>
+</tr>
+<tr id="app-104">
+<td>APP-104</td>
+<td>"Fortsetzen" öffnet mit <code>_resume=1</code> ohne Tab, "Leer öffnen" öffnet leer ohne Tab, "In neuem Tab öffnen" legt einen Tab an (§7.2). "Info und Handbuch" öffnet das Info-Sheet des Tools (§6.5). Diese Einträge schließen das Sheet.</td>
+</tr>
+<tr id="app-105">
+<td>APP-105</td>
+<td>"Favorit" schaltet den Favoriten, lässt das Sheet offen und aktualisiert den Text der Zeile.</td>
+</tr>
+<tr id="app-106">
+<td>APP-106</td>
+<td>Ein langer Druck löst nach dem Loslassen kein Tippen aus. Für Screenreader stehen dieselben Aktionen als benutzerdefinierte Semantik-Aktionen an der Zeile (Spike <a class="spec dec" href="spec-ai-offen.html#s17">S17</a>).</td>
+</tr>
+</tbody>
+</table></div>
+<p>Detailpanel (nur <code>expanded</code>, mindestens 13 Einträge, nicht in der Kategorie "Symboltabellen"):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="app-107">
+<td>APP-107</td>
+<td>Rechts neben der Liste steht ein Panel von 22 em Breite. Beim Überfahren einer Zeile (und beim Tastaturfokus auf eine Zeile) zeigt es: Kategorie-Plakette, Stern, Name (groß), Beschreibung, Beispiel (Festbreite, Kasten), die Knöpfe "Öffnen" (primär), "Fortsetzen · <wann>" (umrandet, nur mit Stand), "In neuem Tab öffnen" (umrandet, nur wenn <code>allowTabs</code>) und den Hinweis "Klick auf einen Eintrag öffnet das Tool direkt. Diese Info erscheint beim Überfahren."</td>
+</tr>
+<tr id="app-108">
+<td>APP-108</td>
+<td>Das Panel zeigt zu Beginn den ersten Eintrag. Verlässt die Maus die Liste, bleibt der zuletzt überfahrene Eintrag stehen; ist er nicht mehr in der Liste, zeigt das Panel den ersten Eintrag.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Profilwirkung:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stelle</th>
+<th>"Neu hier"</th>
+<th>"Erfahren"</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Startseite</td>
+<td>feste Seite (§3.2)</td>
+<td>konfigurierbare Blöcke (§3.3)</td>
+</tr>
+<tr>
+<td>Listenzeile, Beschreibung</td>
+<td>bis zu 2 Zeilen</td>
+<td>1 Zeile</td>
+</tr>
+<tr>
+<td>Listenzeile, Beispiel</td>
+<td>sichtbar (außer auf Startseite und Suche)</td>
+<td>nicht sichtbar</td>
+</tr>
+<tr>
+<td>Tool-Seite, Tipp-Karte</td>
+<td>sichtbar bei leerer Eingabe (§6.7)</td>
+<td>nicht sichtbar</td>
+</tr>
+<tr>
+<td>Hauptmenü, erste Zeile</td>
+<td>Schalter "Experten-Modus"</td>
+<td>"Startseite anpassen"</td>
+</tr>
+<tr>
+<td>Info-Sheet des Tools</td>
+<td>Beispiel sichtbar</td>
+<td>Beispiel sichtbar</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-tool-seite">6. Tool-Seite</h2>
+<h3 id="61-kopf">6.1 Kopf</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="app-109">
+<td>APP-109</td>
+<td>Kopf Handy: Zurück-Pfeil, Titel (Toolname, fett, bis zu zwei Zeilen) mit Chevron, rechts der Stern. Tippen auf Titel oder Chevron öffnet das Info-Sheet (§6.5).</td>
+</tr>
+<tr id="app-110">
+<td>APP-110</td>
+<td>Kopf Web: Zurück-Pfeil, Titel mit Chevron und darunter klein der Kategoriename, dann Platzhalter, die vier Aktionsknöpfe (§6.2), der Stern.</td>
+</tr>
+<tr id="app-111">
+<td>APP-111</td>
+<td>Der Stern schaltet den Favoriten: Akzentfarbe und gefüllt, wenn Favorit; Tooltip "Zu Favoriten" bzw. "Favorit entfernen"; Hinweis "Zu Favoriten hinzugefügt" bzw. "Aus Favoriten entfernt".</td>
+</tr>
+<tr id="app-112">
+<td>APP-112</td>
+<td>Ist das Tool als Beta markiert (<code>isBeta</code>), steht die Marke "BETA" neben dem Titel.</td>
+</tr>
+<tr id="app-113">
+<td>APP-113</td>
+<td>Hat das Tool <code>requires</code> (Fähigkeit), die auf der Plattform fehlt, zeigt der Inhaltsbereich eine Hinweiskarte statt des Tools; Kopf und Rahmen bleiben (<a class="spec dec" href="spec-ai-entscheidungen.html#a4">A4</a>).</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="62-aktionsleiste">6.2 Aktionsleiste</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="app-114">
+<td>APP-114</td>
+<td>Die Aktionsleiste (<code>GcwActionBar</code>) hat vier Ziele in fester Reihenfolge: "Teilen", "Verlauf", "Tabs (n)", "Mehr". Kein Ziel entfällt.</td>
+</tr>
+<tr id="app-115">
+<td>APP-115</td>
+<td>Handy: Die Leiste liegt unter dem Tool-Inhalt, vier gleich breite Ziele (Symbol über Text, mindestens 48 dp hoch). "Tabs" zeigt den Zählerkasten mit der Zahl offener Tools, auch bei 0.</td>
+</tr>
+<tr id="app-116">
+<td>APP-116</td>
+<td>Web (<code>medium</code>, <code>expanded</code>): Die vier Ziele stehen als umrandete Knöpfe mit Symbol und Text im Kopf; "Tabs" trägt die Zahl im Text ("Tabs (3)").</td>
+</tr>
+<tr id="app-117">
+<td>APP-117</td>
+<td>"Teilen" öffnet das Teilen-Sheet (§6.4), "Mehr" das Mehr-Sheet (§6.6), "Tabs" die Tabs-Seite. Das Tool bleibt dabei in seinem Tab, falls es einen hat; ohne Tab wird der Stand wie beim Verlassen gesichert (<a class="spec" href="spec-06-zustand.html#7-letzter-stand-toolstaterepository-fortsetzen"><code>06-zustand.md §7</a></code>).</td>
+</tr>
+<tr id="app-118">
+<td>APP-118</td>
+<td>"Verlauf" öffnet auf <code>compact</code> ein Sheet, auf <code>medium</code> einen Dialog und auf <code>expanded</code> ein Seitenpanel (352 dp) rechts neben dem Tool. Im Kopf ist der Knopf ein Umschalter: gedrückt (Tonfläche), solange das Panel offen ist. Das Panel ist beim Betreten jedes Tools geschlossen.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="63-verlauf">6.3 Verlauf</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="app-119">
+<td>APP-119</td>
+<td>Sheet-Titel "Verlauf · <Toolname>"; das Panel hat dieselbe Überschrift und rechts den Link "Schließen".</td>
+</tr>
+<tr id="app-120">
+<td>APP-120</td>
+<td>Eine Zeile zeigt die erste Eingabezeile (Festbreite, fett, höchstens 28 Zeichen mit Auslassung), darunter klein "<wann>" und, falls das Tool sie liefert, eine Kurzangabe ("Verschiebung 3"), rechts einen Chevron.</td>
+</tr>
+<tr id="app-121">
+<td>APP-121</td>
+<td>Tippen auf eine Zeile sichert den aktuellen Stand (<code>beforeRestore</code>), stellt die Eingaben des Eintrags im selben Tool wieder her und zeigt "Eingabe wiederhergestellt". Das Sheet schließt, das Panel bleibt offen.</td>
+</tr>
+<tr id="app-122">
+<td>APP-122</td>
+<td>Ohne Einträge steht "Noch kein Verlauf. Er füllt sich, wenn du ein Tool mit Eingaben verlässt." und kein Löschknopf.</td>
+</tr>
+<tr id="app-123">
+<td>APP-123</td>
+<td>Der Knopf "Verlauf löschen" (umrandet, klein, Papierkorb-Symbol) löscht den Verlauf dieses Tools sofort ohne Rückfrage; der letzte Stand ("Fortsetzen") bleibt erhalten.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="64-teilen-sheet">6.4 Teilen-Sheet</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="app-124">
+<td>APP-124</td>
+<td>Titel "Teilen". Oben ein Segment "Link", "QR-Code", "Text"; beim ersten Öffnen ist "QR-Code" gewählt, danach gilt die letzte Wahl der Sitzung.</td>
+</tr>
+<tr id="app-125">
+<td>APP-125</td>
+<td>Segment "Link": die Adresse <code>https://gcwizard.net/tool/&lt;id&gt;?&lt;feld&gt;=&lt;wert&gt;…</code> in einem auswählbaren Kasten, nie abgeschnitten (<a class="spec dec" href="spec-ai-entscheidungen.html#d10">D10</a>). Im Link stehen nur Felder, die teilbar, nicht vertraulich und nicht auf dem Standardwert sind; lokale Parameter (<code>_tab</code>, <code>_resume</code>) stehen nie darin.</td>
+</tr>
+<tr id="app-126">
+<td>APP-126</td>
+<td>Segment "QR-Code": die Adresse als QR-Code auf weißer Fläche (170 dp, 10 dp Rand, Radius 16 dp); der QR-Code trägt eine Semantik-Bezeichnung mit der Adresse.</td>
+</tr>
+<tr id="app-127">
+<td>APP-127</td>
+<td>Segment "Text": "<Eingabe> → <Ergebnis>" in einem Kasten.</td>
+</tr>
+<tr id="app-128">
+<td>APP-128</td>
+<td>Unter dem Segment steht eine Schalterzeile "Eingaben mitsenden" (Untertitel "Text und Optionen werden im Link mitgegeben"), Standard an; Aus entfernt <code>?…</code> aus Link und QR-Code. Hat das Tool kein Feldmodell, ist der Schalter sichtbar und ausgegraut. Die letzte Wahl bleibt gespeichert (<a class="spec" href="spec-06-zustand.html#6-einstellungen-settingsrepository"><code>06-zustand.md §6</a></code>).</td>
+</tr>
+<tr id="app-129">
+<td>APP-129</td>
+<td>Ist die Adresse mit Eingaben länger als 8 000 Zeichen oder passt sie nicht in einen QR-Code, zeigt das Sheet statt des Codes einen Hinweis, bietet den Link ohne Eingaben an und schaltet "Eingaben mitsenden" mit Hinweis aus; "Text" bleibt nutzbar.</td>
+</tr>
+<tr id="app-130">
+<td>APP-130</td>
+<td>Zwei Knöpfe: "Link kopieren" (umrandet; kopiert die Adresse, zeigt "Link kopiert") und "Teilen …" (primär; öffnet den System-Teilen-Dialog, im Web die Web-Share-API). Fehlt die Fähigkeit <code>share</code>, ist "Teilen …" deaktiviert und nennt den Grund. Auf schmaler Breite stehen die Knöpfe untereinander.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="65-info-sheet">6.5 Info-Sheet</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="app-131">
+<td>APP-131</td>
+<td>Das Info-Sheet trägt den Toolnamen als Titel und zeigt: Kategorie-Plakette, Beschreibung (bei leerer Beschreibung "Keine Beschreibung."), das Beispiel in einem Festbreitenkasten (falls vorhanden, für beide Profile) und eine Gruppenkarte mit "Handbuch öffnen" (Untertitel "Online") und "Lizenzen".</td>
+</tr>
+<tr id="app-132">
+<td>APP-132</td>
+<td>Eine Zeile ohne Ziel entfällt: "Handbuch öffnen" bei Tools ohne Handbuch, "Lizenzen" bei Tools ohne Quellenangaben.</td>
+</tr>
+<tr id="app-133">
+<td>APP-133</td>
+<td>"Handbuch öffnen" öffnet <code>https://blog.gcwizard.net/manual/&lt;sprache&gt;/search/&lt;normalisierter Titel&gt;</code> mit <code>&lt;sprache&gt;</code> ∈ <code>en</code>, <code>de</code>, <code>nl</code> (sonst <code>en</code>) im Browser.</td>
+</tr>
+<tr id="app-134">
+<td>APP-134</td>
+<td>"Lizenzen" öffnet die Seite <code>/tool/&lt;id&gt;/licenses</code> ("Lizenzen: <Toolname>"): eine Liste aller Quellenangaben des Tools, je Eintrag Typ, Titel, Autor, Datum, Quelle (antippbarer Link) und Genehmigung; fehlende Felder entfallen (<a class="spec dec" href="spec-ai-entscheidungen.html#a8">A8</a>).</td>
+</tr>
+<tr id="app-135">
+<td>APP-135</td>
+<td>Das Info-Sheet öffnet sich aus dem Tool-Kopf und aus "Info und Handbuch" des Optionen-Sheets.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="66-mehr-sheet">6.6 Mehr-Sheet</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="app-136">
+<td>APP-136</td>
+<td>Titel "Mehr". Die Einträge stehen in vier Gruppenkarten in dieser Reihenfolge; Einträge, die nicht verfügbar sind, entfallen (nicht deaktiviert), eine leere Gruppe entfällt.</td>
+</tr>
+<tr id="app-137">
+<td>APP-137</td>
+<td>Gruppe 1: "Zu Favoriten hinzufügen" bzw. "Aus Favoriten entfernen".</td>
+</tr>
+<tr id="app-138">
+<td>APP-138</td>
+<td>Gruppe 2: "In neuem Tab öffnen" (Untertitel "Leer"; nur bei <code>allowTabs</code>), "Tab kopieren" (Untertitel "Mit Eingaben"; nur bei <code>allowTabs</code> und wenn das Tool in einem Tab läuft), "Eingaben zurücksetzen".</td>
+</tr>
+<tr id="app-139">
+<td>APP-139</td>
+<td>"In neuem Tab öffnen" legt einen leeren Tab desselben Tools an und ersetzt die aktuelle Seite durch ihn (§7.2). "Tab kopieren" legt eine Kopie hinter dem Original an und lässt die aktuelle Seite stehen (§7.2).</td>
+</tr>
+<tr id="app-140">
+<td>APP-140</td>
+<td>"Eingaben zurücksetzen" sichert den aktuellen Stand im Verlauf (<code>beforeReset</code>), setzt alle Felder auf die Standardwerte, schließt das Sheet und zeigt "Eingaben zurückgesetzt". Es fragt nicht nach.</td>
+</tr>
+<tr id="app-141">
+<td>APP-141</td>
+<td>Gruppe 3: "Handbuch" und "Lizenzen" (Bedingungen wie in §6.5).</td>
+</tr>
+<tr id="app-142">
+<td>APP-142</td>
+<td>Gruppe 4: tool-eigene Einträge aus <code>ToolDefinition.menuItems</code> in Deklarationsreihenfolge, je mit Symbol, Beschriftung und optionalem Untertitel; sie stehen zuletzt (<a class="spec dec" href="spec-ai-entscheidungen.html#a9">A9</a>). Ein Eintrag mit <code>enabled == false</code> ist deaktiviert und erklärt den Grund.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Schnittstelle (Entwurf):</p>
+<details class="code" open><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">lib/app/tool_menu.dart — Entwurf</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// lib/app/tool_menu.dart — Entwurf</span>
+<span class="n">List</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&lt;</span><span class="n">GcwMenuItem</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">toolMenuGroups</span><span class="p">(</span><span class="n">BuildContext</span><span class="w"> </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">required</span><span class="w"> </span><span class="n">ToolEntry</span><span class="w"> </span><span class="n">entry</span><span class="p">,</span>
+<span class="w">  </span><span class="kd">required</span><span class="w"> </span><span class="n">ToolDefinition</span><span class="o">&lt;</span><span class="n">ToolModel</span><span class="o">&gt;</span><span class="w"> </span><span class="n">definition</span><span class="p">,</span>
+<span class="w">  </span><span class="kd">required</span><span class="w"> </span><span class="n">ToolModel</span><span class="w"> </span><span class="n">model</span><span class="p">,</span>
+<span class="w">  </span><span class="kt">String</span><span class="o">?</span><span class="w"> </span><span class="n">tabId</span><span class="p">,</span><span class="w">                </span><span class="c1">// null = tool runs without a tab</span>
+<span class="p">});</span></code></pre></div></details>
+<h3 id="67-tipp-karte">6.7 Tipp-Karte</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="app-143">
+<td>APP-143</td>
+<td>Im Profil "Neu hier" steht über dem Tool-Inhalt eine Tipp-Karte (Glühbirne) mit dem Text "Gib einen Text ein. Das Ergebnis steht darunter.", solange alle Eingaben des Tools auf den Standardwerten stehen (<code>ToolModel.isPristine</code>). Sie verschwindet bei der ersten Eingabe und erscheint nach dem Zurücksetzen wieder. Im Profil "Erfahren" erscheint sie nie.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="68-laden-des-tool-moduls-d11">6.8 Laden des Tool-Moduls (D11)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="app-144">
+<td>APP-144</td>
+<td>Beim Öffnen von <code>/tool/&lt;id&gt;</code> zeigt der Rahmen sofort Kopf (Titel aus <code>ToolEntry.texts</code>), Seitenleiste bzw. Aktionsleiste und unter dem Kopf einen unbestimmten Fortschrittsbalken (Semantik-Label "Wird geladen"), bis das Modul geladen ist; danach erscheint das Tool.</td>
+</tr>
+<tr id="app-145">
+<td>APP-145</td>
+<td>Während des Ladens sind Zurück, Stern, Titel (Info-Sheet) und "Tabs" bedienbar; "Teilen", "Verlauf" und "Mehr" sind deaktiviert.</td>
+</tr>
+<tr id="app-146">
+<td>APP-146</td>
+<td>Scheitert das Laden (offline, Server), zeigt der Inhaltsbereich die Fehleransicht mit "Erneut versuchen"; Navigation, Listen und andere Tools bleiben nutzbar (<a class="spec" href="spec-07-fehler.html#15-ladefehler-lazy-loading"><code>07-fehler.md §15</a></code>).</td>
+</tr>
+<tr id="app-147">
+<td>APP-147</td>
+<td>Im Leerlauf nach dem ersten Bild lädt die App die Module der Favoriten und der zuletzt benutzten Werkzeuge vor; im Web zusätzlich beim Überfahren oder Fokussieren einer Listenzeile. Andere Module werden nicht vorgeladen.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Optionen: Anzeige der Aktionsleiste unten oder im Kopf nach <code>WindowClass</code>. Sonderfälle: App-Seiten (§8.3) zeigen keine Aktionsleiste, keinen Stern und keine Tipp-Karte.</p>
+<h2 id="7-tabs">7. Tabs</h2>
+<h3 id="71-tabs-seite">7.1 Tabs-Seite</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="app-148">
+<td>APP-148</td>
+<td>Der Kopf zeigt den Titel "<n> offene Tools" (ARB-Plural: "1 offenes Tool"), rechts bei n &gt; 0 den umrandeten Knopf "Alle schließen".</td>
+</tr>
+<tr id="app-149">
+<td>APP-149</td>
+<td>Die Tabs stehen als Kartenraster: 2 Spalten auf dem Handy, im Web so viele Spalten, wie bei mindestens 240 dp Breite passen; Reihenfolge wie in <code>TabsController.tabs</code>.</td>
+</tr>
+<tr id="app-150">
+<td>APP-150</td>
+<td>Eine Karte zeigt: Kopfzeile mit Toolname (eine Zeile, Auslassung) und ✕ (48 dp); Zeile 1 die Eingabe (<code>TabEntry.preview</code>, "Leer", wenn leer); Zeile 2 die Ergebnisvorschau in Festbreite (einzeilig, bis etwa 40 Zeichen, "–", wenn keine vorliegt); den Knopf "Kopie" (umrandet, klein). Vertrauliche Werte erscheinen nie.</td>
+</tr>
+<tr id="app-151">
+<td>APP-151</td>
+<td>Der Tab, dessen Tool gerade geöffnet ist (<code>TabsController.currentId</code>), trägt einen 2-dp-Akzentrahmen.</td>
+</tr>
+<tr id="app-152">
+<td>APP-152</td>
+<td>Nach den Karten steht die Karte "Neuer Tab" (Plus-Symbol, Haarlinienrahmen). Tippen öffnet die Tools-Wurzel und legt keinen Tab an.</td>
+</tr>
+<tr id="app-153">
+<td>APP-153</td>
+<td>Ohne Tabs zeigt die Seite eine Leerkarte "Keine offenen Tools." und den Knopf "Zu den Tools" (primär, öffnet die Tools-Wurzel).</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="72-ablaufe-d16">7.2 Abläufe (D16)</h3>
+<p>Ein Tab entsteht nur durch "In neuem Tab öffnen" und "Tab kopieren" und verschwindet nur durch Schließen. Das Verlassen eines Tools schließt keinen Tab; Tippen, "Fortsetzen" und Links legen keinen an. Die Obergrenze ist <code>StorageLimits.maxTabs</code> (Standard 20, <a class="spec" href="spec-06-zustand.html#3-groengrenzen-und-pruning"><code>06-zustand.md §3</a></code>).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Aktion</th>
+<th>Auslöser</th>
+<th>Folge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Öffnen leer</td>
+<td>Tippen auf Zeile, Kachel, Karte; "Leer öffnen"; Suchtreffer</td>
+<td>Route <code>/tool/&lt;id&gt;</code> ohne Tab, Standardwerte. Der Tab-Zähler bleibt, ein vorhandener Tab desselben Tools bleibt unverändert.</td>
+</tr>
+<tr>
+<td>Fortsetzen</td>
+<td>Pille, Kachel "Zuletzt benutzt", Optionen-Sheet, Detailpanel</td>
+<td>Route <code>/tool/&lt;id&gt;?_resume=1</code> ohne Tab, mit dem letzten Stand. Ohne gespeicherten Stand gibt es den Eintrag nicht.</td>
+</tr>
+<tr>
+<td>In neuem Tab öffnen</td>
+<td>Optionen-Sheet, Detailpanel, Mehr-Sheet</td>
+<td><code>TabsController.open(toolId)</code> legt immer einen neuen leeren Tab an, danach Route <code>/tool/&lt;id&gt;?_tab=&lt;tabId&gt;</code>. Aus einer Liste wird die Route auf den Seitenstapel gelegt, aus dem Tool ersetzt sie die aktuelle Seite. Der Zähler steigt um 1.</td>
+</tr>
+<tr>
+<td>Tab kopieren</td>
+<td>Mehr-Sheet, Knopf "Kopie" auf der Karte</td>
+<td><code>TabsController.copy(tabId)</code> legt direkt hinter dem Original einen Tab mit demselben Stand an, zeigt "Tab kopiert" und lässt die aktuelle Seite stehen (Tool oder Tabs-Seite); die Kopie erscheint auf der Tabs-Seite hinter dem Original. Der Zähler steigt um 1.</td>
+</tr>
+<tr>
+<td>Wechseln</td>
+<td>Karte antippen, Zeile in der Seitenleiste, Zeile der Spalte "Offene Tools"</td>
+<td><code>TabsController.focus(tabId)</code>, danach Route <code>/tool/&lt;id&gt;?_tab=&lt;tabId&gt;</code> ohne neuen Tab. Aus einem Tool ersetzt die Route die aktuelle Seite.</td>
+</tr>
+<tr>
+<td>Schließen</td>
+<td>✕ auf Karte oder in der Spalte "Offene Tools"</td>
+<td><code>TabsController.close(tabId)</code> ohne Rückfrage; ein nicht leerer Stand landet im Verlauf. Der Zähler sinkt um 1. Wird der angezeigte Tab geschlossen, zeigt die App die Tabs-Seite.</td>
+</tr>
+<tr>
+<td>Alle schließen</td>
+<td>Knopf auf der Tabs-Seite, Link in der Spalte "Offene Tools"</td>
+<td><code>TabsController.closeAll()</code> ohne Rückfrage, jeder nicht leere Stand landet im Verlauf, Hinweis "Alle Tools geschlossen", Zähler 0. Ist ein Tab angezeigt, zeigt die App die Tabs-Seite.</td>
+</tr>
+<tr>
+<td>Liste voll</td>
+<td>"In neuem Tab öffnen" oder "Tab kopieren" bei erreichter Obergrenze</td>
+<td>Hinweis <code>tabsLimitReached(n)</code> ("Maximal <n> Tabs. Schließe einen Tab.", <a class="spec" href="spec-06-zustand.html#92-semantik"><code>06-zustand.md §9.2</a></code> <a class="spec req" href="spec-06-zustand.html#st-105">ST-105</a>). Es wird kein Tab angelegt, geschlossen oder geöffnet und nicht navigiert.</td>
+</tr>
+<tr>
+<td>Start der App</td>
+<td>Neustart</td>
+<td>Die Tab-Liste wird wiederhergestellt (<code>restore_tabs</code>), die App öffnet die Startseite, kein Tab ist angezeigt; Tabs werden nie automatisch geschlossen (<a class="spec dec" href="spec-ai-entscheidungen.html#a14">A14</a>).</td>
+</tr>
+<tr>
+<td>Unbekannter Tab</td>
+<td>Link mit unbekanntem <code>_tab</code></td>
+<td>Der Parameter wird ignoriert; das Tool öffnet leer ohne Tab.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="app-154">
+<td>APP-154</td>
+<td>Alle Aktionen der Tabelle sind über Tastatur und Screenreader erreichbar; ✕ und "Kopie" tragen Tooltip und Semantik-Label mit Toolname.</td>
+</tr>
+<tr id="app-155">
+<td>APP-155</td>
+<td>Tabs-Karten, Seitenleiste und Spalte "Offene Tools" lesen dieselbe Liste und zeigen nach jeder Aktion denselben Stand.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Schnittstelle (Entwurf):</p>
+<details class="code" open><summary><span class="code-lang">Code (dart)</span> <span class="code-sep">·</span> <span class="code-hint">lib/app/open_tool.dart — Entwurf</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="language-dart hl"><span class="c1">// lib/app/open_tool.dart — Entwurf</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">openTool</span><span class="p">(</span><span class="n">BuildContext</span><span class="w"> </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">ToolEntry</span><span class="w"> </span><span class="n">e</span><span class="p">);</span><span class="w">                    </span><span class="c1">// empty, no tab</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">resumeTool</span><span class="p">(</span><span class="n">BuildContext</span><span class="w"> </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">ToolEntry</span><span class="w"> </span><span class="n">e</span><span class="p">);</span><span class="w">                  </span><span class="c1">// ?_resume=1, no tab</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">openToolInNewTab</span><span class="p">(</span><span class="n">BuildContext</span><span class="w"> </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">toolId</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="kt">bool</span><span class="w"> </span><span class="n">replace</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">});</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">copyTab</span><span class="p">(</span><span class="n">BuildContext</span><span class="w"> </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">tabId</span><span class="p">);</span><span class="w">                    </span><span class="c1">// stays on the current page</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">focusTab</span><span class="p">(</span><span class="n">BuildContext</span><span class="w"> </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">TabEntry</span><span class="w"> </span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="kt">bool</span><span class="w"> </span><span class="n">replace</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">});</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">closeAllTabs</span><span class="p">(</span><span class="n">BuildContext</span><span class="w"> </span><span class="n">context</span><span class="p">);</span><span class="w">                             </span><span class="c1">// no confirmation, snack "Alle Tools geschlossen"</span></code></pre></div></details>
+<p><code>TabEntry.preview</code> (Eingabe) und <code>TabEntry.resultPreview</code> (Ergebnis, aus <code>FormBody.resultSummary</code>, sonst leer, nie vertrauliche Werte) setzt der <code>ToolHost</code> über <code>TabsController.update</code> (<a class="spec" href="spec-06-zustand.html#91-api"><code>06-zustand.md</code> §9.1</a>).</p>
+<h2 id="8-menu-einstellungen-app-seiten">8. Menü, Einstellungen, App-Seiten</h2>
+<h3 id="81-hauptmenu-sheet">8.1 Hauptmenü-Sheet</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="app-156">
+<td>APP-156</td>
+<td>Das Hauptmenü öffnet sich über das Menü-Symbol im Kopf von Start und Suche und über "Menü" in der Seitenleiste. Titel "GC Wizard".</td>
+</tr>
+<tr id="app-157">
+<td>APP-157</td>
+<td>Gruppe 1, erste Zeile im Profil "Neu hier": Schalterzeile "Experten-Modus" (Untertitel "Kompakte Ansicht ohne Hilfetexte"). Einschalten wechselt zum Profil "Erfahren" (§3.5); das Sheet bleibt offen, und die Zeile wird zu "Startseite anpassen".</td>
+</tr>
+<tr id="app-158">
+<td>APP-158</td>
+<td>Gruppe 1, erste Zeile im Profil "Erfahren": "Startseite anpassen" (Untertitel "Blöcke, Reihenfolge, Darstellung"); öffnet das Anpassen-Sheet. Einen Schalter zurück zu "Neu hier" gibt es im Menü nicht (Einstellungen, §8.2).</td>
+</tr>
+<tr id="app-159">
+<td>APP-159</td>
+<td>Gruppe 1 enthält außerdem "Einstellungen" (Untertitel "Profil und Schrift"; öffnet das Einstellungen-Sheet) und "Sichern und Laden" (öffnet <code>settings_saverestore</code>).</td>
+</tr>
+<tr id="app-160">
+<td>APP-160</td>
+<td>Gruppe 2: "Handbuch" (öffnet das App-Handbuch im Browser), "Changelog" (<code>mainmenu_changelog</code>), "Über GC Wizard" (<code>mainmenu_about</code>), "Mithelfen" (<code>mainmenu_callforcontribution</code>).</td>
+</tr>
+<tr id="app-161">
+<td>APP-161</td>
+<td>Jeder Eintrag außer dem Schalter schließt das Sheet und öffnet sein Ziel.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="82-einstellungen-sheet">8.2 Einstellungen-Sheet</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="app-162">
+<td>APP-162</td>
+<td>Titel "Einstellungen". Zeile "Profil": Segment "Neu hier" und "Erfahren" mit dem Hilfetext "„Neu hier“ zeigt Beschreibungen, Beispiele und Tipps. „Erfahren“ ist kompakter. Das Profil setzt auch die Startseite zurück." Ein Wechsel folgt §3.5.</td>
+</tr>
+<tr id="app-163">
+<td>APP-163</td>
+<td>Zeile "Schriftgröße": Segment "Klein", "Mittel", "Groß"; die Auswahl wirkt sofort auf die ganze App (<a class="spec" href="spec-02-theme-schrift-sprache.html#31-schriftstufen"><code>02-theme-schrift-sprache.md §3.1</a></code>).</td>
+</tr>
+<tr id="app-164">
+<td>APP-164</td>
+<td>Darunter steht die Gruppenkarte "Weitere Einstellungen" mit den Zeilen "Allgemein" (<code>settings_general</code>), "Koordinaten" (<code>settings_coordinates</code>), "Werkzeuge" (<code>settings_tools</code>) und "Zwischenablage" (<code>clipboard_editor</code>). Jede Zeile schließt das Sheet und öffnet ihre Seite.</td>
+</tr>
+<tr id="app-165">
+<td>APP-165</td>
+<td>Das Sheet ist auf <code>compact</code> ein Bottom Sheet, sonst ein Dialog.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="83-app-seiten">8.3 App-Seiten</h3>
+<p>App-Seiten sind <code>ToolDefinition</code>s mit <code>placement: appMenu</code> bzw. <code>linkOnly</code> und dem Körper <code>AppPage</code> (Tabellen: <code>tools/id_map.csv</code>, Zeilen mit <code>exception = ja</code> und <code>kind = custom</code>). Sie liegen unter <code>/tool/&lt;id&gt;</code> im Rahmen.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="app-166">
+<td>APP-166</td>
+<td>Eine App-Seite zeigt Kopf mit Zurück-Pfeil und Titel; keine Aktionsleiste, keinen Stern, keine Tipp-Karte. Auf <code>compact</code> ist die Navigationsleiste nicht sichtbar. Sie erscheint nicht in Werkzeuglisten, Suche und Tabs (<code>allowTabs: false</code>).</td>
+</tr>
+<tr id="app-167">
+<td>APP-167</td>
+<td><code>settings_general</code>: Sprache (Eintrag "System" und eine Zeile je verfügbarer Sprache, mit Eigenname, aus den ARB-Dateien erzeugt, D1), Helligkeit ("System", "Hell", "Dunkel"), Schriftgröße (wie im Einstellungen-Sheet), "Beim Start" (Startseite, zuletzt besuchtes Ziel, festes Ziel), "Tabs wiederherstellen".</td>
+</tr>
+<tr id="app-168">
+<td>APP-168</td>
+<td><code>settings_general</code> enthält den Abschnitt "Daten": "Verlauf speichern" (Schalter), "Verlauf automatisch löschen" (Standard aus), "Vertrauliche Felder im Verlauf" (Standard aus), "Verlauf löschen", "Letzte Stände löschen", "Zuletzt gesucht und Zähler löschen" und "Alles zurücksetzen". Jede löschende Zeile fragt vorher nach und nennt, was gelöscht wird (Standardwerte A14, Semantik <a class="spec" href="spec-06-zustand.html#15-lebenszyklus-und-loschen"><code>06-zustand.md §15</a></code>).</td>
+</tr>
+<tr id="app-169">
+<td>APP-169</td>
+<td><code>settings_coordinates</code> und <code>settings_tools</code>: Voreinstellungen der Koordinaten- und Werkzeugfamilien, deren Schlüssel und Standardwerte <a class="spec" href="spec-06-zustand.html#61-standardwerte"><code>06-zustand.md §6.1</a></code> und <a class="spec" href="spec-09-tools.html#122-koordinatenformate-w1"><code>09-tools.md §12.2</a></code> festlegen.</td>
+</tr>
+<tr id="app-170">
+<td>APP-170</td>
+<td><code>settings_saverestore</code>: "Sichern" schreibt alle Einstellungen und Daten unverschlüsselt in eine Datei (Hinweis "Die Sicherung ist nicht verschlüsselt."); "Laden" wählt eine Datei, zeigt vor dem Einspielen eine Rückfrage und meldet das Ergebnis. Die Seite bleibt im Safe-Mode nutzbar.</td>
+</tr>
+<tr id="app-171">
+<td>APP-171</td>
+<td><code>mainmenu_about</code>: Logo, Name, Version und Build (<code>AppInfo</code>), Kurzbeschreibung, Links (Webseite, Quellcode, Fehler melden) und eine Zeile "Lizenzen" (öffnet <code>licenses</code>).</td>
+</tr>
+<tr id="app-172">
+<td>APP-172</td>
+<td><code>mainmenu_changelog</code>: Versionen, neueste zuerst; je Version Überschrift und Einträge in der App-Sprache, Rückfall Englisch. Öffnen markiert die Version als gesehen (Hinweiskarte "Neu in <Version>" entfällt).</td>
+</tr>
+<tr id="app-173">
+<td>APP-173</td>
+<td><code>mainmenu_callforcontribution</code>: Aufruf zum Mithelfen mit Links (Übersetzen über Crowdin, Fehler melden, Code, Spenden).</td>
+</tr>
+<tr id="app-174">
+<td>APP-174</td>
+<td><code>licenses</code>: Lizenzen der gebündelten Pakete und Schriften (Noto Sans, Courier Prime) über <code>LicenseRegistry</code>, je Eintrag Name und Lizenztext.</td>
+</tr>
+<tr id="app-175">
+<td>APP-175</td>
+<td><code>clipboard_editor</code> (<a class="spec dec" href="spec-ai-entscheidungen.html#d7">D7</a>, <a class="spec dec" href="spec-ai-entscheidungen.html#d13">D13</a>, <a class="spec dec" href="spec-ai-entscheidungen.html#a1">A1</a>): Liste der Einträge von <code>ClipboardService</code>, neueste zuerst, je Eintrag Datum, Vorschau und Löschen (48 dp). Antippen öffnet den vollen Text in einem mehrzeiligen Feld mit "Speichern" und "Abbrechen". Ein Eintrag hat höchstens 20 KB. "Alle löschen" (zerstörerisch) fragt vorher nach. Ein Hinweis nennt die Obergrenzen <code>max_items</code> und <code>keep_days</code>. Erreichbar über das Sheet "Zwischenablage" (Knopf "Bearbeiten…"), das Einstellungen-Sheet und den Link <code>/tool/clipboard_editor</code>.</td>
+</tr>
+<tr id="app-176">
+<td>APP-176</td>
+<td>Eine Seite, die nicht gefunden wird (<code>NotFound</code>), zeigt den Titel "Seite nicht gefunden", einen Hinweistext ohne Echo des Pfads und den Knopf "Zur Startseite".</td>
+</tr>
+</tbody>
+</table></div>
+<p>Optionen: Hauptmenü und Einstellungen folgen dem Profil nur in der ersten Zeile. Sonderfälle: Im Safe-Mode zeigt <code>settings_saverestore</code> den Hinweis, dass Sichern der einzige Weg ist, Eingaben zu retten.</p>
+<h3 id="84-testschlussel-fur-tab-und-listenablaufe">8.4 Testschlüssel für Tab- und Listenabläufe</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="app-177">
+<td>APP-177</td>
+<td>Diese Elemente tragen <code>ValueKey</code> mit festem Namen: Zeile, Kachel oder Rail-Karte eines Tools <code>tool_row:&lt;id&gt;</code>; Pille "Fortsetzen" <code>resume_pill:&lt;id&gt;</code>; Mehr-Sheet-Einträge <code>tool_menu_new_tab</code> ("In neuem Tab öffnen") und <code>tool_menu_copy_tab</code> ("Tab kopieren"); Tab-Karte <code>tab_card:&lt;tabId&gt;</code>; ✕ der Karte <code>tab_close:&lt;tabId&gt;</code>; Knopf "Alle schließen" <code>tabs_close_all</code>; Tab-Zähler (Ziel "Tabs" in Navigation und Seitenleiste) <code>tabs_count</code>. <code>&lt;id&gt;</code> ist die Tool-ID, <code>&lt;tabId&gt;</code> die Tab-ID.</td>
+</tr>
+<tr id="app-178">
+<td>APP-178</td>
+<td>Die Schlüssel setzen die Bausteine selbst (<code>GcwToolList</code>, <code>GcwSessionCard</code>, <code>GcwToolMenu</code>, <a class="spec" href="spec-04-ui-kit.html#86-gcwsessioncard"><code>04-ui-kit.md</code> §8.6</a>, §8.8, §6.7); die Seiten reichen nur <code>id</code> bzw. <code>tabId</code> durch. Die Tests in <a class="spec" href="spec-10-tests.html#9-tests-ubergreifender-konzepte"><code>10-tests.md §9</a></code> (T-TAB-<em>, T-HOME-</em>, T-LST-*) suchen diese Elemente über den Schlüssel, nie über den übersetzten Text.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-abweichungen-vom-prototyp">9. Abweichungen vom Prototyp</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Abweichung</th>
+<th>Grund</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Alle Tippziele (Pille, Stern, ✕, Ziehgriff, Aktionsknöpfe, Zeilen der Seitenleiste) sind mindestens 48 dp.</td>
+<td>D18, Barrierefreiheit</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Tippen auf ein Tool, "Leer öffnen" und "Fortsetzen" legen keinen Tab an. "In neuem Tab öffnen" steht zusätzlich im Optionen-Sheet. "Tab kopieren" erscheint nur, wenn das Tool in einem Tab läuft.</td>
+<td>D16</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Der Teilen-Link lautet <code>https://gcwizard.net/tool/&lt;id&gt;?…</code> statt <code>https://gcwizard.net/#/&lt;id&gt;?…</code>.</td>
+<td>D10</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Die Sortierung hat die Segmente "A–Z", "Häufig", "Zuletzt"; der Chip "↺ Zuletzt" entfällt, ebenso der Filter "Zuletzt".</td>
+<td>D18, Maintainer-Vorgabe Sortierung "Zuletzt"</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Der Block "Häufig benutzt" folgt der gewählten Länge (Prototyp: immer 3).</td>
+<td>D19 (eine Länge für alle)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Es gibt die Fensterklasse <code>medium</code> (Seitenleiste ohne Detailpanel, ohne Spalte "Offene Tools", Verlauf als Dialog); der Prototyp kennt nur Handy und Web.</td>
+<td><code>WindowClass</code>, Spike <a class="spec dec" href="spec-ai-offen.html#s10">S10</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td>"Tab kopieren" und "Kopie" lassen die aktuelle Seite stehen; "In neuem Tab öffnen" im Tool ersetzt die aktuelle Seite durch den neuen Tab.</td>
+<td>Prototyp-Verhalten für Kopie, Router-Regel für Ersetzen</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Der Teilen-Link-Hinweis bei Überlänge, die Fähigkeit <code>share</code> und die Web-Share-API sind ergänzt.</td>
+<td>D10, A4</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Das Einstellungen-Sheet enthält die Gruppe "Weitere Einstellungen" (Allgemein, Koordinaten, Werkzeuge, Zwischenablage).</td>
+<td>Sprache und Helligkeit fehlen im Prototyp, D13</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Ergänzt sind die Hinweiskarten "Neu in <Version>" und Spendenhinweis, der Safe-Mode-Hinweis, die Fortschrittsanzeige beim Nachladen (<a class="spec dec" href="spec-ai-entscheidungen.html#d11">D11</a>) und die Leerkarte des Blocks "Häufig benutzt".</td>
+<td>D11, <a class="spec" href="spec-07-fehler.html#15-ladefehler-lazy-loading"><code>07-fehler.md §15</a></code></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Die Kategorien sind die der App (neun, davon "Formelrechner" ohne Kategorieseite), nicht die acht des Prototyps.</td>
+<td><code>tools/id_map.csv</code>, Registry</td>
+</tr>
+<tr>
+<td>12</td>
+<td>"Eingaben zurücksetzen" sichert den Stand vorher im Verlauf.</td>
+<td>Verlaufsregel <code>beforeReset</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-abnahme">10. Abnahme</h2>
+<p>Die Test-IDs sind Vorschläge und werden in <a class="spec" href="spec-10-tests.html#135-kapitel-05-app-rahmen-t-app"><code>10-tests.md §13.5</a></code> geführt.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Prüfung</th>
+<th>Nachweis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rahmen je <code>WindowClass</code> (Navigationsleiste, Seitenleiste, Aktionsleiste unten/im Kopf, Sheet oder Dialog) bei 360, 700 und 1280 dp Breite</td>
+<td>T-APP-1 (Widget-Test, Größenmatrix)</td>
+</tr>
+<tr>
+<td>Seitenleiste bleibt im Tool sichtbar; "Offene Tools" und Zähler folgen <code>TabsController</code></td>
+<td>T-APP-2</td>
+</tr>
+<tr>
+<td>Navigationsleiste nur auf den Seiten aus §1.2, Hervorhebung nach <code>destinationOf</code></td>
+<td>T-APP-3</td>
+</tr>
+<tr>
+<td>Willkommensseite: Aufbau, Vorauswahl, "Nie wieder anzeigen" aus, einziger Ausgang, Link umgeht sie, Altnutzer sehen sie neu</td>
+<td>T-APP-4</td>
+</tr>
+<tr>
+<td>Startseite "Neu hier": Tipp, acht Karten aus <code>kPopularStarts</code> (alle IDs in der Registry), sechs Kategorien</td>
+<td>T-APP-5</td>
+</tr>
+<tr>
+<td>Startseite "Erfahren": Standardblöcke, Modi, Länge, Reihenfolge, Leerzustände, Spalte "Offene Tools" nur <code>expanded</code></td>
+<td>T-APP-6</td>
+</tr>
+<tr>
+<td>Anpassen-Sheet: Ziehen und Pfeiltasten, sofortige Wirkung, Speichern</td>
+<td>T-APP-7</td>
+</tr>
+<tr>
+<td>Profilwechsel setzt Startseite zurück, Rückfrage nur bei angepasster Startseite</td>
+<td>T-APP-8</td>
+</tr>
+<tr>
+<td>Suche: Leerzustand, Rangfolge, "gefunden über", Zuletzt gesucht (Grenze 5, Enter)</td>
+<td>T-APP-9</td>
+</tr>
+<tr>
+<td>Werkzeugliste: Sortierung, Chips, Schwellen 13 und 40, Zähler, Gruppen, A–Z-Leiste, Detailpanel, Symbolraster</td>
+<td><a class="spec req" href="spec-10-tests.html#t-app-10">T-APP-10</a></td>
+</tr>
+<tr>
+<td>Gruppe mit einem Mitglied öffnet das Tool direkt (<a class="spec dec" href="spec-ai-entscheidungen.html#a10">A10</a>)</td>
+<td><a class="spec req" href="spec-10-tests.html#t-app-11">T-APP-11</a></td>
+</tr>
+<tr>
+<td>Optionen-Sheet: Einträge je Bedingung, Favorit lässt das Sheet offen</td>
+<td><a class="spec req" href="spec-10-tests.html#t-app-12">T-APP-12</a></td>
+</tr>
+<tr>
+<td>Tool-Kopf, Aktionsleiste, Verlauf, Teilen (Link, QR, Text, Schalter, Überlänge), Info, Mehr (Gruppen, <code>allowTabs</code>, tool-eigene Einträge)</td>
+<td><a class="spec req" href="spec-10-tests.html#t-app-13">T-APP-13</a></td>
+</tr>
+<tr>
+<td>Tipp-Karte erscheint nur bei "Neu hier" und leerer Eingabe</td>
+<td><a class="spec req" href="spec-10-tests.html#t-app-14">T-APP-14</a></td>
+</tr>
+<tr>
+<td>Nachladen: Fortschritt, deaktivierte Aktionen, Fehler mit "Erneut versuchen"</td>
+<td><a class="spec req" href="spec-10-tests.html#t-app-15">T-APP-15</a></td>
+</tr>
+<tr>
+<td>Tabs-Seite und alle Abläufe aus §7.2 einschließlich "Liste voll" und "Alle schließen" ohne Rückfrage</td>
+<td><a class="spec req" href="spec-10-tests.html#t-app-16">T-APP-16</a></td>
+</tr>
+<tr>
+<td>Hauptmenü und Einstellungen: Zeilen je Profil, Schriftgröße wirkt sofort</td>
+<td><a class="spec req" href="spec-10-tests.html#t-app-17">T-APP-17</a></td>
+</tr>
+<tr>
+<td>App-Seiten: je Seite ein Seitentest nach dem Muster aus <a class="spec" href="spec-10-tests.html#12-vorlage-einer-tool-testdatei"><code>10-tests.md §12</a></code>; <code>clipboard_editor</code> bearbeitet und löscht Einträge</td>
+<td><a class="spec req" href="spec-10-tests.html#t-app-18">T-APP-18</a></td>
+</tr>
+<tr>
+<td>Alle Tippziele ≥ 48 dp und keine Überläufe bei Schriftfaktor 3,0</td>
+<td><a class="spec req" href="spec-10-tests.html#t-app-19">T-APP-19</a> (Tap-Target-Guideline, Überlaufprüfung, Spike <a class="spec dec" href="spec-ai-offen.html#s17">S17</a>)</td>
+</tr>
+<tr>
+<td>Stabile Schlüssel der Seiten vorhanden: <code>nav_start</code>, <code>nav_tools</code>, <code>nav_favorites</code>, <code>nav_tabs</code>, <code>nav_open_tab:&lt;id&gt;</code>, <code>nav_menu</code>, <code>start_search</code>, <code>start_customize</code>, <code>start_block:&lt;id&gt;</code>, <code>open_tools_card</code>, <code>tool_title</code>, <code>tool_favorite</code>, <code>action_share</code>, <code>action_history</code>, <code>action_tabs</code>, <code>action_more</code>, <code>tool_row:&lt;id&gt;</code>, <code>resume_pill:&lt;id&gt;</code>, <code>tool_menu_new_tab</code>, <code>tool_menu_copy_tab</code>, <code>tab_card:&lt;tabId&gt;</code>, <code>tab_close:&lt;tabId&gt;</code>, <code>tabs_close_all</code>, <code>tabs_count</code>, <code>tabs_new</code>, <code>tabs_to_tools</code>, <code>menu_expert</code>, <code>menu_customize</code>, <code>menu_settings</code>, <code>welcome_start</code></td>
+<td><a class="spec req" href="spec-10-tests.html#t-app-20">T-APP-20</a> (Architektur- und Schlüsseltest)</td>
+</tr>
+</tbody>
+</table></div>
+    <nav class="pager" aria-label="Seitenfolge"><a class="prev" href="spec-04a-ui-kit-abloese.html" rel="prev"><small>Zurück</small><span>04a · UI-Kit: Ablöse der Altklassen</span></a><a class="next" href="spec-06-zustand.html" rel="next"><small>Weiter</small><span>Zustand, Verlauf und Speicher</span></a></nav>
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="assets/handbuch.js"></script>
+</body>
+</html>

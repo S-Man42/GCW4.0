@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADR-0041-review-r3-korrekturen – GC Wizard 4.0</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="../assets/handbuch.css">
+<link rel="stylesheet" href="../assets/extra.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="../index.html">GC Wizard 4.0 – Handbuch</a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <p class="nav-title">Handbuch</p>
+    <ul class="pages"><li class="nav-group">Einstieg</li><li><a href="../00-einstieg.html">Einstieg: Wie dieses Handbuch funktioniert</a></li><li><a href="../03-konzepte.html">Alle Konzepte auf einen Blick</a></li><li><a href="../01-rundgang.html">Rundgang durch den Prototyp</a></li><li><a href="../02-prototyp.html">Der Prototyp von innen: Dateien, Datenfluss, Start</a></li><li class="nav-group">UI/UX: was man sieht</li><li><a href="../05-ui-ueberblick.html">UI/UX im Überblick: Quellen, Rahmen, Fensterklassen</a></li><li><a href="../09-ui-design.html">Design: Tokens, Farben, Typografie, Schriftstufen</a></li><li><a href="../06-ui-start-listen.html">Willkommen, Startseite, Suche, Werkzeuglisten, Favoriten</a></li><li><a href="../07-ui-tool-seite.html">Die Tool-Seite: Eingabe, Ergebnis, Aktionsleiste, Verlauf</a></li><li><a href="../31-zwischenablage.html">Zwischenablage und Kontextmenü</a></li><li><a href="../08-ui-tabs-menue.html">Tabs, Menü, Einstellungen, Capabilities</a></li><li class="nav-group">UI-Technik: wie es gebaut ist</li><li><a href="../57-ui-und-architektur.html">UI-Handbuch und Architektur: wer regelt was</a></li><li><a href="../55-ui.html">UI-Technik: Objektkatalog, Renderer, Bausteine</a></li><li><a href="../56-objektkatalog.html">Objektkatalog: alle Bausteine und ihre Abbildung</a></li><li><a href="../80-spezial.html">Spezialkomponenten</a></li><li class="nav-group">Architektur-Grundlagen</li><li><a href="../10-architektur.html">Architektur: Pakete, Schichten, Abhängigkeitsregel</a></li><li><a href="../12-tool-modell.html">Das Tool-Modell: Definition, Tool-Arten, Eintrag</a></li><li><a href="../13-feldmodell.html">Das Feldmodell: FieldSpec, Feldarten, zentrale Prüfung</a></li><li><a href="../15-generator.html">Der Generator: aus Ordnern wird die Registrierung</a></li><li><a href="../58-erweiterungen.html">Erweiterungspunkte im Überblick</a></li><li class="nav-group">Querschnittskonzepte</li><li><a href="../30-zustand.html">Zustand: Eingaben, Tabs, Verlauf, Favoriten, Persistenz</a></li><li><a href="../35-navigation.html">Navigation, Deeplinks und Web-Auslieferung</a></li><li><a href="../40-fehler.html">Fehler: melden, zeigen, abfangen</a></li><li><a href="../45-jobs.html">Lang laufende Tools (Jobs)</a></li><li><a href="../50-i18n.html">Texte, Übersetzungen und Suche</a></li><li class="nav-group">HowTos</li><li><a href="../20-neues-tool.html">HowTo: ein neues Tool bauen</a></li><li><a href="../21-familien.html">HowTo: Familien und Zahlenfolgen</a></li><li><a href="../22-symboltabellen.html">HowTo: Symboltabellen und Assets</a></li><li><a href="../23-coord-multitool.html">HowTo: Koordinatenformat und Multitool-Decoder</a></li><li><a href="../24-daten-erweiterungen.html">HowTo: Einheiten, Konstanten, Alphabete</a></li><li class="nav-group">Qualität, Auslieferung, Betrieb</li><li><a href="../60-tests.html">Tests: Logik, UI, Architektur</a></li><li><a href="../65-server.html">Server: derselbe Kern als REST-API</a></li><li><a href="../70-varianten.html">Build-Varianten: Normal, Gold, Nightly</a></li><li><a href="../90-build-pipeline.html">Build-Pipeline und Setup</a></li><li><a href="../75-abhaengigkeiten.html">Abhängigkeiten und Wrapper</a></li><li class="nav-group">Bewertung und Weiterarbeit</li><li><a href="../16-architektur-qualitaet.html">Architekturanalyse: Clean Architecture und SOLID</a></li><li><a href="../85-migration.html">Migration: vom Bestand zum Neubau</a></li><li><a href="../88-ai.html">Arbeiten mit AI-Agents</a></li><li class="nav-group">Referenz</li><li><a href="../95-glossar.html">Glossar</a></li><li><a href="../96-dart-flutter-referenz.html">Dart- und Flutter-Referenz für Einsteiger</a></li></ul>
+    <p class="nav-title">Quellen</p>
+    <ul class="pages">
+      <li><a href="../spec/README.html">Spezifikation</a></li>
+      <li><a href="../adr/README.html">ADR-Überblick</a></li>
+      <li><a href="../adr/index.html">Alle ADRs</a></li>
+      <li><a href="../zielbild.html">Zielbild</a></li>
+      <li><a href="../anforderungen.html">Anforderungen</a></li>
+      <li><a href="../ui-abgleich.html">UI-Abgleich</a></li>
+      <li><a href="../spikes/index.html">Spikes</a></li>
+      <li><a href="../prototype/HOWTO.html">Prototyp-HOWTO</a></li>
+      <li><a href="../ui/00-start.html">UI-/UX-Handbuch</a></li>
+    </ul>
+  </nav>
+  <main id="inhalt" class="content">
+<h1 id="adr-0041-korrekturen-aus-review-runde-3-strenge-eingaben-tab-ids-mitgliederdaten-material-ui">ADR-0041: Korrekturen aus Review Runde 3 (strenge Eingaben, Tab-IDs, Mitgliederdaten, material_ui)</h1>
+<p>Status: Vorschlag   Klasse: C   Datum: 2026-12-01 Betrifft: T4, U3, Q1, Q4, P2, U1 · Ergänzt: ADR-0038, ADR-0039, ADR-0036, ADR-0011, ADR-0040</p>
+<p>Hinweis: KI-unterstützter Entwurf, nicht reviewt</p>
+<h2 id="entscheidung">Entscheidung</h2>
+<p>Sechs Korrekturen gelten für Zielbild und Prototyp:</p>
+<div class="table-wrap"><table><thead><tr><th>Nr.</th><th>Entscheidung</th><th>Regel</th></tr></thead><tbody><tr><td>1</td><td>Ein Tab wird über seine <strong>ID</strong> adressiert, nie über den Listenindex. Rückrufe eines entfernten Tabs sind wirkungslos.</td><td>STATE-033</td></tr><tr><td>2</td><td>Erweiterungspunkte mit Funktionen (Multitool-Decoder, Familienmitglieder) haben <strong>eine</strong> Datendatei <code>members_data.dart</code> (ID, Textschlüssel). Definition und Funktionsdatei lesen beide daraus. Ein Test hält Daten, Funktionen und Texte deckungsgleich.</td><td>EXT-037</td></tr><tr><td>3</td><td><code>ToolEntry.runValues</code> nimmt nur die Schlüssel aus <code>acceptedKeys</code> an (aus dem Body abgeleitet). Unbekannte Schlüssel, Kommazahlen für ganzzahlige Felder und unbekannte Mitglieder/Decoder sind Eingabefehler (<code>422</code>), nie still ignoriert oder abgeschnitten.</td><td>TOOL-041</td></tr><tr><td>4</td><td>Ein unbekanntes Tool beim Laden ist <code>UnknownToolException</code> (eigener <code>Exception</code>-Typ), kein <code>StateError</code>.</td><td>TOOL-042</td></tr><tr><td>5</td><td>Das OpenAPI-Dokument beschreibt Eingabe (<code>additionalProperties: false</code>, <code>required</code>, Enums), Ausgabe (<code>ToolOutput</code> als <code>oneOf</code>), Fehler (<code>400/422/504</code> als problem+json) und Jobs.</td><td>BUILD-026</td></tr><tr><td>6</td><td>Die App importiert <code>package:material_ui/material_ui.dart</code> (pub.dev, Herausgeber flutter.dev). <code>deprecated_member_use</code> wird nicht unterdrückt. Die Feld-Renderer wählen per <code>switch</code> über die sealed <code>FieldKind</code>.</td><td>DEP-018, UIX-KIT-015</td></tr></tbody></table></div>
+<h2 id="kontext">Kontext</h2>
+<p>Der externe Review Runde 3 (<code>review/review-extern-r3.md</code>) hat einen reproduzierbaren Datenverlust (Tab schließen überschreibt den Nachbarn), eine zurückgekehrte Doppelpflege (Decoder und Folgen in zwei Listen), stille Eingabe-Koerzierung am Server und eine falsche Begründung zu <code>material_ui</code> belegt. Die Behauptung „<code>material_ui</code> existiert in Flutter 3.50.0 nicht“ beruhte auf der falschen URI <code>package:flutter/material_ui.dart</code>. Das Paket heißt <code>package:material_ui</code> und ist auf pub.dev veröffentlicht (Quelle: &lt;https://pub.dev/packages/material_ui&gt;, abgerufen 2026-12-01).</p>
+<h2 id="optionen">Optionen</h2>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Deckt IDs</th><th>Wartbarkeit</th><th>Abhängigkeiten</th><th>Migration</th><th>Web</th></tr></thead><tbody><tr><td><strong>A: Korrekturen wie oben</strong></td><td>T4, U3, Q1, P2, Q4</td><td>eine Quelle je Erweiterungspunkt, Compiler prüft Renderer</td><td>+<code>material_ui</code> (flutter.dev)</td><td>Mechanisch: Importtausch, <code>members_data.dart</code> je Familie</td><td>Definition bleibt logikfrei</td></tr><tr><td>B: Mitglieder in Definition, Funktionen per Generator</td><td>T4</td><td>keine zweite Datei, aber Generator muss Funktionen zuordnen</td><td>keine</td><td>Generator-Ausbau</td><td>gleich</td></tr><tr><td>C: Status quo, nur dokumentieren</td><td>–</td><td>Datenverlust bleibt</td><td>keine</td><td>keine</td><td>gleich</td></tr></tbody></table></div>
+<h2 id="begruendung">Begründung</h2>
+<p>A behebt die Ursachen statt Symptome und kommt ohne neue Werkzeuge aus. Option B wäre eleganter, verschiebt die Zuordnung ID → Funktion aber in Generator-„Magie“ (5.1 Nr. 2). Die zweite Datei in A kostet eine Zeile je Mitglied; der Konsistenztest macht vergessene Seiten sofort sichtbar. <code>material_ui</code> stammt von flutter.dev (Q4-Checkliste: Organisation, BSD-3, alle Plattformen) und ist der offizielle Nachfolger von <code>package:flutter/material.dart</code>; die UI-Spezifikation verlangt es (R1).</p>
+<h2 id="konsequenzen-und-risiken">Konsequenzen und Risiken</h2>
+<ul><li>Clients müssen exakt die Schlüssel aus <code>acceptedKeys</code> senden. Die App tut das (<code>ToolPage._values</code>). Deeplinks mit unbekannten Parametern lösen beim Ausführen einen Fehler aus, nicht beim Öffnen.</li><li><code>material_ui</code> ist eine direkte Abhängigkeit von <code>gcw_app</code> mit Caret-Constraint und Lock (ADR-0027).</li><li>Je Familie und je Multitool-artiger Sammlung gibt es eine Datei mehr (<code>members_data.dart</code>).</li></ul>
+<h2 id="umkehrbarkeit-ueberpruefen-wenn">Umkehrbarkeit / Überprüfen, wenn</h2>
+<p>Gut umkehrbar. Überprüfen, wenn der Generator Mitglieder ohnehin einsammelt (dann Option B) oder <code>material_ui</code> die Plattform-Abdeckung ändert.</p>
+<h2 id="annahmen-refactoring-arc-offene-fragen-md">Annahmen (→ <code>refactoring/arc/offene-fragen.md</code>)</h2>
+<ul><li>A-23: Strenge Schlüssel gelten auch für Deeplinks; ein Link mit Tippfehler zeigt den Fehler im Tool.</li></ul>
+
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="../assets/handbuch.js"></script>
+<script src="../assets/extra.js"></script>
+</body>
+</html>

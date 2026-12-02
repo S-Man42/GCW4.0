@@ -1,0 +1,9 @@
+build/
+.dart_tool/
+.packages
+# pubspec.lock wird eingecheckt (DEP-004).
+*.iml
+.idea/
+
+# Generiert (ADR-0040); im Build/Setup erzeugen.
+packages/gcw_core/lib/*.g.dart

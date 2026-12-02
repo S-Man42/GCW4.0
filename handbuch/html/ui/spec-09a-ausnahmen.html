@@ -1,0 +1,1685 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09a · Ausnahme-Tools · GC Wizard Handbuch</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="assets/handbuch.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="index.html">GC Wizard Handbuch</a>
+  <a class="proto" href="https://s-man42.de/gcwizard/ui/prototyp/gcw-paper-prototype.html" target="_blank" rel="noopener">Prototyp (führend) <span aria-hidden="true">↗</span></a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <p class="nav-switch"><a href="index.html">← Handbuch</a></p><p class="nav-title">Spezifikation (Anforderungen)</p><ul class="pages"><li><a href="spec-readme.html">GC Wizard – Spezifikation der Neuentwicklung</a></li><li><a href="spec-01-architektur.html">Architektur</a></li><li><a href="spec-02-theme-schrift-sprache.html">Theme, Schrift, Sprache</a></li><li><a href="spec-03-framework.html">Framework: der Vertrag für Tools</a></li><li><a href="spec-04-ui-kit.html">UI-Kit (lib/uikit/)</a></li><li><a href="spec-04a-ui-kit-abloese.html">04a · UI-Kit: Ablöse der Altklassen</a></li><li><a href="spec-05-app-rahmen.html">App-Rahmen</a></li><li><a href="spec-06-zustand.html">Zustand, Verlauf und Speicher</a></li><li><a href="spec-07-fehler.html">Fehlerbehandlung</a></li><li><a href="spec-08-web-und-plattform.html">Web und Plattform</a></li><li><a href="spec-09-tools.html">Tools</a></li><li class="current"><a href="spec-09a-ausnahmen.html" aria-current="page">09a · Ausnahme-Tools</a><ul class="subtoc" aria-label="Auf dieser Seite"><li class="l2"><a href="#1-regeln">1. Regeln</a></li><li class="l2"><a href="#2-zahlung">2. Zählung</a></li><li class="l2"><a href="#3-testrezepte">3. Testrezepte</a></li><li class="l2"><a href="#4-painter-und-raster-31">4. Painter und Raster (31)</a></li><li class="l2"><a href="#5-datei-21">5. Datei (21)</a></li><li class="l2"><a href="#6-karte-1">6. Karte (1)</a></li><li class="l2"><a href="#7-spiele-solver-5">7. Spiele-Solver (5)</a></li><li class="l2"><a href="#8-jobs-und-interpreter-3">8. Jobs und Interpreter (3)</a></li><li class="l2"><a href="#9-unterseiten-4">9. Unterseiten (4)</a></li><li class="l2"><a href="#10-app-seiten-9">10. App-Seiten (9)</a></li><li class="l2"><a href="#11-sonstige-7">11. Sonstige (7)</a></li><li class="l2"><a href="#12-standard-mit-unterseiten-oder-ubergabe-13">12. STANDARD mit Unterseiten oder Übergabe (13)</a></li><li class="l2"><a href="#13-abnahme">13. Abnahme</a></li></ul></li><li><a href="spec-09b-familien-und-gruppen.html">09b · Familien und Auswahlgruppen</a></li><li><a href="spec-10-tests.html">Tests</a></li><li><a href="spec-10a-test-rezepte.html">10a · Testrezepte für Ausnahme-Tools</a></li><li><a href="spec-ai-entscheidungen.html">ai/ Entscheidungen (verbindlich)</a></li><li><a href="spec-ai-offen.html">ai/ Offene Punkte und Spike</a></li><li><a href="spec-ai-arbeitsregeln.html">ai/ Arbeitsregeln für AI-Agenten</a></li><li><a href="spec-ai-kapitelvorlage.html">ai/ Vorlage für Kapitel der Spezifikation</a></li><li><a href="spec-ai-daten-und-skripte.html">ai/ Daten und Skripte</a></li></ul>
+  </nav>
+  <main id="inhalt" class="content">
+    
+    <h1 id="09a-ausnahme-tools">09a · Ausnahme-Tools</h1>
+<p>Dieses Kapitel listet jedes Tool, das nicht dem Standardschema (<code>FormBody</code> aus Eingaben und Ergebnis, <a class="spec" href="spec-09-tools.html#4-standard-schema"><code>09-tools.md</code> §4</a>) folgt, mit Art, Grund, Lösung, Fähigkeiten, Web-Verhalten und Testrezept (<a class="spec dec" href="spec-ai-entscheidungen.html#d23">D23</a>). Gilt für: alle Tools mit <code>exception = ja</code> in <code>tools/id_map.csv</code> und die 13 STANDARD-Tools mit Unterseiten oder Übergabe. Hängt ab von: <a class="spec" href="spec-03-framework.html"><code>03-framework.md</code></a> (<code>CustomBody</code>, <code>ToolSubRoute</code>, <code>Capability</code>), <a class="spec" href="spec-04-ui-kit.html"><code>04-ui-kit.md</code></a> (Bausteine und Fachwidgets), <a class="spec" href="spec-05-app-rahmen.html#8-menu-einstellungen-app-seiten"><code>05-app-rahmen.md</code> §8</a> (App-Seiten), <a class="spec" href="spec-08-web-und-plattform.html"><code>08-web-und-plattform.md</code></a> (Adapter), <a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>.</p>
+<h2 id="1-regeln">1. Regeln</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="tl-a1">
+<td>TL-A1</td>
+<td>Dieses Kapitel ist vollständig (<a class="spec dec" href="spec-ai-entscheidungen.html#d23">D23</a>): <code>tools/id_map.csv</code> hat 81 Zeilen mit <code>exception = ja</code> (80 Registry-Tools und die Altroute <code>clipboard_editor</code>), dazu kommen 13 STANDARD-Tools mit Unterseiten oder Übergabe. Zusammen sind es <strong>94</strong> Ausnahmen.</td>
+</tr>
+<tr id="tl-a2">
+<td>TL-A2</td>
+<td>Jedes Tool steht in genau einer Tabellenzeile. Die erste Spalte trägt die Tool-ID in Backticks; die Tabellenköpfe beginnen mit <code>ID</code> und enthalten <code>Grund</code>. <code>tools/coverage_check.py</code> (Prüfung C3) bricht ab, wenn eine Ausnahme keine oder zwei Zeilen hat, eine fremde ID vorkommt oder <code>Altklasse</code> und <code>Klasse</code> nicht zu <code>id_map.csv</code> passen.</td>
+</tr>
+<tr id="tl-a3">
+<td>TL-A3</td>
+<td>Spalten: <code>ID</code>, <code>Altklasse</code> (Widget-Klasse der Altapp, <code>widget_class</code>), <code>Klasse</code> (Klasse aus <code>id_map.csv</code>: FULLSCREEN, SPECIAL, UNKNOWN, ROUTE; STANDARD für die 13 Tools mit Unterseiten), <code>Body</code> (Spalte <code>body</code>; bei den 13 STANDARD-Tools <code>FormBody+Routen</code>), <code>Grund</code>, <code>Lösung im neuen Framework</code>, <code>Fähigkeiten, Adapter</code>, <code>Web</code>, <code>Testrezept</code>, <code>Beleg</code>.</td>
+</tr>
+<tr id="tl-a4">
+<td>TL-A4</td>
+<td>Eine Ausnahme nutzt zuerst die Bausteine aus <a class="spec" href="spec-04-ui-kit.html"><code>04-ui-kit.md</code></a>. Ein Fachwidget (<a class="spec" href="spec-09-tools.html#12-fachwidgets-und-koordinatenformate"><code>09-tools.md</code> §12</a>) kommt nur dazu, wenn die Bausteine nicht reichen. Kein Tool baut ein eigenes Zeichen-Raster.</td>
+</tr>
+<tr id="tl-a5">
+<td>TL-A5</td>
+<td><code>Fähigkeiten, Adapter</code> nennt die Stufe nach A4: <code>requires</code> (Tool zeigt Hinweis statt Inhalt) oder <code>optional</code> (Aktion deaktiviert mit Erklärung). <code>fileSystem</code> ist <code>requires</code>, wenn das Tool eine Datei lädt (Zeile <code>GCWOpenFile</code> im Inventar), sonst <code>optional</code>. Adapter sind <code>PlatformAdapters</code> aus <a class="spec" href="spec-08-web-und-plattform.html"><code>08-web-und-plattform.md</code></a>; <code>ToolJobController</code> ist der Job-Baustein aus <a class="spec" href="spec-07-fehler.html"><code>07-fehler.md</code></a>.</td>
+</tr>
+<tr id="tl-a6">
+<td>TL-A6</td>
+<td><code>Web</code> nennt "identisch" oder "reduziert: <was>". Kein Tool wird im Web ausgeblendet (<a class="spec req" href="spec-03-framework.html#fw-178">FW-178</a>). Jobs ohne Isolate laufen kooperativ (Spike <a class="spec dec" href="spec-ai-offen.html#s15">S15</a>).</td>
+</tr>
+<tr id="tl-a7">
+<td>TL-A7</td>
+<td><code>Testrezept</code> nennt den Rezeptcode aus §3, bei Bedarf <code>Golden</code> (ein Golden-Bild) und den Lauf im Browser (<code>web: run</code>, <code>partial</code>, <code>skip-partial</code>). Rezept und Prüfumfang je Tool legt <a class="spec" href="spec-10-tests.html"><code>10-tests.md</code></a> fest.</td>
+</tr>
+<tr id="tl-a8">
+<td>TL-A8</td>
+<td><code>Beleg</code> (<a class="spec dec" href="spec-ai-offen.html#w3">W3</a>): <strong>A</strong> = <code>build()</code> und Hilfsklassen der Quelle sind gelesen, die Aussagen zu UI, Paketen und Web sind belegt. <strong>B</strong> = Zeile aus Markern, Imports und Zeilenzahl abgeleitet (<code>tools/exception_facts.csv</code>). Bei B liest der Umsetzer die Quelle und prüft die Zeile, bevor er das Tool umbaut (<a class="spec" href="spec-ai-offen.html"><code>ai/OFFEN.md</code></a> W3).</td>
+</tr>
+<tr id="tl-a9">
+<td>TL-A9</td>
+<td>Ändert sich ein Tool so, dass es vom Standardschema abweicht, bekommt es eine Zeile in diesem Kapitel; <code>coverage_check.py</code> kennt die Menge über die Spalte <code>exception</code> und die Liste der 13 STANDARD-Tools.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Zahlen: Quelle <code>tools/id_map.csv</code> (Spalte <code>exception</code>), <code>tools/exception_facts.csv</code>, <code>tools/exception_test_recipes.csv</code>.</p>
+<h2 id="2-zahlung">2. Zählung</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Gruppe</th>
+<th>Anzahl</th>
+<th>davon FULLSCREEN</th>
+<th>SPECIAL</th>
+<th>UNKNOWN</th>
+<th>ROUTE</th>
+<th>STANDARD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Painter und Raster</td>
+<td>31</td>
+<td>2</td>
+<td>29</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Datei</td>
+<td>21</td>
+<td>3</td>
+<td>18</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Karte</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Spiele-Solver</td>
+<td>5</td>
+<td>0</td>
+<td>5</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Jobs und Interpreter</td>
+<td>3</td>
+<td>0</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Unterseiten</td>
+<td>4</td>
+<td>0</td>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>App-Seiten</td>
+<td>9</td>
+<td>0</td>
+<td>4</td>
+<td>4</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Sonstige</td>
+<td>7</td>
+<td>2</td>
+<td>0</td>
+<td>5</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>STANDARD mit Unterseiten oder Übergabe</td>
+<td>13</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>13</td>
+</tr>
+<tr>
+<td><strong>Summe</strong></td>
+<td><strong>94</strong></td>
+<td>8</td>
+<td>63</td>
+<td>9</td>
+<td>1</td>
+<td>13</td>
+</tr>
+</tbody>
+</table></div>
+<p>Beleg: 33 Zeilen mit A, 61 mit B. Web: 88 "identisch", 6 "reduziert".</p>
+<h2 id="3-testrezepte">3. Testrezepte</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Rezept</th>
+<th>Prüft</th>
+<th>Adapter (Fakes)</th>
+<th>Zeichenfläche</th>
+<th>Web</th>
+</tr>
+</thead>
+<tbody>
+<tr id="p1">
+<td>P1</td>
+<td>Ausgabe als Zeichnung aus Daten (<code>CustomPainter</code>) (26 Tools)</td>
+<td>–</td>
+<td>data+paints</td>
+<td>run</td>
+</tr>
+<tr id="p2">
+<td>P2</td>
+<td>Raster oder Spielbrett mit Tippeingabe (10 Tools)</td>
+<td><code>ToolJobController</code></td>
+<td>hit-test+data</td>
+<td>run</td>
+</tr>
+<tr id="f1">
+<td>F1</td>
+<td>Datei lesen oder schreiben ohne Job (13 Tools)</td>
+<td><code>FileAdapter</code></td>
+<td>–</td>
+<td>partial</td>
+</tr>
+<tr id="f2">
+<td>F2</td>
+<td>Datei lesen oder schreiben mit Job (Fortschritt, Abbruch) (3 Tools)</td>
+<td><code>FileAdapter</code>, <code>ToolJobController</code></td>
+<td>–</td>
+<td>partial</td>
+</tr>
+<tr id="a1">
+<td>A1</td>
+<td>Tonausgabe (2 Tools)</td>
+<td><code>AudioAdapter</code>, <code>FileAdapter</code></td>
+<td>–</td>
+<td>partial</td>
+</tr>
+<tr id="j1">
+<td>J1</td>
+<td>Löser als Job (Fortschritt, Abbruch, Zeitgrenze) (1 Tool)</td>
+<td><code>ToolJobController</code></td>
+<td>–</td>
+<td>run</td>
+</tr>
+<tr id="m1">
+<td>M1</td>
+<td>Karte (1 Tool)</td>
+<td><code>MapAdapter</code>, <code>LocationAdapter</code>, <code>FileAdapter</code>, <code>ShareAdapter</code></td>
+<td>data</td>
+<td>partial</td>
+</tr>
+<tr id="m2">
+<td>M2</td>
+<td>Multi-Decoder (47 Adapter, 2 Seiten) (1 Tool)</td>
+<td><code>ToolJobController</code></td>
+<td>–</td>
+<td>run</td>
+</tr>
+<tr id="x1">
+<td>X1</td>
+<td>Formelrechner (3 Ebenen) (1 Tool)</td>
+<td><code>FileAdapter</code>, <code>ShareAdapter</code>, <code>UrlAdapter</code></td>
+<td>–</td>
+<td>run</td>
+</tr>
+<tr id="x2">
+<td>X2</td>
+<td>GCWizard-Script (wiederaufnehmbarer Interpreter) (1 Tool)</td>
+<td><code>ToolJobController</code>, <code>AudioAdapter</code>, <code>FileAdapter</code></td>
+<td>data</td>
+<td>partial</td>
+</tr>
+<tr id="x3">
+<td>X3</td>
+<td>Wherigo-Analysierer (17 Ansichten) (1 Tool)</td>
+<td><code>ToolJobController</code>, <code>FileAdapter</code>, <code>AudioAdapter</code>, <code>MapAdapter</code></td>
+<td>–</td>
+<td>partial</td>
+</tr>
+<tr id="x4">
+<td>X4</td>
+<td>Nachschlagetabelle ohne Eingabe (<code>input == null</code>) (4 Tools)</td>
+<td>–</td>
+<td>–</td>
+<td>run</td>
+</tr>
+<tr id="x5">
+<td>X5</td>
+<td>App-Seite ohne <code>ToolHost</code> (9 Tools)</td>
+<td><code>FileAdapter</code>, <code>UrlAdapter</code></td>
+<td>–</td>
+<td>run</td>
+</tr>
+<tr id="x7">
+<td>X7</td>
+<td>Symboltabelle mit Hooks (1 Tool)</td>
+<td>–</td>
+<td>–</td>
+<td>run</td>
+</tr>
+<tr id="x8">
+<td>X8</td>
+<td>Symboltabellen-Galerie mit Mehrfachauswahl (1 Tool)</td>
+<td>–</td>
+<td>–</td>
+<td>run</td>
+</tr>
+<tr id="x9">
+<td>X9</td>
+<td>Symbolersetzer (Bildpipeline, 3 Seiten) (1 Tool)</td>
+<td><code>FileAdapter</code>, <code>ToolJobController</code></td>
+<td>–</td>
+<td>partial</td>
+</tr>
+<tr id="x10">
+<td>X10</td>
+<td>Farbkorrektur (fixierte Vorschau, Regler) (1 Tool)</td>
+<td><code>FileAdapter</code>, <code>ToolJobController</code></td>
+<td>–</td>
+<td>partial</td>
+</tr>
+<tr id="x11">
+<td>X11</td>
+<td>WASD (Tastenblock, Bildexport) (1 Tool)</td>
+<td><code>FileAdapter</code></td>
+<td>–</td>
+<td>partial</td>
+</tr>
+<tr id="r1">
+<td>R1</td>
+<td>Unterseiten unter dem Tool und Übergabe an ein anderes Tool (<code>subRoutes</code>, <code>ToolLink</code>, <code>ToolHost.extra</code>) (15 Tools)</td>
+<td>–</td>
+<td>–</td>
+<td>run</td>
+</tr>
+<tr id="s1">
+<td>S1</td>
+<td>STANDARD-Tool als Familienmitglied (1 Tool)</td>
+<td>–</td>
+<td>–</td>
+<td>run</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bedeutung von <code>web</code>: <code>run</code> = der Test läuft unverändert in Chrome. <code>partial</code> = Dateiauswahl, Speichern und Wiedergabe laufen im Web über Fake-Adapter. <code>skip-partial</code> = Teile, die eine Fixture von der Platte lesen, entfallen im Web; die Tests auf Datenebene laufen.</p>
+<h2 id="4-painter-und-raster-31">4. Painter und Raster (31)</h2>
+<p>Ausgabe als Zeichnung oder Raster als Eingabe und Ausgabe.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Altklasse</th>
+<th>Klasse</th>
+<th>Body</th>
+<th>Grund</th>
+<th>Lösung im neuen Framework</th>
+<th>Fähigkeiten, Adapter</th>
+<th>Web</th>
+<th>Testrezept</th>
+<th>Beleg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>babylonnumbers</code></td>
+<td><code>BabylonNumbers</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Painter</td>
+<td>Keilschrift-Ziffern als Grafik (SegmentDisplayOutput).</td>
+<td><code>FormBody</code>; Ausgabe in <code>GcwResult</code> mit <code>GcwPainterView(painter, size, exportName, semanticLabel)</code> (Zoom über <code>GcwZoomPanel</code>, PNG über <code>GcwExportPanel</code>); Felder im Modell, keine eigene Scroll-Logik; Familie <code>segmentdisplay_output</code> (<a class="spec" href="spec-09b-familien-und-gruppen.html"><code>09b-familien-und-gruppen.md</code></a>)</td>
+<td>–</td>
+<td>identisch</td>
+<td>P1 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>binary2image</code></td>
+<td><code>Binary2Image</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Painter</td>
+<td>Binärfolge zu Bild (Bildausgabe, Export, Vollbild-Route).</td>
+<td><code>FormBody</code>; Eingabe <code>GcwTextInput</code> und <code>GcwNumberInput</code> (Breite, Höhe); Ausgabe <code>GcwImageView</code> mit Export über <code>GcwExportPanel</code>; Vollbild als Unterroute <code>full</code> mit <code>GcwImageView</code></td>
+<td><code>fileSystem</code> (optional)</td>
+<td>identisch</td>
+<td>P1 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>braille</code></td>
+<td><code>Braille</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Painter</td>
+<td>Braille-Punkte als Grafik, Punkte antippbar (SegmentDisplayOutput).</td>
+<td><code>FormBody</code>; Ausgabe in <code>GcwResult</code> mit <code>GcwPainterView(painter, size, exportName, semanticLabel)</code> (Zoom über <code>GcwZoomPanel</code>, PNG über <code>GcwExportPanel</code>); Felder im Modell, keine eigene Scroll-Logik; Familie <code>segmentdisplay_output</code> (<a class="spec" href="spec-09b-familien-und-gruppen.html"><code>09b-familien-und-gruppen.md</code></a>); Punkte antippbar über <code>GcwTouchCanvas</code></td>
+<td>–</td>
+<td>identisch</td>
+<td>P1 · Golden · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>brailledotnumbers</code></td>
+<td><code>BrailleDotNumbers</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Painter</td>
+<td>Braille-Punktnummern als Grafik (SegmentDisplayOutput).</td>
+<td><code>FormBody</code>; Ausgabe in <code>GcwResult</code> mit <code>GcwPainterView(painter, size, exportName, semanticLabel)</code> (Zoom über <code>GcwZoomPanel</code>, PNG über <code>GcwExportPanel</code>); Felder im Modell, keine eigene Scroll-Logik; Familie <code>segmentdisplay_output</code> (<a class="spec" href="spec-09b-familien-und-gruppen.html"><code>09b-familien-und-gruppen.md</code></a>)</td>
+<td>–</td>
+<td>identisch</td>
+<td>P1 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>cistercian</code></td>
+<td><code>CistercianNumbers</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Painter</td>
+<td>Zisterzienser-Ziffern als Grafik (Painter, Canvas-Eingabe).</td>
+<td><code>FormBody</code>; Ausgabe in <code>GcwResult</code> mit <code>GcwPainterView(painter, size, exportName, semanticLabel)</code> (Zoom über <code>GcwZoomPanel</code>, PNG über <code>GcwExportPanel</code>); Felder im Modell, keine eigene Scroll-Logik; Eingabe durch Tippen auf Zeichnungsteile über <code>GcwTouchCanvas</code>; Familie <code>segmentdisplay_output</code> (<a class="spec" href="spec-09b-familien-und-gruppen.html"><code>09b-familien-und-gruppen.md</code></a>)</td>
+<td>–</td>
+<td>identisch</td>
+<td>P1 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>lueneburg_calculation_table</code></td>
+<td><code>LuenebuergCalculationTable</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Painter</td>
+<td>Rechentafel als Grafik mit Addition/Subtraktion.</td>
+<td><code>FormBody</code>; Ausgabe in <code>GcwResult</code> mit <code>GcwPainterView(painter, size, exportName, semanticLabel)</code> (Zoom über <code>GcwZoomPanel</code>, PNG über <code>GcwExportPanel</code>); Felder im Modell, keine eigene Scroll-Logik; Modus <code>GcwChoice</code>, Zahlenfelder <code>GcwNumberInput</code>; Ergebnisse als <code>GcwTable</code></td>
+<td>–</td>
+<td>identisch</td>
+<td>P1 · web: run</td>
+<td>A</td>
+</tr>
+<tr>
+<td><code>mayacalendar</code></td>
+<td><code>MayaCalendar</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Painter</td>
+<td>Maya-Kalender mit Glyphen-Grafik.</td>
+<td><code>FormBody</code>; Ausgabe in <code>GcwResult</code> mit <code>GcwPainterView(painter, size, exportName, semanticLabel)</code> (Zoom über <code>GcwZoomPanel</code>, PNG über <code>GcwExportPanel</code>); Felder im Modell, keine eigene Scroll-Logik; Familie <code>segmentdisplay_output</code> (<a class="spec" href="spec-09b-familien-und-gruppen.html"><code>09b-familien-und-gruppen.md</code></a>)</td>
+<td>–</td>
+<td>identisch</td>
+<td>P1 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>mayanumbers</code></td>
+<td><code>MayaNumbers</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Painter</td>
+<td>Maya-Ziffern als Glyphen-Grafik.</td>
+<td><code>FormBody</code>; Ausgabe in <code>GcwResult</code> mit <code>GcwPainterView(painter, size, exportName, semanticLabel)</code> (Zoom über <code>GcwZoomPanel</code>, PNG über <code>GcwExportPanel</code>); Felder im Modell, keine eigene Scroll-Logik; Familie <code>segmentdisplay_output</code> (<a class="spec" href="spec-09b-familien-und-gruppen.html"><code>09b-familien-und-gruppen.md</code></a>)</td>
+<td>–</td>
+<td>identisch</td>
+<td>P1 · Golden · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>music_notes</code></td>
+<td><code>MusicNotes</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Painter</td>
+<td>Notenschlüssel/Noten als Grafik, Segment-Eingabe.</td>
+<td><code>FormBody</code>; Ausgabe in <code>GcwResult</code> mit <code>GcwPainterView(painter, size, exportName, semanticLabel)</code> (Zoom über <code>GcwZoomPanel</code>, PNG über <code>GcwExportPanel</code>); Felder im Modell, keine eigene Scroll-Logik; Notenschlüssel über <code>GcwChoice</code>, Notennamen aus ARB (Datenbeschriftungen, D21); Familie <code>segmentdisplay_output</code> (<a class="spec" href="spec-09b-familien-und-gruppen.html"><code>09b-familien-und-gruppen.md</code></a>)</td>
+<td>–</td>
+<td>identisch</td>
+<td>P1 · web: run</td>
+<td>A</td>
+</tr>
+<tr>
+<td><code>predator</code></td>
+<td><code>Predator</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Painter</td>
+<td>Predator-Glyphen als Grafik.</td>
+<td><code>FormBody</code>; Ausgabe in <code>GcwResult</code> mit <code>GcwPainterView(painter, size, exportName, semanticLabel)</code> (Zoom über <code>GcwZoomPanel</code>, PNG über <code>GcwExportPanel</code>); Felder im Modell, keine eigene Scroll-Logik; Familie <code>segmentdisplay_output</code> (<a class="spec" href="spec-09b-familien-und-gruppen.html"><code>09b-familien-und-gruppen.md</code></a>)</td>
+<td>–</td>
+<td>identisch</td>
+<td>P1 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>punchtape</code></td>
+<td><code>TeletypewriterPunchTape</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Painter</td>
+<td>Lochstreifen als Grafik (Text/Grafik, dezimal/binär).</td>
+<td><code>FormBody</code>; <code>GcwChoice&lt;Mode&gt;</code> Text/Grafik und <code>GcwChoice</code> Codebuch (Text/Grafik, dezimal/binär) im Eingabe-Slot; Ausgabe <code>GcwPainterView</code>; Grafik-Eingabe durch Tippen auf Segmente über <code>GcwTouchCanvas</code> (Treffertest je Form, kein Paket <code>touchable</code>); Zoom und PNG-Export in der Ausgabe</td>
+<td>–</td>
+<td>identisch</td>
+<td>P1 · Golden · web: run</td>
+<td>A</td>
+</tr>
+<tr>
+<td><code>segmentdisplay_14segments</code></td>
+<td><code>FourteenSegments</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Painter</td>
+<td>14-Segment-Anzeige (Painter, Segmente antippbar).</td>
+<td><code>FormBody</code>; Ausgabe in <code>GcwResult</code> mit <code>GcwPainterView(painter, size, exportName, semanticLabel)</code> (Zoom über <code>GcwZoomPanel</code>, PNG über <code>GcwExportPanel</code>); Felder im Modell, keine eigene Scroll-Logik; Familie <code>segmentdisplay_output</code> (<a class="spec" href="spec-09b-familien-und-gruppen.html"><code>09b-familien-und-gruppen.md</code></a>)</td>
+<td>–</td>
+<td>identisch</td>
+<td>P1 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>segmentdisplay_16segments</code></td>
+<td><code>SixteenSegments</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Painter</td>
+<td>16-Segment-Anzeige (Painter).</td>
+<td><code>FormBody</code>; Ausgabe in <code>GcwResult</code> mit <code>GcwPainterView(painter, size, exportName, semanticLabel)</code> (Zoom über <code>GcwZoomPanel</code>, PNG über <code>GcwExportPanel</code>); Felder im Modell, keine eigene Scroll-Logik; Familie <code>segmentdisplay_output</code> (<a class="spec" href="spec-09b-familien-und-gruppen.html"><code>09b-familien-und-gruppen.md</code></a>)</td>
+<td>–</td>
+<td>identisch</td>
+<td>P1 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>segmentdisplay_7segments</code></td>
+<td><code>SevenSegments</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Painter</td>
+<td>7-Segment-Anzeige (Painter).</td>
+<td><code>FormBody</code>; Ausgabe in <code>GcwResult</code> mit <code>GcwPainterView(painter, size, exportName, semanticLabel)</code> (Zoom über <code>GcwZoomPanel</code>, PNG über <code>GcwExportPanel</code>); Felder im Modell, keine eigene Scroll-Logik; Familie <code>segmentdisplay_output</code> (<a class="spec" href="spec-09b-familien-und-gruppen.html"><code>09b-familien-und-gruppen.md</code></a>)</td>
+<td>–</td>
+<td>identisch</td>
+<td>P1 · Golden · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>semaphore_telegraph</code></td>
+<td><code>SemaphoreTelegraph</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Painter</td>
+<td>Flaggenalphabet als Grafik (Id kollidiert mit der Symboltabelle).</td>
+<td><code>FormBody</code>; <code>GcwChoice&lt;Mode&gt;</code> Text/Grafik und <code>GcwChoice</code> Codebuch im Eingabe-Slot; Ausgabe <code>GcwPainterView</code>; Grafik-Eingabe durch Tippen auf Segmente über <code>GcwTouchCanvas</code> (Treffertest je Form, kein Paket <code>touchable</code>); Zoom und PNG-Export in der Ausgabe; Familie <code>segmentdisplay_output</code> (<a class="spec" href="spec-09b-familien-und-gruppen.html"><code>09b-familien-und-gruppen.md</code></a>)</td>
+<td>–</td>
+<td>identisch</td>
+<td>P1 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>shadoksnumbers</code></td>
+<td><code>ShadoksNumbers</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Painter</td>
+<td>Shadok-Ziffern als Grafik.</td>
+<td><code>FormBody</code>; Ausgabe in <code>GcwResult</code> mit <code>GcwPainterView(painter, size, exportName, semanticLabel)</code> (Zoom über <code>GcwZoomPanel</code>, PNG über <code>GcwExportPanel</code>); Felder im Modell, keine eigene Scroll-Logik; Familie <code>segmentdisplay_output</code> (<a class="spec" href="spec-09b-familien-und-gruppen.html"><code>09b-familien-und-gruppen.md</code></a>)</td>
+<td>–</td>
+<td>identisch</td>
+<td>P1 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>telegraph_chappe</code></td>
+<td><code>ChappeTelegraph</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Painter</td>
+<td>Chappe-Telegraf: Codebuch, Text/Grafik, Grafik-Eingabe.</td>
+<td><code>FormBody</code>; <code>GcwChoice&lt;Mode&gt;</code> Text/Grafik und <code>GcwChoice</code> Codebuch im Eingabe-Slot; Ausgabe <code>GcwPainterView</code>; Grafik-Eingabe durch Tippen auf Segmente über <code>GcwTouchCanvas</code> (Treffertest je Form, kein Paket <code>touchable</code>); Zoom und PNG-Export in der Ausgabe; Familie <code>segmentdisplay_output</code> (<a class="spec" href="spec-09b-familien-und-gruppen.html"><code>09b-familien-und-gruppen.md</code></a>)</td>
+<td>–</td>
+<td>identisch</td>
+<td>P1 · Golden · web: run</td>
+<td>A</td>
+</tr>
+<tr>
+<td><code>telegraph_chappe_foybreguet</code></td>
+<td><code>FoyBreguetTelegraph</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Painter</td>
+<td>Foy-Breguet-Telegraf.</td>
+<td><code>FormBody</code>; <code>GcwChoice&lt;Mode&gt;</code> Text/Grafik und <code>GcwChoice</code> Codebuch im Eingabe-Slot; Ausgabe <code>GcwPainterView</code>; Grafik-Eingabe durch Tippen auf Segmente über <code>GcwTouchCanvas</code> (Treffertest je Form, kein Paket <code>touchable</code>); Zoom und PNG-Export in der Ausgabe; Familie <code>segmentdisplay_output</code> (<a class="spec" href="spec-09b-familien-und-gruppen.html"><code>09b-familien-und-gruppen.md</code></a>)</td>
+<td>–</td>
+<td>identisch</td>
+<td>P1 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>telegraph_edelcrantz</code></td>
+<td><code>EdelcrantzTelegraph</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Painter</td>
+<td>Edelcrantz-Telegraf.</td>
+<td><code>FormBody</code>; <code>GcwChoice&lt;Mode&gt;</code> Text/Grafik und <code>GcwChoice</code> Codebuch im Eingabe-Slot; Ausgabe <code>GcwPainterView</code>; Grafik-Eingabe durch Tippen auf Segmente über <code>GcwTouchCanvas</code> (Treffertest je Form, kein Paket <code>touchable</code>); Zoom und PNG-Export in der Ausgabe; Familie <code>segmentdisplay_output</code> (<a class="spec" href="spec-09b-familien-und-gruppen.html"><code>09b-familien-und-gruppen.md</code></a>)</td>
+<td>–</td>
+<td>identisch</td>
+<td>P1 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>telegraph_murray</code></td>
+<td><code>MurrayTelegraph</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Painter</td>
+<td>Murray-Telegraf.</td>
+<td><code>FormBody</code>; <code>GcwChoice&lt;Mode&gt;</code> Text/Grafik und <code>GcwChoice</code> Codebuch im Eingabe-Slot; Ausgabe <code>GcwPainterView</code>; Grafik-Eingabe durch Tippen auf Segmente über <code>GcwTouchCanvas</code> (Treffertest je Form, kein Paket <code>touchable</code>); Zoom und PNG-Export in der Ausgabe; Familie <code>segmentdisplay_output</code> (<a class="spec" href="spec-09b-familien-und-gruppen.html"><code>09b-familien-und-gruppen.md</code></a>)</td>
+<td>–</td>
+<td>identisch</td>
+<td>P1 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>telegraph_ohlsen</code></td>
+<td><code>OhlsenTelegraph</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Painter</td>
+<td>Ohlsen-Telegraf.</td>
+<td><code>FormBody</code>; <code>GcwChoice&lt;Mode&gt;</code> Text/Grafik und <code>GcwChoice</code> Codebuch im Eingabe-Slot; Ausgabe <code>GcwPainterView</code>; Grafik-Eingabe durch Tippen auf Segmente über <code>GcwTouchCanvas</code> (Treffertest je Form, kein Paket <code>touchable</code>); Zoom und PNG-Export in der Ausgabe; Familie <code>segmentdisplay_output</code> (<a class="spec" href="spec-09b-familien-und-gruppen.html"><code>09b-familien-und-gruppen.md</code></a>)</td>
+<td>–</td>
+<td>identisch</td>
+<td>P1 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>telegraph_pasley</code></td>
+<td><code>PasleyTelegraph</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Painter</td>
+<td>Pasley-Telegraf.</td>
+<td><code>FormBody</code>; <code>GcwChoice&lt;Mode&gt;</code> Text/Grafik und <code>GcwChoice</code> Codebuch im Eingabe-Slot; Ausgabe <code>GcwPainterView</code>; Grafik-Eingabe durch Tippen auf Segmente über <code>GcwTouchCanvas</code> (Treffertest je Form, kein Paket <code>touchable</code>); Zoom und PNG-Export in der Ausgabe; Familie <code>segmentdisplay_output</code> (<a class="spec" href="spec-09b-familien-und-gruppen.html"><code>09b-familien-und-gruppen.md</code></a>)</td>
+<td>–</td>
+<td>identisch</td>
+<td>P1 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>telegraph_popham</code></td>
+<td><code>PophamTelegraph</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Painter</td>
+<td>Popham-Telegraf.</td>
+<td><code>FormBody</code>; <code>GcwChoice&lt;Mode&gt;</code> Text/Grafik und <code>GcwChoice</code> Codebuch im Eingabe-Slot; Ausgabe <code>GcwPainterView</code>; Grafik-Eingabe durch Tippen auf Segmente über <code>GcwTouchCanvas</code> (Treffertest je Form, kein Paket <code>touchable</code>); Zoom und PNG-Export in der Ausgabe; Familie <code>segmentdisplay_output</code> (<a class="spec" href="spec-09b-familien-und-gruppen.html"><code>09b-familien-und-gruppen.md</code></a>)</td>
+<td>–</td>
+<td>identisch</td>
+<td>P1 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>telegraph_prussia</code></td>
+<td><code>PrussiaTelegraph</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Painter</td>
+<td>Preußischer Telegraf.</td>
+<td><code>FormBody</code>; <code>GcwChoice&lt;Mode&gt;</code> Text/Grafik und <code>GcwChoice</code> Codebuch im Eingabe-Slot; Ausgabe <code>GcwPainterView</code>; Grafik-Eingabe durch Tippen auf Segmente über <code>GcwTouchCanvas</code> (Treffertest je Form, kein Paket <code>touchable</code>); Zoom und PNG-Export in der Ausgabe; Familie <code>segmentdisplay_output</code> (<a class="spec" href="spec-09b-familien-und-gruppen.html"><code>09b-familien-und-gruppen.md</code></a>)</td>
+<td>–</td>
+<td>identisch</td>
+<td>P1 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>telegraph_steinheil</code></td>
+<td><code>SteinheilTelegraph</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Painter</td>
+<td>Steinheil-Telegraf.</td>
+<td><code>FormBody</code>; <code>GcwChoice&lt;Mode&gt;</code> Text/Grafik und <code>GcwChoice</code> Codebuch im Eingabe-Slot; Ausgabe <code>GcwPainterView</code>; Grafik-Eingabe durch Tippen auf Segmente über <code>GcwTouchCanvas</code> (Treffertest je Form, kein Paket <code>touchable</code>); Zoom und PNG-Export in der Ausgabe; Familie <code>segmentdisplay_output</code> (<a class="spec" href="spec-09b-familien-und-gruppen.html"><code>09b-familien-und-gruppen.md</code></a>)</td>
+<td>–</td>
+<td>identisch</td>
+<td>P1 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>triangle_euclidic</code></td>
+<td><code>EuclidicTriangle</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Painter</td>
+<td>Dreieck mit Bildausgabe (987 Zeilen, Zeichnung).</td>
+<td><code>FormBody</code>; Ausgabe in <code>GcwResult</code> mit <code>GcwPainterView(painter, size, exportName, semanticLabel)</code> (Zoom über <code>GcwZoomPanel</code>, PNG über <code>GcwExportPanel</code>); Felder im Modell, keine eigene Scroll-Logik; Eingabe Seiten und Winkel mit <code>GcwNumberInput</code>; Wertetabelle als <code>GcwTable</code></td>
+<td>–</td>
+<td>identisch</td>
+<td>P1 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>grid</code></td>
+<td><code>Grid</code></td>
+<td>FULLSCREEN</td>
+<td>CustomBody</td>
+<td>Konfigurierbares Raster als Zeichenfläche (Root-Expanded, Painter + Touch).</td>
+<td><code>CustomBody</code> mit einem Modell; <code>GcwChoice</code> (Konfigurieren/Zeichnen) im Kopf, Zustand bleibt beim Wechsel erhalten; Zeichenfläche <code>GcwPixelGrid</code> in <code>GcwPainterView</code> mit Tippart (einzeln, Zeile, Spalte); Nummerierung über <code>GcwTextInput</code> und <code>GcwChoice</code></td>
+<td>–; <code>ToolJobController</code></td>
+<td>identisch</td>
+<td>P2 · web: run</td>
+<td>A</td>
+</tr>
+<tr>
+<td><code>gameoflife</code></td>
+<td><code>GameOfLife</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Painter+Datei</td>
+<td>Zellraster-Painter mit Schrittsteuerung, RLE-Import und -Export.</td>
+<td><code>FormBody</code>; <code>GcwPixelGrid</code> (antippbar) im Ausgabe-Slot, Steuerzeile (<code>GcwIconButton</code> Start, Stopp, Schritt) und Zähler; RLE-Import über <code>GcwFileInput</code>, Export über <code>GcwExportPanel</code>; Lauf als <code>ToolJobController</code></td>
+<td><code>fileSystem</code> (requires); <code>ToolJobController</code></td>
+<td>identisch</td>
+<td>P2 · web: run</td>
+<td>A</td>
+</tr>
+<tr>
+<td><code>logicalsupporter</code></td>
+<td><code>LogicalSupporter</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Painter+Datei</td>
+<td>Logik-Rätsel-Raster (Painter, Touch), Import/Export, Zwischenablage.</td>
+<td><code>FormBody</code>; <code>GcwPixelGrid</code> mit Zellzuständen (Datenfarben, A13); Import <code>GcwFileInput</code>, Export <code>GcwExportPanel</code>; Lösen als <code>ToolJobController</code></td>
+<td><code>fileSystem</code> (requires); <code>ToolJobController</code></td>
+<td>identisch</td>
+<td>P2 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>machine_identification_code</code></td>
+<td><code>MachineIdentificationCode</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Painter</td>
+<td>Punktraster (Maschinen-ID) als Eingabe-Painter mit Parity-Prüfung.</td>
+<td><code>FormBody</code>; <code>GcwPixelGrid</code> (14 × 8) im Eingabe-Slot, Prüfung der Parität im Modell; Ausgabe als aufklappbare <code>GcwTable</code></td>
+<td>–; <code>ToolJobController</code></td>
+<td>identisch</td>
+<td>P2 · web: run</td>
+<td>A</td>
+</tr>
+<tr>
+<td><code>tupper_formula</code></td>
+<td><code>TupperFormula</code></td>
+<td>FULLSCREEN</td>
+<td>FormBody+Painter</td>
+<td>Pixelraster als Eingabe und Ausgabe (Touch-Canvas), Bild-Export.</td>
+<td><code>FormBody</code>; Modus <code>GcwChoice</code>, Formel Original/eigen mit <code>GcwNumberInput</code> (Breite 1–640, Höhe 1–480, Farben 2–24); Zeichnen auf <code>GcwPixelGrid</code> (640 × 480, Offscreen-Bitmap und Positionsrechnung, Spike <a class="spec dec" href="spec-ai-offen.html#s16">S16</a>); <code>k</code> als <code>text</code>-Feld (BigInt); Ausgabe <code>GcwResult</code>, <code>GcwImageView</code></td>
+<td>–; <code>ToolJobController</code></td>
+<td>identisch</td>
+<td>P2 · web: run</td>
+<td>A</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-datei-21">5. Datei (21)</h2>
+<p>Datei, Bild oder Ton als Eingabe oder Ausgabe.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Altklasse</th>
+<th>Klasse</th>
+<th>Body</th>
+<th>Grund</th>
+<th>Lösung im neuen Framework</th>
+<th>Fähigkeiten, Adapter</th>
+<th>Web</th>
+<th>Testrezept</th>
+<th>Beleg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>animated_image</code></td>
+<td><code>AnimatedImage</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Datei</td>
+<td>Zerlegt animierte Bilder (Datei-Eingabe, Galerie, Tabelle, Export).</td>
+<td><code>FormBody</code>; <code>GcwFileInput</code> (Bytes, Typfilter) im Eingabe-Slot; Ergebnis als Abschnitte in <code>GcwResult</code>; Modus <code>GcwChoice</code> (Zerlegen/Erstellen); Galerie <code>GcwFileList</code>, Dauer-Tabelle <code>GcwTable</code>; Export <code>GcwExportPanel</code></td>
+<td><code>fileSystem</code> (requires); <code>FileAdapter</code></td>
+<td>identisch</td>
+<td>F1 · web: partial</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>animated_image_morse_code</code></td>
+<td><code>AnimatedImageMorseCode</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Datei</td>
+<td>Liest Morse aus der Blinkfolge eines animierten Bildes (Datei-Eingabe, Async-Job).</td>
+<td><code>FormBody</code>; <code>GcwFileInput</code> (Bytes, Typfilter) im Eingabe-Slot; Ergebnis als Abschnitte in <code>GcwResult</code>; Analyse als <code>GcwTask</code> mit Fortschritt und Abbruch</td>
+<td><code>fileSystem</code> (requires); <code>FileAdapter</code>, <code>ToolJobController</code></td>
+<td>identisch</td>
+<td>F2 · web: partial</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>bundeswehr_talkingboard_auth</code></td>
+<td><code>BundeswehrTalkingBoardAuthentification</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Datei</td>
+<td>Lange Eingabe mit Tabellen (aufklappbar), Maskenfelder, Tabellen-Export.</td>
+<td><code>FormBody</code>; Tabellen in <code>GcwSettings</code>; Maskenfelder als <code>GcwTextInput</code> mit <code>inputFormatters</code> (Projektcode); Tabellenexport über <code>GcwExportPanel</code></td>
+<td><code>fileSystem</code> (requires); <code>FileAdapter</code></td>
+<td>identisch</td>
+<td>F1 · web: partial</td>
+<td>A</td>
+</tr>
+<tr>
+<td><code>bundeswehr_talkingboard_code</code></td>
+<td><code>BundeswehrTalkingBoardObfuscation</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Datei</td>
+<td>Wie <code>auth</code>: Tabellen, Export, Dialoge.</td>
+<td><code>FormBody</code>; wie <code>bundeswehr_talkingboard_auth</code>; gemeinsame Tabellenbausteine in <code>lib/tools/cryptography/_common/</code></td>
+<td><code>fileSystem</code> (requires); <code>FileAdapter</code></td>
+<td>identisch</td>
+<td>F1 · web: partial</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>exif</code></td>
+<td><code>ExifReader</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Datei</td>
+<td>Datei-Eingabe, Ausgabe als Sektionenliste (Vorschau, Tabellen, Karte, Koordinaten).</td>
+<td><code>FormBody</code>; <code>GcwFileInput</code> (Bytes, Typfilter) im Eingabe-Slot; Ergebnis als Abschnitte in <code>GcwResult</code>; Abschnitte Vorschau (<code>GcwImageView</code>), Tabellen (<code>GcwTable</code>), Koordinaten (<code>GcwCoordinateOutput</code>) mit Übergabe an <code>coords_openmap</code> (<code>ToolHost.extra</code>)</td>
+<td><code>fileSystem</code> (requires); <code>FileAdapter</code></td>
+<td>identisch</td>
+<td>F1 · web: partial</td>
+<td>A</td>
+</tr>
+<tr>
+<td><code>hexstring2file</code></td>
+<td><code>HexString2File</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Datei</td>
+<td>Hex-Text zu Datei: Ausgabe je nach erkanntem Typ (Bild, Text, Ton, Archiv).</td>
+<td><code>FormBody</code>; Ausgabe je erkanntem Typ <code>GcwImageView</code>, <code>GcwAudioPlayer</code> oder <code>GcwText</code>; Speichern über <code>GcwExportPanel</code></td>
+<td><code>fileSystem</code> (optional), <code>audioOutput</code> (optional); <code>FileAdapter</code></td>
+<td>identisch</td>
+<td>F1 · web: partial</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>hexviewer</code></td>
+<td><code>HexViewer</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Datei</td>
+<td>Datei-Eingabe, seitenweise Hex-Ansicht mit Seiten-Spinner.</td>
+<td><code>FormBody</code>; <code>GcwFileInput</code> (Bytes, Typfilter) im Eingabe-Slot; Ergebnis als Abschnitte in <code>GcwResult</code>; Monospace-<code>GcwTable</code> mit <code>IntrinsicColumnWidth</code>, Zeilen pro Seite über <code>GcwNumberInput</code> und <code>GcwPager</code>; Kopieren</td>
+<td><code>fileSystem</code> (requires); <code>FileAdapter</code></td>
+<td>identisch</td>
+<td>F1 · web: partial</td>
+<td>A</td>
+</tr>
+<tr>
+<td><code>hiddendata</code></td>
+<td><code>HiddenData</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Datei</td>
+<td>Modus-Schalter blendet zwei fast unabhängige Unter-UIs ein (Verbergen/Finden), zwei Dateieingaben.</td>
+<td><code>FormBody</code>; Modus <code>GcwChoice</code> (Verbergen/Finden), alle Felder im Modell und per Bedingung ausgeblendet; zwei <code>GcwFileInput</code>; Verbergen mit Aktionsknopf <code>GcwButton</code></td>
+<td><code>fileSystem</code> (requires); <code>FileAdapter</code></td>
+<td>identisch</td>
+<td>F1 · web: partial</td>
+<td>A</td>
+</tr>
+<tr>
+<td><code>image_colorcorrections</code></td>
+<td><code>ImageColorCorrections</code></td>
+<td>FULLSCREEN</td>
+<td>CustomBody</td>
+<td>Vorschau muss oben fixiert bleiben, Optionen scrollen darunter; Ausgabe ändert sich live durch Optionen.</td>
+<td><code>CustomBody</code> mit zwei Bereichen: auf <code>compact</code> Vorschau oben angeheftet (höchstens 40 % der Höhe) und scrollende Regler, ab <code>medium</code> Vorschau links und Regler rechts; 2 <code>GcwSwitch</code>, 10 <code>GcwNumberInput</code>/Regler, <code>GcwFileInput</code>; Vorschau entprellt im Modell; Vollbild als Unterroute <code>full</code> mit <code>GcwTask</code> und <code>GcwImageView</code></td>
+<td><code>fileSystem</code> (requires); <code>FileAdapter</code>, <code>ToolJobController</code></td>
+<td>identisch; Vollbild-Korrektur als kooperativer Job (Spike <a class="spec dec" href="spec-ai-offen.html#s15">S15</a>)</td>
+<td>X10 · web: partial</td>
+<td>A</td>
+</tr>
+<tr>
+<td><code>image_fliprotate</code></td>
+<td><code>ImageFlipRotate</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Datei</td>
+<td>Bild laden, drehen/spiegeln, Export.</td>
+<td><code>FormBody</code>; <code>GcwFileInput</code> (Bytes, Typfilter) im Eingabe-Slot; Ergebnis als Abschnitte in <code>GcwResult</code>; Ausgabe <code>GcwImageView</code> mit Export</td>
+<td><code>fileSystem</code> (requires); <code>FileAdapter</code></td>
+<td>identisch</td>
+<td>F1 · web: partial</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>image_stretchshrink</code></td>
+<td><code>ImageStretchShrink</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Datei</td>
+<td>Bild laden, dehnen/stauchen, Export.</td>
+<td><code>FormBody</code>; <code>GcwFileInput</code> (Bytes, Typfilter) im Eingabe-Slot; Ergebnis als Abschnitte in <code>GcwResult</code>; Ausgabe <code>GcwImageView</code> mit Export</td>
+<td><code>fileSystem</code> (requires); <code>FileAdapter</code></td>
+<td>identisch</td>
+<td>F1 · web: partial</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>jab_code</code></td>
+<td><code>JabCode</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Datei</td>
+<td>Bild/Code lesen und erzeugen (Datei, Export).</td>
+<td><code>FormBody</code>; Modus <code>GcwChoice</code> (Lesen/Erzeugen); <code>GcwFileInput</code> bzw. <code>GcwTextInput</code>; Ausgabe <code>GcwResult</code> bzw. <code>GcwImageView</code> mit Export</td>
+<td><code>fileSystem</code> (requires); <code>FileAdapter</code></td>
+<td>identisch</td>
+<td>F1 · web: partial</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>magic_eye</code></td>
+<td><code>MagicEyeSolver</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Datei</td>
+<td>Autostereogramm per Bild-Datei lösen (Async-Job).</td>
+<td><code>FormBody</code>; <code>GcwFileInput</code> (Bytes, Typfilter) im Eingabe-Slot; Ergebnis als Abschnitte in <code>GcwResult</code>; Analyse als <code>GcwTask</code> (Fortschritt, Abbruch); Ausgabe Tiefenbild <code>GcwImageView</code> mit Export</td>
+<td><code>fileSystem</code> (requires); <code>FileAdapter</code>, <code>ToolJobController</code></td>
+<td>identisch</td>
+<td>F2 · web: partial</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>midi_coding</code></td>
+<td><code>MIDICoding</code></td>
+<td>SPECIAL</td>
+<td>FormBody</td>
+<td>Erzeugt MIDI-Datei und Notengrafik, Wiedergabe.</td>
+<td><code>FormBody</code>; Eingabe Text oder Noten; Ausgabe Notengrafik (<code>GcwPainterView</code>), <code>GcwAudioPlayer</code> und Speichern über <code>GcwExportPanel</code></td>
+<td><code>audioOutput</code> (optional), <code>fileSystem</code> (optional), <code>midi</code> (optional); <code>AudioAdapter</code>, <code>FileAdapter</code></td>
+<td>reduziert: Wiedergabe erst nach einer Nutzeraktion; ohne <code>midi</code> ist die Wiedergabe deaktiviert mit Grund, Erzeugen und Speichern bleiben</td>
+<td>A1 · web: partial</td>
+<td>A</td>
+</tr>
+<tr>
+<td><code>piet</code></td>
+<td><code>Piet</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Datei</td>
+<td>Bild-Programmiersprache: Bild laden, interpretieren.</td>
+<td><code>FormBody</code>; <code>GcwFileInput</code> (Bytes, Typfilter) im Eingabe-Slot; Ergebnis als Abschnitte in <code>GcwResult</code>; Eingabe zur Laufzeit über <code>showGcwSheet</code></td>
+<td><code>fileSystem</code> (requires); <code>FileAdapter</code></td>
+<td>identisch</td>
+<td>F1 · web: partial</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>qr_code</code></td>
+<td><code>QrCode</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Datei</td>
+<td>Lesen aus Bilddatei und Erzeugen (Bild-Ausgabe, Export).</td>
+<td><code>FormBody</code>; Modus <code>GcwChoice</code> (Lesen/Erzeugen); Lesen: <code>GcwFileInput</code> mit Vorschau; Erzeugen: <code>GcwTextInput</code>, Fehlerkorrektur <code>GcwChoice</code>, Ausgabe <code>GcwImageView</code> mit Export; kein Kamerascan (<a class="spec req" href="spec-03-framework.html#fw-181">FW-181</a>)</td>
+<td><code>fileSystem</code> (requires); <code>FileAdapter</code></td>
+<td>reduziert: <code>r_scan</code> hat keinen Web-Zweig; Lesen aus Bilddateien über einen Dart-Dekoder (Spike <a class="spec dec" href="spec-ai-offen.html#s5">S5</a>)</td>
+<td>F1 · web: partial</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>stegano</code></td>
+<td><code>Stegano</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Datei</td>
+<td>Daten in Bildern verstecken/lesen, Verschlüsselung.</td>
+<td><code>FormBody</code>; Modus <code>GcwChoice</code> (Verbergen/Finden); <code>GcwFileInput</code>, optional Schlüsselfeld (<code>sensitive</code>); Ausgabe <code>GcwImageView</code> oder <code>GcwResult</code> mit Export</td>
+<td><code>fileSystem</code> (requires); <code>FileAdapter</code></td>
+<td>identisch</td>
+<td>F1 · web: partial</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>symbol_replacer</code></td>
+<td><code>SymbolReplacer</code></td>
+<td>FULLSCREEN</td>
+<td>CustomBody</td>
+<td>Bild-basierter Ersetzer mit Auswahl, eigener Scroll-/Expanded-Struktur, Suche über Symboltabellen (Async-Job).</td>
+<td><code>CustomBody</code>; Seiten <code>/tool/symbol_replacer</code>, <code>manual</code>, <code>set</code>; <code>GcwFileInput</code>, Tabellenwahl <code>GcwChoice</code> mit Logo, Auto-Suche im <code>showGcwSheet</code> mit zwei <code>GcwTask</code> (Substitutions-Brecher, Tabellensuche, höchstens 5 Tabellen parallel); Raster <code>SymbolGrid</code>; Einstieg aus Symboltabellen mit Feld <code>table</code></td>
+<td><code>fileSystem</code> (requires); <code>FileAdapter</code>, <code>ToolJobController</code></td>
+<td>reduziert: Bildanalyse und Tabellensuche als kooperativer Job (Spike <a class="spec dec" href="spec-ai-offen.html#s15">S15</a>), langsam bei großen Bildern</td>
+<td>X9 · web: partial</td>
+<td>A</td>
+</tr>
+<tr>
+<td><code>visual_cryptography</code></td>
+<td><code>VisualCryptography</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Datei</td>
+<td>Zwei Bilder überlagern/zerlegen (Async).</td>
+<td><code>FormBody</code>; zwei <code>GcwFileInput</code>; Überlagern als <code>GcwTask</code>; Ausgabe <code>GcwImageView</code> mit Export</td>
+<td><code>fileSystem</code> (requires); <code>FileAdapter</code>, <code>ToolJobController</code></td>
+<td>identisch</td>
+<td>F2 · web: partial</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>wasd</code></td>
+<td><code>WASD</code></td>
+<td>FULLSCREEN</td>
+<td>FormBody+Datei</td>
+<td>Eingabe hängt vom Modus ab (Kodieren/Dekodieren, Tastensatz, 4/8 Richtungen, bis zu 8 eigene Tasten), Bildausgabe mit Export. Kein Painter, kein Touch-Canvas (Quelle gelesen).</td>
+<td><code>FormBody</code>; Modus, Tastensatz und Richtungen als <code>GcwChoice</code>; eigene Tasten als <code>Wrap</code> aus acht <code>GcwTextInput</code> (1 Zeichen); im Dekodiermodus <code>GcwKeyPad</code>; Ausgabe <code>GcwImageView</code> mit Export und <code>GcwResult</code></td>
+<td><code>fileSystem</code> (optional); <code>FileAdapter</code></td>
+<td>identisch</td>
+<td>X11 · web: partial</td>
+<td>A</td>
+</tr>
+<tr>
+<td><code>waveform</code></td>
+<td><code>WaveForm</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Datei</td>
+<td>Audio laden, Wellenform darstellen/erzeugen.</td>
+<td><code>FormBody</code>; <code>GcwFileInput</code> (Bytes, Typfilter) im Eingabe-Slot; Ergebnis als Abschnitte in <code>GcwResult</code>; Wellenform als <code>GcwPainterView</code>, Wiedergabe <code>GcwAudioPlayer</code></td>
+<td><code>fileSystem</code> (requires), <code>audioOutput</code> (optional); <code>AudioAdapter</code>, <code>FileAdapter</code></td>
+<td>reduziert: Dekodierung über Web-Audio, Formate eingeschränkt; Wiedergabe erst nach einer Nutzeraktion</td>
+<td>A1 · web: partial</td>
+<td>B</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-karte-1">6. Karte (1)</h2>
+<p>Vollflächige Karte.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Altklasse</th>
+<th>Klasse</th>
+<th>Body</th>
+<th>Grund</th>
+<th>Lösung im neuen Framework</th>
+<th>Fähigkeiten, Adapter</th>
+<th>Web</th>
+<th>Testrezept</th>
+<th>Beleg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>coords_openmap</code></td>
+<td><code>MapView</code></td>
+<td>FULLSCREEN</td>
+<td>CustomBody</td>
+<td>Vollflächige Karte, eigenes Layout, kein Eingabe/Ausgabe-Schema; Persistenz eigener Punkte/Linien.</td>
+<td><code>CustomBody</code>; <code>GcwMapView</code> im <code>Stack</code> mit schwebenden Knöpfen und Menü <code>GcwMenuButton</code>; Punkt- und Linien-Editor als <code>showGcwSheet</code> (compact) bzw. Seitenpanel (ab medium) mit <code>GcwCoordinateInput</code>, <code>GcwColorInput</code>; Übergabe <code>MapRequest</code> über <code>ToolHost.extra</code>; Link-Feld <code>content</code> (gzip + Base64URL, nur lesend)</td>
+<td><code>geolocation</code> (optional), <code>fileSystem</code> (optional), <code>share</code> (optional); <code>MapAdapter</code>, <code>LocationAdapter</code>, <code>FileAdapter</code>, <code>ShareAdapter</code></td>
+<td>identisch; eigene Position nur mit Browser-Berechtigung (<code>geolocation</code>, optional); "Link zur Ansicht" öffnet statt zu kopieren</td>
+<td>M1 · web: partial</td>
+<td>A</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="7-spiele-solver-5">7. Spiele-Solver (5)</h2>
+<p>Spielfeld ist Eingabe und Ausgabe.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Altklasse</th>
+<th>Klasse</th>
+<th>Body</th>
+<th>Grund</th>
+<th>Lösung im neuen Framework</th>
+<th>Fähigkeiten, Adapter</th>
+<th>Web</th>
+<th>Testrezept</th>
+<th>Beleg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sudokusolver</code></td>
+<td><code>SudokuSolver</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Painter</td>
+<td>Spielfeld ist zugleich Eingabe und Ausgabe, Seiten-Spinner für Lösungen.</td>
+<td><code>FormBody</code>; <code>GcwBoardEditor</code> (9 × 9, Ziffernblock im <code>showGcwSheet</code>, Pfeiltasten und Ziffern im Web); Lösen als <code>ToolJobController</code>; mehrere Lösungen über <code>GcwPager</code>; "Alles löschen" mit <code>showGcwConfirm</code></td>
+<td>–; <code>ToolJobController</code></td>
+<td>identisch</td>
+<td>P2 · Golden · web: run</td>
+<td>A</td>
+</tr>
+<tr>
+<td><code>wordokusolver</code></td>
+<td><code>WordokuSolver</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Painter</td>
+<td>Wordoku-Spielfeld als Eingabe und Ausgabe.</td>
+<td><code>FormBody</code>; <code>GcwBoardEditor</code> wie <code>sudokusolver</code>; Buchstabenmenge (höchstens 9) als <code>GcwTextInput</code> im Eingabe-Slot</td>
+<td>–; <code>ToolJobController</code></td>
+<td>identisch</td>
+<td>P2 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>tridokusolver</code></td>
+<td><code>TridokuSolver</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Painter</td>
+<td>Tridoku-Spielfeld als Eingabe und Ausgabe.</td>
+<td><code>FormBody</code>; <code>GcwBoardEditor</code> mit Dreiecks-Layout (eigener <code>CustomPainter</code>); Lösen als <code>ToolJobController</code></td>
+<td>–; <code>ToolJobController</code></td>
+<td>identisch</td>
+<td>P2 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>numberpyramidsolver</code></td>
+<td><code>NumberPyramidSolver</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Painter</td>
+<td>Zahlenpyramide als Eingabe-Painter.</td>
+<td><code>FormBody</code>; <code>GcwBoardEditor</code> mit Ziffernblock im <code>showGcwSheet</code> statt überlagertem Textfeld; Zeilenzahl <code>GcwNumberInput</code>; kein Dateiglobal</td>
+<td>–; <code>ToolJobController</code></td>
+<td>identisch</td>
+<td>P2 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>nonogramsolver</code></td>
+<td><code>NonogramSolver</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Painter+Datei</td>
+<td>Nonogramm-Raster als Eingabe und Lösungsanzeige.</td>
+<td><code>FormBody</code>; <code>GcwBoardEditor</code>; Assistentenschritt als <code>choice</code>-Feld <code>step</code>, Hinweise je Zeile und Spalte über <code>GcwListEditor</code>; Import <code>GcwFileInput</code>, Export PNG und JSON über <code>GcwExportPanel</code>; Logik unverändert in <code>logic/</code></td>
+<td><code>fileSystem</code> (requires); <code>ToolJobController</code></td>
+<td>identisch</td>
+<td>P2 · web: run</td>
+<td>B</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-jobs-und-interpreter-3">8. Jobs und Interpreter (3)</h2>
+<p>Lange Läufe mit Fortschritt, Abbruch und Wiederaufnahme.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Altklasse</th>
+<th>Klasse</th>
+<th>Body</th>
+<th>Grund</th>
+<th>Lösung im neuen Framework</th>
+<th>Fähigkeiten, Adapter</th>
+<th>Web</th>
+<th>Testrezept</th>
+<th>Beleg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>verbal_arithmetic</code></td>
+<td><code>VerbalArithmetic</code></td>
+<td>SPECIAL</td>
+<td>FormBody</td>
+<td>Async-Löser für Buchstabenrechnungen mit Fortschritt.</td>
+<td><code>FormBody</code>; Eingabe <code>GcwTextInput</code> (Gleichung); Lösung als <code>ToolJobController</code> mit Fortschritt und Abbruch im Ausgabe-Kopf (<code>GcwJobArea</code>); Ausgabe Lösungsliste in <code>GcwResult</code></td>
+<td>–; <code>ToolJobController</code></td>
+<td>identisch</td>
+<td>J1 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>gcwizard_script</code></td>
+<td><code>GCWizardScript</code></td>
+<td>SPECIAL</td>
+<td>CustomBody</td>
+<td>Code-Editor (BASIC) mit resumierbarem Interpreter (INPUT/PRINT/OPENFILE/SAVEFILE unterbrechen den Lauf), Grafik-/Karten-/Tonausgabe, PopScope-Rückfrage.</td>
+<td><code>CustomBody</code>; <code>GcwCodeEditor(language: basic, lineNumbers)</code>; Leiste aus <code>GcwIconButton</code> (Ausführen, Laden, Speichern, Leeren, Hilfe, Koordinate); Lauf als <code>GcwTask</code>/<code>ToolJobController</code> mit Wiederaufnahme bei <code>INPUT</code>, <code>PRINT</code>, <code>OPENFILE</code>, <code>SAVEFILE</code>; Ausgabeabschnitte <code>GcwImageView</code>, <code>GcwText</code>, Wegpunkte, Fehler; Hilfe als Unterroute <code>help</code>; <code>PopScope</code> nur bei ungespeichertem Code</td>
+<td><code>fileSystem</code> (requires), <code>audioOutput</code> (optional); <code>ToolJobController</code>, <code>AudioAdapter</code>, <code>FileAdapter</code></td>
+<td>reduziert: Interpreter kooperativ mit Pause alle 100 ms (Spike <a class="spec dec" href="spec-ai-offen.html#s15">S15</a>); <code>SLEEP</code> blockiert nicht; Beeper erst nach einer Nutzeraktion</td>
+<td>X2 · web: skip-partial</td>
+<td>A</td>
+</tr>
+<tr>
+<td><code>wherigo</code></td>
+<td><code>WherigoAnalyze</code></td>
+<td>SPECIAL</td>
+<td>CustomBody</td>
+<td>GWC-Cartridge-Analyse: 8 Ansichten (Benutzer) bzw. 17 (Experte), Isolate-Analyse, PopScope-Rückfrage, Karte, Medien-Export. 1449 Zeilen in einem Widget mit globalem Zustand.</td>
+<td><code>CustomBody</code>; <code>GcwFileInput(gwc)</code> → <code>GcwTask</code> → Ansichtswahl <code>GcwChoice</code> (8 Benutzer-, 17 Expertenansichten) und Experten-Schalter; je Ansicht Abschnitte mit <code>GcwPager</code>; <code>GcwCodeEditor(language: lua, readOnly)</code>; Karte und Hexviewer über <code>ToolHost.extra</code> (<code>coords_openmap</code>, <code>hexviewer</code>); Export über <code>GcwExportPanel</code>; <code>PopScope</code> nur mit geladener Datei</td>
+<td><code>fileSystem</code> (requires), <code>audioOutput</code> (optional); <code>ToolJobController</code>, <code>FileAdapter</code>, <code>AudioAdapter</code>, <code>MapAdapter</code></td>
+<td>reduziert: GWC-Parser und Dekompilierer als kooperativer Job (Spike <a class="spec dec" href="spec-ai-offen.html#s15">S15</a>); große Cartridges zeigen einen Hinweis</td>
+<td>X3 · web: skip-partial</td>
+<td>A</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-unterseiten-4">9. Unterseiten (4)</h2>
+<p>Eigene Seiten unter dem Tool oder mehrere Ebenen (Klasse SPECIAL).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Altklasse</th>
+<th>Klasse</th>
+<th>Body</th>
+<th>Grund</th>
+<th>Lösung im neuen Framework</th>
+<th>Fähigkeiten, Adapter</th>
+<th>Web</th>
+<th>Testrezept</th>
+<th>Beleg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>elementsofgeocaching</code></td>
+<td><code>ElementsOfGeocaching</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Routen</td>
+<td>Kachel-Raster mit Detailseiten (Navigator.push).</td>
+<td><code>FormBody</code>; Kachelraster <code>GcwElementGrid</code>; Detailseite als Unterroute <code>element/:key</code>; Schrift über <code>FittedBox</code> und <code>maxLines</code></td>
+<td>–</td>
+<td>identisch</td>
+<td>R1 · web: run</td>
+<td>A</td>
+</tr>
+<tr>
+<td><code>periodictable</code></td>
+<td><code>PeriodicTable</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Routen</td>
+<td>Periodensystem-Raster mit Detailseiten.</td>
+<td><code>FormBody</code>; Periodensystem <code>GcwElementGrid</code> (waagerecht scrollbar, <code>InteractiveViewer</code>); Detailseite als Unterroute <code>element/:number</code></td>
+<td>–</td>
+<td>identisch</td>
+<td>R1 · web: run</td>
+<td>A</td>
+</tr>
+<tr>
+<td><code>multidecoder</code></td>
+<td><code>MultiDecoder</code></td>
+<td>SPECIAL</td>
+<td>FormBody+Routen</td>
+<td>Führt konfigurierbar viele andere Tools aus (47 Adapter), Konfiguration als eigene Unterseite mit Persistenz, Web-API; Ergebnisse asynchron je Tool.</td>
+<td><code>FormBody</code>; Hauptseite mit Text, Schlüssel und je Adapter einer <code>GcwResult</code>-Karte; Konfiguration als Unterroute <code>config</code> mit <code>GcwReorderableList</code>, <code>GcwChoice</code> über die 47 Adapter und Optionsfeldern aus den <code>ToolField</code>s des Adapters (§10 in <a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>); Adapter als <code>GcwTask</code></td>
+<td>–; <code>ToolJobController</code></td>
+<td>identisch; Link-Feld <code>input</code></td>
+<td>M2 · web: run</td>
+<td>A</td>
+</tr>
+<tr>
+<td><code>formulasolver</code></td>
+<td><code>FormulaSolverFormulaGroups</code></td>
+<td>SPECIAL</td>
+<td>CustomBody</td>
+<td>Mehrseitiges Tool (Gruppen, Formeln, Werte), eigene Persistenz, Web-API mit JSON-Parameter.</td>
+<td><code>CustomBody</code>; drei Ebenen als Routen <code>/tool/formulasolver</code>, <code>g/:groupId</code>, <code>g/:groupId/values</code>; <code>GcwListEditor</code>, <code>FormulaText</code>, <code>GcwMenuButton</code>, Suchen/Ersetzen im <code>showGcwSheet</code>, Export über <code>GcwExportPanel</code>; Link-Feld <code>input</code> (JSON der Gruppe); Übergabe an <code>coords_openmap</code> und <code>coords_variablecoordinate</code> über <code>ToolLink</code>/<code>ToolHost.extra</code></td>
+<td><code>fileSystem</code> (optional), <code>share</code> (optional); <code>FileAdapter</code>, <code>ShareAdapter</code>, <code>UrlAdapter</code></td>
+<td>identisch; Link-Feld <code>input</code></td>
+<td>X1 · web: run</td>
+<td>A</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-app-seiten-9">10. App-Seiten (9)</h2>
+<p>Seiten der App-Menüs (<code>placement: appMenu</code> bzw. <code>linkOnly</code>, <code>kind: custom</code>, <code>CustomBody(reason: 'app page')</code>).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Altklasse</th>
+<th>Klasse</th>
+<th>Body</th>
+<th>Grund</th>
+<th>Lösung im neuen Framework</th>
+<th>Fähigkeiten, Adapter</th>
+<th>Web</th>
+<th>Testrezept</th>
+<th>Beleg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>settings_general</code></td>
+<td><code>GeneralSettings</code></td>
+<td>UNKNOWN</td>
+<td>AppPage</td>
+<td>App-Einstellungen allgemein (Sprache, Theme, Schrift).</td>
+<td><code>CustomBody(reason: 'app page')</code>; Zeilen und Abschnitte nach <a class="spec" href="spec-05-app-rahmen.html"><code>05-app-rahmen.md</code></a> <a class="spec req" href="spec-05-app-rahmen.html#app-167">APP-167</a>, <a class="spec req" href="spec-05-app-rahmen.html#app-168">APP-168</a> mit <code>GcwSettings</code>, <code>GcwChoice</code>, <code>GcwSwitch</code>, <code>showGcwConfirm</code></td>
+<td>–; <code>FileAdapter</code>, <code>UrlAdapter</code></td>
+<td>identisch</td>
+<td>X5 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>settings_coordinates</code></td>
+<td><code>CoordinatesSettings</code></td>
+<td>UNKNOWN</td>
+<td>AppPage</td>
+<td>App-Einstellungen Koordinaten (Teil der Einstellungen-Seite).</td>
+<td><code>CustomBody(reason: 'app page')</code>; Abschnitt der Koordinaten-Voreinstellungen mit <code>GcwChoice</code>, <code>GcwUnitInput</code> (<a class="spec req" href="spec-05-app-rahmen.html#app-169">APP-169</a>)</td>
+<td>–; <code>FileAdapter</code>, <code>UrlAdapter</code></td>
+<td>identisch</td>
+<td>X5 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>settings_tools</code></td>
+<td><code>ToolSettings</code></td>
+<td>UNKNOWN</td>
+<td>AppPage</td>
+<td>App-Einstellungen Tools (Symboltabellen-Spalten, Vorschau u. a.).</td>
+<td><code>CustomBody(reason: 'app page')</code>; Werkzeug-Voreinstellungen (<a class="spec req" href="spec-05-app-rahmen.html#app-169">APP-169</a>)</td>
+<td>–; <code>FileAdapter</code>, <code>UrlAdapter</code></td>
+<td>identisch</td>
+<td>X5 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>settings_saverestore</code></td>
+<td><code>SaveRestoreSettings</code></td>
+<td>SPECIAL</td>
+<td>AppPage</td>
+<td>Einstellungen sichern/wiederherstellen (Datei).</td>
+<td><code>CustomBody(reason: 'app page')</code>; Sichern über <code>GcwExportPanel</code> (JSON), Laden über <code>GcwFileInput</code> mit <code>showGcwConfirm</code> (<a class="spec req" href="spec-05-app-rahmen.html#app-170">APP-170</a>)</td>
+<td><code>fileSystem</code> (optional); <code>FileAdapter</code>, <code>UrlAdapter</code></td>
+<td>identisch; Download und Upload statt Pfad</td>
+<td>X5 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>mainmenu_changelog</code></td>
+<td><code>Changelog</code></td>
+<td>UNKNOWN</td>
+<td>AppPage</td>
+<td>Versionsverlauf (Menüpunkt, Liste aufklappbarer Einträge).</td>
+<td><code>CustomBody(reason: 'app page')</code>; Liste von <code>GcwSettings</code> je Version, Texte in der App-Sprache (<a class="spec req" href="spec-05-app-rahmen.html#app-172">APP-172</a>)</td>
+<td>–; <code>FileAdapter</code>, <code>UrlAdapter</code></td>
+<td>identisch</td>
+<td>X5 · web: run</td>
+<td>A</td>
+</tr>
+<tr>
+<td><code>mainmenu_about</code></td>
+<td><code>About</code></td>
+<td>SPECIAL</td>
+<td>AppPage</td>
+<td>Info-Seite der App (Menüpunkt).</td>
+<td><code>CustomBody(reason: 'app page')</code>; Logo, <code>AppInfo</code>, Links über <code>UrlAdapter</code> (<a class="spec req" href="spec-05-app-rahmen.html#app-171">APP-171</a>)</td>
+<td>–; <code>FileAdapter</code>, <code>UrlAdapter</code></td>
+<td>identisch</td>
+<td>X5 · web: run</td>
+<td>A</td>
+</tr>
+<tr>
+<td><code>mainmenu_callforcontribution</code></td>
+<td><code>CallForContribution</code></td>
+<td>SPECIAL</td>
+<td>AppPage</td>
+<td>Aufruf zur Mitarbeit (Menüpunkt).</td>
+<td><code>CustomBody(reason: 'app page')</code>; statische Seite mit ARB-Textbausteinen und Links (<a class="spec req" href="spec-05-app-rahmen.html#app-173">APP-173</a>)</td>
+<td>–; <code>FileAdapter</code>, <code>UrlAdapter</code></td>
+<td>identisch</td>
+<td>X5 · web: run</td>
+<td>A</td>
+</tr>
+<tr>
+<td><code>licenses</code></td>
+<td><code>Licenses</code></td>
+<td>SPECIAL</td>
+<td>AppPage</td>
+<td>Lizenzliste der App und Pakete (Menüpunkt, keine Tool-Seite).</td>
+<td><code>CustomBody(reason: 'app page')</code>; <code>GcwLicenseList</code> über <code>LicenseRegistry</code> (<a class="spec req" href="spec-05-app-rahmen.html#app-174">APP-174</a>)</td>
+<td>–; <code>FileAdapter</code>, <code>UrlAdapter</code></td>
+<td>identisch</td>
+<td>X5 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>clipboard_editor</code></td>
+<td><code>GCWClipboardEditor</code></td>
+<td>ROUTE</td>
+<td>AppPage</td>
+<td>Eigene Seite ohne Standardschema und ohne Registry-Eintrag der Altapp (<a class="spec dec" href="spec-ai-entscheidungen.html#d13">D13</a>).</td>
+<td><code>CustomBody(reason: 'app page')</code> mit lokalem <code>ToolModel</code> ohne Felder; Einträge aus <code>ClipboardService</code> mit <code>GcwListItem</code>, Bearbeiten im mehrzeiligen <code>GcwTextInput</code>, <code>showGcwConfirm(destructive: true)</code> für "Alle löschen" (<a class="spec req" href="spec-05-app-rahmen.html#app-175">APP-175</a>, <a class="spec req" href="spec-04-ui-kit.html#ui-81">UI-81</a>)</td>
+<td>–; <code>ClipboardService</code></td>
+<td>identisch</td>
+<td>X5 · web: run</td>
+<td>B</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="11-sonstige-7">11. Sonstige (7)</h2>
+<p>Referenztabellen ohne Eingabe, Symboltabellen mit Hooks und Galerie, Klassifikations-Artefakt.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Altklasse</th>
+<th>Klasse</th>
+<th>Body</th>
+<th>Grund</th>
+<th>Lösung im neuen Framework</th>
+<th>Fähigkeiten, Adapter</th>
+<th>Web</th>
+<th>Testrezept</th>
+<th>Beleg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>autokey</code></td>
+<td><code>Autokey</code></td>
+<td>UNKNOWN</td>
+<td>FormBody</td>
+<td>Klassifikations-Artefakt: Wrapper <code>Vigenere(autoKey: true)</code>, kein eigenes UI.</td>
+<td><code>FormBody</code>; Familienmitglied von <code>vigenere_variants</code> (<code>Vigenere(autoKey: true)</code>), gleiches Modell mit festem Flag; Familie <code>vigenere_variants</code> (<a class="spec" href="spec-09b-familien-und-gruppen.html"><code>09b-familien-und-gruppen.md</code></a>)</td>
+<td>–</td>
+<td>identisch</td>
+<td>S1 · web: run</td>
+<td>A</td>
+</tr>
+<tr>
+<td><code>bingo_calls</code></td>
+<td><code>BingoCalls</code></td>
+<td>UNKNOWN</td>
+<td>FormBody+Referenz</td>
+<td>Nachschlagetabelle ohne Eingabe (nur Ausgabetabelle).</td>
+<td><code>FormBody</code> ohne Eingabe (<code>input == null</code>); <code>GcwTable</code> im Ausgabe-Slot</td>
+<td>–</td>
+<td>identisch</td>
+<td>X4 · web: run</td>
+<td>A</td>
+</tr>
+<tr>
+<td><code>countries_flags</code></td>
+<td><code>CountriesFlags</code></td>
+<td>UNKNOWN</td>
+<td>FormBody+Referenz</td>
+<td>Flaggenauswahl per Dropdown mit Bild (kein Output-Widget).</td>
+<td><code>FormBody</code>; Eingabe <code>GcwChoice</code> mit Flaggenbild je Eintrag (Asset), Ausgabe Flagge und Land</td>
+<td>–</td>
+<td>identisch</td>
+<td>X4 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>dna_aminoacids_table</code></td>
+<td><code>DNAAminoAcidsTable</code></td>
+<td>UNKNOWN</td>
+<td>FormBody+Referenz</td>
+<td>Nachschlagetabelle Aminosäuren.</td>
+<td><code>FormBody</code> ohne Eingabe; <code>GcwTable</code> mit 4 Spalten</td>
+<td>–</td>
+<td>identisch</td>
+<td>X4 · web: run</td>
+<td>A</td>
+</tr>
+<tr>
+<td><code>recycling</code></td>
+<td><code>Recycling</code></td>
+<td>UNKNOWN</td>
+<td>FormBody+Referenz</td>
+<td>Nachschlagetabelle Recycling-Codes.</td>
+<td><code>FormBody</code> ohne Eingabe; <code>GcwTable</code> mit Kopfzeile</td>
+<td>–</td>
+<td>identisch</td>
+<td>X4 · web: run</td>
+<td>A</td>
+</tr>
+<tr>
+<td><code>zamoniannumbers</code></td>
+<td><code>ZamonianNumbers</code></td>
+<td>FULLSCREEN</td>
+<td>SymbolTableView</td>
+<td>Unterklasse von <code>SymbolTable</code> (symbolKey <code>zamonian</code>) mit Umrechnungs-Hooks (decodeZamonian/encodeZamonian), <code>alwaysIgnoreUnknown: true</code>; 11 Zeilen Widget, kein eigenes UI.</td>
+<td><code>SymbolTableDefinition(symbolKey: zamonian, afterDecode, beforeEncode, alwaysIgnoreUnknown: true)</code> mit <code>SymbolTableView</code>; keine eigene View; Flag wirkt als <code>ignore_unknown = true</code></td>
+<td>–</td>
+<td>identisch</td>
+<td>X7 · web: run</td>
+<td>A</td>
+</tr>
+<tr>
+<td><code>symboltablesexamples</code></td>
+<td><code>SymbolTableExamplesSelect</code></td>
+<td>FULLSCREEN</td>
+<td>CustomBody</td>
+<td>Mehrfachauswahl aus 372 Symboltabellen mit Matrix; Vollflächen-Layout, eigener Weiter-Ablauf.</td>
+<td><code>CustomBody</code>; Galerie aller Logos mit Mehrfachauswahl (<code>GcwTileGrid</code>, <code>GcwChoiceCard</code>), "alle/keine", Warnung ab 50 Auswahlen über <code>showGcwConfirm</code>; Ergebnis als Unterroute <code>result</code> (höchstens 5 Tabellen parallel)</td>
+<td>–</td>
+<td>identisch</td>
+<td>X8 · web: run</td>
+<td>A</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="12-standard-mit-unterseiten-oder-ubergabe-13">12. STANDARD mit Unterseiten oder Übergabe (13)</h2>
+<p>Standardschema bleibt; Unterseiten (<code>subRoutes</code>) oder Übergabe an ein anderes Tool (<code>ToolLink</code>, <code>ToolHost.extra</code>).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Altklasse</th>
+<th>Klasse</th>
+<th>Body</th>
+<th>Grund</th>
+<th>Lösung im neuen Framework</th>
+<th>Fähigkeiten, Adapter</th>
+<th>Web</th>
+<th>Testrezept</th>
+<th>Beleg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>randomizer_lists</code></td>
+<td><code>RandomizerLists</code></td>
+<td>STANDARD</td>
+<td>FormBody+Routen</td>
+<td>Unterseiten für Listen, Elemente, Mischen und Gruppen.</td>
+<td>Wurzel <code>FormBody</code>; Unterrouten <code>lists</code>, <code>lists/:listId</code>, <code>lists/:listId/shuffle</code>, <code>lists/:listId/groups</code> mit demselben Modell (<code>ToolSubRoute</code>); Sammlung über <code>GcwListEditor</code></td>
+<td>–</td>
+<td>identisch; Sammlung im Browser-Speicher</td>
+<td>R1 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>uic_wagoncode</code></td>
+<td><code>UICWagonCode</code></td>
+<td>STANDARD</td>
+<td>FormBody+Routen</td>
+<td>Übergabe an vier Schwester-Tools.</td>
+<td><code>FormBody</code>; Detailabschnitte übergeben die Wagennummer per <code>ToolLink</code> an <code>uic_wagoncode_vkm</code>, <code>uic_wagoncode_countrycodes</code>, <code>uic_wagoncode_freight_classification</code>, <code>uic_wagoncode_passenger_lettercodes</code></td>
+<td>–</td>
+<td>identisch</td>
+<td>R1 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>mathematical_constants</code></td>
+<td><code>MathematicalConstants</code></td>
+<td>STANDARD</td>
+<td>FormBody+Routen</td>
+<td>Detailseite je Konstante.</td>
+<td><code>FormBody</code>; Liste im Ausgabe-Slot (<code>GcwListItem</code>), Unterroute <code>constant/:key</code></td>
+<td>–</td>
+<td>identisch</td>
+<td>R1 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>pantonecolorcodes</code></td>
+<td><code>PantoneColorCodes</code></td>
+<td>STANDARD</td>
+<td>FormBody+Routen</td>
+<td>Übergabe der Farbe an <code>colors</code>.</td>
+<td><code>FormBody</code>; Farbliste mit <code>GcwListItem</code>; Tippen übergibt die Farbe per <code>ToolLink</code> an <code>colors</code> (Feld <code>color</code>)</td>
+<td>–</td>
+<td>identisch</td>
+<td>R1 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>ralcolorcodes</code></td>
+<td><code>RALColorCodes</code></td>
+<td>STANDARD</td>
+<td>FormBody+Routen</td>
+<td>Übergabe der Farbe an <code>colors</code>.</td>
+<td><code>FormBody</code>; wie <code>pantonecolorcodes</code></td>
+<td>–</td>
+<td>identisch</td>
+<td>R1 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>xkcdcolorcodes</code></td>
+<td><code>XKCDColorCodes</code></td>
+<td>STANDARD</td>
+<td>FormBody+Routen</td>
+<td>Übergabe der Farbe an <code>colors</code>.</td>
+<td><code>FormBody</code>; wie <code>pantonecolorcodes</code></td>
+<td>–</td>
+<td>identisch</td>
+<td>R1 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>textanalysis_letterfrequencies</code></td>
+<td><code>TextAnalysisLetterFrequencies</code></td>
+<td>STANDARD</td>
+<td>FormBody+Routen</td>
+<td>Übergabe des Textes an <code>substitution</code>.</td>
+<td><code>FormBody</code>; Häufigkeitstabelle <code>GcwTable</code>; Knopf <code>GcwButton</code> übergibt den Text per <code>ToolLink</code> an <code>substitution</code> (Feld <code>input</code>)</td>
+<td>–</td>
+<td>identisch</td>
+<td>R1 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>substitutionbreaker</code></td>
+<td><code>SubstitutionBreaker</code></td>
+<td>STANDARD</td>
+<td>FormBody+Routen</td>
+<td>Übergabe von Text und Schlüssel an <code>substitution</code>.</td>
+<td><code>FormBody</code>; Job <code>GcwTask</code>; Ergebnis übergibt Text und Schlüssel per <code>ToolLink</code> an <code>substitution</code>; Link-Felder <code>input</code>, <code>lang</code></td>
+<td>–</td>
+<td>identisch; kooperativer Job (Spike <a class="spec dec" href="spec-ai-offen.html#s15">S15</a>)</td>
+<td>R1 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>coords_variablecoordinate</code></td>
+<td><code>VariableCoordinateFormulas</code></td>
+<td>STANDARD</td>
+<td>FormBody+Routen</td>
+<td>Unterseiten für Formelgruppen und Formeln; Übergabe an <code>coords_openmap</code>.</td>
+<td><code>FormBody</code>; Unterrouten <code>formulas</code>, <code>formulas/:formulaId</code> (Gruppen und Formeln); Übergabe des berechneten Punkts an <code>coords_openmap</code> über <code>ToolHost.extra</code></td>
+<td>–</td>
+<td>identisch</td>
+<td>R1 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>iau_constellation</code></td>
+<td><code>IAUAllConstellations</code></td>
+<td>STANDARD</td>
+<td>FormBody+Routen</td>
+<td>Detailansicht als eigenes Tool <code>iau_constellation_single</code>.</td>
+<td><code>FormBody</code>; Liste aller Sternbilder; Tippen öffnet <code>iau_constellation_single</code> (<code>placement: linkOnly</code>) per <code>ToolLink</code> mit <code>?constellation=&lt;code&gt;</code></td>
+<td>–</td>
+<td>identisch</td>
+<td>R1 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>periodictable_dataview</code></td>
+<td><code>PeriodicTableDataView</code></td>
+<td>STANDARD</td>
+<td>FormBody+Routen</td>
+<td>Detailseite je Element.</td>
+<td><code>FormBody</code>; Datenansicht der Elemente; Unterroute <code>element/:number</code></td>
+<td>–</td>
+<td>identisch</td>
+<td>R1 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>elementsofgeocaching_dataview</code></td>
+<td><code>ElementsOfGeocachingDataView</code></td>
+<td>STANDARD</td>
+<td>FormBody+Routen</td>
+<td>Detailseite je Element.</td>
+<td><code>FormBody</code>; Datenansicht der Geocaching-Elemente; Unterroute <code>element/:number</code></td>
+<td>–</td>
+<td>identisch</td>
+<td>R1 · web: run</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>randomizer_color</code></td>
+<td><code>RandomizerColor</code></td>
+<td>STANDARD</td>
+<td>FormBody+Routen</td>
+<td>Übergabe der Farbe an <code>colors</code>.</td>
+<td><code>FormBody</code>; die gezogene Farbe wird per <code>ToolLink</code> an <code>colors</code> übergeben</td>
+<td>–</td>
+<td>identisch</td>
+<td>R1 · web: run</td>
+<td>B</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="13-abnahme">13. Abnahme</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Prüfung</th>
+<th>Nachweis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jede der 94 Ausnahmen hat genau eine Zeile; keine fremde ID; <code>Altklasse</code> und <code>Klasse</code> stimmen mit <code>id_map.csv</code>; Beleg A oder B; Rezeptcode gültig</td>
+<td><code>python ui/doc/spec/tools/coverage_check.py</code>, Prüfung C3; T-TL-8 (<a class="spec" href="spec-10-tests.html"><code>10-tests.md</code></a>)</td>
+</tr>
+<tr>
+<td>Jede Zeile mit <code>Body</code> <code>CustomBody</code> hat einen nichtleeren <code>reason</code> (<a class="spec req" href="spec-03-framework.html#fw-54">FW-54</a>)</td>
+<td>T-FW-1 (<a class="spec" href="spec-10-tests.html"><code>10-tests.md</code></a>)</td>
+</tr>
+<tr>
+<td>Jede Ausnahme hat einen Test nach ihrem Rezept; die Rezeptzuordnung deckt alle 94 Tools</td>
+<td>T-TL-8, T-TL-9 (<a class="spec" href="spec-10-tests.html"><code>10-tests.md</code></a>), <code>tools/exception_test_recipes.py</code></td>
+</tr>
+<tr>
+<td>Jede Zeile mit Beleg B ist vor dem Umbau gegen die Quelle geprüft (<a class="spec dec" href="spec-ai-offen.html#w3">W3</a>)</td>
+<td>Reviewliste je Tool-PR</td>
+</tr>
+<tr>
+<td>Jede Unterroute und jede Übergabe der 13 STANDARD-Tools öffnet und füllt das Zielfeld</td>
+<td>Rezept R1 (<a class="spec" href="spec-10a-test-rezepte.html"><code>10a-test-rezepte.md</code></a>), T-TL-1 (<a class="spec" href="spec-10-tests.html"><code>10-tests.md</code></a>)</td>
+</tr>
+</tbody>
+</table></div>
+    <nav class="pager" aria-label="Seitenfolge"><a class="prev" href="spec-09-tools.html" rel="prev"><small>Zurück</small><span>Tools</span></a><a class="next" href="spec-09b-familien-und-gruppen.html" rel="next"><small>Weiter</small><span>09b · Familien und Auswahlgruppen</span></a></nav>
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="assets/handbuch.js"></script>
+</body>
+</html>

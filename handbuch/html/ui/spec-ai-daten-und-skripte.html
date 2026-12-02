@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ai/ Daten und Skripte · GC Wizard Handbuch</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="assets/handbuch.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="index.html">GC Wizard Handbuch</a>
+  <a class="proto" href="https://s-man42.de/gcwizard/ui/prototyp/gcw-paper-prototype.html" target="_blank" rel="noopener">Prototyp (führend) <span aria-hidden="true">↗</span></a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <p class="nav-switch"><a href="index.html">← Handbuch</a></p><p class="nav-title">Spezifikation (Anforderungen)</p><ul class="pages"><li><a href="spec-readme.html">GC Wizard – Spezifikation der Neuentwicklung</a></li><li><a href="spec-01-architektur.html">Architektur</a></li><li><a href="spec-02-theme-schrift-sprache.html">Theme, Schrift, Sprache</a></li><li><a href="spec-03-framework.html">Framework: der Vertrag für Tools</a></li><li><a href="spec-04-ui-kit.html">UI-Kit (lib/uikit/)</a></li><li><a href="spec-04a-ui-kit-abloese.html">04a · UI-Kit: Ablöse der Altklassen</a></li><li><a href="spec-05-app-rahmen.html">App-Rahmen</a></li><li><a href="spec-06-zustand.html">Zustand, Verlauf und Speicher</a></li><li><a href="spec-07-fehler.html">Fehlerbehandlung</a></li><li><a href="spec-08-web-und-plattform.html">Web und Plattform</a></li><li><a href="spec-09-tools.html">Tools</a></li><li><a href="spec-09a-ausnahmen.html">09a · Ausnahme-Tools</a></li><li><a href="spec-09b-familien-und-gruppen.html">09b · Familien und Auswahlgruppen</a></li><li><a href="spec-10-tests.html">Tests</a></li><li><a href="spec-10a-test-rezepte.html">10a · Testrezepte für Ausnahme-Tools</a></li><li><a href="spec-ai-entscheidungen.html">ai/ Entscheidungen (verbindlich)</a></li><li><a href="spec-ai-offen.html">ai/ Offene Punkte und Spike</a></li><li><a href="spec-ai-arbeitsregeln.html">ai/ Arbeitsregeln für AI-Agenten</a></li><li><a href="spec-ai-kapitelvorlage.html">ai/ Vorlage für Kapitel der Spezifikation</a></li><li class="current"><a href="spec-ai-daten-und-skripte.html" aria-current="page">ai/ Daten und Skripte</a><ul class="subtoc" aria-label="Auf dieser Seite"><li class="l2"><a href="#1-daten">1. Daten</a></li><li class="l2"><a href="#2-skripte">2. Skripte</a></li><li class="l2"><a href="#3-bekannte-grenzen-der-skripte">3. Bekannte Grenzen der Skripte</a></li></ul></li></ul>
+  </nav>
+  <main id="inhalt" class="content">
+    
+    <h1 id="daten-und-skripte">Daten und Skripte</h1>
+<p>Alle Skripte liegen in <code>ui/doc/spec/tools/</code>, lesen <code>lib/</code> nur und schreiben nur in <code>ui/doc/</code>.
+Python auf dem Entwicklungsrechner: <code>C:\Python314\python.exe</code>. In PowerShell schreibt die Umleitung <code>&gt;</code> UTF-16; Ausgaben per Skript oder über <code>cmd /c</code> erzeugen.</p>
+<h2 id="1-daten">1. Daten</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Datei</th>
+<th>Inhalt</th>
+<th>Stand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tools/id_map.csv</code></td>
+<td>jeder Eintrag alt → neu: Klasse, Art, Familie, Body, Kategorie, Elterngruppe, Platzierung, Aliase, Ausnahme</td>
+<td>1182 Registry + 2 <code>NEW</code> (Symboltabellen D22) + 1 <code>ROUTE</code> (<code>clipboard_editor</code>) = 1185 Zeilen</td>
+</tr>
+<tr>
+<td><code>tools/tool_inventory.csv</code></td>
+<td>Inventar der Altapp aus <code>lib/application/registry.dart</code></td>
+<td>1182 Einträge</td>
+</tr>
+<tr>
+<td><code>tools/family_members.csv</code></td>
+<td>Familienmitglieder</td>
+<td>25 Familien, 375 Mitglieder</td>
+</tr>
+<tr>
+<td><code>tools/group_members.csv</code></td>
+<td>Mitglieder der Auswahlgruppen</td>
+<td>118 Gruppen (ohne die 2 neuen Tabellen)</td>
+</tr>
+<tr>
+<td><code>tools/symbol_tables.csv</code></td>
+<td>Symboltabellen der Altapp</td>
+<td>372 (die 2 neuen stehen nur in <code>id_map.csv</code>)</td>
+</tr>
+<tr>
+<td><code>tools/exception_facts.csv</code>, <code>tools/exception_test_recipes.csv</code></td>
+<td>Fakten und Testrezepte der Ausnahmen</td>
+<td>80 Zeilen; maßgeblich ist <a class="spec" href="spec-09a-ausnahmen.html"><code>09a-ausnahmen.md</code></a> (94 Zeilen)</td>
+</tr>
+<tr>
+<td><code>tools/multidecoder_adapters.csv</code></td>
+<td>Zuordnung Multi-Decoder → Tools</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-skripte">2. Skripte</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Zweck</th>
+<th>Befehl (aus dem Repository-Root)</th>
+<th>Erwartung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Abdeckung prüfen</td>
+<td><code>python ui\doc\spec\tools\coverage_check.py</code></td>
+<td>Exit 0; C1–C8 OK; C3 liest <a class="spec" href="spec-09a-ausnahmen.html"><code>09a-ausnahmen.md</code></a></td>
+</tr>
+<tr>
+<td>Tool-Inventar neu erzeugen</td>
+<td><code>python ui\doc\spec\tools\tool_inventory.py</code></td>
+<td>schreibt <code>tool_inventory.csv</code></td>
+</tr>
+<tr>
+<td>Widget-Inventar der Altapp</td>
+<td><code>python ui\doc\spec\tools\widget_inventory.py</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Alle Bilder des Handbuchs, hell und dunkel</td>
+<td><code>python ui\doc\spec\tools\render_images.py [filter]</code></td>
+<td>ruft beide Generatoren je Theme auf: <code>&lt;name&gt;.png</code> hell, <code>&lt;name&gt;.dark.png</code> dunkel; das Handbuch zeigt die Variante passend zu seinem Theme</td>
+</tr>
+<tr>
+<td>Bausteinbilder des Handbuchs</td>
+<td><code>python ui\doc\spec\tools\render_widget_images.py [filter]</code></td>
+<td>schreibt <code>ui/doc/handbuch/img/widgets/</code>; braucht Chrome und Pillow</td>
+</tr>
+<tr>
+<td>Bildschirmbilder des Handbuchs</td>
+<td><code>python ui\doc\spec\tools\render_screen_images.py [filter]</code></td>
+<td>schreibt <code>ui/doc/handbuch/img/screens/</code></td>
+</tr>
+<tr>
+<td>Handbuch bauen</td>
+<td><code>python ui\doc\spec\tools\build_handbook.py</code></td>
+<td>Quellen <code>ui/doc/handbuch/src/*.md</code> → <code>ui/doc/handbuch/*.html</code>; rendert zusätzlich die Spezifikation als <code>ui/doc/handbuch/spec-*.html</code> und verlinkt Verweise (<a class="spec" href="spec-04-ui-kit.html#3-eingabe-input"><code>04-ui-kit.md §3</a></code>, <code><a class="spec req" href="spec-03-framework.html#fw-112">FW-112</a></code>, <code>(<a class="spec dec" href="spec-ai-entscheidungen.html#d16">D16</a>)</code>); meldet fehlende Bilder und Links</td>
+</tr>
+<tr>
+<td>Spezifikation prüfen</td>
+<td><code>python ui\doc\spec\tools\spec_check.py</code></td>
+<td>Exit 0: Verweise, Spike- und Entscheidungskennungen auflösbar</td>
+</tr>
+<tr>
+<td>Prüfungen der Altapp</td>
+<td><code>python ui\doc\spec\tools\audit_*.py</code></td>
+<td>arbeiten gegen das Archiv (<code>archiv/</code>), nur bei Bedarf</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-bekannte-grenzen-der-skripte">3. Bekannte Grenzen der Skripte</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Skript</th>
+<th>Grenze</th>
+<th>Folge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id_migration.py</code></td>
+<td>erzeugt <code>id_map.csv</code> neu und kennt die Zeilen <code>NEW</code> und <code>ROUTE</code> nicht</td>
+<td>vor einem Neulauf anpassen, sonst gehen 3 Zeilen verloren</td>
+</tr>
+<tr>
+<td><code>crossref_check.py</code>, <code>audit_*.py</code>, <code>render_chapter.py</code></td>
+<td>erwarten die Kapitelnamen der Erstfassung (<code>archiv/</code>)</td>
+<td>nicht auf die neue Gliederung anwenden, ohne sie anzupassen</td>
+</tr>
+<tr>
+<td><code>audit_10_tests.py</code></td>
+<td>erkennt <code>material_ui</code>/<code>cupertino_ui</code> nicht als Flutter</td>
+<td>Zusatzlauf <code>audit_out_10b_material_ui.txt</code></td>
+</tr>
+<tr>
+<td><code>exception_test_recipes.csv</code></td>
+<td>enthält <code>clipboard_editor</code> und die 13 STANDARD-Tools mit Unterseiten nicht</td>
+<td><a class="spec" href="spec-09a-ausnahmen.html"><code>09a-ausnahmen.md</code></a> ist maßgeblich</td>
+</tr>
+</tbody>
+</table></div>
+    <nav class="pager" aria-label="Seitenfolge"><a class="prev" href="spec-ai-kapitelvorlage.html" rel="prev"><small>Zurück</small><span>ai/ Vorlage für Kapitel der Spezifikation</span></a><span></span></nav>
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="assets/handbuch.js"></script>
+</body>
+</html>

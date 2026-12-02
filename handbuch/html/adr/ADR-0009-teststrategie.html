@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADR-0009-teststrategie – GC Wizard 4.0</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="../assets/handbuch.css">
+<link rel="stylesheet" href="../assets/extra.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="../index.html">GC Wizard 4.0 – Handbuch</a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <p class="nav-title">Handbuch</p>
+    <ul class="pages"><li class="nav-group">Einstieg</li><li><a href="../00-einstieg.html">Einstieg: Wie dieses Handbuch funktioniert</a></li><li><a href="../03-konzepte.html">Alle Konzepte auf einen Blick</a></li><li><a href="../01-rundgang.html">Rundgang durch den Prototyp</a></li><li><a href="../02-prototyp.html">Der Prototyp von innen: Dateien, Datenfluss, Start</a></li><li class="nav-group">UI/UX: was man sieht</li><li><a href="../05-ui-ueberblick.html">UI/UX im Überblick: Quellen, Rahmen, Fensterklassen</a></li><li><a href="../09-ui-design.html">Design: Tokens, Farben, Typografie, Schriftstufen</a></li><li><a href="../06-ui-start-listen.html">Willkommen, Startseite, Suche, Werkzeuglisten, Favoriten</a></li><li><a href="../07-ui-tool-seite.html">Die Tool-Seite: Eingabe, Ergebnis, Aktionsleiste, Verlauf</a></li><li><a href="../31-zwischenablage.html">Zwischenablage und Kontextmenü</a></li><li><a href="../08-ui-tabs-menue.html">Tabs, Menü, Einstellungen, Capabilities</a></li><li class="nav-group">UI-Technik: wie es gebaut ist</li><li><a href="../57-ui-und-architektur.html">UI-Handbuch und Architektur: wer regelt was</a></li><li><a href="../55-ui.html">UI-Technik: Objektkatalog, Renderer, Bausteine</a></li><li><a href="../56-objektkatalog.html">Objektkatalog: alle Bausteine und ihre Abbildung</a></li><li><a href="../80-spezial.html">Spezialkomponenten</a></li><li class="nav-group">Architektur-Grundlagen</li><li><a href="../10-architektur.html">Architektur: Pakete, Schichten, Abhängigkeitsregel</a></li><li><a href="../12-tool-modell.html">Das Tool-Modell: Definition, Tool-Arten, Eintrag</a></li><li><a href="../13-feldmodell.html">Das Feldmodell: FieldSpec, Feldarten, zentrale Prüfung</a></li><li><a href="../15-generator.html">Der Generator: aus Ordnern wird die Registrierung</a></li><li><a href="../58-erweiterungen.html">Erweiterungspunkte im Überblick</a></li><li class="nav-group">Querschnittskonzepte</li><li><a href="../30-zustand.html">Zustand: Eingaben, Tabs, Verlauf, Favoriten, Persistenz</a></li><li><a href="../35-navigation.html">Navigation, Deeplinks und Web-Auslieferung</a></li><li><a href="../40-fehler.html">Fehler: melden, zeigen, abfangen</a></li><li><a href="../45-jobs.html">Lang laufende Tools (Jobs)</a></li><li><a href="../50-i18n.html">Texte, Übersetzungen und Suche</a></li><li class="nav-group">HowTos</li><li><a href="../20-neues-tool.html">HowTo: ein neues Tool bauen</a></li><li><a href="../21-familien.html">HowTo: Familien und Zahlenfolgen</a></li><li><a href="../22-symboltabellen.html">HowTo: Symboltabellen und Assets</a></li><li><a href="../23-coord-multitool.html">HowTo: Koordinatenformat und Multitool-Decoder</a></li><li><a href="../24-daten-erweiterungen.html">HowTo: Einheiten, Konstanten, Alphabete</a></li><li class="nav-group">Qualität, Auslieferung, Betrieb</li><li><a href="../60-tests.html">Tests: Logik, UI, Architektur</a></li><li><a href="../65-server.html">Server: derselbe Kern als REST-API</a></li><li><a href="../70-varianten.html">Build-Varianten: Normal, Gold, Nightly</a></li><li><a href="../90-build-pipeline.html">Build-Pipeline und Setup</a></li><li><a href="../75-abhaengigkeiten.html">Abhängigkeiten und Wrapper</a></li><li class="nav-group">Bewertung und Weiterarbeit</li><li><a href="../16-architektur-qualitaet.html">Architekturanalyse: Clean Architecture und SOLID</a></li><li><a href="../85-migration.html">Migration: vom Bestand zum Neubau</a></li><li><a href="../88-ai.html">Arbeiten mit AI-Agents</a></li><li class="nav-group">Referenz</li><li><a href="../95-glossar.html">Glossar</a></li><li><a href="../96-dart-flutter-referenz.html">Dart- und Flutter-Referenz für Einsteiger</a></li></ul>
+    <p class="nav-title">Quellen</p>
+    <ul class="pages">
+      <li><a href="../spec/README.html">Spezifikation</a></li>
+      <li><a href="../adr/README.html">ADR-Überblick</a></li>
+      <li><a href="../adr/index.html">Alle ADRs</a></li>
+      <li><a href="../zielbild.html">Zielbild</a></li>
+      <li><a href="../anforderungen.html">Anforderungen</a></li>
+      <li><a href="../ui-abgleich.html">UI-Abgleich</a></li>
+      <li><a href="../spikes/index.html">Spikes</a></li>
+      <li><a href="../prototype/HOWTO.html">Prototyp-HOWTO</a></li>
+      <li><a href="../ui/00-start.html">UI-/UX-Handbuch</a></li>
+    </ul>
+  </nav>
+  <main id="inhalt" class="content">
+<h1 id="adr-0009-teststrategie-logik-und-ui">ADR-0009: Teststrategie (Logik und UI)</h1>
+<p>Hinweis: KI-unterstützter Entwurf, nicht reviewt</p>
+<p>Status: Vorschlag   Klasse: C   Datum: 2026-12-01 Betrifft: Q2, Q3</p>
+<h2 id="entscheidung">Entscheidung</h2>
+<p>Testpyramide mit vier festen Ebenen:</p>
+<ol><li><strong>Kern-Unit-Tests</strong> (<code>package:test</code>, reines Dart): Logik, Parser, Formatierung, Modelle.</li><li><strong>Contract-Tests</strong>: gleiche Eingabe → gleiches <code>Result</code> in Kern, UI-Harnisch und REST (ADR-0010).</li><li><strong>Widget-Tests</strong> über <strong>einen</strong> Harnisch <code>pumpTool(tester, toolId, start: {...})</code>; je Tool mindestens ein Smoke-Test (öffnen, Beispieleingabe, Ergebnis/Fehler sichtbar, kein Überlauf).</li><li><strong>Architektur- und Integrationstests</strong>: Importregeln, Registry-Drift, Assets, Links, Startsequenz.</li></ol>
+<p>Determinismus: feste Locale <code>en</code>, feste Größe (360 × 640 und 800 × 900), Textskala 1.0 und 3.0, gefälschte Uhr, kein Netz, keine Zufallswerte ohne Seed. Golden-Tests nur für kritische <code>ui_kit</code>-Bausteine, <strong>nicht</strong> für jedes Tool (zu brüchig).</p>
+<h2 id="kontext">Kontext</h2>
+<p>Der Bestand hat 874 <code>test(</code>-Aufrufe, aber <strong>0 aktive UI-Tests</strong>: die beiden <code>testWidgets</code> und der Helfer <code>test/_test_utils/test_widget_utils.dart</code> sind vollständig auskommentiert. Logiktests sind tabellengetrieben (<code>List&lt;Map&lt;String, Object?&gt;&gt;</code>) und brauchen <code>flutter_test</code>, auch für reine Logik. Q2 verlangt ein einfach bedienbares UI-Testkonzept, Q3 zeitgemäße Logiktests.</p>
+<h2 id="optionen">Optionen</h2>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Deckt IDs ab</th><th>Wartbarkeit</th><th>Abhängigkeiten</th><th>Migration</th><th>Web/Performance</th></tr></thead><tbody><tr><td>1. Nur Unit-Tests (Status quo)</td><td>Q2 nein</td><td>GUI ungeschützt</td><td><code>flutter_test</code></td><td>keine</td><td>keine</td></tr><tr><td>2. <strong>Harnisch + Smoke-Test je Tool + Architekturtests</strong></td><td>Q2, Q3</td><td>ein Muster, skalierbar</td><td><code>flutter_test</code>, <code>integration_test</code></td><td>Tests neu schreiben</td><td>langsam, aber selektiv</td></tr><tr><td>3. Golden-Test je Tool</td><td>Q2, Q3</td><td>sehr brüchig, hohe Pflege</td><td>wie 2</td><td>sehr hoch</td><td>langsam</td></tr></tbody></table></div>
+<h2 id="begruendung">Begründung</h2>
+<p>Der Harnisch ist der kleinste gemeinsame Nenner: Er kennt die Feldarten (Text, Zahl, Schalter, Auswahl, Datum, Liste, Schlüssel/Wert, Koordinate), setzt <code>start</code> wie ein Link und erlaubt Fehlerprüfungen über <code>h.errors.take&lt;T&gt;()</code>. Ein Smoke-Test je Tool fängt die häufigen Brüche durch Flutter-Updates und zentrale Widgets ab (Q2), ohne 1.056 individuelle Testdateien zu pflegen. Golden-Tests lohnen nur dort, wo Aussehen Vertrag ist (<code>ui_kit</code>), nicht für jede Tool-Seite.</p>
+<h2 id="konsequenzen-und-risiken">Konsequenzen und Risiken</h2>
+<ul><li><strong>Test-Harnisch ist Teil des Produkts</strong>: Er liegt in der App und wird von jedem Tool-Test genutzt; Änderungen daran sind Querschnitt (eigener Test).</li><li><strong>Laufzeit</strong>: <code>flutter test</code> bleibt schnell, weil pro Tool ein Smoke-Test läuft; die vollen Familienläufe (375 Mitglieder) sind ein eigener, langsamer Lauf.</li><li><strong>Finder-Stabilität</strong>: Tests nutzen semantische Schlüssel/Feld-IDs, keine Textsuche in der Zielsprache; sonst brechen Übersetzungen die Tests.</li><li><strong>Kein Netz, keine Zeit</strong>: Tests mit echten Uhren/APIs sind verboten; dafür Fakes (ADR-0010/0011).</li><li><strong>Server</strong> hat eigene Tests, nutzt aber dieselben Contract-Fälle wie der UI-Harnisch.</li></ul>
+<h2 id="umkehrbarkeit-ueberpruefen-wenn">Umkehrbarkeit / Überprüfen, wenn</h2>
+<p>Hoch: Der Harnisch ist eine Test-Utility; Golden-Tests lassen sich später ergänzen. Überprüfen, wenn die Smoke-Tests mehr als ~2 s je Tool brauchen oder wenn ein Flutter-Update mehr als 5 % der Tests bricht (dann Harnisch stabilisieren, nicht Tests abschalten).</p>
+<h2 id="annahmen">Annahmen</h2>
+<p>D12 (Harnisch-Signatur), Q2/Q3. Keine neuen Annahmen.</p>
+<h2 id="nachtrag-runde-5-1-jobs-testbar-machen-adr-0034">Nachtrag Runde 5.1 (Jobs testbar machen, ADR-0034)</h2>
+<p>Der <strong>Job-Runner ist eine Schnittstelle</strong> (<code>JobRunner.run(toolId, model) → Stream&lt;JobEvent&gt;</code>), die App und Server injizieren. Damit gilt für Tests:</p>
+<ul><li><strong>Logik-Test:</strong> ruft <code>runJob</code> direkt und sammelt die Ereignisse in einer Liste; keine Timer, keine echten Wartezeiten, Laufzeit &lt; 50 ms je Fall. Abbruch wird über <code>subscription.cancel()</code> geprüft: danach dürfen keine Ereignisse mehr kommen.</li><li><strong>Widget-Test:</strong> bekommt einen <code>FakeJobRunner</code>, der einen <code>StreamController&lt;JobEvent&gt;</code> hält. Der Test pumpt Ereignisse gezielt (<code>add(JobProgress(...))</code>, <code>pump()</code>), prüft Balken/Zähler/„Cancel“ und schließt mit <code>JobDone</code>/<code>JobFailed</code>/<code>cancel()</code>. <strong>Echte Isolates sind im Widget-Test unzulässig</strong> (Timing, Flakiness, Plattformunterschiede).</li><li><strong>Golden:</strong> nur für <code>GcwJobArea</code> im Zustand <code>running</code> (deterministisch/undeterministisch); die übrigen Zustände (fertig/Fehler) werden funktional getestet, nicht als Golden, und nie je Tool.</li><li><strong>Server-Test:</strong> <code>runJob</code> wird durch einen geskripteten Stream ersetzt; geprüft werden <code>202</code> → <code>running</code> → <code>done</code>, <code>DELETE</code> → <code>cancelled</code>, zweites <code>DELETE</code> → <code>409</code> und dass <code>/health</code> antwortet. TTL-Test mit gefälschter Uhr.</li><li><strong>Isolate-Integration:</strong> ein einzelner Test mit Tag <code>isolate</code> (Nachtlauf) belegt, dass der echte Adapter Ereignisse spiegelt und <code>cancel()</code> das Isolate beendet.</li></ul>
+<p>Folge: Q2 bleibt „teilweise“, bis der Harnisch im Prototyp läuft; die Regeln TEST-021…025 und UIX-TST-013/014 halten den Rahmen fest.</p>
+<h2 id="nachtrag-2026-12-01-falltabellen">Nachtrag 2026-12-01: Falltabellen</h2>
+<p><strong>Entscheidung:</strong> Das tabellengetriebene Muster bleibt. Jeder Fall ist ein eigener Test. Neue oder inhaltlich geänderte Tabellen nutzen einen Record/eine Klasse statt <code>Map&lt;String, Object?&gt;</code> (TEST-026); Widget-Fälle mit mehreren Werten laufen über <code>ValueVariant</code> (TEST-029). Bestehende Map-Tabellen bleiben unverändert – <strong>kein Massenumbau</strong>. Ein zusätzliches Paket (<code>parameterized_test</code>) wird nicht eingeführt (Q4).</p>
+<p><strong>Begründung:</strong> Die 874 Bestandstests sind bereits fallgetrieben und isoliert ausführbar; das Problem ist die untypisierte Verpackung, nicht das Konzept. Typisierte Records verhindern Tippfehler zur Compile-Zeit, <code>ValueVariant</code> ist Flutter-Bordmittel ohne neue Abhängigkeit. Ein Umbau aller Tests ändert kein Verhalten und kostet nur Review-Zeit.</p>
+<p><strong>Konsequenzen:</strong> Bei jeder Teständerung wird die Tabelle mitgezogen (Boy-Scout). Große Tabellen dürfen als <code>*_cases.dart</code> ausgelagert werden (TEST-030). Der Formelrechner-Test ist Beispiel, kein Sonderfall.</p>
+
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="../assets/handbuch.js"></script>
+<script src="../assets/extra.js"></script>
+</body>
+</html>

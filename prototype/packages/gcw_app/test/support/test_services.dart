@@ -1,0 +1,33 @@
+// Testaufbau der Dienste: bewusst außerhalb von `lib/`, damit die
+// Produktions-App die sofort geladene Registry nicht referenziert (P4).
+import 'package:gcw_app/src/history.dart';
+import 'package:gcw_app/src/secret_store.dart';
+import 'package:gcw_app/src/services.dart';
+import 'package:gcw_app/src/usage.dart';
+import 'package:gcw_core/gcw_core.dart';
+import 'package:gcw_core/all_tools.dart';
+
+AppServices inMemoryServices({
+  Clock? now,
+  IdGenerator? newId,
+  AssetSource? assets,
+  KeyValueStore? storage,
+}) {
+  final store = storage ?? InMemoryKeyValueStore();
+  var counter = 0;
+  return AppServices(
+    history: HistoryStore(store),
+    usage: UsageStore(store),
+    storage: store,
+    assets: assets ?? const InMemoryAssetSource(),
+    now: now ?? () => DateTime(2026, 1, 1),
+    newId: newId ?? () => 'id-${++counter}',
+    tools: toolDefinitions,
+    secrets: InMemorySecretStore(),
+    // Gleiches Verhalten wie der generierte Lader: unbekannte ID → eigener Typ.
+    loadTool: (id) async => toolEntries.firstWhere(
+      (entry) => entry.id == id,
+      orElse: () => throw UnknownToolException(id),
+    ),
+  );
+}

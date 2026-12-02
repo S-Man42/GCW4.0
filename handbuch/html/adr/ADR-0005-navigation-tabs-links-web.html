@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADR-0005-navigation-tabs-links-web – GC Wizard 4.0</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="../assets/handbuch.css">
+<link rel="stylesheet" href="../assets/extra.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="../index.html">GC Wizard 4.0 – Handbuch</a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <p class="nav-title">Handbuch</p>
+    <ul class="pages"><li class="nav-group">Einstieg</li><li><a href="../00-einstieg.html">Einstieg: Wie dieses Handbuch funktioniert</a></li><li><a href="../03-konzepte.html">Alle Konzepte auf einen Blick</a></li><li><a href="../01-rundgang.html">Rundgang durch den Prototyp</a></li><li><a href="../02-prototyp.html">Der Prototyp von innen: Dateien, Datenfluss, Start</a></li><li class="nav-group">UI/UX: was man sieht</li><li><a href="../05-ui-ueberblick.html">UI/UX im Überblick: Quellen, Rahmen, Fensterklassen</a></li><li><a href="../09-ui-design.html">Design: Tokens, Farben, Typografie, Schriftstufen</a></li><li><a href="../06-ui-start-listen.html">Willkommen, Startseite, Suche, Werkzeuglisten, Favoriten</a></li><li><a href="../07-ui-tool-seite.html">Die Tool-Seite: Eingabe, Ergebnis, Aktionsleiste, Verlauf</a></li><li><a href="../31-zwischenablage.html">Zwischenablage und Kontextmenü</a></li><li><a href="../08-ui-tabs-menue.html">Tabs, Menü, Einstellungen, Capabilities</a></li><li class="nav-group">UI-Technik: wie es gebaut ist</li><li><a href="../57-ui-und-architektur.html">UI-Handbuch und Architektur: wer regelt was</a></li><li><a href="../55-ui.html">UI-Technik: Objektkatalog, Renderer, Bausteine</a></li><li><a href="../56-objektkatalog.html">Objektkatalog: alle Bausteine und ihre Abbildung</a></li><li><a href="../80-spezial.html">Spezialkomponenten</a></li><li class="nav-group">Architektur-Grundlagen</li><li><a href="../10-architektur.html">Architektur: Pakete, Schichten, Abhängigkeitsregel</a></li><li><a href="../12-tool-modell.html">Das Tool-Modell: Definition, Tool-Arten, Eintrag</a></li><li><a href="../13-feldmodell.html">Das Feldmodell: FieldSpec, Feldarten, zentrale Prüfung</a></li><li><a href="../15-generator.html">Der Generator: aus Ordnern wird die Registrierung</a></li><li><a href="../58-erweiterungen.html">Erweiterungspunkte im Überblick</a></li><li class="nav-group">Querschnittskonzepte</li><li><a href="../30-zustand.html">Zustand: Eingaben, Tabs, Verlauf, Favoriten, Persistenz</a></li><li><a href="../35-navigation.html">Navigation, Deeplinks und Web-Auslieferung</a></li><li><a href="../40-fehler.html">Fehler: melden, zeigen, abfangen</a></li><li><a href="../45-jobs.html">Lang laufende Tools (Jobs)</a></li><li><a href="../50-i18n.html">Texte, Übersetzungen und Suche</a></li><li class="nav-group">HowTos</li><li><a href="../20-neues-tool.html">HowTo: ein neues Tool bauen</a></li><li><a href="../21-familien.html">HowTo: Familien und Zahlenfolgen</a></li><li><a href="../22-symboltabellen.html">HowTo: Symboltabellen und Assets</a></li><li><a href="../23-coord-multitool.html">HowTo: Koordinatenformat und Multitool-Decoder</a></li><li><a href="../24-daten-erweiterungen.html">HowTo: Einheiten, Konstanten, Alphabete</a></li><li class="nav-group">Qualität, Auslieferung, Betrieb</li><li><a href="../60-tests.html">Tests: Logik, UI, Architektur</a></li><li><a href="../65-server.html">Server: derselbe Kern als REST-API</a></li><li><a href="../70-varianten.html">Build-Varianten: Normal, Gold, Nightly</a></li><li><a href="../90-build-pipeline.html">Build-Pipeline und Setup</a></li><li><a href="../75-abhaengigkeiten.html">Abhängigkeiten und Wrapper</a></li><li class="nav-group">Bewertung und Weiterarbeit</li><li><a href="../16-architektur-qualitaet.html">Architekturanalyse: Clean Architecture und SOLID</a></li><li><a href="../85-migration.html">Migration: vom Bestand zum Neubau</a></li><li><a href="../88-ai.html">Arbeiten mit AI-Agents</a></li><li class="nav-group">Referenz</li><li><a href="../95-glossar.html">Glossar</a></li><li><a href="../96-dart-flutter-referenz.html">Dart- und Flutter-Referenz für Einsteiger</a></li></ul>
+    <p class="nav-title">Quellen</p>
+    <ul class="pages">
+      <li><a href="../spec/README.html">Spezifikation</a></li>
+      <li><a href="../adr/README.html">ADR-Überblick</a></li>
+      <li><a href="../adr/index.html">Alle ADRs</a></li>
+      <li><a href="../zielbild.html">Zielbild</a></li>
+      <li><a href="../anforderungen.html">Anforderungen</a></li>
+      <li><a href="../ui-abgleich.html">UI-Abgleich</a></li>
+      <li><a href="../spikes/index.html">Spikes</a></li>
+      <li><a href="../prototype/HOWTO.html">Prototyp-HOWTO</a></li>
+      <li><a href="../ui/00-start.html">UI-/UX-Handbuch</a></li>
+    </ul>
+  </nav>
+  <main id="inhalt" class="content">
+<h1 id="adr-0005-navigation-tabs-deeplinks-und-web-auslieferung">ADR-0005: Navigation, Tabs, Deeplinks und Web-Auslieferung</h1>
+<p>Hinweis: KI-unterstützter Entwurf, nicht reviewt</p>
+<p>Status: Vorschlag   Klasse: C   Datum: 2026-12-01 Betrifft: U3, P3, P4</p>
+<h2 id="entscheidung">Entscheidung</h2>
+<p><strong>Routing:</strong> <code>go_router</code> ausschließlich in <code>gcw_app</code>; Pfad-URLs statt Hash. Alte Hash-Links (<code>/#/&lt;id&gt;</code>) werden per Redirect auf <code>/tool/&lt;id&gt;</code> abgebildet.</p>
+<p><strong>Links (D10):</strong> <code>https://gcwizard.net/tool/&lt;toolId&gt;?&lt;fieldId&gt;=&lt;wert&gt;</code> öffnet das Tool mit vorausgefüllten Feldern. Sensible Felder erscheinen nie im Link. Alte IDs/Aliase werden aufgelöst; unbekannte IDs führen auf eine 404-Seite mit Suche.</p>
+<p><strong>Tabs (D16 + Q-05):</strong> Tabs entstehen nur auf Wunsch („In neuem Tab öffnen", „Tab kopieren"), nie automatisch. Jeder Tab hat einen Snapshot; Werte werden kopiert, nicht synchronisiert. Der zentrale Verlauf schreibt beim Verlassen/Schließen. Der aktive Tab steht als reservierter Parameter <code>_tab</code> in der URL; <code>_resume</code> lädt den letzten Stand ohne Tab.</p>
+<p><strong>Web (P4):</strong> <code>web/</code> ist versioniert (die <code>.gitignore</code>-Zeile <code>web</code> entfällt, ebenso <code>/pubspec.lock</code>). Build als JS (Primär, weil nur dort <code>deferred</code> splittet, S-3), Wasm optional ohne Code-Splitting; jedes Tool-Modul wird per <code>deferred as</code> nachgeladen; Basis-Pfad konfigurierbar. Ein Bundle-Report-Test hält die Startgröße im Blick.</p>
+<p><strong>App Links (P3):</strong> Android <code>assetlinks.json</code> + <code>VIEW</code>-Intent-Filter mit <code>autoVerify</code>; iOS <code>apple-app-site-association</code> + Associated Domains. Ist die App installiert, öffnet derselbe Link die App an der Stelle; sonst die Web-Ansicht.</p>
+<h2 id="kontext">Kontext</h2>
+<p>Der Bestand nutzt <code>onGenerateRoute</code> und Hash-URLs; es gibt <strong>keinen</strong> App-Link-Intent-Filter und keine Associated Domains, <code>web/</code> fehlt (gitignored), <code>deferred as</code> kommt <strong>0</strong>-mal vor. U3 verlangt Tabs mit erhaltenem Zustand über Neustart; P3 verlangt Link → App/Web; P4 eine schnelle, eigenständige Web-Variante. Die UI-Spec liefert Router-/Tab-Details (ST-96–120, ARC-54–61), die hier übernommen werden.</p>
+<h2 id="optionen">Optionen</h2>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Deckt IDs ab</th><th>Wartbarkeit</th><th>Abhängigkeiten</th><th>Migration</th><th>Web/Performance</th></tr></thead><tbody><tr><td>1. <code>onGenerateRoute</code> + Hash (Status quo)</td><td>U3 teilweise, P3/P4 nein</td><td>vertraut, aber Sonderfälle</td><td>keine</td><td>keine</td><td>Monolith</td></tr><tr><td>2. <strong><code>go_router</code> + Pfad-URLs + <code>deferred</code> + App Links</strong></td><td>U3, P3, P4</td><td>deklarativ, testbar</td><td><code>go_router</code>, <code>web</code></td><td>Links/Aliase migrieren</td><td>gut (Lazy Loading, Wasm)</td></tr><tr><td>3. Eigener Router</td><td>U3/P3 möglich</td><td>mehr Code, mehr Fehler</td><td>keine</td><td>höher</td><td>manuell</td></tr></tbody></table></div>
+<h2 id="begruendung">Begründung</h2>
+<p><code>go_router</code> ist ein flutter.dev-Paket (Bordmittel im Sinne der Abhängigkeitsregel), liefert Web-URLs, verschachtelte Routen und Testbarkeit; ein Eigenbau würde genau die Fehlerquelle werden, die P3 vermeiden soll. Lazy Loading ist ohne statische <code>deferred</code>-Importe nicht möglich; der Generator (ADR-0003) erzeugt sie je Tool-Modul. Pfad-URLs sind Voraussetzung für App Links: Hash-Teile werden von Android/iOS nicht als Pfad ausgewertet.</p>
+<h2 id="konsequenzen-und-risiken">Konsequenzen und Risiken</h2>
+<ul><li><strong>Link-Stabilität ist Vertrag.</strong> Tool-IDs und Feld-IDs dürfen nicht ohne Alias wechseln; Tests öffnen jede Form (<code>/tool/&lt;id&gt;</code>, alter Hash-Link, Alias).</li><li><strong>Hosting-Abhängigkeit:</strong> <code>assetlinks.json</code> und <code>apple-app-site-association</code> müssen unter <code>gcwizard.net/.well-known/</code> erreichbar sein. Das ist eine Betriebsaufgabe, keine Repo-Aufgabe; fehlt sie, bleibt der Web-Fallback.</li><li><strong>Wasm:</strong> Nicht jedes Paket ist Wasm-fähig (Karte, Audio, Dateien). Der JS-Build ist aus einem zweiten Grund <strong>Primärziel</strong>: S-3 zeigt, dass <code>deferred</code> nur im JS-Build echte Teildateien erzeugt; der Wasm-Build legt alle Module in <code>main.dart.wasm</code>. Wasm bleibt optionaler Zusatzbuild (ARC-2).</li><li><strong>Hosting:</strong> Pfad-URLs brauchen eine Rewrite-Regel (<code>/tool/*</code> → <code>index.html</code>), sonst liefert der Webserver 404. Die Web-Auslieferung dokumentiert das; die Hash-URLs der Altapp bleiben als Redirect.</li><li><strong>Tabs:</strong> Die Tab-Liste ist auf 20 begrenzt (ST-111); volle Liste ⇒ Hinweis, kein Verdrängen.</li><li><strong>Web-Start:</strong> Zu feine <code>deferred</code>-Schnitte erzeugen viele Requests; der Generator kann je Kategorie bündeln (A12). Die Entscheidung fällt anhand der Messung (S8).</li></ul>
+<h2 id="umkehrbarkeit-ueberpruefen-wenn">Umkehrbarkeit / Überprüfen, wenn</h2>
+<p>Hoch: Der Router liegt isoliert in <code>gcw_app/app/</code>; ein Wechsel auf einen anderen Router ändert keine Tool-Ordner. Überprüfen, wenn <code>go_router</code> die Tab-Semantik nicht sauber abbildet, wenn Wasm für zentrale Pakete ausfällt oder wenn App Links am Hosting scheitern.</p>
+<h2 id="annahmen">Annahmen</h2>
+<p>D10 (Linkformat), D16 (Tabs), D18 (Prototyp für sichtbares Verhalten, Q-01), A-06 (Wasm-Ziel). <code>go_router</code>-Version laut UI-Spec (17.0.0) wird im Spike S10 bestätigt.</p>
+
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="../assets/handbuch.js"></script>
+<script src="../assets/extra.js"></script>
+</body>
+</html>

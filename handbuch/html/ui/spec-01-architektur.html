@@ -1,0 +1,1206 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architektur · GC Wizard Handbuch</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="assets/handbuch.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="index.html">GC Wizard Handbuch</a>
+  <a class="proto" href="https://s-man42.de/gcwizard/ui/prototyp/gcw-paper-prototype.html" target="_blank" rel="noopener">Prototyp (führend) <span aria-hidden="true">↗</span></a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <p class="nav-switch"><a href="index.html">← Handbuch</a></p><p class="nav-title">Spezifikation (Anforderungen)</p><ul class="pages"><li><a href="spec-readme.html">GC Wizard – Spezifikation der Neuentwicklung</a></li><li class="current"><a href="spec-01-architektur.html" aria-current="page">Architektur</a><ul class="subtoc" aria-label="Auf dieser Seite"><li class="l2"><a href="#1-plattform-und-versionen">1. Plattform und Versionen</a></li><li class="l2"><a href="#2-pakete">2. Pakete</a></li><li class="l3"><a href="#21-regeln">2.1 Regeln</a></li><li class="l3"><a href="#22-paketliste">2.2 Paketliste</a></li><li class="l2"><a href="#3-ordnerstruktur">3. Ordnerstruktur</a></li><li class="l2"><a href="#4-schichten-und-importregeln">4. Schichten und Importregeln</a></li><li class="l3"><a href="#41-importregeln">4.1 Importregeln</a></li><li class="l3"><a href="#42-lazy-loading-web">4.2 Lazy-Loading (Web)</a></li><li class="l2"><a href="#5-regeln-fur-entwickler-und-ai-agenten">5. Regeln für Entwickler und AI-Agenten</a></li><li class="l2"><a href="#6-startsequenz-bootstrap">6. Startsequenz (Bootstrap)</a></li><li class="l2"><a href="#7-befehle">7. Befehle</a></li><li class="l3"><a href="#71-analyse">7.1 Analyse</a></li><li class="l2"><a href="#8-abnahme">8. Abnahme</a></li></ul></li><li><a href="spec-02-theme-schrift-sprache.html">Theme, Schrift, Sprache</a></li><li><a href="spec-03-framework.html">Framework: der Vertrag für Tools</a></li><li><a href="spec-04-ui-kit.html">UI-Kit (lib/uikit/)</a></li><li><a href="spec-04a-ui-kit-abloese.html">04a · UI-Kit: Ablöse der Altklassen</a></li><li><a href="spec-05-app-rahmen.html">App-Rahmen</a></li><li><a href="spec-06-zustand.html">Zustand, Verlauf und Speicher</a></li><li><a href="spec-07-fehler.html">Fehlerbehandlung</a></li><li><a href="spec-08-web-und-plattform.html">Web und Plattform</a></li><li><a href="spec-09-tools.html">Tools</a></li><li><a href="spec-09a-ausnahmen.html">09a · Ausnahme-Tools</a></li><li><a href="spec-09b-familien-und-gruppen.html">09b · Familien und Auswahlgruppen</a></li><li><a href="spec-10-tests.html">Tests</a></li><li><a href="spec-10a-test-rezepte.html">10a · Testrezepte für Ausnahme-Tools</a></li><li><a href="spec-ai-entscheidungen.html">ai/ Entscheidungen (verbindlich)</a></li><li><a href="spec-ai-offen.html">ai/ Offene Punkte und Spike</a></li><li><a href="spec-ai-arbeitsregeln.html">ai/ Arbeitsregeln für AI-Agenten</a></li><li><a href="spec-ai-kapitelvorlage.html">ai/ Vorlage für Kapitel der Spezifikation</a></li><li><a href="spec-ai-daten-und-skripte.html">ai/ Daten und Skripte</a></li></ul>
+  </nav>
+  <main id="inhalt" class="content">
+    <div class="page-tools" role="group" aria-label="Codebeispiele"><button type="button" id="code-open">Code aufklappen</button><button type="button" id="code-close">Code einklappen</button></div>
+    <h1 id="01-architektur">Architektur</h1>
+<p>Dieses Kapitel legt Plattform, Versionen, Pakete, Ordnerstruktur, Schichtengrenzen, Entwicklerregeln, Startreihenfolge und Befehle des Projekts fest.
+Gilt für: das gesamte Repository der Flutter-Neuentwicklung (<code>lib/</code>, <code>test/</code>, <code>tool/</code>, <code>web/</code>, Plattformordner).
+Hängt ab von: <a class="spec" href="spec-ai-entscheidungen.html"><code>ai/ENTSCHEIDUNGEN.md</code></a> (R1–R4, D2, D3, D9, D11, A6, A12, A13). Verweist auf: <a class="spec" href="spec-02-theme-schrift-sprache.html"><code>02-theme-schrift-sprache.md</code></a>, <a class="spec" href="spec-03-framework.html"><code>03-framework.md</code></a>, <a class="spec" href="spec-04-ui-kit.html"><code>04-ui-kit.md</code></a>, <a class="spec" href="spec-05-app-rahmen.html"><code>05-app-rahmen.md</code></a>, <a class="spec" href="spec-06-zustand.html"><code>06-zustand.md</code></a>, <a class="spec" href="spec-07-fehler.html"><code>07-fehler.md</code></a>, <a class="spec" href="spec-08-web-und-plattform.html"><code>08-web-und-plattform.md</code></a>, <a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>, <a class="spec" href="spec-10-tests.html"><code>10-tests.md</code></a>.</p>
+<h2 id="1-plattform-und-versionen">1. Plattform und Versionen</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ARC-1</td>
+<td>Das Projekt baut mit Flutter 3.50.x (Stable) und Dart 3.14. <code>pubspec.yaml</code> setzt <code>environment: sdk: "&gt;=3.14.0 &lt;4.0.0"</code> und <code>flutter: "&gt;=3.50.0"</code>. (R1)</td>
+</tr>
+<tr>
+<td>ARC-2</td>
+<td>Zielplattformen sind Android, iOS und Web. Das Web-Ziel ist der Wasm-Build (<code>flutter build web --wasm</code>); der JS-Build ist der Rückfall (Spike <a class="spec dec" href="spec-ai-offen.html#s5">S5</a>). (R2)</td>
+</tr>
+<tr>
+<td>ARC-3</td>
+<td>Das Design ist Material 3 über <code>package:material_ui/material_ui.dart</code>. Kein Import von <code>package:flutter/material.dart</code>; kein <code>useMaterial3: false</code>. (R1, D2)</td>
+</tr>
+<tr>
+<td>ARC-4</td>
+<td>Android, iOS und Web teilen eine UI. Eine View je Tool; nur der Rahmen (Fensterbreite, <code>WindowClass</code>) entscheidet über Spalten und Navigation (<a class="spec" href="spec-03-framework.html"><code>03-framework.md</code></a>, <a class="spec" href="spec-05-app-rahmen.html"><code>05-app-rahmen.md</code></a>). (R2)</td>
+</tr>
+<tr>
+<td>ARC-5</td>
+<td>Die Anwendungs-ID bleibt die der Altapp (<code>de.sman42.gc_wizard</code>; Android <code>build.gradle.kts</code> und iOS-Bundle-ID unverändert). Die Build-Nummer liegt über 369; <code>pubspec.yaml</code> führt <code>version: 4.0.0+400</code>. Eine niedrigere Build-Nummer ist unzulässig. (<a class="spec dec" href="spec-ai-entscheidungen.html#d3">D3</a>)</td>
+</tr>
+<tr>
+<td>ARC-6</td>
+<td>Hell und Dunkel sind immer beide vorhanden; die Systemvorgabe ist der Standard (<a class="spec" href="spec-02-theme-schrift-sprache.html"><code>02-theme-schrift-sprache.md</code></a>).</td>
+</tr>
+<tr>
+<td>ARC-7</td>
+<td>Der bestehende Code in <code>lib/</code> und <code>test/</code> der Altapp bleibt bis zur Migration unverändert und dient nur als Quelle. (R1)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-pakete">2. Pakete</h2>
+<h3 id="21-regeln">2.1 Regeln</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ARC-8</td>
+<td>Bordmittel gehen vor Paketen. Pakete stammen von flutter.dev, dart.dev, Google oder großen Anbietern. (R3)</td>
+</tr>
+<tr>
+<td>ARC-9</td>
+<td>Ein bestehendes Paket ohne gleichwertigen Ersatz bleibt als Ausnahme. Jede Importstelle trägt den Kommentar <code>// EXCEPTION(&lt;pkg&gt;): &lt;Grund&gt;</code>. (R3, D2)</td>
+</tr>
+<tr id="arc-10">
+<td>ARC-10</td>
+<td>Gestrichen sind nur Pakete, die Bordmittel ersetzen (<code>provider</code>, <code>prefs</code>, <code>universal_html</code>, <code>package:flutter/material.dart</code>) oder die ungenutzt sind (<code>cached_network_image</code>, <code>http_parser</code>, <code>shelf</code>). Kein weiteres Paket entfällt aus der Liste in 2.2. (<a class="spec dec" href="spec-ai-entscheidungen.html#d2">D2</a>)</td>
+</tr>
+<tr id="arc-11">
+<td>ARC-11</td>
+<td><code>pubspec.yaml</code> pinnt jedes Paket exakt, ohne <code>^</code>. SDK-Pakete (<code>sdk: flutter</code>) sind ausgenommen. <code>material_ui</code> ist mit exakter Version geführt, weil es wöchentlich erscheint.</td>
+</tr>
+<tr id="arc-12">
+<td>ARC-12</td>
+<td><code>intl</code> ist auf die Version gepinnt, die <code>flutter_localizations</code> verlangt.</td>
+</tr>
+<tr id="arc-13">
+<td>ARC-13</td>
+<td>Git-Abhängigkeiten stehen mit festem Commit (<code>ref: &lt;sha&gt;</code>, aus <code>pubspec.lock</code> des Altprojekts) oder sind in das Repository übernommen (Vendoring). Ein Platzhalter <code>&lt;sha&gt;</code> ist unzulässig.</td>
+</tr>
+<tr id="arc-14">
+<td>ARC-14</td>
+<td><code>pubspec.lock</code> wird eingecheckt.</td>
+</tr>
+<tr id="arc-15">
+<td>ARC-15</td>
+<td>Ein neues Paket wird nur nach Prüfung gegen ARC-8 aufgenommen und in der Tabelle 2.2 mit Status, Klasse und Grund eingetragen.</td>
+</tr>
+<tr id="arc-16">
+<td>ARC-16</td>
+<td>Ein Eintrag unter <code>dependencies:</code> steht in der Liste 2.2 oder trägt direkt darüber <code># EXCEPTION(&lt;pkg&gt;)</code>. Der Test <code>imports_test.dart</code> prüft das.</td>
+</tr>
+<tr id="arc-17">
+<td>ARC-17</td>
+<td>Die Pins von <code>go_router</code> und <code>web</code> werden beim Aufsetzen des Projekts gegen pub.dev bestätigt und mit <code>flutter pub get</code> aufgelöst (Spike <a class="spec dec" href="spec-ai-offen.html#s10">S10</a> für <code>go_router</code>).</td>
+</tr>
+<tr id="arc-18">
+<td>ARC-18</td>
+<td><code>dependency_overrides: meta</code> bleibt erhalten, bis ein Lauf ohne Override fehlerfrei ist.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Klassen: <strong>Std</strong> = SDK, dart.dev oder flutter.dev. <strong>a</strong> = Plattform-/Flutter-Paket (Plugin mit Kanal oder Browserzugriff, oder mit Flutter-SDK-Abhängigkeit). <strong>b</strong> = reines Dart-Paket ohne Flutter-SDK-Abhängigkeit.</p>
+<h3 id="22-paketliste">2.2 Paketliste</h3>
+<p>Status: <strong>Bordmittel</strong> = SDK, dart.dev oder flutter.dev. <strong>Ausnahme</strong> = bleibt mit Vermerk <code>// EXCEPTION(&lt;pkg&gt;)</code>. <strong>entfällt</strong> = nicht in <code>pubspec.yaml</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Paket</th>
+<th>Version</th>
+<th>Zweck</th>
+<th>Status</th>
+<th>Klasse</th>
+<th>Grund / Vermerk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>flutter</code></td>
+<td>SDK</td>
+<td>Framework</td>
+<td>Bordmittel</td>
+<td>Std</td>
+<td>Pflicht</td>
+</tr>
+<tr>
+<td><code>flutter_localizations</code></td>
+<td>SDK</td>
+<td><code>GlobalWidgetsLocalizations</code>, Lokalisierung</td>
+<td>Bordmittel</td>
+<td>Std</td>
+<td>Pflicht</td>
+</tr>
+<tr>
+<td><code>flutter_web_plugins</code></td>
+<td>SDK</td>
+<td><code>usePathUrlStrategy</code></td>
+<td>Bordmittel</td>
+<td>Std</td>
+<td>nur Web-Teile</td>
+</tr>
+<tr>
+<td><code>material_ui</code></td>
+<td>1.11.1</td>
+<td>Material 3</td>
+<td>Bordmittel</td>
+<td>Std</td>
+<td>Pflicht (flutter.dev)</td>
+</tr>
+<tr>
+<td><code>go_router</code></td>
+<td>17.0.0</td>
+<td>Routing, Web-URLs, Teilen-Links</td>
+<td>Bordmittel</td>
+<td>Std</td>
+<td>Pflicht, nur in <code>app/</code> (Spike <a class="spec dec" href="spec-ai-offen.html#s6">S6</a>, <a class="spec dec" href="spec-ai-offen.html#s10">S10</a>)</td>
+</tr>
+<tr>
+<td><code>intl</code></td>
+<td>0.20.3</td>
+<td>Formatierung, ARB</td>
+<td>Bordmittel</td>
+<td>Std</td>
+<td>Pflicht; Pin gleich der von <code>flutter_localizations</code> verlangten Version</td>
+</tr>
+<tr>
+<td><code>shared_preferences</code></td>
+<td>2.5.6</td>
+<td>Speicher (<code>SharedPreferencesWithCache</code>)</td>
+<td>Bordmittel</td>
+<td>a</td>
+<td>nur im Adapter hinter <code>KeyValueStore</code> (<code>platform/storage/</code>)</td>
+</tr>
+<tr>
+<td><code>web</code></td>
+<td>1.1.1</td>
+<td>Browserzugriff (ersetzt <code>universal_html</code>)</td>
+<td>Bordmittel</td>
+<td>a</td>
+<td>nur <code>platform/</code>, nur Web-Teile</td>
+</tr>
+<tr>
+<td><code>collection</code></td>
+<td>1.19.1</td>
+<td>Sammlungs-Helfer</td>
+<td>Bordmittel</td>
+<td>b</td>
+<td>frei in <code>logic/</code></td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td>1.9.1</td>
+<td>Pfadfunktionen</td>
+<td>Bordmittel</td>
+<td>b</td>
+<td>frei in <code>logic/</code></td>
+</tr>
+<tr>
+<td><code>fixnum</code></td>
+<td>1.1.1</td>
+<td>64-Bit-Arithmetik im Web</td>
+<td>Bordmittel</td>
+<td>b</td>
+<td>frei in <code>logic/</code></td>
+</tr>
+<tr>
+<td><code>http</code></td>
+<td>1.6.0</td>
+<td>Netzzugriff der Netzdienste (<a class="spec dec" href="spec-ai-entscheidungen.html#d15">D15</a>)</td>
+<td>Bordmittel</td>
+<td>b</td>
+<td><code>http_parser</code> kommt transitiv</td>
+</tr>
+<tr>
+<td><code>path_provider</code></td>
+<td>2.1.6</td>
+<td>Dateipfade (nicht Web)</td>
+<td>Bordmittel</td>
+<td>a</td>
+<td>nur <code>platform/files/</code></td>
+</tr>
+<tr>
+<td><code>url_launcher</code></td>
+<td>6.3.3</td>
+<td>Links öffnen</td>
+<td>Bordmittel</td>
+<td>a</td>
+<td>nur <code>platform/info/</code></td>
+</tr>
+<tr>
+<td><code>image_picker</code></td>
+<td>1.2.4</td>
+<td>Bild wählen/aufnehmen</td>
+<td>Bordmittel</td>
+<td>a</td>
+<td>nur <code>platform/files/</code></td>
+</tr>
+<tr>
+<td><code>flutter_test</code>, <code>integration_test</code></td>
+<td>SDK</td>
+<td>Tests</td>
+<td>Bordmittel</td>
+<td>Std</td>
+<td>dev</td>
+</tr>
+<tr>
+<td><code>flutter_lints</code></td>
+<td>6.0.0</td>
+<td>Lints</td>
+<td>Bordmittel</td>
+<td>Std</td>
+<td>dev</td>
+</tr>
+<tr>
+<td><code>flutter_map</code></td>
+<td>8.3.2</td>
+<td>Karte</td>
+<td>Ausnahme</td>
+<td>a</td>
+<td>kein Bordmittel-Ersatz; nur <code>platform/map/</code></td>
+</tr>
+<tr>
+<td><code>flutter_map_marker_popup</code></td>
+<td>8.1.2</td>
+<td>Marker-Popup der Karte</td>
+<td>Ausnahme</td>
+<td>a</td>
+<td>nur <code>platform/map/</code></td>
+</tr>
+<tr>
+<td><code>latlong2</code></td>
+<td>0.10.1</td>
+<td>Koordinaten (109 Dateien)</td>
+<td>Ausnahme</td>
+<td>b</td>
+<td><code>logic/</code> und <code>platform/map/</code> erlaubt (<a class="spec dec" href="spec-ai-entscheidungen.html#d9">D9</a>)</td>
+</tr>
+<tr>
+<td><code>proj4dart</code></td>
+<td>3.0.0</td>
+<td>Projektionen</td>
+<td>Ausnahme</td>
+<td>b</td>
+<td><code>logic/</code> und <code>platform/map/</code> erlaubt (<a class="spec dec" href="spec-ai-entscheidungen.html#d9">D9</a>)</td>
+</tr>
+<tr>
+<td><code>image</code></td>
+<td>4.13.1</td>
+<td>Pixelzugriff, Filter, Codecs</td>
+<td>Ausnahme</td>
+<td>b</td>
+<td><code>dart:ui</code> deckt es nicht ab; Bytes in <code>logic/</code>, Dateizugriff <code>platform/media/</code></td>
+</tr>
+<tr>
+<td><code>archive</code></td>
+<td>4.7.1</td>
+<td>Zip/Tar/GZip</td>
+<td>Ausnahme</td>
+<td>b</td>
+<td><code>dart:io</code> hat kein Zip; Bytes in <code>logic/</code>, Dateizugriff <code>platform/media/</code></td>
+</tr>
+<tr>
+<td><code>audioplayers</code></td>
+<td>6.8.1</td>
+<td>Audioausgabe</td>
+<td>Ausnahme</td>
+<td>a</td>
+<td>nur <code>platform/audio/</code></td>
+</tr>
+<tr>
+<td><code>flutter_midi_engine</code></td>
+<td>0.2.0</td>
+<td>MIDI-Instrumente</td>
+<td>Ausnahme</td>
+<td>a</td>
+<td>nur <code>platform/audio/</code> (Capability <code>midi</code>)</td>
+</tr>
+<tr>
+<td><code>audio_decoder</code></td>
+<td>0.8.1</td>
+<td>MP3/AAC im Audio-Tool</td>
+<td>Ausnahme</td>
+<td>a</td>
+<td>nur <code>platform/audio/</code></td>
+</tr>
+<tr>
+<td><code>flutter_dtmf</code></td>
+<td>Git, fester Commit</td>
+<td>DTMF-Töne</td>
+<td>Ausnahme</td>
+<td>a</td>
+<td>Fork <code>GCWizard/flutter_dtmf</code>; nur <code>platform/audio/</code></td>
+</tr>
+<tr>
+<td><code>device_info_plus</code></td>
+<td>13.3.0</td>
+<td>Geräteinformation</td>
+<td>Ausnahme</td>
+<td>a</td>
+<td>nur <code>platform/info/</code></td>
+</tr>
+<tr>
+<td><code>package_info_plus</code></td>
+<td>10.2.2</td>
+<td>App-Version (<code>AppInfo</code>)</td>
+<td>Ausnahme</td>
+<td>a</td>
+<td>nur <code>platform/info/</code></td>
+</tr>
+<tr>
+<td><code>file_picker</code></td>
+<td>13.4.1</td>
+<td>Datei wählen/speichern</td>
+<td>Ausnahme</td>
+<td>a</td>
+<td>nur <code>platform/files/</code></td>
+</tr>
+<tr>
+<td><code>file_picker_writable</code></td>
+<td>2.2.0</td>
+<td>Speichern mit Rückschreiben</td>
+<td>Ausnahme</td>
+<td>a</td>
+<td>nur <code>platform/files/</code> (Android/iOS; im Web fehlt die Fähigkeit <code>fileSystem</code>)</td>
+</tr>
+<tr>
+<td><code>permission_handler</code></td>
+<td>13.0.2</td>
+<td>Berechtigungen</td>
+<td>Ausnahme</td>
+<td>a</td>
+<td>nur <code>platform/location/</code></td>
+</tr>
+<tr>
+<td><code>location</code></td>
+<td>10.2.0</td>
+<td>Standort (6 Dateien)</td>
+<td>Ausnahme</td>
+<td>a</td>
+<td>nur <code>platform/location/</code>; <code>geolocator</code> wird nicht übernommen</td>
+</tr>
+<tr>
+<td><code>r_scan</code></td>
+<td>Git, fester Commit</td>
+<td>QR aus Bild (<code>scanImageMemory</code>); kein Kamerascan</td>
+<td>Ausnahme</td>
+<td>a</td>
+<td>Fork <code>masewo/r_scan</code>; nur <code>platform/media/</code></td>
+</tr>
+<tr>
+<td><code>unrar_file</code></td>
+<td>Git, fester Commit</td>
+<td>RAR entpacken</td>
+<td>Ausnahme</td>
+<td>a</td>
+<td>Fork <code>Makarov96/unrar_file_fork</code>; nur <code>platform/media/</code></td>
+</tr>
+<tr>
+<td><code>photo_view</code></td>
+<td>0.15.0</td>
+<td>Bildzoom</td>
+<td>Ausnahme</td>
+<td>a</td>
+<td>nur im <code>ui_kit/</code>-Wrapper <code>GcwZoomImage</code> (Spike <a class="spec dec" href="spec-ai-offen.html#s13">S13</a>)</td>
+</tr>
+<tr>
+<td><code>scrollable_positioned_list</code></td>
+<td>0.3.8</td>
+<td>Liste mit Sprung zu Position</td>
+<td>Ausnahme</td>
+<td>a</td>
+<td>nur in <code>ui_kit/</code></td>
+</tr>
+<tr>
+<td><code>exif</code></td>
+<td>3.3.0</td>
+<td>EXIF lesen</td>
+<td>Ausnahme</td>
+<td>b</td>
+<td><code>logic/</code></td>
+</tr>
+<tr>
+<td><code>qr</code></td>
+<td>4.0.1</td>
+<td>QR-Matrix erzeugen</td>
+<td>Ausnahme</td>
+<td>b</td>
+<td><code>logic/</code></td>
+</tr>
+<tr>
+<td><code>xml</code></td>
+<td>7.1.0</td>
+<td>XML</td>
+<td>Ausnahme</td>
+<td>b</td>
+<td><code>logic/</code></td>
+</tr>
+<tr>
+<td><code>encrypt</code></td>
+<td>5.0.3</td>
+<td>AES-Hülle um <code>pointycastle</code> (Stegano/AES-Tools)</td>
+<td>Ausnahme</td>
+<td>b</td>
+<td><code>logic/</code></td>
+</tr>
+<tr>
+<td><code>pointycastle</code></td>
+<td>3.9.1</td>
+<td>Kryptografie</td>
+<td>Ausnahme</td>
+<td>b</td>
+<td><code>logic/</code>; Wechsel auf 4.0.0 erst mit Prüfung des Tools <code>crypto</code></td>
+</tr>
+<tr>
+<td><code>math_expressions</code></td>
+<td>3.2.0</td>
+<td>Ausdrucksparser (Formelrechner)</td>
+<td>Ausnahme</td>
+<td>b</td>
+<td><code>logic/</code></td>
+</tr>
+<tr>
+<td><code>uuid</code></td>
+<td>4.6.0</td>
+<td>UUID</td>
+<td>Ausnahme</td>
+<td>b</td>
+<td>bleibt, solange ein Tool es nutzt; Ersatz durch Projektcode bei der Migration des Tools zulässig</td>
+</tr>
+<tr>
+<td><code>base32</code></td>
+<td>2.2.0</td>
+<td>Base32</td>
+<td>Ausnahme</td>
+<td>b</td>
+<td>wie <code>uuid</code></td>
+</tr>
+<tr>
+<td><code>week_of_year</code></td>
+<td>2.0.0</td>
+<td>ISO-Kalenderwoche</td>
+<td>Ausnahme</td>
+<td>b</td>
+<td>wie <code>uuid</code></td>
+</tr>
+<tr>
+<td><code>utility</code></td>
+<td>1.0.3</td>
+<td>Hilfsfunktionen</td>
+<td>Ausnahme</td>
+<td>b</td>
+<td>wie <code>uuid</code></td>
+</tr>
+<tr>
+<td><code>diacritic</code></td>
+<td>0.1.6</td>
+<td>Akzente entfernen</td>
+<td>Ausnahme</td>
+<td>b</td>
+<td>wie <code>uuid</code></td>
+</tr>
+<tr>
+<td><code>mask_text_input_formatter</code></td>
+<td>2.5.0</td>
+<td>Eingabemaske</td>
+<td>Ausnahme</td>
+<td>a</td>
+<td>wie <code>uuid</code>; nur <code>ui_kit/</code></td>
+</tr>
+<tr>
+<td><code>auto_size_text</code></td>
+<td>3.0.0</td>
+<td>Text einpassen</td>
+<td>Ausnahme</td>
+<td>a</td>
+<td>wie <code>uuid</code>; nur <code>ui_kit/</code></td>
+</tr>
+<tr>
+<td><code>touchable</code></td>
+<td>1.0.2</td>
+<td>Zeichenfläche mit Berührung</td>
+<td>Ausnahme</td>
+<td>a</td>
+<td>wie <code>uuid</code>; nur <code>ui_kit/</code> (<code>GcwTouchCanvas</code> ersetzt es)</td>
+</tr>
+<tr>
+<td><code>code_text_field</code></td>
+<td>1.1.0</td>
+<td>Code-Editor mit Hervorhebung</td>
+<td>Ausnahme</td>
+<td>a</td>
+<td>wie <code>uuid</code>; nur <code>ui_kit/</code> (<code>GcwCodeEditor</code> ersetzt es)</td>
+</tr>
+<tr>
+<td><code>highlight</code></td>
+<td>0.7.0</td>
+<td>Syntaxhervorhebung</td>
+<td>Ausnahme</td>
+<td>b</td>
+<td>wie <code>uuid</code></td>
+</tr>
+<tr>
+<td><code>flutter_highlight</code></td>
+<td>0.7.0</td>
+<td>Hervorhebung als Widget</td>
+<td>Ausnahme</td>
+<td>a</td>
+<td>wie <code>uuid</code>; nur <code>ui_kit/</code></td>
+</tr>
+<tr>
+<td><code>provider</code></td>
+<td>–</td>
+<td>Zustand</td>
+<td>entfällt</td>
+<td>–</td>
+<td>ersetzt durch <code>ChangeNotifier</code>, <code>ListenableBuilder</code>, <code>InheritedNotifier</code></td>
+</tr>
+<tr>
+<td><code>prefs</code></td>
+<td>–</td>
+<td>Einstellungen</td>
+<td>entfällt</td>
+<td>–</td>
+<td>ersetzt durch <code>SharedPreferencesWithCache</code> hinter <code>KeyValueStore</code></td>
+</tr>
+<tr>
+<td><code>universal_html</code></td>
+<td>–</td>
+<td>Browserzugriff</td>
+<td>entfällt</td>
+<td>–</td>
+<td>ersetzt durch <code>package:web</code> mit bedingten Importen</td>
+</tr>
+<tr>
+<td><code>cached_network_image</code></td>
+<td>–</td>
+<td>Bildcache</td>
+<td>entfällt</td>
+<td>–</td>
+<td>ungenutzt (0 Dateien in <code>lib/</code>)</td>
+</tr>
+<tr>
+<td><code>http_parser</code></td>
+<td>–</td>
+<td>HTTP-Parser</td>
+<td>entfällt</td>
+<td>–</td>
+<td>ungenutzt, kommt transitiv über <code>http</code></td>
+</tr>
+<tr>
+<td><code>shelf</code></td>
+<td>–</td>
+<td>Server</td>
+<td>entfällt</td>
+<td>–</td>
+<td>nur von <code>gcw_server/</code> genutzt; steht dort in dessen eigener <code>pubspec.yaml</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="arc-19">
+<td>ARC-19</td>
+<td><code>pubspec.yaml</code> enthält nur Pakete der Tabelle 2.2 mit Status Bordmittel oder Ausnahme, mit den dort genannten Versionen. Pakete mit Status entfällt sind nicht enthalten.</td>
+</tr>
+<tr id="arc-20">
+<td>ARC-20</td>
+<td>Eine Ausnahme wird erst in <code>pubspec.yaml</code> eingeschaltet, wenn das erste Tool oder Fachmodul sie nutzt; bis dahin steht sie dort auskommentiert mit Version. So bleibt der Wasm-Build des Rahmens frei von Warnungen nicht genutzter Pakete.</td>
+</tr>
+<tr id="arc-21">
+<td>ARC-21</td>
+<td><code>gcw_server/</code> und <code>external_helpers/</code> sind nicht Teil der App; die App-<code>pubspec.yaml</code> enthält deren Pakete nicht. (<a class="spec dec" href="spec-ai-entscheidungen.html#d15">D15</a>)</td>
+</tr>
+<tr id="arc-22">
+<td>ARC-22</td>
+<td>Netzdienste bleiben wie in der Altapp; Ersatz von Kleinpaketen außerhalb der Tabelle 2.2 und Sicherheit der Netzdienste sind nicht Gegenstand dieser Spezifikation. (<a class="spec dec" href="spec-ai-entscheidungen.html#d15">D15</a>)</td>
+</tr>
+<tr id="arc-23">
+<td>ARC-23</td>
+<td>Mapbox-Token im Web und Funktionsverluste je Paket sind offen. Keine Anforderung dieses Kapitels nimmt diese Entscheidung vorweg. (<a class="spec dec" href="spec-ai-entscheidungen.html#d5">D5</a>)</td>
+</tr>
+<tr id="arc-24">
+<td>ARC-24</td>
+<td>Der Ordner <code>assets/tokens/</code> der Altapp ist nicht in <code>pubspec.yaml</code> deklariert.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sonderfall <code>file_picker_writable</code>: bleibt Ausnahme, obwohl ein Ersatz über <code>file_picker</code> denkbar ist. (<a class="spec dec" href="spec-ai-entscheidungen.html#d2">D2</a>)
+Sonderfall <code>r_scan</code>: liest QR nur aus Bildern. Die Capability <code>camera</code> meint Bildaufnahme und Dateiauswahl, nicht Scannen.</p>
+<h2 id="3-ordnerstruktur">3. Ordnerstruktur</h2>
+<details class="code" open><summary><span class="code-lang">Code</span> <span class="code-sep">·</span> <span class="code-hint">lib/ — Entwurf</span></summary><div class="code-body"><button type="button" class="code-copy">Kopieren</button><pre><code class="hl">// lib/ — Entwurf
+lib/
+  main.dart                    // nur Start, ruft app/bootstrap.dart
+  app/                         // MaterialApp.router, Rahmen, Router, Bootstrap, Seiten
+    pages/                     // Startseite, Werkzeuge, Tabs, Einstellungen, Über, Lizenzen, Willkommen, 404 …
+  core/
+    error/                     // AppException, Result, ErrorCenter, ErrorBoundary, AppLog
+    job/                       // JobSink, ToolJobController
+    l10n/                      // l10n.dart (context.l10n), arb/app_&lt;code&gt;.arb, generated/ (nicht eingecheckt)
+    layout/                    // WindowClass, AdaptiveShell, ToolPage
+    storage/                   // KeyValueStore, Repositories, migrations/
+    theme/                     // gcw_theme.dart (buildTheme, GcwTokens), font_size_level.dart
+    tool/                      // ToolDefinition, ToolModel, ToolField, ToolRegistry, ToolFamily, SelectionGroup, SymbolTableDefinition
+    clipboard/                 // ClipboardService (reines Dart)
+  ui_kit/                      // Gcw*-Widgets: input/ output/ layout/ dialogs/ actions/ lists/ media/ _internal/
+  platform/                    // Adapter: capabilities, storage, info, files, location, audio, map, media, clipboard, url_strategy
+  tools/
+    &lt;kategorie&gt;/&lt;tool&gt;/        // definition.dart, model.dart, view.dart, logic/
+    &lt;kategorie&gt;/_common/       // gemeinsamer Code mehrerer Tools derselben Kategorie
+    registry.dart              // Verzeichnis der Definitionen (Tests, Kernseiten)
+    generated/                 // *.g.dart: tool_entries, families, selection_groups, symbol_tables, l10n_tables (erzeugt)
+tool/                          // Dart-Generatoren und Skripte (nicht in der App)
+assets/                        // logo/, fonts/NotoSans/, fonts/CourierPrime/, symbol_tables/ (flach)
+web/                           // index.html, manifest.json, favicon.png, icons/
+test/                          // app/, architecture/, core/, ui_kit/, tools/&lt;kategorie&gt;/…, harness/
+l10n.yaml  analysis_options.yaml  pubspec.yaml
+</code></pre></div></details>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="arc-25">
+<td>ARC-25</td>
+<td><code>lib/</code> hat genau die Wurzelordner <code>app/</code>, <code>core/</code>, <code>ui_kit/</code>, <code>platform/</code>, <code>tools/</code> und die Datei <code>main.dart</code>.</td>
+</tr>
+<tr id="arc-26">
+<td>ARC-26</td>
+<td><code>main.dart</code> enthält nur den Start und ruft <code>app/bootstrap.dart</code>.</td>
+</tr>
+<tr id="arc-27">
+<td>ARC-27</td>
+<td>Ein Tool liegt in <code>lib/tools/&lt;kategorie&gt;/&lt;tool&gt;/</code> mit <code>definition.dart</code>, <code>model.dart</code>, <code>view.dart</code> und <code>logic/</code>. Tool-Ordner und Tool-ID sind eindeutig; die ID ist <code>snake_case</code> und nicht in <code>Routes.reserved</code>.</td>
+</tr>
+<tr id="arc-28">
+<td>ARC-28</td>
+<td><code>lib/tools/generated/</code> enthält nur erzeugte Dateien (<code>*.g.dart</code>). Sie werden nie von Hand geändert. Erzeuger liegen in <code>tool/</code>.</td>
+</tr>
+<tr id="arc-29">
+<td>ARC-29</td>
+<td>Generatoren und Skripte liegen in <code>tool/</code> und sind nicht Teil der App (Beispiele: <code>gen_tool_entries.dart</code>, <code>gen_symbol_tables.dart</code>, <code>migrate_symbol_assets.dart</code>, <code>gen_l10n_tables.dart</code>, <code>gen_locale_names.dart</code>, <code>l10n_stats.dart</code>, <code>bundle_report.dart</code>).</td>
+</tr>
+<tr id="arc-30">
+<td>ARC-30</td>
+<td>Widgets der <code>ui_kit/</code> liegen in <code>lib/ui_kit/&lt;kategorie&gt;/gcw_&lt;name&gt;.dart</code>, ein öffentliches Widget je Datei; die Kategorien sind <code>input/</code>, <code>output/</code>, <code>layout/</code>, <code>dialogs/</code>, <code>actions/</code>, <code>lists/</code>, <code>media/</code> und <code>_internal/</code>. Ein Barrel <code>lib/ui_kit/ui_kit.dart</code> exportiert sie.</td>
+</tr>
+<tr id="arc-31">
+<td>ARC-31</td>
+<td>Adapter liegen je Fähigkeit in einem eigenen Ordner unter <code>lib/platform/</code>: <code>info/</code>, <code>storage/</code>, <code>files/</code>, <code>location/</code>, <code>audio/</code>, <code>map/</code>, <code>media/</code>, <code>clipboard/</code>. Plattformweichen als Dateipaare <code>*_io.dart</code>/<code>*_web.dart</code> mit bedingtem Import <code>if (dart.library.js_interop)</code>.</td>
+</tr>
+<tr id="arc-32">
+<td>ARC-32</td>
+<td>Alle Importe in <code>lib/</code> und <code>test/</code> sind <code>package:gc_wizard/…</code> (Lint <code>always_use_package_imports</code>).</td>
+</tr>
+<tr id="arc-33">
+<td>ARC-33</td>
+<td>Bilder und Daten der Tools liegen unter <code>assets/</code> (eine Wurzel), nicht unter <code>lib/tools/**/assets/</code>.</td>
+</tr>
+<tr id="arc-34">
+<td>ARC-34</td>
+<td>Die Symboltabellen liegen in einem flachen Ordner <code>assets/symbol_tables/</code> (<code>&lt;key&gt;.zip</code>, <code>&lt;key&gt;_encryption.zip</code>, <code>&lt;key&gt;.png</code>) mit einem einzigen <code>pubspec</code>-Eintrag (Spike <a class="spec dec" href="spec-ai-offen.html#s11">S11</a>).</td>
+</tr>
+<tr id="arc-35">
+<td>ARC-35</td>
+<td>Videos (<code>assets/videos/</code>) und Logo-Quellen (<code>.xcf</code>, <code>.svg</code>) gehören nicht in <code>assets:</code> und nicht in das App-Bundle.</td>
+</tr>
+<tr id="arc-36">
+<td>ARC-36</td>
+<td><code>web/</code> ist versioniert; <code>.gitignore</code> enthält weder die Zeile <code>web</code> noch <code>/pubspec.lock</code>.</td>
+</tr>
+<tr id="arc-37">
+<td>ARC-37</td>
+<td><code>.gitignore</code> enthält <code>/lib/core/l10n/generated/</code> und <code>/build/l10n_untranslated.json</code>. Die Web-Ausgabe <code>build/web</code> ist durch <code>build/</code> abgedeckt.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-schichten-und-importregeln">4. Schichten und Importregeln</h2>
+<p>Abhängigkeitsrichtung: <code>tools/&lt;tool&gt;/view.dart</code> → <code>ui_kit/</code>, <code>core/</code>. <code>tools/&lt;tool&gt;/logic/</code> → reines Dart. <code>ui_kit/</code> → <code>core/</code>, <code>platform/</code>-Schnittstellen. <code>app/</code> → <code>core/</code>, <code>ui_kit/</code>, <code>platform/</code>, <code>tools/generated/tool_entries.g.dart</code>. <code>platform/</code> → <code>core/</code>-Schnittstellen. Kein Pfeil zeigt von <code>core/</code> nach <code>tools/</code> oder <code>app/</code>.</p>
+<h3 id="41-importregeln">4.1 Importregeln</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="arc-38">
+<td>ARC-38</td>
+<td><code>logic/</code> importiert nie <code>package:flutter/</code>, <code>dart:ui</code>, <code>package:material_ui/</code>, <code>package:go_router/</code>, <code>dart:io</code>, <code>dart:html</code>, <code>package:web</code> und kein Paket der Klasse a. (<a class="spec dec" href="spec-ai-entscheidungen.html#d9">D9</a>)</td>
+</tr>
+<tr id="arc-39">
+<td>ARC-39</td>
+<td><code>logic/</code> darf <code>dart:*</code>, Pakete der Klasse b und die flutterfreien Dateien <code>core/error/app_exception.dart</code>, <code>core/error/result.dart</code>, <code>core/job/job_sink.dart</code> importieren. (<a class="spec dec" href="spec-ai-entscheidungen.html#d9">D9</a>)</td>
+</tr>
+<tr id="arc-40">
+<td>ARC-40</td>
+<td>Jede Importzeile eines Pakets der Klasse b mit Status Ausnahme trägt in <code>logic/</code> den Kommentar <code>// EXCEPTION(&lt;pkg&gt;)</code>. Ausgenommen sind <code>collection</code>, <code>intl</code>, <code>path</code>, <code>fixnum</code>, <code>meta</code> und <code>dart:*</code>.</td>
+</tr>
+<tr id="arc-41">
+<td>ARC-41</td>
+<td>Alles mit Flutter-Abhängigkeit liegt hinter <code>platform/</code>-Adaptern. Pakete der Klasse a stehen nur in <code>lib/platform/</code> (Widget-Pakete zusätzlich in <code>lib/ui_kit/</code>) und werden per GUI-Test mit Fakes geprüft. (<a class="spec dec" href="spec-ai-entscheidungen.html#d9">D9</a>)</td>
+</tr>
+<tr id="arc-42">
+<td>ARC-42</td>
+<td><code>view.dart</code>, <code>definition.dart</code> und <code>model.dart</code> importieren weder Pakete der Klasse a noch Pakete der Klasse b mit Vermerk; erlaubt sind <code>core/</code>, <code>ui_kit/</code> und die eigene <code>logic/</code>. <code>model.dart</code> darf zusätzlich <code>package:flutter/foundation.dart</code> importieren.</td>
+</tr>
+<tr id="arc-43">
+<td>ARC-43</td>
+<td><code>ui_kit/</code> importiert keine <code>logic/</code> eines Tools und kein Paket der Klasse b mit Vermerk. Es kennt nur <code>core/</code> und <code>platform/</code>-Schnittstellen.</td>
+</tr>
+<tr id="arc-44">
+<td>ARC-44</td>
+<td><code>platform/&lt;ordner&gt;/</code> importiert nur die Pakete des eigenen Ordners laut Tabelle 2.2 (<code>map/</code>: <code>flutter_map</code>, <code>flutter_map_marker_popup</code>, <code>latlong2</code>, <code>proj4dart</code>; <code>audio/</code>: <code>audioplayers</code>, <code>flutter_midi_engine</code>, <code>flutter_dtmf</code>, <code>audio_decoder</code>; <code>files/</code>: <code>file_picker</code>, <code>file_picker_writable</code>, <code>path_provider</code>, <code>image_picker</code>; <code>location/</code>: <code>location</code>, <code>permission_handler</code>; <code>info/</code>: <code>package_info_plus</code>, <code>device_info_plus</code>, <code>url_launcher</code>; <code>media/</code>: <code>unrar_file</code>, <code>r_scan</code>, <code>archive</code>, <code>image</code>; <code>storage/</code>: <code>shared_preferences</code>). Pakete der Klasse b dürfen zusätzlich in jedem <code>platform/</code>-Ordner stehen.</td>
+</tr>
+<tr id="arc-45">
+<td>ARC-45</td>
+<td><code>core/</code> importiert nie <code>tools/</code> und nie <code>app/</code>. Einzige Ausnahme: <code>core/tool/tool_registry.dart</code> erhält Definitionen als Parameter.</td>
+</tr>
+<tr id="arc-46">
+<td>ARC-46</td>
+<td><code>logic/</code> importiert nichts aus <code>app/</code>, <code>ui_kit/</code> oder der <code>view.dart</code> eines anderen Tools.</td>
+</tr>
+<tr id="arc-47">
+<td>ARC-47</td>
+<td><code>dart:io</code> steht nur in <code>platform/**/*_io.dart</code>, <code>tool/</code> und Tests. Das Projekt kompiliert so mit Wasm.</td>
+</tr>
+<tr id="arc-48">
+<td>ARC-48</td>
+<td><code>kIsWeb</code>, <code>defaultTargetPlatform</code> und <code>Platform.is*</code> stehen nur in <code>lib/platform/**</code>. Der Bootstrap erhält Plattformwerte über Fabriken aus <code>platform/</code>. (<a class="spec dec" href="spec-ai-entscheidungen.html#a6">A6</a>)</td>
+</tr>
+<tr id="arc-49">
+<td>ARC-49</td>
+<td><code>package:provider</code>, <code>prefs</code> und <code>universal_html</code> kommen in <code>lib/</code> nicht vor.</td>
+</tr>
+<tr id="arc-50">
+<td>ARC-50</td>
+<td>Ein Tool kennt weder Web noch App. Fehlt eine Fähigkeit, setzt das Tool <code>requires: {Capability.…}</code> oder <code>optional</code>; den Hinweis zeigt der Rahmen. (<a class="spec dec" href="spec-ai-entscheidungen.html#a4">A4</a>)</td>
+</tr>
+<tr id="arc-51">
+<td>ARC-51</td>
+<td>Jedes <code>style:</code> mit einem anderen Wert als <code>auto</code> trägt in der Vorzeile <code>// GCW-STYLE: &lt;Grund&gt;</code>. (<a class="spec dec" href="spec-ai-entscheidungen.html#a6">A6</a>)</td>
+</tr>
+<tr id="arc-52">
+<td>ARC-52</td>
+<td>Feste Farbwerte (<code>Color(0x…)</code>, <code>Colors.*</code>) stehen nur für Daten (Farbtabellen, Spielfelder, Karten) und tragen <code>// GCW-DATA-COLOR</code>. (A13, <a class="spec" href="spec-02-theme-schrift-sprache.html#2-formen-und-mae"><code>02-theme-schrift-sprache.md</code> §2</a>)</td>
+</tr>
+<tr id="arc-53">
+<td>ARC-53</td>
+<td>Die Pakete der Klassen a und b stehen als Konstanten im Architekturtest; jedes Paket aus <code>pubspec.yaml</code> steht in genau einer der beiden Listen oder in der SDK-Liste. Der Test prüft über <code>pubspec.lock</code>, dass kein Paket der Klasse b <code>flutter</code> unter <code>dependencies:</code> führt.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="42-lazy-loading-web">4.2 Lazy-Loading (Web)</h3>
+<p>Der Web-Start lädt nur Kern, Rahmen, Tool-Einträge und Lokalisierung. Jedes Tool-Modul lädt beim Öffnen nach (<code>deferred as</code>). (<a class="spec dec" href="spec-ai-entscheidungen.html#d11">D11</a>) Der Vertrag von <code>ToolEntry</code>, <code>ToolRegistry.load</code> und <code>ToolLoader</code> steht in <a class="spec" href="spec-03-framework.html"><code>03-framework.md</code></a>; die Build- und Messvorgaben stehen in <a class="spec" href="spec-08-web-und-plattform.html"><code>08-web-und-plattform.md</code></a>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="arc-54">
+<td>ARC-54</td>
+<td><code>core/</code>, <code>ui_kit/</code> und <code>app/</code> importieren aus <code>lib/tools/**</code> nur <code>tools/registry.dart</code>, <code>tools/generated/tool_entries.g.dart</code> und <code>tools/generated/selection_groups.g.dart</code>. Der Import von <code>tool_entries.g.dart</code> ist der einzige, der <code>deferred as</code> enthält.</td>
+</tr>
+<tr id="arc-55">
+<td>ARC-55</td>
+<td><code>tools/generated/families.g.dart</code> und <code>tools/generated/symbol_tables.g.dart</code> enthalten Modelle und Views. Sie werden nur verzögert über <code>tool_entries.g.dart</code> erreicht, je Familie bzw. Datensatz eine verzögerte Bibliothek.</td>
+</tr>
+<tr id="arc-56">
+<td>ARC-56</td>
+<td>Tools importieren einander nicht. Übergabe zwischen Tools läuft nur über Route und <code>extra</code>. Gemeinsamer Code mehrerer Tools liegt in <code>lib/tools/&lt;kategorie&gt;/_common/</code>; Tools dürfen ihn importieren.</td>
+</tr>
+<tr id="arc-57">
+<td>ARC-57</td>
+<td>Die <code>texts</code> eines <code>ToolEntry</code> stehen im Eintrag und in der Definition. Der Generator <code>tool/gen_tool_entries.dart</code> erzeugt den Eintrag aus <code>tools/id_map.csv</code> und der Schlüsselregel <code>tool&lt;Id&gt;Title/Description/Example/Keywords</code>; ein Test prüft Gleichheit mit der geladenen Definition.</td>
+</tr>
+<tr id="arc-58">
+<td>ARC-58</td>
+<td>Der Eintrag kennt die Unterrouten-Pfade (<code>subRoutePaths</code>); ein Test prüft, dass Pfade im Eintrag und in der Definition gleich sind.</td>
+</tr>
+<tr id="arc-59">
+<td>ARC-59</td>
+<td>Die Granularität ist ein nachladbares Modul je Tool-Modul, je Familie und je Symboltabellen-Datensatz. Der Generator kann alternativ je Kategorie bündeln; der Schalter bleibt erhalten. (<a class="spec dec" href="spec-ai-entscheidungen.html#a12">A12</a>)</td>
+</tr>
+<tr id="arc-60">
+<td>ARC-60</td>
+<td>Die Stufe (je Modul oder je Kategorie) wird anhand der Messwerte aus Spike <a class="spec dec" href="spec-ai-offen.html#s8">S8</a> festgelegt (Größe <code>main.dart.js</code>, Zeit bis zum ersten Bild für <code>/</code> und <code>/tool/rotation_rot13?input=abc</code>).</td>
+</tr>
+<tr id="arc-61">
+<td>ARC-61</td>
+<td>Android und iOS nutzen dieselbe Quelle. Fehlt dort die Aufteilung (Android ohne Play-Feature-Module), landen die Bibliotheken im Basismodul (Spike <a class="spec dec" href="spec-ai-offen.html#s9">S9</a>).</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-regeln-fur-entwickler-und-ai-agenten">5. Regeln für Entwickler und AI-Agenten</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="arc-62">
+<td>ARC-62</td>
+<td>Tool-Views verwenden nur Widgets aus <code>ui_kit/</code> (<a class="spec" href="spec-04-ui-kit.html"><code>04-ui-kit.md</code></a>). Kein direktes <code>TextField</code>, <code>DropdownButton</code>, <code>Switch</code>, <code>showDialog</code>, <code>SnackBar</code>, <code>Navigator.push</code> und kein <code>go_router</code>-Aufruf in einem Tool.</td>
+</tr>
+<tr id="arc-63">
+<td>ARC-63</td>
+<td>Ein Tool besteht aus einer <code>ToolDefinition</code>, einem <code>ToolModel</code> und einer View. Es gibt keine zweite Web-View.</td>
+</tr>
+<tr id="arc-64">
+<td>ARC-64</td>
+<td>Eingabezustand liegt ausschließlich in den <code>ToolField</code>s des Modells. Feld-IDs stehen nicht im Widget-Baum.</td>
+</tr>
+<tr id="arc-65">
+<td>ARC-65</td>
+<td>Tool-Views setzen keine festen Breiten oder Höhen für Inhalt und kein <code>Row</code> mit <code>Expanded(flex:)</code>. Das Layout gehört <code>ui_kit/</code> und <code>ToolPage</code>.</td>
+</tr>
+<tr id="arc-66">
+<td>ARC-66</td>
+<td>Erwartete Fehler sind <code>Result&lt;T&gt;</code> bzw. <code>AppException</code> (<a class="spec" href="spec-07-fehler.html"><code>07-fehler.md</code></a>). Bugs werden nicht gefangen. Nie <code>print</code> (statt dessen <code>AppLog</code>), nie leeres <code>catch</code>, nie <code>// ignore:</code> ohne Grund.</td>
+</tr>
+<tr id="arc-67">
+<td>ARC-67</td>
+<td>Reine Logik steht in <code>logic/</code> ohne Flutter-SDK und hat Unit-Tests.</td>
+</tr>
+<tr id="arc-68">
+<td>ARC-68</td>
+<td>Texte stehen nie fest im Code. Neue Schlüssel kommen nur in <code>app_en.arb</code>; übersetzte ARB-Dateien werden nie von Hand geändert. (R4)</td>
+</tr>
+<tr id="arc-69">
+<td>ARC-69</td>
+<td>Farben stammen aus <code>Theme.of(context).colorScheme</code> und <code>GcwTokens</code>, Maße aus <code>GcwMetrics</code>, Schrift aus <code>Theme.of(context).textTheme</code> (<a class="spec" href="spec-02-theme-schrift-sprache.html"><code>02-theme-schrift-sprache.md</code></a>).</td>
+</tr>
+<tr id="arc-70">
+<td>ARC-70</td>
+<td>Tool-IDs und Feld-IDs sind Vertrag. Eine Umbenennung braucht Migration und <code>aliases</code>.</td>
+</tr>
+<tr id="arc-71">
+<td>ARC-71</td>
+<td>Ein Tool berührt höchstens <code>tools/&lt;kategorie&gt;/&lt;tool&gt;/*</code>, <code>app_en.arb</code>, die erzeugte <code>tools/generated/tool_entries.g.dart</code> und <code>test/tools/&lt;kategorie&gt;/&lt;tool&gt;/*</code>. Änderungen an <code>core/</code>, <code>ui_kit/</code>, <code>app/</code> und <code>platform/</code> sind kein Tool-Auftrag.</td>
+</tr>
+<tr id="arc-72">
+<td>ARC-72</td>
+<td>Eine neue Abhängigkeit ändert <code>pubspec.yaml</code> nur nach ARC-15, nicht durch ein Tool.</td>
+</tr>
+<tr id="arc-73">
+<td>ARC-73</td>
+<td>Code, Bezeichner und Kommentare sind englisch; <code>dart format -l 120</code>. Lints: <code>flutter_lints</code>.</td>
+</tr>
+<tr id="arc-74">
+<td>ARC-74</td>
+<td>Eine logische Änderung je Schritt; kein Umformatieren fremden Codes. Nach jeder Änderung laufen <code>dart format</code>, <code>flutter analyze</code> und <code>flutter test</code> (Abschnitt 7).</td>
+</tr>
+<tr id="arc-75">
+<td>ARC-75</td>
+<td>Commit und Push erfolgen nur auf Anweisung, auf einem Zweig.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Die Schritte für ein neues Tool:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Schritt</th>
+<th>Inhalt</th>
+<th>Prüfung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ID, Kategorie und Art (<code>FormBody</code>, nur mit Begründung <code>CustomBody</code>) festlegen; alte ID als <code>aliases</code> eintragen</td>
+<td><code>ToolRegistry.assemble</code> (Registry-Test)</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>logic/</code> als reines Dart mit Unit-Test</td>
+<td><code>flutter test test/tools/&lt;kategorie&gt;/&lt;tool&gt;/</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>model.dart</code>: Felder einmal deklarieren</td>
+<td><code>assert</code> auf doppelte Feld-IDs</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>definition.dart</code> und <code>view.dart</code> aus <code>ui_kit/</code>-Widgets</td>
+<td>GUI-Test (<a class="spec" href="spec-10-tests.html"><code>10-tests.md</code></a>)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Texte <code>tool&lt;Id&gt;Title/Description/Example/Keywords</code> in <code>app_en.arb</code></td>
+<td>ARB-Test</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Generator <code>tool/gen_tool_entries.dart</code> ausführen; <code>flutter analyze</code>, <code>flutter test</code>, <code>flutter run -d chrome</code> und Adresse <code>/tool/&lt;id&gt;?&lt;feld&gt;=&lt;wert&gt;</code> öffnen</td>
+<td>Adresse öffnet das Tool mit gefülltem Feld</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-startsequenz-bootstrap">6. Startsequenz (Bootstrap)</h2>
+<p>Die Reihenfolge ist verbindlich. Die Bausteine beschreibt <a class="spec" href="spec-05-app-rahmen.html"><code>05-app-rahmen.md</code></a>, Speicher und Migration <a class="spec" href="spec-06-zustand.html"><code>06-zustand.md</code></a>, Fehler <a class="spec" href="spec-07-fehler.html"><code>07-fehler.md</code></a>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="arc-76">
+<td>ARC-76</td>
+<td>Schritt 1: <code>WidgetsFlutterBinding.ensureInitialized()</code> vor dem ersten Kanalaufruf.</td>
+</tr>
+<tr id="arc-77">
+<td>ARC-77</td>
+<td>Schritt 2: <code>ErrorCenter</code> und <code>AppLog</code> erzeugen, dann <code>installErrorHooks(center)</code>, vor jedem Code, der scheitern kann. Das Zentrum wird übergeben, nie als Singleton gehalten.</td>
+</tr>
+<tr id="arc-78">
+<td>ARC-78</td>
+<td>Schritt 3: <code>configureUrlStrategy()</code> (nur Web) vor dem ersten Frame und vor dem Erzeugen des Routers.</td>
+</tr>
+<tr id="arc-79">
+<td>ARC-79</td>
+<td>Schritt 4: Registry aufbauen und prüfen (<code>ToolRegistry.assemble</code>, <code>install</code>), vor dem Speicher und vor der Migration. Eine doppelte ID bricht in Debug und Profile mit <code>assert</code> ab; im Release werden fehlerhafte Einträge ausgelassen und an <code>ErrorCenter</code> gemeldet.</td>
+</tr>
+<tr id="arc-80">
+<td>ARC-80</td>
+<td>Schritt 5: <code>createPlatformCapabilities()</code>. Schritt 6: <code>AppInfo.load()</code> (Ersatz <code>AppInfo.unknown</code> bei Fehler).</td>
+</tr>
+<tr id="arc-81">
+<td>ARC-81</td>
+<td>Schritt 7: <code>KeyValueStore</code> öffnen. Scheitert das, startet der Safe-Mode <code>storageUnavailable</code> mit <code>MemoryKeyValueStore</code>.</td>
+</tr>
+<tr id="arc-82">
+<td>ARC-82</td>
+<td>Schritt 8: <code>RecordIo</code>, <code>WriteScheduler</code> und Uhr erzeugen. Schritt 9: Migration, bevor das erste Repository entsteht. <code>futureSchema</code> und <code>failed</code> führen in den Safe-Mode; der Speicher bleibt unverändert.</td>
+</tr>
+<tr id="arc-83">
+<td>ARC-83</td>
+<td>Schritt 10: Repositories in Abhängigkeitsreihenfolge: <code>SettingsRepository</code>, <code>ToolStateRepository</code>, <code>HistoryRepository</code>, <code>FavoritesRepository</code>, <code>RecentsRepository</code>, <code>ToolDataRepository</code>, <code>TabsController</code>, <code>AppMetaRepository</code>.</td>
+</tr>
+<tr id="arc-84">
+<td>ARC-84</td>
+<td>Schritt 11: Startzähler und Aufräumen schreiben, dann den Lebenszyklus-Flush installieren (Spike <a class="spec dec" href="spec-ai-offen.html#s14">S14</a>).</td>
+</tr>
+<tr id="arc-85">
+<td>ARC-85</td>
+<td>Schritt 12: <code>runApp(ErrorCenterScope(center, child: GcwApp(services)))</code>. Ein Fehler im Bootstrap zeigt die Notfallseite <code>StartupFailureApp</code> mit festem englischem Text.</td>
+</tr>
+<tr id="arc-86">
+<td>ARC-86</td>
+<td>Schritt 13, nach dem ersten Frame und nicht im Bootstrap: Willkommensseite, Neuigkeiten, Spendenhinweis, Startziel. Keine Dialoge im <code>initState</code>.</td>
+</tr>
+<tr id="arc-87">
+<td>ARC-87</td>
+<td>Im Safe-Mode läuft die App mit Standardwerten, der Speicher wird nie beschrieben, ein dauerhaft sichtbares <code>GcwNotice(kind: warning)</code> nennt den Grund.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="7-befehle">7. Befehle</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="arc-88">
+<td>ARC-88</td>
+<td>Die Befehle der folgenden Tabelle sind die Referenz für Entwickler, Agenten und CI.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Zweck</th>
+<th>Befehl</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pakete holen, Texte erzeugen</td>
+<td><code>flutter pub get</code> (löst <code>gen-l10n</code> aus, weil <code>generate: true</code>)</td>
+</tr>
+<tr>
+<td>Format</td>
+<td><code>dart format lib test -l 120</code></td>
+</tr>
+<tr>
+<td>Analyse</td>
+<td><code>flutter analyze</code></td>
+</tr>
+<tr>
+<td>Tests (VM)</td>
+<td><code>flutter test</code></td>
+</tr>
+<tr>
+<td>Tests (Web)</td>
+<td><code>flutter test --platform chrome --no-deprecated-js-interop</code> (Spike <a class="spec dec" href="spec-ai-offen.html#s4">S4</a>)</td>
+</tr>
+<tr>
+<td>App starten</td>
+<td><code>flutter run -d &lt;gerät&gt;</code></td>
+</tr>
+<tr>
+<td>Web starten</td>
+<td><code>flutter run -d chrome --no-deprecated-js-interop</code></td>
+</tr>
+<tr>
+<td>Web bauen (Wasm mit JS-Rückfall)</td>
+<td><code>flutter build web --wasm --no-deprecated-js-interop --web-content-hash --source-maps</code> (Spike <a class="spec dec" href="spec-ai-offen.html#s5">S5</a>)</td>
+</tr>
+<tr>
+<td>Web bauen (nur JS)</td>
+<td><code>flutter build web --no-wasm-dry-run</code></td>
+</tr>
+<tr>
+<td>Web im Unterpfad</td>
+<td><code>flutter build web --wasm --base-href /gcwizard/</code></td>
+</tr>
+<tr>
+<td>Android</td>
+<td><code>flutter build appbundle --release</code>, <code>flutter build apk --release</code> (nur auf Anweisung)</td>
+</tr>
+<tr>
+<td>iOS</td>
+<td><code>flutter build ipa --release</code> (nur auf Anweisung)</td>
+</tr>
+<tr>
+<td>Texte (Crowdin)</td>
+<td><code>crowdin upload/download</code> (nur auf Anweisung); Quelle ist <code>app_en.arb</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="71-analyse">7.1 Analyse</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr id="arc-89">
+<td>ARC-89</td>
+<td><code>analysis_options.yaml</code> bindet <code>package:flutter_lints/flutter.yaml</code> ein und schließt <code>build/**</code>, <code>lib/core/l10n/generated/**</code>, <code>android/**</code>, <code>ios/**</code> und <code>web/**</code> aus.</td>
+</tr>
+<tr id="arc-90">
+<td>ARC-90</td>
+<td>Der Analyzer läuft mit <code>strict-casts</code>, <code>strict-inference</code> und <code>strict-raw-types</code>.</td>
+</tr>
+<tr id="arc-91">
+<td>ARC-91</td>
+<td>Als Fehler gelten <code>avoid_print</code>, <code>empty_catches</code>, <code>unused_import</code>, <code>depend_on_referenced_packages</code>. Als Warnung gelten <code>use_build_context_synchronously</code> und <code>deprecated_member_use</code>.</td>
+</tr>
+<tr id="arc-92">
+<td>ARC-92</td>
+<td>Zusätzlich aktiv: <code>always_use_package_imports</code>, <code>avoid_dynamic_calls</code>, <code>directives_ordering</code>, <code>only_throw_errors</code>, <code>unawaited_futures</code>, <code>prefer_single_quotes</code>, <code>avoid_web_libraries_in_flutter</code>, <code>camel_case_types</code>, <code>non_constant_identifier_names</code>.</td>
+</tr>
+<tr id="arc-93">
+<td>ARC-93</td>
+<td><code>flutter analyze</code> meldet vor jedem Zusammenführen null Fehler und null Warnungen.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-abnahme">8. Abnahme</h2>
+<p>Die Zuordnung zu Test-IDs steht in <a class="spec" href="spec-10-tests.html"><code>10-tests.md</code></a>. Prüfungen dieses Kapitels:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Prüfung</th>
+<th>Belegt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test/architecture/imports_test.dart</code> (nur VM): Regeln zu <code>logic/</code>, <code>view.dart</code>, <code>ui_kit/</code>, <code>platform/</code>-Ordnern, <code>core/</code>, <code>dart:io</code>, Plattformweichen, Verbotsliste, <code>// EXCEPTION</code>, <code>// GCW-STYLE</code>, <code>// GCW-DATA-COLOR</code>, Tool-Importe, Lazy-Loading-Importe</td>
+<td>ARC-16, ARC-38 bis ARC-49, ARC-51 bis ARC-56, ARC-62, ARC-53</td>
+</tr>
+<tr>
+<td><code>test/architecture/pubspec_test.dart</code>: keine <code>^</code>, genau die Pakete der Tabelle 2.2, Git-Pins ohne Platzhalter, <code>intl</code>-Pin, <code>pubspec.lock</code> eingecheckt</td>
+<td>ARC-11 bis ARC-14, ARC-16, ARC-19, ARC-24, ARC-36</td>
+</tr>
+<tr>
+<td><code>test/app/registry_test.dart</code>: Registry-Aufbau, <code>ToolEntry</code> gleich <code>ToolDefinition</code>, Unterrouten-Pfade</td>
+<td>ARC-57, ARC-58, ARC-79</td>
+</tr>
+<tr>
+<td><code>test/app/bootstrap_test.dart</code>: Reihenfolge der Schritte, Safe-Mode-Pfade, Notfallseite</td>
+<td>ARC-76 bis ARC-87</td>
+</tr>
+<tr>
+<td><code>test/app/lazy_loading_test.dart</code> und Messung <code>tool/bundle_report.dart</code> (Spike <a class="spec dec" href="spec-ai-offen.html#s8">S8</a>, <a class="spec dec" href="spec-ai-offen.html#s9">S9</a>)</td>
+<td>ARC-54, ARC-55, ARC-59 bis ARC-61</td>
+</tr>
+<tr>
+<td><code>dart format --set-exit-if-changed lib test -l 120</code></td>
+<td>ARC-73</td>
+</tr>
+<tr>
+<td><code>flutter analyze</code> ohne Meldung</td>
+<td>ARC-3, ARC-32, ARC-89 bis ARC-93</td>
+</tr>
+<tr>
+<td><code>flutter build web --wasm …</code> fehlerfrei; <code>flutter build appbundle</code> und <code>flutter build ipa</code> auf Anweisung</td>
+<td>ARC-2, ARC-5</td>
+</tr>
+<tr>
+<td>Prüfskript Ordner: <code>lib/</code> hat nur die Wurzelordner nach ARC-25; <code>lib/tools/generated/</code> enthält nur <code>*.g.dart</code>; Symboltabellen-Assets liegen flach</td>
+<td>ARC-25, ARC-28, ARC-33 bis ARC-35</td>
+</tr>
+<tr>
+<td>Dateiprüfung <code>.gitignore</code> und <code>web/</code></td>
+<td>ARC-36, ARC-37</td>
+</tr>
+</tbody>
+</table></div>
+    <nav class="pager" aria-label="Seitenfolge"><a class="prev" href="spec-readme.html" rel="prev"><small>Zurück</small><span>GC Wizard – Spezifikation der Neuentwicklung</span></a><a class="next" href="spec-02-theme-schrift-sprache.html" rel="next"><small>Weiter</small><span>Theme, Schrift, Sprache</span></a></nav>
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="assets/handbuch.js"></script>
+</body>
+</html>

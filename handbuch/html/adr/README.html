@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>README – GC Wizard 4.0</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="../assets/handbuch.css">
+<link rel="stylesheet" href="../assets/extra.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="../index.html">GC Wizard 4.0 – Handbuch</a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <p class="nav-title">Handbuch</p>
+    <ul class="pages"><li class="nav-group">Einstieg</li><li><a href="../00-einstieg.html">Einstieg: Wie dieses Handbuch funktioniert</a></li><li><a href="../03-konzepte.html">Alle Konzepte auf einen Blick</a></li><li><a href="../01-rundgang.html">Rundgang durch den Prototyp</a></li><li><a href="../02-prototyp.html">Der Prototyp von innen: Dateien, Datenfluss, Start</a></li><li class="nav-group">UI/UX: was man sieht</li><li><a href="../05-ui-ueberblick.html">UI/UX im Überblick: Quellen, Rahmen, Fensterklassen</a></li><li><a href="../09-ui-design.html">Design: Tokens, Farben, Typografie, Schriftstufen</a></li><li><a href="../06-ui-start-listen.html">Willkommen, Startseite, Suche, Werkzeuglisten, Favoriten</a></li><li><a href="../07-ui-tool-seite.html">Die Tool-Seite: Eingabe, Ergebnis, Aktionsleiste, Verlauf</a></li><li><a href="../31-zwischenablage.html">Zwischenablage und Kontextmenü</a></li><li><a href="../08-ui-tabs-menue.html">Tabs, Menü, Einstellungen, Capabilities</a></li><li class="nav-group">UI-Technik: wie es gebaut ist</li><li><a href="../57-ui-und-architektur.html">UI-Handbuch und Architektur: wer regelt was</a></li><li><a href="../55-ui.html">UI-Technik: Objektkatalog, Renderer, Bausteine</a></li><li><a href="../56-objektkatalog.html">Objektkatalog: alle Bausteine und ihre Abbildung</a></li><li><a href="../80-spezial.html">Spezialkomponenten</a></li><li class="nav-group">Architektur-Grundlagen</li><li><a href="../10-architektur.html">Architektur: Pakete, Schichten, Abhängigkeitsregel</a></li><li><a href="../12-tool-modell.html">Das Tool-Modell: Definition, Tool-Arten, Eintrag</a></li><li><a href="../13-feldmodell.html">Das Feldmodell: FieldSpec, Feldarten, zentrale Prüfung</a></li><li><a href="../15-generator.html">Der Generator: aus Ordnern wird die Registrierung</a></li><li><a href="../58-erweiterungen.html">Erweiterungspunkte im Überblick</a></li><li class="nav-group">Querschnittskonzepte</li><li><a href="../30-zustand.html">Zustand: Eingaben, Tabs, Verlauf, Favoriten, Persistenz</a></li><li><a href="../35-navigation.html">Navigation, Deeplinks und Web-Auslieferung</a></li><li><a href="../40-fehler.html">Fehler: melden, zeigen, abfangen</a></li><li><a href="../45-jobs.html">Lang laufende Tools (Jobs)</a></li><li><a href="../50-i18n.html">Texte, Übersetzungen und Suche</a></li><li class="nav-group">HowTos</li><li><a href="../20-neues-tool.html">HowTo: ein neues Tool bauen</a></li><li><a href="../21-familien.html">HowTo: Familien und Zahlenfolgen</a></li><li><a href="../22-symboltabellen.html">HowTo: Symboltabellen und Assets</a></li><li><a href="../23-coord-multitool.html">HowTo: Koordinatenformat und Multitool-Decoder</a></li><li><a href="../24-daten-erweiterungen.html">HowTo: Einheiten, Konstanten, Alphabete</a></li><li class="nav-group">Qualität, Auslieferung, Betrieb</li><li><a href="../60-tests.html">Tests: Logik, UI, Architektur</a></li><li><a href="../65-server.html">Server: derselbe Kern als REST-API</a></li><li><a href="../70-varianten.html">Build-Varianten: Normal, Gold, Nightly</a></li><li><a href="../90-build-pipeline.html">Build-Pipeline und Setup</a></li><li><a href="../75-abhaengigkeiten.html">Abhängigkeiten und Wrapper</a></li><li class="nav-group">Bewertung und Weiterarbeit</li><li><a href="../16-architektur-qualitaet.html">Architekturanalyse: Clean Architecture und SOLID</a></li><li><a href="../85-migration.html">Migration: vom Bestand zum Neubau</a></li><li><a href="../88-ai.html">Arbeiten mit AI-Agents</a></li><li class="nav-group">Referenz</li><li><a href="../95-glossar.html">Glossar</a></li><li><a href="../96-dart-flutter-referenz.html">Dart- und Flutter-Referenz für Einsteiger</a></li></ul>
+    <p class="nav-title">Quellen</p>
+    <ul class="pages">
+      <li><a href="../spec/README.html">Spezifikation</a></li>
+      <li><a href="../adr/README.html">ADR-Überblick</a></li>
+      <li><a href="../adr/index.html">Alle ADRs</a></li>
+      <li><a href="../zielbild.html">Zielbild</a></li>
+      <li><a href="../anforderungen.html">Anforderungen</a></li>
+      <li><a href="../ui-abgleich.html">UI-Abgleich</a></li>
+      <li><a href="../spikes/index.html">Spikes</a></li>
+      <li><a href="../prototype/HOWTO.html">Prototyp-HOWTO</a></li>
+      <li><a href="../ui/00-start.html">UI-/UX-Handbuch</a></li>
+    </ul>
+  </nav>
+  <main id="inhalt" class="content">
+<h1 id="adr-index-und-kernentscheidungen">ADR-Index und Kernentscheidungen</h1>
+<p>Status: Arbeitsdokument · Datum: 2026-12-01 · Betrifft: alle</p>
+<p>Die 41 ADRs sind ausführlich; dieser Index verdichtet sie auf die <strong>tragenden Entscheidungen</strong> und zeigt, welche ADRs nur Korrekturen oder Zwischenstände sind. IDs bleiben stabil; nichts wird gelöscht, höchstens als „ersetzt“ markiert (AGENTS 12.1).</p>
+<h2 id="1-der-kern-was-das-projekt-traegt">1. Der Kern (was das Projekt trägt)</h2>
+<div class="table-wrap"><table><thead><tr><th>Thema</th><th>Entscheidung</th><th>ADRs</th></tr></thead><tbody><tr><td>Neubau statt Umbau</td><td>Rebuild, Bestand als Referenz, Migration in Wellen</td><td>0001</td></tr><tr><td>Pakete/Schichten</td><td><code>gcw_core</code> flutterfrei, <code>gcw_app</code>, <code>gcw_server</code>; Ports/Adapter</td><td>0002</td></tr><tr><td>Tool-Modell</td><td>ein Ordner, Definition/Modell/Logik/Texte; Generator statt Registry; strenge Schlüssel</td><td>0003, 0021, 0028, 0036, 0038, 0039, 0040, 0041, 0042</td></tr><tr><td>Körper</td><td>Form/Familie/Map/Painter/Table/File/Editor, <code>CustomBody</code> als Ausnahme</td><td>0033, 0025</td></tr><tr><td>Zustand</td><td>Records je Schlüssel, Tabs/Verlauf/Nutzung getrennt, Tabs persistiert</td><td>0004, 0038</td></tr><tr><td>Navigation</td><td>Pfad-URLs, Deeplinks, Tabs als <code>_tab</code>, Web-Rewrite</td><td>0005</td></tr><tr><td>UI</td><td>Rahmen + Renderer, Breakpoints, Tokens, sofortige Sprach-/Theme-/Schriftwechsel</td><td>0006, 0032</td></tr><tr><td>Fehler</td><td><code>Result</code>/<code>AppException</code>, UI entscheidet, globaler Fang, Opt-in-Bericht</td><td>0007</td></tr><tr><td>i18n</td><td><code>en.arb</code> im Tool-Ordner, Crowdin, Katalog generiert, Fallback Englisch</td><td>0019, 0032</td></tr><tr><td>Tests</td><td>vier Ebenen, Harnisch, Falltabellen, Architekturtests</td><td>0009</td></tr><tr><td>Server</td><td>derselbe Kern, REST/Jobs, problem+json, keine Auth im Auftrag</td><td>0010, 0030, 0034</td></tr><tr><td>Abhängigkeiten</td><td>Bordmittel zuerst, Wrapper für Plugins, Lock/Pins</td><td>0011, 0027</td></tr><tr><td>Spezialkomponenten</td><td>Daten im Kern, Renderer im <code>ui_kit</code>, Adapter in <code>platform/</code></td><td>0012–0018</td></tr><tr><td>Varianten/Pipeline</td><td>Flavors, <code>appFlavor</code>, CI-Stages</td><td>0022, 0023</td></tr><tr><td>Erweiterungspunkte</td><td>Beiträge A–D im Tool-Ordner, Generator sammelt</td><td>0036</td></tr><tr><td>Secrets</td><td>öffentliche Tokens restringiert, private im Keystore</td><td>0037</td></tr></tbody></table></div>
+<h2 id="2-korrektur-und-zwischenstaende">2. Korrektur- und Zwischenstände</h2>
+<div class="table-wrap"><table><thead><tr><th>ADR</th><th>Verhältnis</th><th>Warum im Index</th></tr></thead><tbody><tr><td>0024</td><td>teilweise ersetzt durch 0034</td><td>Job-Stream hat den älteren Sink-Vertrag abgelöst</td></tr><tr><td>0031</td><td>ersetzt durch 0032</td><td>„eine Sprache“ betraf die Logik, nicht die UI</td></tr><tr><td>0039</td><td>Phase 2 in 0039 selbst</td><td>Typ-Zusammenführung ersetzt die Fabrik, nicht die Regel</td></tr><tr><td>0040</td><td>ergänzt 0021</td><td>generierte Dateien werden nicht mehr eingecheckt</td></tr><tr><td>0038</td><td>ergänzt 0004/0005</td><td>Tabs-Vorschau + Persistenz konkretisiert</td></tr><tr><td>0041</td><td>ergänzt 0011/0036/0038/0039/0040</td><td>Korrekturen aus Review R3: Tab-IDs, <code>members_data.dart</code>, strenge Eingaben, OpenAPI, <code>material_ui</code></td></tr><tr><td>0042</td><td>ersetzt teilweise 0003/0028/0036/0037</td><td>Korrekturen aus Review R4: Feldmodell <code>FieldSpec</code>/<code>FieldKind</code>, Tool-Arten <code>CalcTool</code>/<code>CodecTool</code>/<code>JobTool</code>, Einheiten/Konstanten/Alphabete</td></tr></tbody></table></div>
+<h2 id="3-lesereihenfolge-fuer-neueinsteiger">3. Lesereihenfolge für Neueinsteiger</h2>
+<ol><li><code>ADR-0001</code> (Rebuild) → <code>ADR-0002</code> (Pakete) → <code>ADR-0003</code> (Tool).</li><li><code>ADR-0039</code> (Tool-Vertrag) → <code>ADR-0038</code> (Tabs) → <code>ADR-0004</code> (Zustand).</li><li><code>ADR-0005</code> (Navigation) → <code>ADR-0006</code> (UI) → <code>ADR-0032</code> (Sprache/Theme).</li><li><code>ADR-0007</code> (Fehler) → <code>ADR-0009</code> (Tests) → <code>ADR-0010</code>/<code>0034</code> (Server/Jobs).</li><li><code>ADR-0036</code> (Erweiterungen) → <code>ADR-0037</code> (Secrets) → <code>ADR-0040</code> (Generator) → <code>ADR-0041</code> (Korrekturen R3) → <code>ADR-0042</code> (Korrekturen R4).</li></ol>
+<h2 id="4-warum-nicht-alles-zusammengeschmolzen">4. Warum nicht alles zusammengeschmolzen?</h2>
+<p>Mehrere ADRs dokumentieren <strong>verworfene Alternativen</strong> und die Begründung. Sie zu löschen würde die Entscheidungsgeschichte und die Review-Rückverfolgung zerstören. Die Verdichtung passiert hier im Index; die Einzel-ADRs bleiben Nachschlagewerk. Wer eine Entscheidung ändert, legt einen neuen ADR an und markiert den alten als „ersetzt durch“ – nie durch stilles Umschreiben.</p>
+
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="../assets/handbuch.js"></script>
+<script src="../assets/extra.js"></script>
+</body>
+</html>

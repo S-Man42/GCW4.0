@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ai/ Offene Punkte und Spike · GC Wizard Handbuch</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="assets/handbuch.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="index.html">GC Wizard Handbuch</a>
+  <a class="proto" href="https://s-man42.de/gcwizard/ui/prototyp/gcw-paper-prototype.html" target="_blank" rel="noopener">Prototyp (führend) <span aria-hidden="true">↗</span></a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <p class="nav-switch"><a href="index.html">← Handbuch</a></p><p class="nav-title">Spezifikation (Anforderungen)</p><ul class="pages"><li><a href="spec-readme.html">GC Wizard – Spezifikation der Neuentwicklung</a></li><li><a href="spec-01-architektur.html">Architektur</a></li><li><a href="spec-02-theme-schrift-sprache.html">Theme, Schrift, Sprache</a></li><li><a href="spec-03-framework.html">Framework: der Vertrag für Tools</a></li><li><a href="spec-04-ui-kit.html">UI-Kit (lib/uikit/)</a></li><li><a href="spec-04a-ui-kit-abloese.html">04a · UI-Kit: Ablöse der Altklassen</a></li><li><a href="spec-05-app-rahmen.html">App-Rahmen</a></li><li><a href="spec-06-zustand.html">Zustand, Verlauf und Speicher</a></li><li><a href="spec-07-fehler.html">Fehlerbehandlung</a></li><li><a href="spec-08-web-und-plattform.html">Web und Plattform</a></li><li><a href="spec-09-tools.html">Tools</a></li><li><a href="spec-09a-ausnahmen.html">09a · Ausnahme-Tools</a></li><li><a href="spec-09b-familien-und-gruppen.html">09b · Familien und Auswahlgruppen</a></li><li><a href="spec-10-tests.html">Tests</a></li><li><a href="spec-10a-test-rezepte.html">10a · Testrezepte für Ausnahme-Tools</a></li><li><a href="spec-ai-entscheidungen.html">ai/ Entscheidungen (verbindlich)</a></li><li class="current"><a href="spec-ai-offen.html" aria-current="page">ai/ Offene Punkte und Spike</a><ul class="subtoc" aria-label="Auf dieser Seite"><li class="l2"><a href="#1-vom-maintainer-vertagt">1. Vom Maintainer vertagt</a></li><li class="l2"><a href="#2-noch-zu-erarbeiten-keine-entscheidung-notig">2. Noch zu erarbeiten (keine Entscheidung nötig)</a></li><li class="l2"><a href="#3-spike-nur-mit-flutter-sdk-prufbar">3. Spike (nur mit Flutter-SDK prüfbar)</a></li></ul></li><li><a href="spec-ai-arbeitsregeln.html">ai/ Arbeitsregeln für AI-Agenten</a></li><li><a href="spec-ai-kapitelvorlage.html">ai/ Vorlage für Kapitel der Spezifikation</a></li><li><a href="spec-ai-daten-und-skripte.html">ai/ Daten und Skripte</a></li></ul>
+  </nav>
+  <main id="inhalt" class="content">
+    
+    <h1 id="offene-punkte-und-spike">Offene Punkte und Spike</h1>
+<h2 id="1-vom-maintainer-vertagt">1. Vom Maintainer vertagt</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Punkt</th>
+<th>Stand</th>
+</tr>
+</thead>
+<tbody>
+<tr id="d5">
+<td>D5</td>
+<td>Mapbox-Token im Web-Bundle; Funktionsverluste je Paket</td>
+<td>vertagt, nichts umsetzen, was eine Entscheidung vorwegnimmt</td>
+</tr>
+<tr id="d8">
+<td>D8</td>
+<td>SQLite statt <code>SharedPreferencesWithCache</code></td>
+<td>vertagt; <code>KeyValueStore</code> bleibt austauschbar</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-noch-zu-erarbeiten-keine-entscheidung-notig">2. Noch zu erarbeiten (keine Entscheidung nötig)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Arbeit</th>
+<th>Ort</th>
+</tr>
+</thead>
+<tbody>
+<tr id="w1">
+<td>W1</td>
+<td>Koordinatenformate: stabile Schlüssel der ~30 Formate und Teilfelder je Format für <code>GcwCoordinateInput</code>/<code>GcwCoordinateOutput</code></td>
+<td><a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a>, <a class="spec" href="spec-04-ui-kit.html"><code>04-ui-kit.md</code></a></td>
+</tr>
+<tr id="w2">
+<td>W2</td>
+<td>Parameterwerte je Familienmitglied (Modus, Codebuch, Hash-Funktion …) aus den Altkonstruktoren auslesen; der Generator braucht sie</td>
+<td><a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a></td>
+</tr>
+<tr id="w3">
+<td>W3</td>
+<td>Ausnahme-Tools mit Beleg B: Quellcode je Tool lesen und Spezifikationszeile prüfen, bevor das Tool umgebaut wird</td>
+<td><a class="spec" href="spec-09-tools.html"><code>09-tools.md</code></a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-spike-nur-mit-flutter-sdk-prufbar">3. Spike (nur mit Flutter-SDK prüfbar)</h2>
+<p>Jede Kapitelstelle, die von einer ungeprüften Annahme abhängt, verweist auf eine Kennung <code>S&lt;n&gt;</code>. Der Spike läuft vor der Umsetzung; scheitert eine Annahme, wird die Stelle angepasst.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Annahme</th>
+<th>Rückfall, falls sie nicht hält</th>
+</tr>
+</thead>
+<tbody>
+<tr id="s1">
+<td>S1</td>
+<td><code>ToolDefinition&lt;CaesarModel&gt;</code> ist ohne Cast als <code>ToolDefinition&lt;ToolModel&gt;</code> in der Registry nutzbar (Kovarianz mit Funktionsfeldern)</td>
+<td>Funktionsfelder als <code>Function(ToolModel)</code> mit Cast im Generator</td>
+</tr>
+<tr id="s2">
+<td>S2</td>
+<td>Namen und Parameter der Material-Bausteine in <code>material_ui</code> (Component-Themes, <code>SegmentedButton</code>, <code>DropdownMenu</code>, <code>SearchBar</code>, <code>MenuAnchor</code>, <code>showModalBottomSheet</code>, <code>SelectableText</code>, <code>SliverMainAxisGroup</code>)</td>
+<td>Namen anpassen</td>
+</tr>
+<tr id="s3">
+<td>S3</td>
+<td>gen-l10n mit ~8 000 Schlüsseln je Sprache: Buildzeit, Plural/Platzhalter, Crowdin-Roundtrip, Sprachwechsel zur Laufzeit, <code>use-deferred-loading</code></td>
+<td>Aufteilung in mehrere ARB-Bündel</td>
+</tr>
+<tr id="s4">
+<td>S4</td>
+<td><code>flutter test --platform chrome</code>; Überlauf-Erkennung über eigenen <code>FlutterError.onError</code>; Ahem-Schrift im Test</td>
+<td>Überlaufprüfung nur in der VM</td>
+</tr>
+<tr id="s5">
+<td>S5</td>
+<td><code>flutter build web --wasm</code> mit allen Paketen; Aufteilung verzögerter Bibliotheken in Wasm (<code>--enable-deferred-loading</code>)</td>
+<td>Web-Build als JS mit Aufteilung, Wasm ohne</td>
+</tr>
+<tr id="s6">
+<td>S6</td>
+<td>App Links (Android) und Universal Links (iOS) öffnen <code>/tool/&lt;id&gt;?…</code> in der App, auch bei laufender App</td>
+<td>Link öffnet Web; App-Banner</td>
+</tr>
+<tr id="s7">
+<td>S7</td>
+<td>Web: Rechtsklick/Langdruck-Menü im Textfeld nach <code>BrowserContextMenu.disableContextMenu()</code>, Lesen der Systemzwischenablage (Geste, Berechtigung, Browserunterschiede)</td>
+<td>Menü nur bei fokussiertem Feld sperren; Hinweis "Strg+V"</td>
+</tr>
+<tr id="s8">
+<td>S8</td>
+<td>Lazy-Loading: Größe <code>main.dart.js</code>, Zeit bis zum ersten Bild für <code>/</code> und <code>/tool/rotation_rot13?input=abc</code>, Schnitt je Modul gegen je Kategorie</td>
+<td>Bündelung je Kategorie</td>
+</tr>
+<tr id="s9">
+<td>S9</td>
+<td>Android-Release mit <code>deferred as</code> ohne Play-Feature-Module (Bibliotheken landen im Basismodul)</td>
+<td>Generator erzeugt für Android normale Importe</td>
+</tr>
+<tr id="s10">
+<td>S10</td>
+<td><code>go_router</code>: Tool-Route im Rahmen (Seitenleiste sichtbar), verschachtelte Unterrouten, <code>pushReplacement</code></td>
+<td>Tool-Route auf Root-Navigator, Seitenleiste nur außerhalb</td>
+</tr>
+<tr id="s11">
+<td>S11</td>
+<td>Ein flacher Asset-Ordner mit &gt; 1 100 Dateien als ein <code>pubspec</code>-Eintrag</td>
+<td>ein Ordner je Tabelle</td>
+</tr>
+<tr id="s12">
+<td>S12</td>
+<td>Haftende Tabellen-Kopfzeile in der <code>ToolPage</code> (Sliver)</td>
+<td>Kopfzeile nur am Tabellenanfang</td>
+</tr>
+<tr id="s13">
+<td>S13</td>
+<td><code>InteractiveViewer</code> ersetzt <code>photo_view</code> im Vollbild-Zoom</td>
+<td><code>photo_view</code> mit Vermerk</td>
+</tr>
+<tr id="s14">
+<td>S14</td>
+<td>Reihenfolge <code>WidgetsBindingObserver</code>/<code>AppLifecycleListener</code> beim Pausieren (Sofort-Speichern)</td>
+<td>Speichern zusätzlich per Timer</td>
+</tr>
+<tr id="s15">
+<td>S15</td>
+<td>Jobs im Web kooperativ (Arbeitsscheiben mit <code>checkpoint</code>) halten die UI bedienbar</td>
+<td>Hinweis bei großen Eingaben, kleinere Grenzen</td>
+</tr>
+<tr id="s16">
+<td>S16</td>
+<td>Leistung von <code>GcwTouchCanvas</code> bei großen Rastern (640 × 480 Zellen)</td>
+<td>Offscreen-Bitmap + Positionsrechnung</td>
+</tr>
+<tr id="s17">
+<td>S17</td>
+<td>Barrierefreiheit: <code>Semantics(liveRegion)</code>, <code>customSemanticsActions</code>, Tap-Target-Guideline mit TalkBack/VoiceOver</td>
+<td>Ansagen über <code>SemanticsService.announce</code></td>
+</tr>
+<tr id="s18">
+<td>S18</td>
+<td><code>SharedPreferencesWithCache</code> liest die Altschlüssel der Altapp (Präfix <code>flutter.</code>); Speichergrenze und Fehlertyp im Web (Quota)</td>
+<td>Altdaten über <code>SharedPreferences</code> (alte API) lesen</td>
+</tr>
+<tr id="s19">
+<td>S19</td>
+<td>Web Share API (Teilen im Browser) und Kapazitätsgrenze des QR-Codes im Teilen-Sheet</td>
+<td>im Web Link kopieren; QR nur bis zur gemessenen Länge</td>
+</tr>
+<tr id="s20">
+<td>S20</td>
+<td>Hangul- und CJK-Rückfallschrift im Web (Noto Sans deckt Koreanisch nicht ab)</td>
+<td>zusätzliche Noto-Sans-KR-Datei bündeln</td>
+</tr>
+</tbody>
+</table></div>
+    <nav class="pager" aria-label="Seitenfolge"><a class="prev" href="spec-ai-entscheidungen.html" rel="prev"><small>Zurück</small><span>ai/ Entscheidungen (verbindlich)</span></a><a class="next" href="spec-ai-arbeitsregeln.html" rel="next"><small>Weiter</small><span>ai/ Arbeitsregeln für AI-Agenten</span></a></nav>
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="assets/handbuch.js"></script>
+</body>
+</html>

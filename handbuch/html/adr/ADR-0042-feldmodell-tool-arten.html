@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADR-0042-feldmodell-tool-arten – GC Wizard 4.0</title>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t='dark';try{if(localStorage.getItem('gcw-handbuch-theme')==='light'){t='light';}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="../assets/handbuch.css">
+<link rel="stylesheet" href="../assets/extra.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="topbar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menü</button>
+  <a class="brand" href="../index.html">GC Wizard 4.0 – Handbuch</a>
+  <div class="theme" role="group" aria-label="Darstellung">
+    <button type="button" data-theme-choice="light" aria-pressed="false">Hell</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Handbuch">
+    <p class="nav-title">Handbuch</p>
+    <ul class="pages"><li class="nav-group">Einstieg</li><li><a href="../00-einstieg.html">Einstieg: Wie dieses Handbuch funktioniert</a></li><li><a href="../03-konzepte.html">Alle Konzepte auf einen Blick</a></li><li><a href="../01-rundgang.html">Rundgang durch den Prototyp</a></li><li><a href="../02-prototyp.html">Der Prototyp von innen: Dateien, Datenfluss, Start</a></li><li class="nav-group">UI/UX: was man sieht</li><li><a href="../05-ui-ueberblick.html">UI/UX im Überblick: Quellen, Rahmen, Fensterklassen</a></li><li><a href="../09-ui-design.html">Design: Tokens, Farben, Typografie, Schriftstufen</a></li><li><a href="../06-ui-start-listen.html">Willkommen, Startseite, Suche, Werkzeuglisten, Favoriten</a></li><li><a href="../07-ui-tool-seite.html">Die Tool-Seite: Eingabe, Ergebnis, Aktionsleiste, Verlauf</a></li><li><a href="../31-zwischenablage.html">Zwischenablage und Kontextmenü</a></li><li><a href="../08-ui-tabs-menue.html">Tabs, Menü, Einstellungen, Capabilities</a></li><li class="nav-group">UI-Technik: wie es gebaut ist</li><li><a href="../57-ui-und-architektur.html">UI-Handbuch und Architektur: wer regelt was</a></li><li><a href="../55-ui.html">UI-Technik: Objektkatalog, Renderer, Bausteine</a></li><li><a href="../56-objektkatalog.html">Objektkatalog: alle Bausteine und ihre Abbildung</a></li><li><a href="../80-spezial.html">Spezialkomponenten</a></li><li class="nav-group">Architektur-Grundlagen</li><li><a href="../10-architektur.html">Architektur: Pakete, Schichten, Abhängigkeitsregel</a></li><li><a href="../12-tool-modell.html">Das Tool-Modell: Definition, Tool-Arten, Eintrag</a></li><li><a href="../13-feldmodell.html">Das Feldmodell: FieldSpec, Feldarten, zentrale Prüfung</a></li><li><a href="../15-generator.html">Der Generator: aus Ordnern wird die Registrierung</a></li><li><a href="../58-erweiterungen.html">Erweiterungspunkte im Überblick</a></li><li class="nav-group">Querschnittskonzepte</li><li><a href="../30-zustand.html">Zustand: Eingaben, Tabs, Verlauf, Favoriten, Persistenz</a></li><li><a href="../35-navigation.html">Navigation, Deeplinks und Web-Auslieferung</a></li><li><a href="../40-fehler.html">Fehler: melden, zeigen, abfangen</a></li><li><a href="../45-jobs.html">Lang laufende Tools (Jobs)</a></li><li><a href="../50-i18n.html">Texte, Übersetzungen und Suche</a></li><li class="nav-group">HowTos</li><li><a href="../20-neues-tool.html">HowTo: ein neues Tool bauen</a></li><li><a href="../21-familien.html">HowTo: Familien und Zahlenfolgen</a></li><li><a href="../22-symboltabellen.html">HowTo: Symboltabellen und Assets</a></li><li><a href="../23-coord-multitool.html">HowTo: Koordinatenformat und Multitool-Decoder</a></li><li><a href="../24-daten-erweiterungen.html">HowTo: Einheiten, Konstanten, Alphabete</a></li><li class="nav-group">Qualität, Auslieferung, Betrieb</li><li><a href="../60-tests.html">Tests: Logik, UI, Architektur</a></li><li><a href="../65-server.html">Server: derselbe Kern als REST-API</a></li><li><a href="../70-varianten.html">Build-Varianten: Normal, Gold, Nightly</a></li><li><a href="../90-build-pipeline.html">Build-Pipeline und Setup</a></li><li><a href="../75-abhaengigkeiten.html">Abhängigkeiten und Wrapper</a></li><li class="nav-group">Bewertung und Weiterarbeit</li><li><a href="../16-architektur-qualitaet.html">Architekturanalyse: Clean Architecture und SOLID</a></li><li><a href="../85-migration.html">Migration: vom Bestand zum Neubau</a></li><li><a href="../88-ai.html">Arbeiten mit AI-Agents</a></li><li class="nav-group">Referenz</li><li><a href="../95-glossar.html">Glossar</a></li><li><a href="../96-dart-flutter-referenz.html">Dart- und Flutter-Referenz für Einsteiger</a></li></ul>
+    <p class="nav-title">Quellen</p>
+    <ul class="pages">
+      <li><a href="../spec/README.html">Spezifikation</a></li>
+      <li><a href="../adr/README.html">ADR-Überblick</a></li>
+      <li><a href="../adr/index.html">Alle ADRs</a></li>
+      <li><a href="../zielbild.html">Zielbild</a></li>
+      <li><a href="../anforderungen.html">Anforderungen</a></li>
+      <li><a href="../ui-abgleich.html">UI-Abgleich</a></li>
+      <li><a href="../spikes/index.html">Spikes</a></li>
+      <li><a href="../prototype/HOWTO.html">Prototyp-HOWTO</a></li>
+      <li><a href="../ui/00-start.html">UI-/UX-Handbuch</a></li>
+    </ul>
+  </nav>
+  <main id="inhalt" class="content">
+<h1 id="adr-0042-feldmodell-tool-arten-und-daten-erweiterungspunkte-korrekturen-r4">ADR-0042: Feldmodell, Tool-Arten und Daten-Erweiterungspunkte (Korrekturen R4)</h1>
+<p>Status: Vorschlag   Klasse: C   Datum: 2026-12-02 Betrifft: T1, T3, T4, T5, U1, U2, U5, Q1, Q2, P2 · Ersetzt teilweise: ADR-0003 (Feldmodell), ADR-0028 (<code>parse</code>/Runner), ADR-0036 (Mitgliederdaten), ADR-0037 (App-Adapter) Hinweis: KI-unterstützter Entwurf, nicht reviewt</p>
+<h2 id="entscheidung">Entscheidung</h2>
+<ol><li><strong>Feldmodell:</strong> Eingaben sind Daten: <code>FieldSpec(id, labelKey, kind, {sensitive, defaultValue})</code> mit einer <code>sealed class FieldKind</code> (Text, Integer, Decimal, Flag, Choice, Multi, Coordinate, Unit, Alphabet). Der Kern prüft Rohwerte <strong>einmal zentral</strong> (<code>validateValues</code>) und gibt dem Tool typisierte <code>FieldValues</code>.</li><li><strong>Tool-Arten als Typ:</strong> <code>sealed class Tool&lt;M&gt;</code> mit genau drei Arten <code>CalcTool</code> (<code>run</code>), <code>CodecTool</code> (<code>encode</code>/<code>decode</code>) und <code>JobTool</code> (<code>runJob</code>). Ein Tool implementiert nur <code>create(FieldValues) → M</code> und seine Fachfunktion(en); kein <code>parse</code>, kein Modus-Parameter, kein <code>schema</code>-Platzhalter.</li><li><strong>Drei neue Daten-Erweiterungspunkte:</strong> Einheiten (<code>contrib/unit_categories.dart</code>), Konstanten (<code>contrib/constants.dart</code>), Alphabete (<code>contrib/alphabets.dart</code>) – reine Datensätze, vom Generator gesammelt, über <code>UnitFieldKind</code>/<code>AlphabetFieldKind</code> in jedem Tool nutzbar.</li><li><strong>Aufgeräumt:</strong> <code>ToolSummary</code> entfällt (App nutzt <code>toolDefinitions</code>), <code>codecModeField</code> wird zum festen Schlüssel <code>mode</code>, Familien- und Decoder-Daten sind <code>Choice</code>, Rahmen-Texte kommen aus <code>common_en.arb</code>, der <code>SecretStore</code>-Adapter (<code>flutter_secure_storage</code>) bleibt als Demo in den Einstellungen (Maintainer-Wunsch, STATE-026).</li></ol>
+<h2 id="kontext">Kontext</h2>
+<p>Review R4 (<code>review/review-extern-r4.md</code>) fand zwei konkurrierende Tool-Modelle (Spezifikation: <code>ToolField&lt;T&gt;</code>/<code>parse</code>; Prototyp: <code>parse</code> je Tool mit handgeschriebenen Typprüfungen), fehlende Erweiterungspunkte für Einheiten, Konstanten und Alphabete (im Bestand 16 Einheitenkategorien in <code>unit_converter/logic/</code>, <code>gcw_unit_input</code> in 11 Dateien, <code>alphabet_values/logic</code> in 7 Dateien, Messung in <code>bestand.md</code>), Rahmen-Texte im Dart-Code und einen ungenutzten Adapter. Die UI-Spezifikation schlägt <code>ToolField&lt;T&gt; extends ValueNotifier</code> vor (FW-9, FW-11).</p>
+<h2 id="optionen-hoechstens-3">Optionen (höchstens 3)</h2>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Deckt IDs ab</th><th>Wartbarkeit</th><th>Abhängigkeiten</th><th>Migration</th><th>Web/Performance</th></tr></thead><tbody><tr><td>a) <code>FieldSpec</code> + sealed <code>FieldKind</code>, zentrale Prüfung im Kern</td><td>T1, T5, U2, Q1, P2</td><td>hoch: ein Tool schreibt keine Prüfung</td><td>keine</td><td>Felder 1:1 aus Bestand ableitbar</td><td>Definitionen <code>const</code>, keine Logik im Start</td></tr><tr><td>b) <code>ToolField&lt;T&gt; extends ValueNotifier</code> (UI-Spec FW-11)</td><td>U2, Q1; <strong>P2 verletzt</strong></td><td>mittel</td><td>Flutter im Kern</td><td>gleich</td><td>gleich</td></tr><tr><td>c) wie bisher <code>parse</code> je Tool</td><td>T1, P2; Q1 nur per Disziplin</td><td>niedrig: 800 × Typprüfung</td><td>keine</td><td>hoch</td><td>gleich</td></tr></tbody></table></div>
+<h2 id="begruendung">Begründung</h2>
+<ul><li>Option b bringt <code>ValueNotifier</code> (Flutter) in den Kern und bricht den Server (P2, ARC-001) – K.-o.</li><li>Option c lässt jede Typprüfung bei 800 Tools von Hand schreiben; Fehlercodes driften (R4-Befund).</li><li>Option a erfüllt FW-9/FW-11 sichtbar gleich (dieselben Widgets, siehe <code>spec/05-ui.md</code> UI-023): Der reaktive Zustand liegt in der App (<code>ToolForm</code>, <code>ChangeNotifier</code>), der Kern kennt nur Beschreibung und Werte. Die Abweichung steht als DELTA-032 in <code>spec/13-ui-delta.md</code>.</li><li>Tool-Arten als Typ statt Schalter erfüllen T5 („sauber unterscheidbar“) und Liskov: App und Server rufen nur <code>ToolEntry.runValues</code>, der <code>switch</code> über die sealed Art ist vom Compiler vollständig geprüft.</li><li>Einheiten/Konstanten/Alphabete als <strong>Daten</strong> (Faktor + Offset statt Funktion) dürfen in Definitionen stehen, ohne TOOL-023 zu verletzen, und sind im Server als Enum veröffentlicht.</li></ul>
+<h2 id="konsequenzen-und-risiken">Konsequenzen und Risiken</h2>
+<div class="table-wrap"><table><thead><tr><th>Konsequenz</th><th>Regel</th></tr></thead><tbody><tr><td>Neue Feldart = neue Unterklasse + je ein Fall in Prüfung, Renderer, OpenAPI (Compiler erzwingt)</td><td>TOOL-004, UI-023</td></tr><tr><td>Startwerte nur ausdrücklich (<code>defaultValue</code>), sonst Pflichtfeld (<code>required</code> im OpenAPI)</td><td>TOOL-043</td></tr><tr><td>Fehlercodes der Prüfung sind fest: <code>error_field_missing/type/integer/range/unknown</code>, <code>error_choice_unknown</code>, <code>error_member_unknown</code>, <code>error_coordinate_format</code></td><td>TOOL-039</td></tr><tr><td>Gruppen-IDs sind statische Textschlüssel <code>group.&lt;name&gt;</code></td><td>TOOL-012, L10N-002</td></tr><tr><td>Abfragen einer Familie (n-te Zahl, Vorkommen) stehen einmal im Familienvertrag</td><td>TOOL-013</td></tr><tr><td>Risiko: Feldarten, die der Bestand braucht und die noch fehlen (Datum, Farbe, Datei, Liste)</td><td>DELTA-032, A-24</td></tr></tbody></table></div>
+<h2 id="umkehrbarkeit-ueberpruefen-wenn">Umkehrbarkeit / Überprüfen, wenn:</h2>
+<p>Eine Bestandsgruppe von Tools sich nicht mit den neun Feldarten plus <code>CustomBody</code> abbilden lässt (Pilotmigration). Dann neue Feldart ergänzen, nicht <code>parse</code> zurückholen.</p>
+<h2 id="annahmen-offene-fragen-md">Annahmen (→ <code>offene-fragen.md</code>)</h2>
+<p>A-24: Datum/Zeit, Farbe, Datei und Schlüssel-Wert-Listen (FW-9 <code>dateTime</code>, <code>keyValues</code>, <code>stringList</code>) werden als weitere <code>FieldKind</code> ergänzt, sobald das erste migrierte Tool sie braucht.</p>
+
+  </main>
+</div>
+<dialog id="lightbox" aria-label="Bild groß"><button type="button" id="lightbox-close">Schließen</button><img alt=""><p></p></dialog>
+<script src="../assets/handbuch.js"></script>
+<script src="../assets/extra.js"></script>
+</body>
+</html>
