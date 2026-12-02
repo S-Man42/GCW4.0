@@ -46,7 +46,7 @@ Bildunterschriften: kein `?` zwischen Buchstaben, keine doppelten Anführungszei
 
 | Ziel | Link aus `src/*.md` |
 |---|---|
-| anderes Kapitel | `[Kapitel 12](12-tool-modell.md)` |
+| anderes Kapitel | `[Kapitel 31](31-tool-modell.md)` |
 | Spezifikation | `[TOOL-024](../../spec/02-tool.md)` |
 | ADR | `[ADR-0042](../../adr/ADR-0042-feldmodell-tool-arten.md)` |
 | Anforderung | `[T1](../../anforderungen.md)` |

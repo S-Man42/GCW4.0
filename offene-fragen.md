@@ -40,7 +40,7 @@ Stand 2026-12-01: **22 Annahmen, 21 Fragen (20 entschieden, 1 zurückgezogen), 6
 
 ### Q-23 · Sprung der Buchstabenleiste bei 800 Tools – **entschieden (2026-12-02, Agent im Auftrag des Maintainers)**
 
-Entscheidung: **Bordmittel „springen und nachführen“**, kein Paket (UI-028, Handbuch 06 §6.1).
+Entscheidung: **Bordmittel „springen und nachführen“**, kein Paket (UI-028, Handbuch 12 §6.1).
 `ScrollController.jumpTo` auf `RenderAbstractViewport.getOffsetToReveal(kopf, 0)`, einen Frame
 warten, wiederholen, bis die Lage stillsteht (höchstens 8 Runden). Beleg: Prototyp-Test mit
 800 Einträgen, gleich und ungleich hohe Zeilen, Sprünge zu Z, M, B grün (`ui_kit_test.dart`).

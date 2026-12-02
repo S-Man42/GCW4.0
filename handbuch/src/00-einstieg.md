@@ -74,15 +74,15 @@ Sie bleiben frei, damit später Kapitel eingeschoben werden können, ohne Links 
 
 | Nummern | Inhalt | Kapitel |
 |---|---|---|
-| 00–03 | Einstieg, Rundgang, Prototyp von innen, Konzepttabelle | [00](00-einstieg.md), [01](01-rundgang.md), [02](02-prototyp.md), [03](03-konzepte.md) |
-| 05–09 | Oberfläche und Bedienung (UI/UX) | [05](05-ui-ueberblick.md), [06](06-ui-start-listen.md), [07](07-ui-tool-seite.md), [08](08-ui-tabs-menue.md), [09](09-ui-design.md) |
-| 10–16 | Architektur: Pakete, Tool-Modell, Felder, Generator, Qualität | [10](10-architektur.md), [12](12-tool-modell.md), [13](13-feldmodell.md), [15](15-generator.md), [16](16-architektur-qualitaet.md) |
-| 20–24 | HowTos: neues Tool, Familien, Symboltabellen, Koordinaten, Einheiten | [20](20-neues-tool.md), [21](21-familien.md), [22](22-symboltabellen.md), [23](23-coord-multitool.md), [24](24-daten-erweiterungen.md) |
-| 30–35 | Zustand, Navigation, Deeplinks | [30](30-zustand.md), [35](35-navigation.md) |
-| 40–45 | Fehler und Jobs | [40](40-fehler.md), [45](45-jobs.md) |
-| 50–58 | Texte, UI-Technik, Erweiterungspunkte | [50](50-i18n.md), [55](55-ui.md), [57](57-ui-und-architektur.md), [58](58-erweiterungen.md) |
-| 60–90 | Tests, Server, Varianten, Abhängigkeiten, Spezialkomponenten, Migration, Agents, Pipeline | [60](60-tests.md), [65](65-server.md), [70](70-varianten.md), [75](75-abhaengigkeiten.md), [80](80-spezial.md), [85](85-migration.md), [88](88-ai.md), [90](90-build-pipeline.md) |
-| 95–96 | Nachschlagen: Glossar, Dart- und Flutter-Referenz | [95](95-glossar.md), [96](96-dart-flutter-referenz.md) |
+| 00–03 | Einstieg, Rundgang, Prototyp von innen, Konzepttabelle | [00](00-einstieg.md), [02](02-rundgang.md), [03](03-prototyp.md), [01](01-konzepte.md) |
+| 05–09 | Oberfläche und Bedienung (UI/UX) | [10](10-ui-ueberblick.md), [12](12-ui-start-listen.md), [13](13-ui-tool-seite.md), [15](15-ui-tabs-menue.md), [11](11-ui-design.md) |
+| 10–16 | Architektur: Pakete, Tool-Modell, Felder, Generator, Qualität | [30](30-architektur.md), [31](31-tool-modell.md), [32](32-feldmodell.md), [33](33-generator.md), [70](70-architektur-qualitaet.md) |
+| 20–24 | HowTos: neues Tool, Familien, Symboltabellen, Koordinaten, Einheiten | [50](50-neues-tool.md), [51](51-familien.md), [52](52-symboltabellen.md), [53](53-coord-multitool.md), [54](54-daten-erweiterungen.md) |
+| 30–35 | Zustand, Navigation, Deeplinks | [40](40-zustand.md), [41](41-navigation.md) |
+| 40–45 | Fehler und Jobs | [42](42-fehler.md), [43](43-jobs.md) |
+| 50–58 | Texte, UI-Technik, Erweiterungspunkte | [44](44-i18n.md), [21](21-ui.md), [20](20-ui-und-architektur.md), [34](34-erweiterungen.md) |
+| 60–90 | Tests, Server, Varianten, Abhängigkeiten, Spezialkomponenten, Migration, Agents, Pipeline | [60](60-tests.md), [61](61-server.md), [62](62-varianten.md), [64](64-abhaengigkeiten.md), [23](23-spezial.md), [71](71-migration.md), [72](72-ai.md), [63](63-build-pipeline.md) |
+| 95–96 | Nachschlagen: Glossar, Dart- und Flutter-Referenz | [90](90-glossar.md), [91](91-dart-flutter-referenz.md) |
 
 Jedes Fachkapitel hat denselben Aufbau: ein Kopf mit den verbindlichen Regeln, ein Absatz „Worum es geht
 und was du danach kannst“, dann nummerierte Abschnitte mit Erklärung, Diagramm, Codebeispiel aus dem
@@ -91,10 +91,10 @@ Tabelle „Wo steht was“.
 
 Drei Hilfen beim Lesen:
 
-- **Konzepttabelle** ([Kapitel 03](03-konzepte.md)): Eine Zeile je Konzept mit Links auf Kapitel, Spezifikation, UI-Quelle,
+- **Konzepttabelle** ([Kapitel 01](01-konzepte.md)): Eine Zeile je Konzept mit Links auf Kapitel, Spezifikation, UI-Quelle,
   Prototyp-Datei und Anforderung. Sie ist der schnellste Weg von einem Stichwort zu allen Fundstellen.
-- **Glossar** ([Kapitel 95](95-glossar.md)): Begriffe des Projekts, zum Beispiel „Codec“, „Familie“, „Port“.
-- **Dart- und Flutter-Referenz** ([Kapitel 96](96-dart-flutter-referenz.md)): Jedes Schlüsselwort und jedes Konzept der
+- **Glossar** ([Kapitel 90](90-glossar.md)): Begriffe des Projekts, zum Beispiel „Codec“, „Familie“, „Port“.
+- **Dart- und Flutter-Referenz** ([Kapitel 91](91-dart-flutter-referenz.md)): Jedes Schlüsselwort und jedes Konzept der
   Sprache, das im Prototyp vorkommt (`sealed`, `final`, `factory`, `switch`-Ausdruck, `Stream`, `ChangeNotifier` …),
   mit Zweck und Alternativen.
 
@@ -109,41 +109,41 @@ Du musst das Handbuch nicht von vorn bis hinten lesen. Wähle den Pfad, der zu d
 
 Du willst verstehen, was gebaut wird, bevor du Code liest.
 
-1. Dieses Kapitel, dann [01 Rundgang](01-rundgang.md): Du siehst jeden Bildschirm des Prototyps und erfährst, welches Konzept dahintersteckt.
-2. [10 Architektur](10-architektur.md): drei Pakete, eine Regel („Abhängigkeiten zeigen nach innen“).
-3. [12 Tool-Modell](12-tool-modell.md) und [13 Feldmodell](13-feldmodell.md): Was ist ein Tool, wie werden Eingaben beschrieben?
-4. [20 Neues Tool](20-neues-tool.md): Du baust ein Tool und startest es.
-5. Bei jedem unbekannten Wort: [Glossar](95-glossar.md) und [Dart- und Flutter-Referenz](96-dart-flutter-referenz.md).
+1. Dieses Kapitel, dann [02 Rundgang](02-rundgang.md): Du siehst jeden Bildschirm des Prototyps und erfährst, welches Konzept dahintersteckt.
+2. [30 Architektur](30-architektur.md): drei Pakete, eine Regel („Abhängigkeiten zeigen nach innen“).
+3. [31 Tool-Modell](31-tool-modell.md) und [32 Feldmodell](32-feldmodell.md): Was ist ein Tool, wie werden Eingaben beschrieben?
+4. [50 Neues Tool](50-neues-tool.md): Du baust ein Tool und startest es.
+5. Bei jedem unbekannten Wort: [Glossar](90-glossar.md) und [Dart- und Flutter-Referenz](91-dart-flutter-referenz.md).
 
 ### 4.2 Tool-Autor (du schreibst Tools)
 
 Du willst ein bestehendes Tool übertragen oder ein neues schreiben.
 
-1. [20 Neues Tool](20-neues-tool.md) komplett. Die Checkliste in Abschnitt 16 ist dein Abschluss.
-2. Je nach Art des Tools: [21 Familien](21-familien.md), [22 Symboltabellen](22-symboltabellen.md), [23 Koordinaten und Multitool](23-coord-multitool.md), [24 Einheiten, Konstanten, Alphabete](24-daten-erweiterungen.md), [45 Jobs](45-jobs.md).
-3. [40 Fehler](40-fehler.md) und [50 Texte](50-i18n.md), weil jedes Tool Fehler meldet und Texte hat.
+1. [50 Neues Tool](50-neues-tool.md) komplett. Die Checkliste in Abschnitt 16 ist dein Abschluss.
+2. Je nach Art des Tools: [51 Familien](51-familien.md), [52 Symboltabellen](52-symboltabellen.md), [53 Koordinaten und Multitool](53-coord-multitool.md), [54 Einheiten, Konstanten, Alphabete](54-daten-erweiterungen.md), [43 Jobs](43-jobs.md).
+3. [42 Fehler](42-fehler.md) und [44 Texte](44-i18n.md), weil jedes Tool Fehler meldet und Texte hat.
 4. [60 Tests](60-tests.md) für Logik- und UI-Test.
-5. Für den Umzug alter Tools: [85 Migration](85-migration.md).
+5. Für den Umzug alter Tools: [71 Migration](71-migration.md).
 
 ### 4.3 UI-Entwickler (du baust Rahmen und Bausteine)
 
-1. [05 UI/UX im Überblick](05-ui-ueberblick.md), danach [06](06-ui-start-listen.md), [07](07-ui-tool-seite.md), [08](08-ui-tabs-menue.md) und [09](09-ui-design.md).
-2. [55 UI-Technik](55-ui.md) und [57 UI-Handbuch und Architektur](57-ui-und-architektur.md): Wo gilt die UI-Quelle, wo die Architektur?
-3. [30 Zustand](30-zustand.md) und [35 Navigation](35-navigation.md).
+1. [10 UI/UX im Überblick](10-ui-ueberblick.md), danach [12](12-ui-start-listen.md), [13](13-ui-tool-seite.md), [15](15-ui-tabs-menue.md) und [11](11-ui-design.md).
+2. [21 UI-Technik](21-ui.md) und [20 UI-Handbuch und Architektur](20-ui-und-architektur.md): Wo gilt die UI-Quelle, wo die Architektur?
+3. [40 Zustand](40-zustand.md) und [41 Navigation](41-navigation.md).
 4. Quellen: [UI-Spezifikation](../../../ui/doc/spec/README.md) und [UI-Handbuch](ui/00-start.html).
 
 ### 4.4 Maintainer (du prüfst und entscheidest)
 
 1. [Zielbild](../../zielbild.md) und [`anforderungen.md`](../../anforderungen.md): Ist jede Forderung abgedeckt?
-2. [03 Konzepttabelle](03-konzepte.md), dann [16 Architekturanalyse](16-architektur-qualitaet.md): Wo ist die Architektur streng, wo bewusst gelockert?
-3. [75 Abhängigkeiten](75-abhaengigkeiten.md), [85 Migration](85-migration.md) und die [offenen Fragen](../../offene-fragen.md): Was kostet das Team langfristig?
+2. [01 Konzepttabelle](01-konzepte.md), dann [70 Architekturanalyse](70-architektur-qualitaet.md): Wo ist die Architektur streng, wo bewusst gelockert?
+3. [64 Abhängigkeiten](64-abhaengigkeiten.md), [71 Migration](71-migration.md) und die [offenen Fragen](../../offene-fragen.md): Was kostet das Team langfristig?
 4. Die [ADRs](../../adr/README.md) bei Zweifel am „Warum“.
 
 ### 4.5 AI-Agent
 
 Ein Agent lädt nur, was er für die Aufgabe braucht, und hält sich an die Regeln.
 
-1. [88 Arbeiten mit AI-Agents](88-ai.md) und die Spezifikation [`spec/16-ai.md`](../../spec/16-ai.md) (AI-001 bis AI-011).
+1. [72 Arbeiten mit AI-Agents](72-ai.md) und die Spezifikation [`spec/16-ai.md`](../../spec/16-ai.md) (AI-001 bis AI-011).
 2. Die Landkarte [`spec/README.md`](../../spec/README.md): sie sagt, welche Datei zu welcher Aufgabe gehört. Spezifikationsdateien sind klein und thematisch geschnitten.
 3. Für ein neues Tool: [`spec/12-checklisten.md`](../../spec/12-checklisten.md) (Checkliste „Neues Tool“) und [`spec/02-tool.md`](../../spec/02-tool.md).
 4. Das Handbuch liest der Agent nur zur Erklärung. Pflichten kommen aus der Spezifikation.
@@ -168,8 +168,8 @@ cd refactoring/arc/prototype
 Das Skript führt `flutter pub get` aus und startet danach den Generator
 ([`gen.dart`](../../prototype/packages/gcw_core/tool/gen.dart)). Der Generator schreibt die Dateien `*.g.dart`, die nicht
 eingecheckt sind. **Nach jedem frischen Checkout** musst du das Skript einmal ausführen, sonst fehlen
-`tool_summaries.g.dart`, `texts.g.dart` und andere Dateien, und nichts lässt sich übersetzen. Das Kapitel [15](15-generator.md)
-erklärt den Generator, das Kapitel [90](90-build-pipeline.md) das Skript.
+`tool_summaries.g.dart`, `texts.g.dart` und andere Dateien, und nichts lässt sich übersetzen. Das Kapitel [33](33-generator.md)
+erklärt den Generator, das Kapitel [63](63-build-pipeline.md) das Skript.
 
 ### 5.2 App im Browser (Web)
 
@@ -180,7 +180,7 @@ flutter run -d chrome
 
 Der Browser öffnet die App. Mit `r` im Terminal lädst du Änderungen nach (Hot Reload), mit `q` beendest du den Lauf.
 Unter 600 dp Fensterbreite siehst du die Handy-Ansicht mit unterer Leiste, breiter die Seitenleiste.
-Du ziehst das Fenster schmaler und breiter und erlebst damit [Kapitel 05](05-ui-ueberblick.md).
+Du ziehst das Fenster schmaler und breiter und erlebst damit [Kapitel 10](10-ui-ueberblick.md).
 
 ### 5.3 App auf Android
 
@@ -189,7 +189,7 @@ cd refactoring/arc/prototype/packages/gcw_app
 flutter run --flavor normal -d emulator-5554
 ```
 
-Der Flavor ist **Pflicht**, weil die App drei Build-Varianten kennt ([Kapitel 70](70-varianten.md)). Die Geräte-ID
+Der Flavor ist **Pflicht**, weil die App drei Build-Varianten kennt ([Kapitel 62](62-varianten.md)). Die Geräte-ID
 `emulator-5554` ersetzt du durch die Ausgabe von `flutter devices`. In Android Studio öffnest du den Ordner
 `packages/gcw_app` (nicht `packages` und nicht `prototype`). iOS ist im Prototyp **nicht geprüft**.
 
@@ -201,7 +201,7 @@ dart run packages/gcw_server/bin/server.dart
 ```
 
 Der Server lauscht auf Port 8080 (`PORT` ändert das) und beantwortet REST-Aufrufe mit JSON. Beenden mit Strg+C.
-Beispielaufrufe (mit PowerShell) stehen in [Kapitel 65](65-server.md).
+Beispielaufrufe (mit PowerShell) stehen in [Kapitel 61](61-server.md).
 
 ### 5.5 Tests und Analyse
 
@@ -214,7 +214,7 @@ flutter analyze
 ```
 
 Der Kern läuft mit reinem `dart test`, weil er kein Flutter braucht. Nur die App-Tests brauchen `flutter test`.
-Alle Befehle der Pipeline stehen in [Kapitel 90](90-build-pipeline.md).
+Alle Befehle der Pipeline stehen in [Kapitel 63](63-build-pipeline.md).
 
 > Läuft etwas nicht, prüfe zuerst, ob `./tool/setup.ps1` gelaufen ist. Fehlende `*.g.dart`-Dateien sind
 > die häufigste Ursache.
@@ -236,7 +236,7 @@ Im Quelltext gibt es besondere Schreibweisen für Bilder und Diagramme; sie steh
 
 ## 7. Nächste Schritte
 
-- Du willst die Oberfläche sehen: [01 Rundgang](01-rundgang.md).
-- Du willst wissen, was wo im Code liegt: [02 Der Prototyp von innen](02-prototyp.md).
-- Du suchst ein Konzept: [03 Alle Konzepte auf einen Blick](03-konzepte.md).
-- Du willst loslegen und ein Tool bauen: [20 Neues Tool](20-neues-tool.md).
+- Du willst die Oberfläche sehen: [02 Rundgang](02-rundgang.md).
+- Du willst wissen, was wo im Code liegt: [03 Der Prototyp von innen](03-prototyp.md).
+- Du suchst ein Konzept: [01 Alle Konzepte auf einen Blick](01-konzepte.md).
+- Du willst loslegen und ein Tool bauen: [50 Neues Tool](50-neues-tool.md).

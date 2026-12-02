@@ -27,7 +27,7 @@ Spezifikation für den Unterbau, `refactoring/ui/` für alles Sichtbare (Q-01).
 
 ## Landkarte
 
-## Teil A · Architektur
+### Teil A · Architektur
 
 | Thema | Datei | ID-Bereich | Wann lesen |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Spezifikation für den Unterbau, `refactoring/ui/` für alles Sichtbare (Q-01).
 | Erweiterungspunkte (Plugin-Konzept) | [`17-erweiterungen.md`](17-erweiterungen.md) | EXT-001–041 | Format/Folge/Decoder hinzufügen |
 | Architekturqualität (Clean Architecture, SOLID) | [`18-architekturqualitaet.md`](18-architekturqualitaet.md) | ARCH-001–016 | Architektur-Review, neue Schicht |
 
-## Teil B · UI/UX
+### Teil B · UI/UX
 
 | Thema | Datei | ID-Bereich | Wann lesen |
 |---|---|---|---|
@@ -88,10 +88,10 @@ Migration ist **nicht** Teil dieser Fassung; sie folgt in Runde 7 (optional) und
 
 | Rolle | Reihenfolge |
 |---|---|
-| Neues Tool | `02` → `05` → `06` → `07` → `08` → `12` |
-| Speicher/Tabs | `03` → `04` → `08` |
-| Server | `01` → `02` → `06` → `09` |
-| Review | `12` → betroffenes Thema → `01` |
+| Neues Tool | [02 · Tool-Definition, Registry, Assets, Familien](02-tool.md) → [05 · UI-Rahmen, Deskriptor, ui_kit, Theme](05-ui.md) → [06 · Fehler](06-fehler.md) → [07 · i18n und Suche](07-i18n.md) → [08 · Tests](08-tests.md) → [12 · Checklisten](12-checklisten.md) |
+| Speicher/Tabs | [03 · Identität, Zustand, Persistenz, Tabs](03-zustand.md) → [04 · Navigation, Tabs, Deeplinks, Web](04-navigation.md) → [08 · Tests](08-tests.md) |
+| Server | [01 · Architektur, Pakete, Importe, Bootstrap](01-architektur.md) → [02 · Tool-Definition, Registry, Assets, Familien](02-tool.md) → [06 · Fehler](06-fehler.md) → [09 · Build-Varianten, Web und Server](09-build-server.md) |
+| Review | [12 · Checklisten](12-checklisten.md) → betroffenes Thema → [01 · Architektur, Pakete, Importe, Bootstrap](01-architektur.md) |
 
 ## Verhältnis zu anderen Quellen
 

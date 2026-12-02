@@ -159,7 +159,7 @@ durch neue ADRs adressiert, die Statusangaben korrigiert.
 | M10: 501-Anteil | A-18 entschieden: kuratierter Katalog, `omitted` = 404 | A-18, ADR-0030 |
 | M11: Testmatrix | ein generischer Smoke, volle Matrix nur CI | TEST-002/009/017 |
 | M12: Freeze vor Spikes | Freeze vorläufig, Spikes S-1…S-6 bestanden | [`spikes/README.md`](spikes/README.md), README |
-| Build-Pipeline | Pflicht: PR/Main/Tag, Generatorlauf, Tests, Web/Server/Varianten; Prototyp baut mit | ADR-0023, CI-001–024, [`handbuch/src/90-build-pipeline.md`](handbuch/src/90-build-pipeline.md) |
+| Build-Pipeline | Pflicht: PR/Main/Tag, Generatorlauf, Tests, Web/Server/Varianten; Prototyp baut mit | ADR-0023, CI-001–024, [`handbuch/src/63-build-pipeline.md`](handbuch/src/63-build-pipeline.md) |
 
 Offen: nur Plattformdetails (iOS-Flavors, Web-Jobs im Browser, echte `deferred`-Größe); Q-11 ist
 entschieden (ADR-0033), alle Spikes S-1…S-10 sind bestanden.
@@ -191,7 +191,7 @@ Grundlage: `review/review-extern-r3.md`. Entscheidungen in **ADR-0041**.
 | Befund | Maßnahme | Ort |
 |---|---|---|
 | N1 Tab schließen überschreibt Nachbarn | Snapshot per Tab-ID; Regressionstest (Controller + Widget) | STATE-033 |
-| N2 Handbuch-Kapitel 12/15 defekt | Handbuch neu gebaut; Prüfung auf Code-Fences und interne Platzhalter | CHK-041 |
+| N2 Handbuch-Kapitel 31/33 defekt | Handbuch neu gebaut; Prüfung auf Code-Fences und interne Platzhalter | CHK-041 |
 | N3 Doppelpflege Decoder/Folgen | `members_data.dart` + Konsistenztest | EXT-037 |
 | N4 stille Koerzierung, OpenAPI unvollständig | `acceptedKeys`, strenge `parse`, vollständiges OpenAPI | TOOL-041, BUILD-026 |
 | N5 `StateError` als Steuerfluss | `UnknownToolException` | TOOL-042 |
@@ -221,7 +221,7 @@ bis zur Freigabe durch die Maintainer unverändert; die Spalte „Vorschlag“ n
 | IDs, Werte zentral | U2 | TOOL-004/044, STATE-001–038 | Feld-IDs geprüft, Werte-Maps, Datensatz je Eintrag | – | adressiert |
 | Tabs und Verlauf | U3 | STATE-012–016/033/036/037, NAV-* | Vorschau/Tab, Kopie hinter Original, Neustart, Limit 20, Verlauf 1.000 | „Fortsetzen“, Verlauf im Tool-Sheet | adressiert |
 | Zwischenablage und Kontextmenü | U4, U1 | STATE-039, UI-027, ui:ST-131–137 | `ClipboardService` (Kern), `GcwTextInput` (Kontextmenü, Rechtsklick im Web), `GcwResult` (Kopieren); `clipboard_test`, `ui_kit_test` | Editor-Seite `/clipboard`, Grenzen in den Einstellungen | adressiert |
-| Sichere Tokens und `SecretStore` (Maintainer-Anforderung 2026-12-02) | Q1, Q4, U4 | STATE-024, STATE-026–028, ADR-0037; Handbuch 30 §11.1 | Port `SecretStore` (Kern), Adapter `SecureSecretStore` mit `flutter_secure_storage`, `InMemorySecretStore`, „Demo-Token“ in den Einstellungen; Test „Demo-Token geht in den SecretStore“ (`app_test`) | öffentliche Client-Tokens aus der Build-Konfiguration, Migration `EAN_DEFAULT_OPENGTIN_APIKEY`, Web-Kennzeichnung „Best Effort“ | teilweise |
+| Sichere Tokens und `SecretStore` (Maintainer-Anforderung 2026-12-02) | Q1, Q4, U4 | STATE-024, STATE-026–028, ADR-0037; Handbuch 40 §11.1 | Port `SecretStore` (Kern), Adapter `SecureSecretStore` mit `flutter_secure_storage`, `InMemorySecretStore`, „Demo-Token“ in den Einstellungen; Test „Demo-Token geht in den SecretStore“ (`app_test`) | öffentliche Client-Tokens aus der Build-Konfiguration, Migration `EAN_DEFAULT_OPENGTIN_APIKEY`, Web-Kennzeichnung „Best Effort“ | teilweise |
 | Persistenz | U4 | STATE-006/008/038, ADR-0004 | `KeyValueStore`, `{v, data}`, `SecretStore`-Demo | Safe-Mode, Migration Altschlüssel | adressiert |
 | i18n und Suche | U5 | L10N-001–026 | ARB überall, Sprachen deferred, Suchbegriffe als ARB-Schlüssel | Suchindex, Crowdin-Lauf | teilweise |
 | Theme-Konstanten | U6 | UIX-THM-*, UI-010/012 | `tokens.dart`, `theme.dart` | Kontrasttest THM-14 | adressiert |

@@ -78,7 +78,7 @@ Status: Entwurf (Runde 4) · Datum: 2026-12-01 · Betrifft: T1–T6, U1–U7, Q1
 | CHK-035 | Lange Tools liefern `Stream<JobEvent>` und brechen per `cancel()` ab; sync-Tools bleiben unverändert. | `job_test.dart` |
 | CHK-036 | Unterseiten sind als `subRoutes` deklariert und über `/tool/<id>/<subpath>` erreichbar. | `router_test.dart` |
 | CHK-037 | Der Body ist eine der sechs Datenvarianten; `CustomBody` steht in der Ausnahmenliste (≤ 15). | `body_test.dart` |
-| CHK-038 | Jeder neue Fachbegriff (z. B. Wasm, Isolate, `deferred`, ARB, TTL) hat einen Eintrag in [`handbuch/src/95-glossar.md`](../handbuch/src/95-glossar.md). | Review |
+| CHK-038 | Jeder neue Fachbegriff (z. B. Wasm, Isolate, `deferred`, ARB, TTL) hat einen Eintrag in [`handbuch/src/90-glossar.md`](../handbuch/src/90-glossar.md). | Review |
 | CHK-039 | Jedes Mermaid-Diagramm hat ein eingechecktes SVG, dessen Hash-Marker zur Quelle passt (`handbuch/tool/check.dart`). | `--check` |
 | CHK-040 | Neue `ToolOutput`-/`ToolBody`-Variante: UI, Server-JSON, Tests und Handbuch angepasst; `switch` ohne `default`. | Review, `contract_test.dart` |
 | CHK-041 | Handbuch: jede Quelldatei hat eine gerade Zahl von Code-Fences, kein HTML enthält `@@BLOCK`, jedes Diagramm ist als SVG eingebunden. | `handbuch/tool/check.py` |
