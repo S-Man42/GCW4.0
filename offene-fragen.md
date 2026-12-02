@@ -34,7 +34,6 @@ Stand 2026-12-01: **22 Annahmen, 21 Fragen (20 entschieden, 1 zurückgezogen), 6
 | A-21 | **CI-Runner: Woodpecker** (Codeberg-Standard); im Prototyp bestätigen. Fallback: Forgejo Actions. | Wenn Woodpecker nicht verfügbar ist, ändert sich nur die YAML-Technik, nicht die Stages. |
 | A-22 | **Job-Registry im Server ist RAM-basiert** (TTL 10 min, 2 gleichzeitige Jobs, kein Neustart-Überleben). | Wenn Jobs persistiert oder horizontal skaliert werden müssen, kommt ein Speicher/Queue-Adapter hinzu; die Tool-Logik ändert sich nicht. |
 | A-23 | **Strenge Eingabeschlüssel gelten auch für Deeplinks** (ADR-0041, TOOL-041): Ein Link mit unbekanntem Parameter öffnet das Tool, der Lauf meldet `error_field_unknown`. | Wenn alte Links mit Zusatzparametern weiter funktionieren müssen, filtert der Router bekannte Altparameter vor dem Lauf. |
-
 | A-24 | **Weitere Feldarten bei Bedarf** (ADR-0042, DELTA-032): Datum/Zeit, Farbe, Datei, Textliste und Schlüssel-Wert-Liste werden ergänzt, sobald das erste migrierte Tool sie braucht. | Wenn die Pilotmigration früher viele davon braucht: vor der Migration ergänzen. |
 
 ## 2. Fragen an die Maintainer

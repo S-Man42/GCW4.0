@@ -11,7 +11,7 @@ R1-Behauptung zum fehlenden Smoke-Test korrigiert – das war fair und richtig.
 | Befund | Maßnahme | Beleg |
 |---|---|---|
 | N1 Pipeline/Format | 82 Dateien formatiert; `dart format --set-exit-if-changed` mit expliziten Pfaden; Android-Stage (`--flavor normal`) ergänzt | `.woodpecker.yml`, `dart format` exit 0 |
-| N3 ADR-0040 nicht durchgezogen | TOOL-010, spec/14, Handbuch 90/15/20/50/58/85/88, HOWTO, ADR-0003/0021/0023 angepasst; Setup-Skript `prototype/tool/setup.ps1|.sh`; CI erzeugt statt prüft | `spec/*`, `handbuch/src/*`, `tool/setup.*` |
+| N3 ADR-0040 nicht durchgezogen | TOOL-010, spec/14, Handbuch 90/15/20/50/58/85/88, HOWTO, ADR-0003/0021/0023 angepasst; Setup-Skript `prototype/tool/setup.ps1\|.sh`; CI erzeugt statt prüft | `spec/*`, `handbuch/src/*`, `tool/setup.*` |
 | N5 stille Defaults | UI sendet bei ungültiger Zahl den Rohwert (Tool.parse → Fehler); `runValues` lehnt falschen Modus-Typ ab; fehlendes Asset meldet `error_symbol_asset` statt „nicht gefunden“ | `tool_page.dart`, `tool.dart`, `flag_lookup/run.dart` |
 | N4 Definitionen nicht logikfrei | Multitool-Optionen und Familien-Mitglieder sind reine Daten; Funktionen liegen in `members.dart`; Architekturtest prüft Importe | `definition.dart`, `architecture_test.dart` |
 

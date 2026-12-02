@@ -75,27 +75,8 @@ für Bausteine/Screens; sie wird nicht dupliziert (Single Point of Truth).
 | Vorrang A/B | technische Konflikte → A; sichtbares Verhalten → B/UI, außer `13-ui-delta` |
 | i18n | ADR-0032: aktuelle Locale + Englisch, Rest deferred; keine „nur Englisch“-Regel mehr |
 | Server | ADR-0030: kuratierter Katalog, omitted = 404; Bytes ≤ 1 MB nur exposed |
-| Tool-Modell | ADR-0033: ei
- Ord
-er, Body-Varia
-te
-, CustomBody ≤ 15; Metadate
-/Ru
-
-er getre
-
-t |
-
-| Jobs | ADR-0034: 
-ru
-Job
- als 
-Stream<JobEve
-t>
-, Abbruch per 
-ca
-cel()
-, Server-Jobs 202/GET/DELETE |
+| Tool-Modell | ADR-0033: ein Ordner, Body-Varianten, CustomBody ≤ 15; Metadaten/Runner getrennt |
+| Jobs | ADR-0034: runJob als Stream<JobEvent>, Abbruch per cancel(), Server-Jobs 202/GET/DELETE |
 | Unterseiten | ADR-0029: View/Route am Elterntool, kein eigener Server-Endpunkt |
 | UI-Quelle | 1.600 UI-Regeln bleiben Referenz; keine Kopie, keine zweite Wahrheit |
 | Offen | nur iOS-Varianten (manuell); Architektur, Jobs und Spec sind geschlossen |
@@ -125,11 +106,8 @@ Migration ist **nicht** Teil dieser Fassung; sie folgt in Runde 7 (optional) und
 
 | Datum | Anlass | Änderung | ADR |
 |---|---|---|---|
-| 2026-12-01 | Review R3 (
-eview/review-extern-r3.md) | neu: TOOL-041 (strenge Schlüssel, keine Koerzierung), TOOL-042 (UnknownToolException), STATE-033 (Tab per ID), EXT-037 (`members_data.dart` + Konsistenztest), BUILD-026 (vollständiges OpenAPI), DEP-018 (`material_ui`), CHK-041 (Handbuch-Fences); präzisiert: UIX-KIT-015 (`switch` statt Registry-Map), CHK-007/012/024 (kein Drift-Test mehr, ADR-0040), L10N-002 (Schlüsselschema an TOOL-016 angeglichen) | ADR-0041 |
-
+| 2026-12-01 | Review R3 (`review/review-extern-r3.md`) | neu: TOOL-041 (strenge Schlüssel, keine Koerzierung), TOOL-042 (UnknownToolException), STATE-033 (Tab per ID), EXT-037 (`members_data.dart` + Konsistenztest), BUILD-026 (vollständiges OpenAPI), DEP-018 (`material_ui`), CHK-041 (Handbuch-Fences); präzisiert: UIX-KIT-015 (`switch` statt Registry-Map), CHK-007/012/024 (kein Drift-Test mehr, ADR-0040), L10N-002 (Schlüsselschema an TOOL-016 angeglichen) | ADR-0041 |
 | 2026-12-02 | Review R4 (`review/review-extern-r4.md`) | Feldmodell und Tool-Arten: TOOL-001/002/004/006/012/013/016/020/023/024/030/039/040/041 präzisiert, TOOL-025 ENTFALLEN, neu TOOL-043/044; UI-023/024 präzisiert, neu UI-025/026; neu EXT-038–041 (Einheiten, Konstanten, Alphabete, Daten-Import); STATE-026 präzisiert, neu STATE-034/035; BUILD-008/024 präzisiert, neu BUILD-027; neu ERR-020/021; L10N-006/017 präzisiert; TEST-005–007 auf Harness; ARC-026 ENTFALLEN; DELTA-025 präzisiert, neu DELTA-032/033 | ADR-0042 |
-
 | 2026-12-02 | Maintainer: Zwischenablage, Kontextmenü, UI-Kit-Bausteine | neu STATE-039 (App-Zwischenablage), UI-027 (eigenes Kontextmenü inkl. Rechtsklick im Web); Prototyp: `GcwTextInput`, `GcwChoice`, `GcwResult`/`GcwTable` (Sortieren), `TableOutput`/`SectionsOutput` | ADR-0042 |
 | 2026-12-02 | Maintainer: Buchstabentrenner, Sortierung der Werkzeuglisten | neu UI-028 (`GcwGroupedList` mit `PinnedHeaderSliver`, Buchstabenleiste als Eigenbau mit „springen und nachführen“, Q-23 entschieden); STATE-023 präzisiert (`lastUsed` für „Zuletzt“); UI-023 an die `auto`-Regel von `GcwChoice` angeglichen (ui:41 statt „≤ 3 Optionen“); Prototyp: Startseite A–Z/Zuletzt, „Häufig“ bewusst weggelassen | – |
 | 2026-12-02 | Review R5 (`review/review-extern-r5.md`), Maintainer-Entscheide | TOOL-009/010, ARC-010, CHK-007/028 vereinheitlicht (nur der Asset-Block der `pubspec.yaml` ist eingecheckt, `--check` prüft ihn in der CI); neu ARC-030/031 (`src/` importiert keine `*.g.dart`, `Catalogs` per `RunContext`; `toolEntries` nur über `all_tools.dart`); TOOL-037/019 (Symboltabellen sind sichtbare Tools); TOOL-002/016 (optionale Beschreibung, Beispiel, Tipp, `placement`); STATE-004/025, NAV-006, CHK-021 ENTFALLEN (keine vertraulichen Felder), STATE-003/012/021, ERR-010 angepasst; STATE-036 mit `restore_tabs` und „Beim Start“; neu DELTA-036/037 | ADR-0040 |
