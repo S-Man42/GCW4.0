@@ -185,7 +185,7 @@ Die Kurzreferenz des UI-Handbuchs listet Ordner und Befehle der Neuentwicklung. 
 
 ## 4. Die Deltas im Überblick: 30 Abweichungen und 3 Regeln
 
-`spec/13-ui-delta.md` führt die Stellen, an denen die Architektur eine UI-Regel ersetzt, präzisiert oder erweitert. Die Nummern gehen von 001 bis 033. Davon sind **030 Einträge Abweichungen oder Übernahmen** (001 bis 014 und 018 bis 033) und **drei Einträge Regeln** (015, 016, 017). Die Tabelle gruppiert die Abweichungen nach dem Thema. Der Status in der Spalte rechts ist die Wortwahl der Spezifikation.
+[`spec/13-ui-delta.md`](../../spec/13-ui-delta.md) führt die Stellen, an denen die Architektur eine UI-Regel ersetzt, präzisiert oder erweitert. Die Nummern gehen von 001 bis 033. Davon sind **030 Einträge Abweichungen oder Übernahmen** (001 bis 014 und 018 bis 033) und **drei Einträge Regeln** (015, 016, 017). Die Tabelle gruppiert die Abweichungen nach dem Thema. Der Status in der Spalte rechts ist die Wortwahl der Spezifikation.
 
 | Gruppe | Delta | Thema | Status |
 |---|---|---|---|
@@ -412,7 +412,7 @@ Zusätzlich prüft der Kern die Werte zentral ([TOOL-039](../../spec/02-tool.md)
 
 ### 6.4 So setzt du es um
 
-Fehlt dir eine Feldart, sprich im Team: Sie ist eine Kern-Änderung. Wenn sie beschlossen ist, folgst du der Schrittliste in [Kapitel 55, Abschnitt 3.7](55-ui.md) und ergänzt die Zeile in `spec/05-ui.md` (UI-023) und, falls das Verhalten sichtbar ist, den Katalog des UI-Handbuchs. Falls es eine Alternative gibt (`Choice` mit Daten, `CustomBody`), prüfe zuerst sie. [ADR-0042](../../adr/ADR-0042-feldmodell-tool-arten.md) legt fest: Passt eine Gruppe von Tools nicht zu den neun Feldarten plus `CustomBody`, wird **eine neue Feldart ergänzt**, nicht `parse` zurückgeholt.
+Fehlt dir eine Feldart, sprich im Team: Sie ist eine Kern-Änderung. Wenn sie beschlossen ist, folgst du der Schrittliste in [Kapitel 55, Abschnitt 3.7](55-ui.md) und ergänzt die Zeile in [`spec/05-ui.md`](../../spec/05-ui.md) (UI-023) und, falls das Verhalten sichtbar ist, den Katalog des UI-Handbuchs. Falls es eine Alternative gibt (`Choice` mit Daten, `CustomBody`), prüfe zuerst sie. [ADR-0042](../../adr/ADR-0042-feldmodell-tool-arten.md) legt fest: Passt eine Gruppe von Tools nicht zu den neun Feldarten plus `CustomBody`, wird **eine neue Feldart ergänzt**, nicht `parse` zurückgeholt.
 
 ## 7. Vorgehen bei Widerspruch
 
@@ -443,8 +443,8 @@ Beim Abgleich der Quellen für dieses Kapitel sind einige Punkte aufgefallen, di
 | 3 | Ungültige Werte aus einem Link: Die UI-Quelle fällt auf den Standardwert zurück (`ToolLink.apply` mit `shift=abc` ergibt 3; [FW-12](../../../ui/doc/spec/03-framework.md): `fromJson` wirft nie). Die Architektur verbietet stille Korrekturen ([TOOL-041](../../spec/02-tool.md), [Q1](../../anforderungen.md)): ein ungültiger Wert bleibt Text, der Kern meldet den Feldfehler. Das ist ein **sichtbarer** Unterschied, aber kein Delta. | UI-Handbuch 10 (Teilen), [`deeplink.dart`](../../prototype/packages/gcw_app/lib/src/deeplink.dart) |
 | 4 | `tool_page.dart` verweist für die zwei Spalten ab 600 dp auf „FW-114“. FW-114 regelt aber nur die Zuständigkeit für die Navigation; die Spalten stehen in FW-116/117 (anders gemessen: Fensterbreite, zentriert, 1240 dp). | [`tool_page.dart`](../../prototype/packages/gcw_app/lib/src/tool_page.dart) Zeile 209 |
 | 5 | Wie eine `CustomBody`-View ihren Eingabezustand erhält (UI-Quelle: `ToolModel`; Neubau: `ToolForm`), steht in keiner Regel. Der Prototyp hat keinen `CustomBody`. | [UI-009, UI-019](../../spec/05-ui.md), [ADR-0033](../../adr/ADR-0033-body-varianten.md) |
-| 6 | Das UI-Handbuch (Seite 40) beschreibt die Bindung noch als `field: m.input` mit `ToolField`. Für den Neubau ist die Aussage nach DELTA-025 überholt, das UI-Handbuch ist aber nicht zu ändern (Rang 1). Der Hinweis gehört in `ui-abgleich.md`. | [`40-objektkatalog.md`](../../../ui/doc/handbuch/src/40-objektkatalog.md) |
-| 7 | `05-ui-ueberblick.md` (Abschnitt 8) nennt „Kapitel 57“ als „Katalog der Bausteine, UI-Tests“. Dieses Kapitel heißt anders und behandelt das Verhältnis UI-Quelle und Architektur; Katalog und Renderer stehen in Kapitel 55, UI-Tests in Kapitel 60. Die Zeile sollte angepasst werden. | [`05-ui-ueberblick.md`](05-ui-ueberblick.md) |
+| 6 | Das UI-Handbuch (Seite 40) beschreibt die Bindung noch als `field: m.input` mit `ToolField`. Für den Neubau ist die Aussage nach DELTA-025 überholt, das UI-Handbuch ist aber nicht zu ändern (Rang 1). Der Hinweis gehört in [`ui-abgleich.md`](../../ui-abgleich.md). | [`40-objektkatalog.md`](../../../ui/doc/handbuch/src/40-objektkatalog.md) |
+| 7 | [`05-ui-ueberblick.md`](05-ui-ueberblick.md) (Abschnitt 8) nennt „Kapitel 57“ als „Katalog der Bausteine, UI-Tests“. Dieses Kapitel heißt anders und behandelt das Verhältnis UI-Quelle und Architektur; Katalog und Renderer stehen in Kapitel 55, UI-Tests in Kapitel 60. Die Zeile sollte angepasst werden. | [`05-ui-ueberblick.md`](05-ui-ueberblick.md) |
 | 8 | `nav.json` führt Kapitel 55 mit dem alten Titel „UI-Technik: Renderer, Theme, Fensterklassen“ und enthält Kapitel 57 und 09 noch nicht in dieser Fassung; die Reihenfolge ist vor dem Bau zu prüfen. | [`nav.json`](../nav.json) |
 
 > **Hinweis:** Die Punkte 1 bis 5 betreffen Spezifikation und Prototyp, 6 bis 8 nur die Dokumente. Kein Punkt ändert das sichtbare Verhalten der App.
@@ -457,7 +457,7 @@ Beim Abgleich der Quellen für dieses Kapitel sind einige Punkte aufgefallen, di
 | Geht es um eine Klasse, ein Feld, einen Mechanismus? | zuerst `spec/` der Architektur lesen, dann die UI-Technik |
 | Du stößt auf `ToolField`, `ToolModel`, `ToolHost`, `ToolErrorState`, `JobSink`? | UI-Quelle; im Neubau heißen die Gegenstücke `FieldSpec`/`ToolForm`, `Tool<M>`, App-Rahmen, `AppException`, `Stream<JobEvent>` |
 | Du willst eine Abweichung einführen? | zuerst Delta-Zeile ([DELTA-016](../../spec/13-ui-delta.md)), dann Code |
-| Du findest einen Widerspruch? | Abschnitt 7 und `ui-abgleich.md` |
+| Du findest einen Widerspruch? | Abschnitt 7 und [`ui-abgleich.md`](../../ui-abgleich.md) |
 
 ## 10. Weiterlesen
 

@@ -3,7 +3,7 @@
 Status: Entwurf (Runde 6.4) · Datum: 2026-12-01 · Betrifft: alle (Leitplanken 5.8)
 
 Diese Regeln machen die Qualitätsziele prüfbar. Erklärt werden sie im Handbuchkapitel
-`16-architektur-qualitaet.md`; hier stehen nur die Pflichten.
+[`16-architektur-qualitaet.md`](../handbuch/src/16-architektur-qualitaet.md); hier stehen nur die Pflichten.
 
 ## 1. Schichten und Abhängigkeiten
 

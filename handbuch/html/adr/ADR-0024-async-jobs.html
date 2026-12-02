@@ -87,7 +87,7 @@
 <h2 id="annahmen">Annahmen</h2>
 <p>UI ERR-77–88 (Job-Modell), S-6b, Q-08 (Prototyp zeigt einen Job über <code>slow_counter</code>). Review B1.</p>
 <h2 id="nachtrag-runde-5-1-adr-0034">Nachtrag Runde 5.1 (ADR-0034)</h2>
-<p>Der <strong>Job-Teil</strong> dieses ADR ist ersetzt: Lange Tools liefern <code>Stream&lt;JobEvent&gt;</code> statt <code>Future</code> mit <code>JobSink</code> und <code>CancellationToken</code>; Abbruch ist <code>subscription.cancel()</code>. <code>run</code>/<code>FutureOr</code>, <code>RunContext</code> (ohne Locale) und die Web-Chunking-Regel bleiben gültig. Der Server führt <code>longRunning</code>-Tools über den Job-Endpunkt aus (202/GET/DELETE) statt sie abzulehnen. Siehe <code>15-jobs.md</code> (JOB-001…020).</p>
+<p>Der <strong>Job-Teil</strong> dieses ADR ist ersetzt: Lange Tools liefern <code>Stream&lt;JobEvent&gt;</code> statt <code>Future</code> mit <code>JobSink</code> und <code>CancellationToken</code>; Abbruch ist <code>subscription.cancel()</code>. <code>run</code>/<code>FutureOr</code>, <code>RunContext</code> (ohne Locale) und die Web-Chunking-Regel bleiben gültig. Der Server führt <code>longRunning</code>-Tools über den Job-Endpunkt aus (202/GET/DELETE) statt sie abzulehnen. Siehe <a href="../spec/15-jobs.html"><code>15-jobs.md</code></a> (JOB-001…020).</p>
 
   </main>
 </div>

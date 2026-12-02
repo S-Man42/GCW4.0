@@ -14,21 +14,21 @@ wenige Hobby-Maintainer. Alles entsteht unter `refactoring/arc/`; der Bestand bl
 
 | Datei | Inhalt |
 |---|---|
-| `bestand.md` | Kennzahlen, Ist-Architektur, Muster je Anforderung, Abhängigkeits-Inventar, Stichproben |
-| `anforderungen.md` | alle 27 IDs mit Ist-Befund, Status (11 adressiert, 16 teilweise) und ADR |
-| `ui-abgleich.md` | Bewertung der UI-Spezifikation: übernehmbar / Ergänzung / Abweichung / Widerspruch |
-| `offene-fragen.md` | 22 Annahmen, 20 Fragen (19 entschieden, 1 zurückgezogen), 6 Backlog-Ideen |
+| [`bestand.md`](bestand.md) | Kennzahlen, Ist-Architektur, Muster je Anforderung, Abhängigkeits-Inventar, Stichproben |
+| [`anforderungen.md`](anforderungen.md) | alle 27 IDs mit Ist-Befund, Status (11 adressiert, 16 teilweise) und ADR |
+| [`ui-abgleich.md`](ui-abgleich.md) | Bewertung der UI-Spezifikation: übernehmbar / Ergänzung / Abweichung / Widerspruch |
+| [`offene-fragen.md`](offene-fragen.md) | 22 Annahmen, 20 Fragen (19 entschieden, 1 zurückgezogen), 6 Backlog-Ideen |
 | `adr/ADR-0001…0041` | Rebuild, Pakete, Tool-Modell, Zustand, Navigation, UI, Fehler, i18n, Tests, Server, Abhängigkeiten, Spezialkomponenten, Textkatalog, Ausgabe, Infrastruktur, Varianten, Pipeline, async, Symboltabellen, Tool-Begriff, Lock, Metadaten/Runner, Subroutes, Server-Katalog, Einsprachig (ersetzt), Mehrsprachigkeit, Body-Varianten, Job-Stream, Handbuch-Technik, Erweiterungspunkte, Secrets/Tokens, Tabs-Vorschau, validierender Tool-Vertrag, Generator-Policy |
-| `stand-der-technik.md` | Flutter/Dart seit 2019, nur Entscheidungsrelevantes |
-| `zielbild.md` | Gesamtbild mit Diagrammen, Pipeline, Freeze und 14 Szenarien samt Dateien |
+| [`stand-der-technik.md`](stand-der-technik.md) | Flutter/Dart seit 2019, nur Entscheidungsrelevantes |
+| [`zielbild.md`](zielbild.md) | Gesamtbild mit Diagrammen, Pipeline, Freeze und 14 Szenarien samt Dateien |
 | `spec/` | Gesamtspezifikation: Teil A (Architektur, 16 Kapitel) + Teil B (UI/UX, 5 Kapitel) + Landkarte |
 | `review/opus-5.5-2026-12-01.md` | erster Review (Blocker/Major/Minor, Spikes) |
-| `review/opus-5.5-full-2026-12-01.md` | Voll-Review des gesamten Projekts |
-| `spikes/README.md` | Plan und Ergebnisse S-1…S-10; alle bestanden |
+| [`review/opus-5.5-full-2026-12-01.md`](review/opus-5.5-full-2026-12-01.md) | Voll-Review des gesamten Projekts |
+| [`spikes/README.md`](spikes/README.md) | Plan und Ergebnisse S-1…S-10; alle bestanden |
 | `handbuch/src/` | Alle Kapitel: Einstieg, Architektur, Architekturqualität, Tool-Modell, Generator, neues Tool (inkl. Codec), Familien, Symboltabellen, Koordinaten/Multitool, Zustand, Navigation, Fehler, Jobs, i18n/Crowdin, UI-Rahmen, Erweiterungen, Tests, Server, Varianten, Abhängigkeiten, Spezialkomponenten, Migration, AI, Build, Glossar, Sprachreferenz |
-| `handbuch/README.md` | Kapitelplan, Konzeptabdeckung und Build-Anleitung (HTML) |
+| [`handbuch/README.md`](handbuch/README.md) | Kapitelplan, Konzeptabdeckung und Build-Anleitung (HTML) |
 | `handbuch/html/` | gebaute HTML-Ausgabe: Kapitel, Spezifikation, ADRs, eingebettetes UI-Handbuch, Diagramme, Screenshots |
-| `prototype/README.md` | Plan und CI-Pflicht des Prototyps |
+| [`prototype/README.md`](prototype/README.md) | Plan und CI-Pflicht des Prototyps |
 
 Prototyp (Runde 6, korrigiert nach Review R3) läuft: `gcw_core` (37 Tests), `gcw_server` (18), `gcw_app` (41), `flutter analyze` sauber ohne Unterdrückung;
 Generator sammelt Tool-Ordner, Formatbeiträge, Symboltabellen und ARB-Texte (`--check` grün).
@@ -54,7 +54,7 @@ Damit sind Q-01 bis Q-20 geschlossen (Q-18 zurückgezogen). Der CI-Runner ist al
 (Woodpecker) festgehalten; die redaktionelle Vereinheitlichung ist erledigt. Alle Technik-Spikes
 S-1…S-10 sind bestanden; offen ist nur die iOS-Seite der Varianten (manuell).
 
-## Kernbefunde (Details in `bestand.md`)
+## Kernbefunde (Details in [`bestand.md`](bestand.md))
 
 1. **Registry** 12.314 Zeilen, 584 Imports, 810 `GCWTool` + 372 `GCWSymbolTableTool` = 1.182 Einträge
    (**1.056 Tools** + 118 Selections + 8 App-Seiten); eine zweite Tool-Liste in `all_tools_view.dart`
@@ -83,10 +83,10 @@ Offene Maintainer-Punkte:
 
 Danach optional: Runde 7 (Migration, nur auf Wunsch) und die Restpunkte aus dem Feedback.
 
-Externer Review ist ausgewertet: [`review/bewertung-review-extern.md`](review/bewertung-review-extern.md).
+Externer Review ist ausgewertet: `review/bewertung-review-extern.md`.
 Kernpunkte abgearbeitet. Entscheidungen: **Tabs-Vorschau** (ADR-0038) und **validierender Tool-Vertrag** (ADR-0039) sind umgesetzt (inklusive Tab-Persistenz und `Tool<M>`).
 
-Review Runde 3 ist umgesetzt (ADR-0041, Spezifikation: Änderungsprotokoll in `spec/README.md`):
+Review Runde 3 ist umgesetzt (ADR-0041, Spezifikation: Änderungsprotokoll in [`spec/README.md`](spec/README.md)):
 Tab-Snapshot per ID, `members_data.dart`, strenge Eingaben, vollständiges OpenAPI, `material_ui`.
 Das Handbuch ist neu gebaut (29 Kapitel, 17 Prototyp-Screenshots hell/dunkel, Rundgang und
 Code-Kapitel zum Prototyp, Architekturanalyse). Offen für Maintainer: Browser-Sicht des Handbuchs,
@@ -96,9 +96,9 @@ iOS, Pipeline-Lauf auf Codeberg.
 Prüfung, Tool-Arten `CalcTool`/`CodecTool`/`JobTool`, Erweiterungspunkte Einheiten/Konstanten/Alphabete
 (11 Tools), Rahmen mit vier Zielen, Favoriten, Rahmen-Texte in ARB, Server ohne globalen Zustand.
 Tests: Kern 76, Server 20, App 58 grün; Web-Build mit 19 Teildateien. Spezifikation: Änderungsprotokoll
-in `spec/README.md`. Handbuch neu: 37 Kapitel ohne Längenbegrenzung, zentrale Konzepttabelle (Kapitel 03),
-26 Prototyp-Motive hell/dunkel, Anforderungen in `handbuch/anforderungen-handbuch.md` (HB-01–HB-41).
-Nachtrag 2026-12-02: Abweichungen O-01–O-18 und D-01–D-15 bearbeitet ([`review/r4-umsetzung-offen.md`](review/r4-umsetzung-offen.md)); SecretStore als Demo genutzt; Tokens, Textrollen und Schriften im Prototyp; Handbuch um Objektkatalog (Kapitel 56) und Farben/Schriften (09) ergänzt. Tests: Kern 78, Server 22, App 62. Offene Frage: Q-21.
+in [`spec/README.md`](spec/README.md). Handbuch neu: 37 Kapitel ohne Längenbegrenzung, zentrale Konzepttabelle (Kapitel 03),
+26 Prototyp-Motive hell/dunkel, Anforderungen in [`handbuch/anforderungen-handbuch.md`](handbuch/anforderungen-handbuch.md) (HB-01–HB-41).
+Nachtrag 2026-12-02: Abweichungen O-01–O-18 und D-01–D-15 bearbeitet (`review/r4-umsetzung-offen.md`); SecretStore als Demo genutzt; Tokens, Textrollen und Schriften im Prototyp; Handbuch um Objektkatalog (Kapitel 56) und Farben/Schriften (09) ergänzt. Tests: Kern 78, Server 22, App 62. Offene Frage: Q-21.
 
 **Jetzt:** Maintainer-Feedback zu R4 (Browser-Sicht des Handbuchs, Q-21, Abweichungen O-/D-).
 
@@ -128,9 +128,9 @@ Nachtrag 2026-12-02: Abweichungen O-01–O-18 und D-01–D-15 bearbeitet ([`revi
 | ADR-0027 vs. 0011 | konsistent: Caret + Lock + enforce ersetzt exakte Pins |
 | ADR-0028 vs. 0020/0026 | konsistent: Metadaten in `definition.dart`, `run`/`codec` in `run.dart`, Runner generiert |
 | `review/opus-5.5-full` vs. Docs | Befunde B1/M1-M9 in ADR-0024–0033 und Spec-Korrekturen adressiert; Q-11 entschieden |
-| `zielbild.md` vs. ADRs | konsistent: Schichten, Flows und Szenarien verweisen auf 0001–0035 |
+| [`zielbild.md`](zielbild.md) vs. ADRs | konsistent: Schichten, Flows und Szenarien verweisen auf 0001–0035 |
 | `spec/` vs. ADRs | konsistent: jede Regel nennt R-IDs/ADR; keine Regel ohne Prüfweg |
-| `anforderungen.md` vs. `spec/` | konsistent: alle 25 IDs verweisen auf Regel-IDs |
+| [`anforderungen.md`](anforderungen.md) vs. `spec/` | konsistent: alle 25 IDs verweisen auf Regel-IDs |
 | Abdeckung | 11 IDs adressiert, 16 teilweise; keine offenen IDs |
 | Offene Abhängigkeit | nur iOS-Flavors und Web-Jobs im Browser (Prototyp, manuell) |
 | Spikes | S-1 (Workspace/Compile), S-2 (Kern-Assets), S-4/S-4b (Generator 3,1 s/1,6 s), S-5 (Textkatalog), S-6/S-6b (Ausgabe/Async), S-3 (JS splittet), S-7 (Web-Speicher), S-9 (122 ms/Tool), S-1b (6,6-MB-Server) |

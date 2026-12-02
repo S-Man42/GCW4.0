@@ -39,7 +39,7 @@
   <main id="inhalt" class="content">
 <h1 id="18-architekturqualitaet-clean-architecture-solid">18 · Architekturqualität (Clean Architecture, SOLID)</h1>
 <p>Status: Entwurf (Runde 6.4) · Datum: 2026-12-01 · Betrifft: alle (Leitplanken 5.8)</p>
-<p>Diese Regeln machen die Qualitätsziele prüfbar. Erklärt werden sie im Handbuchkapitel <code>16-architektur-qualitaet.md</code>; hier stehen nur die Pflichten.</p>
+<p>Diese Regeln machen die Qualitätsziele prüfbar. Erklärt werden sie im Handbuchkapitel <a href="../16-architektur-qualitaet.html"><code>16-architektur-qualitaet.md</code></a>; hier stehen nur die Pflichten.</p>
 <h2 id="1-schichten-und-abhaengigkeiten">1. Schichten und Abhängigkeiten</h2>
 <div class="table-wrap"><table><thead><tr><th>ID</th><th>Regel</th><th>Rückverweis</th><th>Prüfweg</th></tr></thead><tbody><tr><td>ARCH-001</td><td>Abhängigkeiten MÜSSEN nur nach innen zeigen: <code>gcw_app</code>/<code>gcw_server</code> → <code>gcw_core</code>; der Kern kennt weder App noch Server.</td><td>ARC-001, ADR-0002</td><td><code>architecture_test.dart</code></td></tr><tr><td>ARCH-002</td><td>Der Kern DARF NICHT <code>package:flutter</code>, <code>dart:ui</code>, <code>material_ui</code> oder App-/Server-Pakete importieren.</td><td>P2, Q3</td><td><code>architecture_test.dart</code></td></tr><tr><td>ARCH-003</td><td>Der Server DARF NICHT von der App oder Flutter abhängen.</td><td>P2</td><td><code>architecture_test.dart</code></td></tr><tr><td>ARCH-004</td><td>Ein neues Tool MUSS ohne Änderung an App, Server oder zentralen Listen nutzbar sein (Generator).</td><td>T1, T2</td><td><code>generated_test.dart</code></td></tr></tbody></table></div>
 <h2 id="2-ports-und-adapter">2. Ports und Adapter</h2>

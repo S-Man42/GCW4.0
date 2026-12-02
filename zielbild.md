@@ -274,19 +274,19 @@ Alle Spikes S-1…S-10 sind ausgeführt und bestanden: Workspace/Compile (S-1/S-
 `deferred` (S-3), Generator (S-4/S-4b), Textkatalog (S-5), Ausgabe (S-6), async/Job-Stream (S-6b),
 Web-Speicher (S-7), Flavors (S-8), Smoke (S-9), Jobs/Server (S-10). Offen und nur im Prototyp prüfbar:
 iOS-Flavors, Web-Job-Laufzeit im Browser, ~1.000 echte `deferred`-Module, Dart-SDK-Auflösung im
-Workspace. Siehe `spikes/README.md`.
+Workspace. Siehe [`spikes/README.md`](spikes/README.md).
 
 ## 12. Nachtrag Runde 4.1 (Review)
 
 Der unabhängige Review (`review/opus-5.5-2026-12-01.md`) hat zwei Blocker und mehrere Lücken gefunden.
 Korrekturen: **ADR-0019** (reiner Dart-Textkatalog statt `gen-l10n` im Kern), **ADR-0020**
 (`run()`/`ToolOutput`/`ToolCodec`), **ADR-0021** (Generator, `AssetSource`, `GcwObservable`, App-seitiges
-`deferred`), **ADR-0022** (native Varianten). Die Statusangaben in `anforderungen.md` sind auf
+`deferred`), **ADR-0022** (native Varianten). Die Statusangaben in [`anforderungen.md`](anforderungen.md) sind auf
 „teilweise" korrigiert, wo die Umsetzung noch offen ist.
 
 ## 13. Nachtrag Runde 4.4 (Voll-Review)
 
-Der vollständige Review (`review/opus-5.5-full-2026-12-01.md`) zählt 1.182 Einträge = **1.056 Tools**
+Der vollständige Review ([`review/opus-5.5-full-2026-12-01.md`](review/opus-5.5-full-2026-12-01.md)) zählt 1.182 Einträge = **1.056 Tools**
 + 118 Selections + 8 App-Seiten. Korrekturen: **ADR-0024** (async `run`), **ADR-0034** (Job-Stream), **ADR-0025**
 (Symboltabellen), **ADR-0026** (Einzeltool/Familie/Symboltabelle, Shared-Code, Metadaten), **ADR-0027**
 (Lock/Constraints/Forks), **ADR-0028** (Runner), **ADR-0029** (Subroutes), **ADR-0030** (Server-Katalog),
@@ -315,7 +315,7 @@ UI-Quelle bleibt Detailkatalog (DELTA-023). Offen ist nur die iOS-Seite der Vari
 
 Zusätzlich zu „ein Tool = ein Ordner“ gibt es **Erweiterungspunkte**: Sammlungen, deren Mitglieder
 Daten sind und deren Oberfläche einmal generisch gebaut wird. Verbindlich in
-`spec/17-erweiterungen.md` (EXT-001–036).
+[`spec/17-erweiterungen.md`](spec/17-erweiterungen.md) (EXT-001–036).
 
 | Erweiterungspunkt | Eintrag | UI | Registrierung |
 |---|---|---|---|
@@ -332,4 +332,4 @@ Router, zentrale Listen oder `pubspec`.** Die UI darf nicht über Schlüssel `sw
 
 Feldmodell `FieldSpec` + sealed `FieldKind` mit zentraler Prüfung im Kern; Tool-Arten `CalcTool`/`CodecTool`/`JobTool`;
 Einheiten, Konstanten, Alphabete als Daten-Erweiterungspunkte (Szenarien 15–17); Rahmen mit vier Zielen (APP-1).
-Regeln: `spec/02-tool.md`, `spec/17-erweiterungen.md` (EXT-038–041), `spec/05-ui.md` (UI-023–026).
+Regeln: [`spec/02-tool.md`](spec/02-tool.md), [`spec/17-erweiterungen.md`](spec/17-erweiterungen.md) (EXT-038–041), [`spec/05-ui.md`](spec/05-ui.md) (UI-023–026).

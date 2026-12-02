@@ -20,11 +20,11 @@ Hinweis: KI-unterstützter Entwurf, nicht reviewt
 
 ## Kontext
 
-Review R4 (`review/review-extern-r4.md`) fand zwei konkurrierende Tool-Modelle (Spezifikation:
+Review R4 ([`review/review-extern-r4.md`](../review/review-extern-r4.md)) fand zwei konkurrierende Tool-Modelle (Spezifikation:
 `ToolField<T>`/`parse`; Prototyp: `parse` je Tool mit handgeschriebenen Typprüfungen), fehlende
 Erweiterungspunkte für Einheiten, Konstanten und Alphabete (im Bestand 16 Einheitenkategorien in
 `unit_converter/logic/`, `gcw_unit_input` in 11 Dateien, `alphabet_values/logic` in 7 Dateien, Messung in
-`bestand.md`), Rahmen-Texte im Dart-Code und einen ungenutzten Adapter. Die UI-Spezifikation schlägt
+[`bestand.md`](../bestand.md)), Rahmen-Texte im Dart-Code und einen ungenutzten Adapter. Die UI-Spezifikation schlägt
 `ToolField<T> extends ValueNotifier` vor (FW-9, FW-11).
 
 ## Optionen (höchstens 3)
@@ -39,9 +39,9 @@ Erweiterungspunkte für Einheiten, Konstanten und Alphabete (im Bestand 16 Einhe
 
 - Option b bringt `ValueNotifier` (Flutter) in den Kern und bricht den Server (P2, ARC-001) – K.-o.
 - Option c lässt jede Typprüfung bei 800 Tools von Hand schreiben; Fehlercodes driften (R4-Befund).
-- Option a erfüllt FW-9/FW-11 sichtbar gleich (dieselben Widgets, siehe `spec/05-ui.md` UI-023): Der
+- Option a erfüllt FW-9/FW-11 sichtbar gleich (dieselben Widgets, siehe [`spec/05-ui.md`](../spec/05-ui.md) UI-023): Der
   reaktive Zustand liegt in der App (`ToolForm`, `ChangeNotifier`), der Kern kennt nur Beschreibung und Werte.
-  Die Abweichung steht als DELTA-032 in `spec/13-ui-delta.md`.
+  Die Abweichung steht als DELTA-032 in [`spec/13-ui-delta.md`](../spec/13-ui-delta.md).
 - Tool-Arten als Typ statt Schalter erfüllen T5 („sauber unterscheidbar“) und Liskov: App und Server
   rufen nur `ToolEntry.runValues`, der `switch` über die sealed Art ist vom Compiler vollständig geprüft.
 - Einheiten/Konstanten/Alphabete als **Daten** (Faktor + Offset statt Funktion) dürfen in Definitionen
@@ -63,7 +63,7 @@ Erweiterungspunkte für Einheiten, Konstanten und Alphabete (im Bestand 16 Einhe
 Eine Bestandsgruppe von Tools sich nicht mit den neun Feldarten plus `CustomBody` abbilden lässt
 (Pilotmigration). Dann neue Feldart ergänzen, nicht `parse` zurückholen.
 
-## Annahmen (→ `offene-fragen.md`)
+## Annahmen (→ [`offene-fragen.md`](../offene-fragen.md))
 
 A-24: Datum/Zeit, Farbe, Datei und Schlüssel-Wert-Listen (FW-9 `dateTime`, `keyValues`, `stringList`)
 werden als weitere `FieldKind` ergänzt, sobald das erste migrierte Tool sie braucht.

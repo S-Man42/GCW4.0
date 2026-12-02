@@ -4,7 +4,7 @@ Hinweis: KI-unterstützter Entwurf, nicht reviewt
 Status: Entwurf (Runde 5.2) · Datum: 2026-12-01 · Betrifft: T1–T6, U1–U8, Q1–Q5, P1–P6, Z1–Z2
 
 Legende Status: **offen** = noch kein ADR · **adressiert** · **teilweise** · **begründet verworfen**.
-Stand Runde 6: ADR-0001…0040 sind geführt (Freeze-Liste: `zielbild.md` §10); die Spalte „Ist" hält den Befund aus `bestand.md` fest,
+Stand Runde 6: ADR-0001…0040 sind geführt (Freeze-Liste: [`zielbild.md`](zielbild.md) §10); die Spalte „Ist" hält den Befund aus [`bestand.md`](bestand.md) fest,
 „ADR" den zuständigen Entscheidungsort, „Spec" die Regel-IDs aus `refactoring/arc/spec/`.
 
 ## 1. Tool-Modell und Erweiterbarkeit
@@ -57,11 +57,11 @@ Stand Runde 6: ADR-0001…0040 sind geführt (Freeze-Liste: `zielbild.md` §10);
 | ID | Frage | Ist-Befund | Status | ADR | Spec |
 |---|---|---|---|---|---|
 | Z1 | Reicht der Bestand den heutigen Ansprüchen oder ist ein Rebuild sinnvoller? | Globaler Zustand, Zyklen, monolithische Registry, keine UI-Tests, Web ohne Build-Ordner | adressiert | 0001 | — (ADR-0001) |
-| Z2 | Was hat sich in Flutter/Dart seit 2019 getan (Widgets, Persistenz, i18n, Codegen, Sprache)? | Flutter 3.50.0/Dart 3.14.0 bestätigt; Spikes S-1/S-2/S-4/S-5/S-6 bestanden | adressiert | `stand-der-technik.md` | — (Doku) |
+| Z2 | Was hat sich in Flutter/Dart seit 2019 getan (Widgets, Persistenz, i18n, Codegen, Sprache)? | Flutter 3.50.0/Dart 3.14.0 bestätigt; Spikes S-1/S-2/S-4/S-5/S-6 bestanden | adressiert | [`stand-der-technik.md`](stand-der-technik.md) | — (Doku) |
 
 ## 6. Szenarien (Abnahme Runde 3)
 
-Die 14 Szenarien aus AGENTS Abschnitt 8 sind in `zielbild.md` §9 mit Ablauf und Dateien durchgespielt.
+Die 14 Szenarien aus AGENTS Abschnitt 8 sind in [`zielbild.md`](zielbild.md) §9 mit Ablauf und Dateien durchgespielt.
 Die Spalte „Ist" hält fest, ob der Bestand das Szenario heute trägt; der Soll-Zustand steht in §9.
 
 | Nr. | Szenario | Ist heute |
@@ -95,7 +95,7 @@ Die Spalte „Ist" hält fest, ob der Bestand das Szenario heute trägt; der Sol
 ## 8. Entscheidungen der Klärungsrunde (2026-11-30)
 
 Alle Fragen Q-01 bis Q-09 und alle Widersprüche W1–W5 sind entschieden (Details in
-`offene-fragen.md`, Begründungen in `ui-abgleich.md`). Q-11 ist entschieden (ADR-0033); offen sind
+[`offene-fragen.md`](offene-fragen.md), Begründungen in [`ui-abgleich.md`](ui-abgleich.md)). Q-11 ist entschieden (ADR-0033); offen sind
 nur Bytes im Server, CI-Runner und Redaktion.
 
 - **T1/T2/T4:** Tool-Ordner als Quelle, Generator scans, Kern im eigenen Paket (Q-04, Q-06, Q-09)
@@ -113,11 +113,11 @@ sind T1 (Q-11: Body-Varianten, ~98 % ein Ordner), T2 (CI/Generator), T4 (Multito
 (~380 Asset-Zeilen), U1 (CustomBody ≤ 15), U3 (Jobs), U5 (i18n-Migration), Q1 (Berichtskanal), Q2
 (Testmatrix), Q4 (Lock/Forks), P1–P6 (native Ressourcen, Ausgabevertrag, Hosting, Lazy Loading,
 Migration, Pipeline). Begründung: `review/opus-5.5-2026-12-01.md` und
-`review/opus-5.5-full-2026-12-01.md`; Korrekturen in ADR-0019–0033.
+[`review/opus-5.5-full-2026-12-01.md`](review/opus-5.5-full-2026-12-01.md); Korrekturen in ADR-0019–0033.
 
 ## 9. Szenario-Abdeckung (Runde 3)
 
-Alle 14 Szenarien aus AGENTS Abschnitt 8 sind in `zielbild.md` §9 mit Ablauf und den angefassten
+Alle 14 Szenarien aus AGENTS Abschnitt 8 sind in [`zielbild.md`](zielbild.md) §9 mit Ablauf und den angefassten
 Dateien durchgespielt. Sollwert bei Erweiterungen: nur der Tool-Ordner (plus Assets/Texte) und
 generierte Dateien.
 
@@ -158,15 +158,15 @@ durch neue ADRs adressiert, die Statusangaben korrigiert.
 | M9: P1 nur `dart-define` | native Flavors, `appFlavor`, Web-Präfix | ADR-0022, BUILD-003/020/021 |
 | M10: 501-Anteil | A-18 entschieden: kuratierter Katalog, `omitted` = 404 | A-18, ADR-0030 |
 | M11: Testmatrix | ein generischer Smoke, volle Matrix nur CI | TEST-002/009/017 |
-| M12: Freeze vor Spikes | Freeze vorläufig, Spikes S-1…S-6 bestanden | `spikes/README.md`, README |
-| Build-Pipeline | Pflicht: PR/Main/Tag, Generatorlauf, Tests, Web/Server/Varianten; Prototyp baut mit | ADR-0023, CI-001–024, `handbuch/src/90-build-pipeline.md` |
+| M12: Freeze vor Spikes | Freeze vorläufig, Spikes S-1…S-6 bestanden | [`spikes/README.md`](spikes/README.md), README |
+| Build-Pipeline | Pflicht: PR/Main/Tag, Generatorlauf, Tests, Web/Server/Varianten; Prototyp baut mit | ADR-0023, CI-001–024, [`handbuch/src/90-build-pipeline.md`](handbuch/src/90-build-pipeline.md) |
 
 Offen: nur Plattformdetails (iOS-Flavors, Web-Jobs im Browser, echte `deferred`-Größe); Q-11 ist
 entschieden (ADR-0033), alle Spikes S-1…S-10 sind bestanden.
 
 ## 11. Voll-Review Runde 4.4 (Opus 5.5, gesamtes Projekt)
 
-Grundlage: `review/opus-5.5-full-2026-12-01.md`. Vollzählung: 1.182 Registry-Einträge = **1.056 Tools**
+Grundlage: [`review/opus-5.5-full-2026-12-01.md`](review/opus-5.5-full-2026-12-01.md). Vollzählung: 1.182 Registry-Einträge = **1.056 Tools**
 + 118 Selections + 8 App-Seiten. Die wichtigsten Korrekturen:
 
 | Befund | Maßnahme | Ort |
@@ -195,7 +195,7 @@ Grundlage: `review/review-extern-r3.md`. Entscheidungen in **ADR-0041**.
 | N3 Doppelpflege Decoder/Folgen | `members_data.dart` + Konsistenztest | EXT-037 |
 | N4 stille Koerzierung, OpenAPI unvollständig | `acceptedKeys`, strenge `parse`, vollständiges OpenAPI | TOOL-041, BUILD-026 |
 | N5 `StateError` als Steuerfluss | `UnknownToolException` | TOOL-042 |
-| N6 Drift-Reste nach ADR-0040 | `zielbild.md`, CHK-007/012/024, P6 angepasst | CHK-007/012/024 |
+| N6 Drift-Reste nach ADR-0040 | [`zielbild.md`](zielbild.md), CHK-007/012/024, P6 angepasst | CHK-007/012/024 |
 | N7 Renderer-Map ohne Compilerprüfung | `switch` über sealed `FieldKind` | UIX-KIT-015 |
 | N8 falsche `material_ui`-Begründung | Migration auf `package:material_ui`, keine Unterdrückung | DEP-018 |
 

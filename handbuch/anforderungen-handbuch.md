@@ -25,7 +25,7 @@ Reviews darauf verweisen können. Die **Spezifikation** bleibt knapp, präzise u
 | HB-12 | Jedes Architekturkonzept hat: Erklärung, mindestens ein **Diagramm**, ein **Codebeispiel** aus dem Prototyp (mit Dateipfad) und eine Anleitung „so setzt du es um“. |
 | HB-13 | Die HowTos (neues Tool, Familie/Zahlenfolge, Symboltabelle, Koordinatenformat, Multitool, Einheit, Konstante, Alphabet, Fehler melden, UI-Test) sind Schritt-für-Schritt-Anleitungen mit vollständigem Code und der Liste der angefassten Dateien. |
 | HB-14 | Die **Dart-/Flutter-Referenz** erklärt jedes verwendete Schlüsselwort und Konzept mit Zweck („wozu ist das gut?“) in 2–4 Sätzen und vergleicht Alternativen (z. B. Konstruktor vs. benannter vs. `const` vs. `factory` vs. Builder; `final` vs. `const`; `sealed` vs. `abstract` vs. `interface`; `ChangeNotifier` vs. `ValueNotifier` vs. `InheritedWidget`). |
-| HB-15 | Anforderungs-IDs (T1 … P5) werden auf `anforderungen.md` verlinkt. |
+| HB-15 | Anforderungs-IDs (T1 … P5) werden auf [`anforderungen.md`](../anforderungen.md) verlinkt. |
 
 ## 3. Bilder und Diagramme
 

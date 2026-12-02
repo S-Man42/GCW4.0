@@ -216,7 +216,7 @@ Der Aufbau folgt der Wrapper-Pflicht:
   JS-Build ([BUILD-016](../../spec/09-build-server.md)). Im Web ist die Speicherung nur Best Effort
   ([STATE-028](../../spec/03-zustand.md)).
 
-Die Abhängigkeitstabelle in `prototype/README.md` ist an anderen Stellen veraltet (Tool- und Testzahlen); im Zweifel
+Die Abhängigkeitstabelle in [`prototype/README.md`](../../prototype/README.md) ist an anderen Stellen veraltet (Tool- und Testzahlen); im Zweifel
 gelten `pubspec.yaml` und dieses Kapitel.
 
 ## 6. Die Wrapper-Pflicht in der Praxis
@@ -319,7 +319,7 @@ flowchart TB
 | Exakte Versionen ([ADR-0011](../../adr/ADR-0011-abhaengigkeiten.md), Policy 2) | ADR: „kein `^`“ | ADR-0027 und DEP-003 ersetzen das durch Caret mit Ausnahme `material_ui`; ADR-0011 ist hier überholt |
 | `imports_test.dart`, `pubspec_test.dart`, Lizenzliste ([DEP-012, DEP-017](../../spec/10-abhaengigkeiten.md)) | verlangt | nicht vorhanden |
 | Ablage der Wrapper ([DEP-008](../../spec/10-abhaengigkeiten.md)) | `platform/` und `ui_kit/` | `lib/src/` im App-Paket |
-| `packages/DEPENDENCIES.md` ([DEP-013](../../spec/10-abhaengigkeiten.md)) | Paketliste | Tabelle in `prototype/README.md` (teils veraltet, Abschnitt 5) |
+| `packages/DEPENDENCIES.md` ([DEP-013](../../spec/10-abhaengigkeiten.md)) | Paketliste | Tabelle in [`prototype/README.md`](../../prototype/README.md) (teils veraltet, Abschnitt 5) |
 
 ## 9. Häufige Fehler
 | Fehler | Richtig |

@@ -22,7 +22,7 @@ Damit gilt: „keine UI-Änderung“ ist **nicht** absolut. Ein Koordinatenforma
 ist B (datengetrieben, keine UI-Datei); ein Format mit Karte/Picker ist D (Widget im Eintrag). In
 **keinem** Fall entsteht ein zentraler Sonderfall in der Tool-Seite.
 
-**Verbindliche Regeln (Kurzfassung, Details in `spec/17-erweiterungen.md`):**
+**Verbindliche Regeln (Kurzfassung, Details in [`spec/17-erweiterungen.md`](../spec/17-erweiterungen.md)):**
 
 1. Jeder Erweiterungspunkt hat **einen Vertragstyp** im Kern (z. B. `CoordinateFormatInfo`,
    `SequenceMember`, `MultiToolMember`).
@@ -173,5 +173,5 @@ muss.
 ## Annahmen
 
 Die drei Leitbeispiele decken die häufigen Fälle; weitere (Symboltabellen, irrationale Zahlen) folgen
-demselben Muster. Details und Prüfwege: `spec/17-erweiterungen.md`, Handbuchkapitel
-`58-erweiterungen.md`.
+demselben Muster. Details und Prüfwege: [`spec/17-erweiterungen.md`](../spec/17-erweiterungen.md), Handbuchkapitel
+[`58-erweiterungen.md`](../handbuch/src/58-erweiterungen.md).

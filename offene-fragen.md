@@ -70,7 +70,7 @@ Entscheidung: **fallweise nach Bereich.**
 - **Grenzfälle** (sichtbares Verhalten mit Architekturfolgen, z. B. Tabs, Deeplinks, Sortierung):
   im Einzelfall entscheiden; die in D18 genannten Ausnahmen (48-dp-Ziele, Linkformat D10, Tabs D16,
   Sortierung „Zuletzt") gelten weiter, bis die Maintainer sie ändern. Jeder Fall wird in
-  `ui-abgleich.md` notiert.
+  [`ui-abgleich.md`](ui-abgleich.md) notiert.
 
 Folge: Der Prototyp bestimmt die Darstellung, nie die Datenstruktur. Die Architektur darf sichtbares
 Verhalten nur ändern, wenn eine R-Anforderung es erzwingt – dann mit Begründung im ADR.
@@ -188,7 +188,7 @@ Folgen:
   **CustomBody-Ausnahmen** (Painter, Karte, Dateien) haben zusätzlich `view.dart` in der App unter
   dem gespiegelten Pfad. T1 gilt damit für den Regelfall; Ausnahmen sind ohnehin einzeln dokumentiert.
 - `ToolDefinition.body` wird zum **Daten-Deskriptor**, nicht zum Widget-Builder; die App rendert ihn
-  mit `ui_kit`. Das ist eine Abweichung von der UI-Spec (→ `ui-abgleich.md` Abw-13).
+  mit `ui_kit`. Das ist eine Abweichung von der UI-Spec (→ [`ui-abgleich.md`](ui-abgleich.md) Abw-13).
 - Der `pubspec`-Block wird in `packages/gcw_core/pubspec.yaml` erzeugt; die App deklariert keine
   Tool-Assets.
 - Verifiziert (S-1/S-2): Workspace und `flutter:`-Assets im reinen Dart-Paket tragen. Offen bleibt nur
@@ -288,7 +288,7 @@ anpassen); (c) Kommentare ins Englische übersetzen. Empfehlung: **(a)**. Standa
 
 ## 4. Stand der Widersprüche
 
-Alle Widersprüche aus `ui-abgleich.md` §6 sind entschieden: W1 → Q-01, W2 → Q-02, W3 → Q-06,
+Alle Widersprüche aus [`ui-abgleich.md`](ui-abgleich.md) §6 sind entschieden: W1 → Q-01, W2 → Q-02, W3 → Q-06,
 W4 → Q-03, W5 → Q-04. Es bleibt kein offener Widerspruch.
 
 Formale Fragen sind geschlossen (Q-11/Q-20 entschieden, Q-18 zurückgezogen). Der CI-Runner ist als

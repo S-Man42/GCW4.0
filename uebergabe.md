@@ -16,9 +16,9 @@ und `AGENTS.md` bleiben unangetastet. Nicht committen.
 
 | Runde | Ergebnis |
 |---|---|
-| 0 | `bestand.md`, `anforderungen.md`, `ui-abgleich.md`, `offene-fragen.md` |
-| 1–2 | 41 ADRs (`adr/ADR-0001…0041`), `stand-der-technik.md` |
-| 3 | `zielbild.md` (Architektur-Freeze, Szenarien) |
+| 0 | [`bestand.md`](bestand.md), [`anforderungen.md`](anforderungen.md), [`ui-abgleich.md`](ui-abgleich.md), [`offene-fragen.md`](offene-fragen.md) |
+| 1–2 | 41 ADRs (`adr/ADR-0001…0041`), [`stand-der-technik.md`](stand-der-technik.md) |
+| 3 | [`zielbild.md`](zielbild.md) (Architektur-Freeze, Szenarien) |
 | 4 | `spec/` – 464 Teil-A-Regeln + 74 UIX-Regeln |
 | 6 | `prototype/` – 8 Tools, Server, Tests, Pipeline-Beispiel |
 | 5 | `handbuch/` – 26 Kapitel, HTML-Ausgabe, Review abgenommen (Auflagen erfüllt) |
@@ -134,16 +134,16 @@ P2: Tab-Zustand (`TabsController`) und Feld-Renderer-Registry umgesetzt, Server 
 
 ## 10. Nächster sinnvoller Schritt
 
-Auf Feedback warten. Kommt es, zuerst `README.md` und diese Datei aktualisieren, dann die betroffene
+Auf Feedback warten. Kommt es, zuerst [`README.md`](README.md) und diese Datei aktualisieren, dann die betroffene
 Stelle in Spec/Handbuch ändern und erneut bauen/prüfen. Kein Vorarbeiten an Runde 7.
 
 ## 10. Stand nach Review Runde 3 (2026-12-01)
 
 - Korrekturen: ADR-0041; neue Regeln TOOL-041/042, STATE-033, EXT-037, BUILD-026, DEP-018, CHK-041;
-  präzisiert UIX-KIT-015, L10N-002, CHK-007/012/024 (Protokoll in `spec/README.md`).
+  präzisiert UIX-KIT-015, L10N-002, CHK-007/012/024 (Protokoll in [`spec/README.md`](spec/README.md)).
 - Handbuch neu gebaut: neue Kapitel `01-rundgang`, `02-prototyp`; Screenshot-Kurzschrift
   `!shot[proto](…)` in `handbuch/tool/build.py`; Prototyp-Bilder in `handbuch/assets/img/proto/`.
 - Screenshots neu erzeugen: Web-Build (`flutter build web --no-web-resources-cdn`), lokaler Server
   mit Rewrite auf `index.html`, Chrome headless über das DevTools-Protokoll (Skript lag in einem
-  temporären Ordner und ist gelöscht; Vorgehen in `handbuch/README.md` beschrieben).
+  temporären Ordner und ist gelöscht; Vorgehen in [`handbuch/README.md`](handbuch/README.md) beschrieben).
 - Offen: iOS, Pipeline-Lauf auf Codeberg, `ToolPage`/`server.dart` schneiden, Symboltabellen-Ordner.

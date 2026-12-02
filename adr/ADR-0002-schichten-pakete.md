@@ -45,7 +45,7 @@ Datei mit Flutter-UI; nur 5 von 1.056 Tools sind erreichbar. Zusätzlich verbiet
 Nur eine echte Paketgrenze macht „flutterfrei" prüfbar: Ein Architekturtest kann Imports prüfen, aber
 keinen transitiven Flutter-Import verhindern, der über eine gemeinsam genutzte Datei entsteht. Der
 Workspace hält den Aufwand klein: ein Lockfile, ein `dart pub get`, gemeinsame Auflösung und ein
-Analyzer-Kontext (Dart 3.6+, Glob 3.11+; Projekt: Dart 3.14 — Quellen in `stand-der-technik.md`).
+Analyzer-Kontext (Dart 3.6+, Glob 3.11+; Projekt: Dart 3.14 — Quellen in [`stand-der-technik.md`](../stand-der-technik.md)).
 Ein eigenes UI-Kit-Paket bringt dem Server nichts und erhöht nur die Pflege (Option 3 verworfen).
 
 Der Regelfall eines Tools (FormBody) liegt **vollständig** in `gcw_core`, inklusive Texten und Assets.

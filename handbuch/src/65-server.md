@@ -574,7 +574,7 @@ $env:PORT = 9090
 dart run packages/gcw_server/bin/server.dart
 ```
 
-**Mit `Invoke-RestMethod`** (PowerShell, in einem zweiten Fenster). Die Befehle stammen aus `HOWTO.md` des Prototyps:
+**Mit `Invoke-RestMethod`** (PowerShell, in einem zweiten Fenster). Die Befehle stammen aus [`HOWTO.md`](../../prototype/HOWTO.md) des Prototyps:
 
 ```powershell
 # Gesundheit und Tool-Liste
@@ -601,7 +601,7 @@ try {
 }
 ```
 
-**Einen Job starten, beobachten, abbrechen** (aus `HOWTO.md`):
+**Einen Job starten, beobachten, abbrechen** (aus [`HOWTO.md`](../../prototype/HOWTO.md)):
 
 ```powershell
 $job = Invoke-RestMethod -Method Post -ContentType 'application/json' `
@@ -633,7 +633,7 @@ Der zweite Aufruf mit `-i` zeigt die Kopfzeilen, darunter `content-type: applica
 `error_field_unknown`, `{"numerator":"eins","denominator":2}` ergibt 422 `error_field_type`.
 
 **Als eigenständige Datei.** Der Server braucht kein Flutter, deshalb lässt er sich zu einem Programm übersetzen
-(Beleg für P2, aus `HOWTO.md` und `.woodpecker.yml`):
+(Beleg für P2, aus [`HOWTO.md`](../../prototype/HOWTO.md) und `.woodpecker.yml`):
 
 ```powershell
 dart compile exe packages/gcw_server/bin/server.dart -o build/server.exe

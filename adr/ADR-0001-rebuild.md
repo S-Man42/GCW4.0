@@ -13,7 +13,7 @@ Vor der Migration wird gemeinsam genutzter Code extrahiert. Kein Big-Bang über 
 
 ## Kontext
 
-Der Bestand ist technisch nicht mehr sinnvoll inkrementell zu sanieren (Zahlen aus `bestand.md`):
+Der Bestand ist technisch nicht mehr sinnvoll inkrementell zu sanieren (Zahlen aus [`bestand.md`](../bestand.md)):
 
 - `registry.dart`: 12.314 Zeilen, 584 Imports, 810 `GCWTool` + 372 `GCWSymbolTableTool` = 1.182 Einträge.
 - Eine **zweite** Tool-Liste in `all_tools_view.dart` (983 Zeilen, 328 Typen) plus 37 Selector-Listen.
@@ -63,7 +63,7 @@ Evolution (Messung: Zeit je migriertem Tool).
 
 ## Annahmen
 
-A-01 (UI-Spec ist GUI-Spec), A-08 (IDs stabil), A-09 (Prototyp ist Wegwerfcode). Siehe `offene-fragen.md`.
+A-01 (UI-Spec ist GUI-Spec), A-08 (IDs stabil), A-09 (Prototyp ist Wegwerfcode). Siehe [`offene-fragen.md`](../offene-fragen.md).
 
 ## Nachtrag Runde 4.5 (P5)
 

@@ -7,7 +7,7 @@ Status: Entwurf (Runde 4.1, geprüft) · Datum: 2026-12-01 · Betrifft: U1–U7,
 
 `refactoring/ui/` ist **führend für alles, was Nutzer sehen und bedienen** (AGENTS Abschnitt 3, Rang 1).
 Seine Technikvorschläge sind **Rang 3, nicht bindend**: Sie werden gegen Abschnitt 4 geprüft. Die dortige
-Architektur ist bereits sehr weit ausgearbeitet (`spec/01-architektur.md` mit 93 Regeln, `03-framework.md`
+Architektur ist bereits sehr weit ausgearbeitet ([`spec/01-architektur.md`](spec/01-architektur.md) mit 93 Regeln, `03-framework.md`
 mit Tool-Vertrag, `06-zustand.md` mit Speicher/Tabs, `09b` mit 25 Familien und 118 Auswahlgruppen).
 Sie ist als **Entwurf einer reinen GUI-App** gedacht; die Server-Variante (P2) ist dort bewusst
 ausgeklammert (D15). Daraus folgen die Abweichungen in §4.

@@ -35,7 +35,7 @@ nichts anderes festlegt; jede Abweichung braucht eine Zeile in der ersten Tabell
 | DELTA-024 | UI-Kapitel 03/06/07/08/09/09a/10a (widerspruchsfreie Reste) | Framework, Zustand, Fehler, Web, Tools, Ausnahmen, Testrezepte | `spec/01–03`, `spec/06`, `spec/09`, `spec/08`, `spec/ui/*`; Konflikte stehen in DELTA-025–030 | **übernommen** |
 | DELTA-025 | Reaktivität | FW-11: `ToolField extends ValueNotifier` | Kern ohne reaktiven Zustand (`FieldSpec` + `validateValues`); App hält Werte in `ToolForm` (`ChangeNotifier`), ADR-0042 | **ersetzt** |
 | DELTA-026 | Werte an anderes Tool übergeben | TL-68 (`ToolLink`, `ToolHost.extra`) | UIX-APP-021: typisierter `ToolHandoff(toolId, fields)`, kein `extra`-Sack | **präzisiert** |
-| DELTA-027 | Arbeitsregeln für AI-Agents | `ui/doc/spec-ai-*` | `spec/16-ai.md` (kanonische Namen, Verbote, Kapitelvorlage) | **übernommen** |
+| DELTA-027 | Arbeitsregeln für AI-Agents | `ui/doc/spec-ai-*` | [`spec/16-ai.md`](16-ai.md) (kanonische Namen, Verbote, Kapitelvorlage) | **übernommen** |
 | DELTA-028 | Web-Ziel | ARC-2: Wasm primär, JS Rückfall | BUILD-016/CI-009: JS primär (Code-Splitting), Wasm optional | **ersetzt** (S-3) |
 | DELTA-029 | Namen der Fachwidgets | `GcwMapView`, `GcwPainterView` | `GcwMap`, `GcwPainter` im `ui_kit`; Tool-Ordner nutzen nur die Daten-Bodies | **ersetzt** (TOOL-032) |
 | DELTA-030 | Fehlerzustand der Tool-Seite | `ToolErrorState` | `AppException` + `GcwErrorView`; kein eigener Zustandstyp | **ersetzt** |

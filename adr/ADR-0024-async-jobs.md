@@ -107,5 +107,5 @@ Der **Job-Teil** dieses ADR ist ersetzt: Lange Tools liefern `Stream<JobEvent>` 
 `JobSink` und `CancellationToken`; Abbruch ist `subscription.cancel()`. `run`/`FutureOr`,
 `RunContext` (ohne Locale) und die Web-Chunking-Regel bleiben gültig. Der Server führt
 `longRunning`-Tools über den Job-Endpunkt aus (202/GET/DELETE) statt sie abzulehnen. Siehe
-`15-jobs.md` (JOB-001…020).
+[`15-jobs.md`](../spec/15-jobs.md) (JOB-001…020).
 

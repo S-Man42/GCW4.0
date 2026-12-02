@@ -3,7 +3,7 @@
 Hinweis: KI-unterstützter Entwurf, nicht reviewt
 Status: Vorschlag   Klasse: B   Datum: 2026-12-01
 Teilweise ersetzt durch ADR-0042: App-Adapter flutter_secure_storage entfällt bis zum ersten Bedarf.
-Nachtrag 2026-12-02 (Maintainer): Diese Einschränkung ist aufgehoben. Der Adapter bleibt; sichere Tokens sind Anforderung (`anforderungen.md` §13, STATE-026).
+Nachtrag 2026-12-02 (Maintainer): Diese Einschränkung ist aufgehoben. Der Adapter bleibt; sichere Tokens sind Anforderung ([`anforderungen.md`](../anforderungen.md) §13, STATE-026).
 Betrifft: Q1, Q4, U4, P4, P5
 
 ## Entscheidung

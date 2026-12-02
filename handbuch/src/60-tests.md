@@ -614,7 +614,7 @@ und `packages/gcw_app/test/field_renderer_test.dart` (oder eine neue Datei neben
 
 ## 7. Befehle
 Alle Befehle laufen im Ordner `refactoring/arc/prototype`, wenn nichts anderes dasteht. Sie stammen aus
-`HOWTO.md` und `.woodpecker.yml` im Prototyp.
+[`HOWTO.md`](../../prototype/HOWTO.md) und `.woodpecker.yml` im Prototyp.
 
 | Zweck | Befehl |
 |---|---|

@@ -50,7 +50,7 @@ Generator schnell und die App-Bundles schlank.
 - **TOOL-001** wird in Einzeltool/Familie/Symboltabelle getrennt; die Layout-Tests prüfen je Typ.
 - **Generator** importiert nur `definition.dart`; `run`-Lader werden generiert und deferred geladen.
 - **S-4b** wiederholt den Generator-Test mit echten Datendateien; Ziel < 30 s.
-- **Zählung** in `bestand.md`: 1.182 Einträge = 1.056 Tools + 118 Selections + 8 App-Seiten.
+- **Zählung** in [`bestand.md`](../bestand.md): 1.182 Einträge = 1.056 Tools + 118 Selections + 8 App-Seiten.
 
 ## Umkehrbarkeit / Überprüfen, wenn
 

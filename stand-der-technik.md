@@ -102,7 +102,7 @@ Folge: `Result`/`AppException` als `sealed`, Feldtypen als Records/Enums, Dispat
 - Flutter-Assets: <https://docs.flutter.dev/ui/assets/assets-and-images> (abgerufen 2026-12-01;
   Verzeichnisse nicht rekursiv, Paket-Assets, plattformspezifische Assets ab 3.41)
 - UI-Spezifikation `refactoring/ui/doc/spec/` (Versionen, `go_router`, ARB, Tabs, Lazy Loading)
-- Eigene Messungen: `bestand.md`
+- Eigene Messungen: [`bestand.md`](bestand.md)
 
 ## 9. Nachtrag Runde 4.1 (Review)
 

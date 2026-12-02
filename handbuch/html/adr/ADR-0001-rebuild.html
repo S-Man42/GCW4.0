@@ -43,7 +43,7 @@
 <h2 id="entscheidung">Entscheidung</h2>
 <p>GC Wizard 4.0 wird <strong>neu gebaut</strong>, nicht evolutiv umgebaut. Die Altapp bleibt bis zur Parität lauffähig; migriert wird <strong>familienweise</strong>. Logik und Tests wandern, <strong>Standard-Views (FormBody) werden neu aus Deskriptoren gebaut</strong>, <strong>CustomBody-Widgets werden als Flutter-Code umgezogen</strong>. Vor der Migration wird gemeinsam genutzter Code extrahiert. Kein Big-Bang über alle Einträge.</p>
 <h2 id="kontext">Kontext</h2>
-<p>Der Bestand ist technisch nicht mehr sinnvoll inkrementell zu sanieren (Zahlen aus <code>bestand.md</code>):</p>
+<p>Der Bestand ist technisch nicht mehr sinnvoll inkrementell zu sanieren (Zahlen aus <a href="../bestand.html"><code>bestand.md</code></a>):</p>
 <ul><li><code>registry.dart</code>: 12.314 Zeilen, 584 Imports, 810 <code>GCWTool</code> + 372 <code>GCWSymbolTableTool</code> = 1.182 Einträge.</li><li>Eine <strong>zweite</strong> Tool-Liste in <code>all_tools_view.dart</code> (983 Zeilen, 328 Typen) plus 37 Selector-Listen.</li><li>Zyklen über globale Variablen: <code>tools → application/i18n → registry → tools</code>; <code>refreshRegistry()</code> leert die Liste und baut sie beim Sprachwechsel neu auf.</li><li>Kein Tool-Vertrag für Zustand: Eingaben liegen in <code>State</code>-Feldern, Tabs nur im RAM, 42 Pref-Schlüssel.</li><li>52 leere <code>catch</code>, <strong>0 aktive UI-Tests</strong>, kein globaler Fehler-Hook.</li><li>Web: kein <code>web/</code>-Ordner (gitignored), 0 <code>deferred</code>-Importe.</li><li>386 Asset-Zeilen, 372 Symboltabellen, 37 Zahlenfolgen, 30 Koordinatenformate, 50 Multitool-Adapter.</li></ul>
 <p>Jede dieser Stellen müsste bei einer Evolution <strong>alle</strong> Tools gleichzeitig anfassen. Das ist mit wenigen Hobby-Maintainern nicht beherrschbar.</p>
 <h2 id="optionen">Optionen</h2>
@@ -55,7 +55,7 @@
 <h2 id="umkehrbarkeit-ueberpruefen-wenn">Umkehrbarkeit / Überprüfen, wenn</h2>
 <p>Mittel: Der Rebuild läuft parallel; eine Familie kann zurückgestellt oder in der Altapp belassen werden. Der Grundsatz „Rebuild" ist nach dem Architektur-Freeze (Runde 3) nur durch einen neuen ADR änderbar. Überprüfen, wenn die Pilotfamilien in Runde 6 mehr Aufwand pro Tool zeigen als die Evolution (Messung: Zeit je migriertem Tool).</p>
 <h2 id="annahmen">Annahmen</h2>
-<p>A-01 (UI-Spec ist GUI-Spec), A-08 (IDs stabil), A-09 (Prototyp ist Wegwerfcode). Siehe <code>offene-fragen.md</code>.</p>
+<p>A-01 (UI-Spec ist GUI-Spec), A-08 (IDs stabil), A-09 (Prototyp ist Wegwerfcode). Siehe <a href="../offene-fragen.html"><code>offene-fragen.md</code></a>.</p>
 <h2 id="nachtrag-runde-4-5-p5">Nachtrag Runde 4.5 (P5)</h2>
 <p>Der Voll-Review belegt: 70 % sind automatisierbar (Symboltabellen, Familien, Logik, Tests), 30 % Handarbeit. Deshalb: <strong>Standard-Views neu</strong>, <strong>CustomBody-Widgets umziehen</strong>, <strong>Shared-Code vorher extrahieren</strong> (214 Wurzeln, 157 Ziele; ARC-027/CHK-034). „Umzug der Widgets“ im alten Wortlaut gilt nur für CustomBody.</p>
 
